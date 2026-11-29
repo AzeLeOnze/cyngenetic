@@ -2322,6 +2322,78 @@ body[data-era="3"] .treebox::before{content:"";position:absolute;inset:0;z-index
 /* ===== 0.3.0a : mode Fictif ===== */
 .opt-ic.fic{background:linear-gradient(160deg,#ffe0a8,#b46cff 55%,#3b1a8a)}
 .opt-ic.fic svg{width:22px;height:22px;fill:#fff}
+/* 0.3.3a : le mode Préhistoire (bêta) */
+.opt-ic.pre{background:linear-gradient(160deg,#ffd9a0,#c2683a 55%,#5a2a12)}
+.opt-ic.pre svg{width:22px;height:22px;fill:#fff}
+.pre-intro{padding:10px 12px;margin:2px 0 8px;border-radius:14px;font-size:13px;line-height:1.45;color:var(--ink);background:linear-gradient(135deg,color-mix(in srgb,#c2683a 16%,transparent),color-mix(in srgb,#5f9a52 12%,transparent));border:1px solid color-mix(in srgb,#c2683a 40%,transparent)}
+.pre-intro b{font-family:var(--font-display)}
+.pre-tots{grid-template-columns:repeat(auto-fill,minmax(78px,1fr))}
+/* la barre du clan */
+.pre-era{display:flex;align-items:center;gap:8px;padding:5px 10px 5px 6px;border-radius:14px;cursor:pointer;background:color-mix(in srgb,var(--ec) 20%,transparent);border:1px solid color-mix(in srgb,var(--ec) 55%,transparent);min-width:0}
+.pre-era:hover{background:color-mix(in srgb,var(--ec) 30%,transparent)}
+.pre-ee{font-size:26px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.pre-era>span:last-child{display:flex;flex-direction:column;min-width:0}.pre-era b{font:800 13px/1.15 var(--font-display);white-space:nowrap}.pre-era small{font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pre-tl{display:flex;gap:3px;margin:3px 0 2px}.pre-tl i{width:14px;height:6px;border-radius:9px;background:color-mix(in srgb,var(--ink) 16%,transparent)}
+.pre-tl i.done{background:var(--ec)}.pre-tl i.cur{background:var(--ec);box-shadow:0 0 0 2px #fff,0 0 8px var(--ec);animation:pretl 1.6s ease-in-out infinite}
+@keyframes pretl{50%{transform:scaleY(1.5)}}
+.pre-res{display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center;font-size:13px}
+.pre-res>span{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto auto;column-gap:5px;align-items:center;min-width:54px}
+.pre-res em{font-style:normal;font-size:19px;grid-row:1/3}.pre-res b{font:800 15px var(--font-display);font-variant-numeric:tabular-nums}
+.pre-res .pre-mini{grid-column:2;width:64px}.pre-res small{grid-column:1/3;font-size:10.5px;opacity:.8;white-space:nowrap;max-width:120px;overflow:hidden;text-overflow:ellipsis}
+.pre-mini{display:block;height:6px;border-radius:9px;overflow:hidden;background:color-mix(in srgb,var(--ink) 15%,transparent)}
+.pre-mini>i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#c9a13a,#f0c75a);transition:width .5s}
+.pre-mini.idea>i{background:linear-gradient(90deg,#ff9a3d,#ffd000)}
+.pre-food.low b{color:#e0243c}.pre-food.low .pre-mini>i{background:linear-gradient(90deg,#e0243c,#ff7a6a)}.pre-food.low em{animation:prelow 1s ease-in-out infinite}
+@keyframes prelow{50%{transform:scale(1.2)}}
+/* les découvertes */
+.pre-av{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:4px 0 6px}
+.pre-tc{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:10px 12px;border-radius:16px;cursor:pointer;font:inherit;color:var(--ink);background:color-mix(in srgb,var(--ec) 14%,transparent);border:2px solid color-mix(in srgb,var(--ec) 45%,transparent);transition:transform .15s,box-shadow .15s}
+.pre-tc:hover{transform:translateY(-2px);box-shadow:0 6px 16px color-mix(in srgb,var(--ec) 35%,transparent)}
+.pre-tc.cur{border-color:var(--ec);box-shadow:0 0 0 3px color-mix(in srgb,var(--ec) 40%,transparent)}
+.pre-tc .fe{font-size:30px;line-height:1.1}
+.pre-tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}.pre-tx b{font:800 14px var(--font-display)}.pre-tx small{font-size:12px;opacity:.85}.pre-tx em{font-style:normal;font-size:11px;opacity:.75}
+.pre-pg{display:block;height:7px;margin-top:3px;border-radius:9px;overflow:hidden;background:color-mix(in srgb,var(--ink) 15%,transparent)}.pre-pg>i{display:block;height:100%;background:linear-gradient(90deg,#ff9a3d,#ffd000)}
+.pre-tree{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:6px 0 4px}
+.pre-tree section{display:flex;flex-direction:column;gap:6px;padding:8px 6px;border-radius:16px;background:color-mix(in srgb,var(--ec) 10%,transparent);border-top:4px solid var(--ec)}
+.pre-tree h3{margin:0 0 2px;font:800 12px var(--font-display);text-align:center;color:var(--ink)}
+.pre-tree .pre-tc{flex-direction:column;align-items:center;text-align:center;padding:7px 6px;gap:3px}.pre-tree .pre-tc .fe{font-size:24px}.pre-tree .pre-tc small{display:none}.pre-tree .pre-tx b{font-size:12px}
+.pre-tk{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px;padding:7px 6px;border-radius:14px;font-size:12px;color:var(--ink)}
+.pre-tk span{font-size:22px;line-height:1.15}.pre-tk b{font:800 12px var(--font-display)}.pre-tk small{font-size:10px;opacity:.75}
+.pre-tk.on{background:color-mix(in srgb,var(--ec) 30%,transparent);border:2px solid var(--ec)}
+.pre-tk.lock{opacity:.5;background:rgba(128,128,128,.12);border:2px dashed rgba(128,128,128,.4)}.pre-tk.lock span{filter:grayscale(1)}
+@media (max-width:900px){ .pre-tree{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:520px){ .pre-tree{grid-template-columns:repeat(2,minmax(0,1fr))} .pre-av{grid-template-columns:1fr} }
+/* eurêka, nouvelle ère, victoire */
+.pre-eu{position:relative;height:150px;display:grid;place-items:center;overflow:hidden;margin:-6px -6px 4px;border-radius:18px;background:radial-gradient(circle at 50% 55%,color-mix(in srgb,var(--ec) 55%,#fff),color-mix(in srgb,var(--ec) 25%,transparent) 55%,transparent 75%)}
+.pre-rays{position:absolute;left:50%;top:55%;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.55) 0 8deg,transparent 8deg 22deg);animation:prerays 9s linear infinite;-webkit-mask:radial-gradient(circle,#000 20%,transparent 68%);mask:radial-gradient(circle,#000 20%,transparent 68%)}
+@keyframes prerays{to{transform:rotate(360deg)}}
+.pre-big{position:relative;font-size:84px;line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));animation:prebig .9s cubic-bezier(.3,1.5,.5,1) both,evbob 2.6s 1s ease-in-out infinite}
+@keyframes prebig{0%{transform:scale(0) rotate(-40deg);opacity:0}70%{transform:scale(1.18) rotate(6deg);opacity:1}100%{transform:none}}
+.pre-eff{display:inline-block;margin-top:4px;padding:6px 12px;border-radius:12px;font-weight:700;background:color-mix(in srgb,#ffd000 22%,transparent)}
+.pre-erash{position:relative;text-align:center;padding:18px 10px 14px;margin:-6px -6px 8px;border-radius:18px;overflow:hidden;color:#fff;background:linear-gradient(135deg,color-mix(in srgb,var(--ec) 85%,#000),var(--ec) 60%,color-mix(in srgb,var(--ec) 70%,#fff))}
+.pre-erash small{display:block;font:700 12px var(--font-display);letter-spacing:.12em;text-transform:uppercase;opacity:.9;animation:preup .6s both}
+.pre-erash b{display:block;font:900 34px/1.1 var(--font-display);text-shadow:0 3px 0 rgba(0,0,0,.25);animation:preup .7s .15s both}
+@keyframes preup{from{transform:translateY(18px);opacity:0}}
+.pre-tlbig{display:flex;gap:4px;margin:14px 2px 0}.pre-tlbig i{flex:1;position:relative;height:30px;border-radius:9px;background:rgba(255,255,255,.18);font-style:normal;display:grid;place-items:center;animation:preup .5s both}
+.pre-tlbig i:nth-child(2){animation-delay:.25s}.pre-tlbig i:nth-child(3){animation-delay:.35s}.pre-tlbig i:nth-child(4){animation-delay:.45s}.pre-tlbig i:nth-child(5){animation-delay:.55s}.pre-tlbig i:nth-child(6){animation-delay:.65s}
+.pre-tlbig i span{font:800 9.5px/1.1 var(--font-display);padding:0 3px}.pre-tlbig i.done{background:rgba(255,255,255,.42)}.pre-tlbig i.cur{background:#fff;color:#3a2a10;box-shadow:0 0 14px #fff}
+@media (max-width:520px){ .pre-tlbig i span{display:none} .pre-erash b{font-size:26px} }
+/* la tribu */
+.pre-bar{display:block;height:8px;margin-top:4px;border-radius:9px;overflow:hidden;background:color-mix(in srgb,var(--ink) 14%,transparent)}.pre-bar>i{display:block;height:100%;border-radius:9px}
+.pre-jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 14px;margin:4px 0 8px;font-size:13px}
+.pre-jobs div{display:grid;grid-template-columns:minmax(0,1fr) 70px 22px;gap:6px;align-items:center}.pre-jobs span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pre-jobs b{text-align:right}.pre-jobs .pre-bar{margin:0}
+.pre-roles{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.pre-role{display:flex;flex-direction:column;align-items:center;padding:6px 10px;border-radius:12px;cursor:pointer;font:700 12.5px var(--font-body);color:var(--ink);background:color-mix(in srgb,#b8763c 14%,transparent);border:2px solid color-mix(in srgb,#b8763c 35%,transparent)}
+.pre-role small{font-size:11px}.pre-role.on{border-color:#b8763c;background:color-mix(in srgb,#b8763c 32%,transparent)}.pre-role:hover{transform:translateY(-1px)}
+.pre-alb li.on{background:color-mix(in srgb,var(--ec) 30%,transparent)}
+/* l'arène de chasse */
+.fa-stage.bg-tundra{background:radial-gradient(circle at 80% 20%,rgba(255,240,200,.85),transparent 22%),linear-gradient(180deg,#9fc7e0 0%,#d9e8ef 40%,#c9b98a 41%,#a58f5c 70%,#7d6a40 100%)}
+.fa-stage.bg-tundra::before{content:'';position:absolute;left:0;right:0;top:20%;height:22%;pointer-events:none;opacity:.75;background:linear-gradient(180deg,#f4f8fb 0%,#c9d3df 30%,#8f9bad 60%,#7a879a 100%);clip-path:polygon(0 100%,0 62%,7% 34%,13% 52%,21% 12%,30% 50%,37% 28%,45% 58%,53% 18%,61% 46%,69% 4%,78% 48%,86% 26%,93% 50%,100% 36%,100% 100%)}
+/* la carte de la vallée */
+.premap .pre-camp text{font-size:16px;opacity:.45;filter:grayscale(.6)}.premap .pre-camp.on text{opacity:1;filter:none}
+.premap .pre-camp:not(.on) circle{opacity:.45}
+.premap .pre-steam{animation:presteam 2.4s ease-in-out infinite}
+@keyframes presteam{0%,100%{transform:translateY(0);opacity:.8}50%{transform:translateY(-4px);opacity:.3}}
 #setupForm.ficform .ctryfield,#setupForm.ficform .fichide{display:none!important}
 .ficraces{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px;margin:6px 0 8px}
 .ficrc{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 4px 6px;border-radius:14px;border:2px solid color-mix(in srgb,var(--rc) 35%,transparent);background:color-mix(in srgb,var(--rc) 22%,transparent);cursor:pointer;font:inherit;color:var(--ink);transition:transform .15s}
@@ -2978,6 +3050,7 @@ html:root[data-skin="minidark"] .ln-wire-under{stroke:rgba(255,255,255,.06)}
           <button type="button" class="mtile" data-act="modepick" data-v="zombie" role="radio" aria-checked="false"><span class="opt-ic zomb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3.2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zM7 14.8a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm10 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm-5 4.2c-1.4 0-2.6-.6-3.4-1.6l1.5-1.2c.5.6 1.2.9 1.9.9s1.4-.3 1.9-.9l1.5 1.2c-.8 1-2 1.6-3.4 1.6z"/></svg></span><b data-t="md_zombie"></b></button>
           <button type="button" class="mtile" data-act="modepick" data-v="money" role="radio" aria-checked="false"><span class="opt-ic mny"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2.2a7.8 7.8 0 1 1 0 15.6 7.8 7.8 0 0 1 0-15.6zM11.1 6v1.3c-1.7.3-2.8 1.5-2.8 3 0 1.7 1.3 2.5 3 2.9 1.3.3 1.8.6 1.8 1.2s-.6 1-1.6 1c-1.1 0-2-.4-2.6-1L7.7 15.8c.8.8 2 1.3 3.4 1.4V18.5h1.8v-1.3c1.8-.3 2.9-1.5 2.9-3.1 0-1.7-1.2-2.5-3-2.9-1.3-.3-1.8-.6-1.8-1.1s.5-.9 1.4-.9c.9 0 1.7.3 2.3.8l1.1-1.4c-.7-.6-1.7-1-2.9-1.1V6z"/></svg></span><b data-t="md_money"></b></button>
           <button type="button" class="mtile" data-act="modepick" data-v="fic" role="radio" aria-checked="false"><span class="opt-ic fic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 21.1 6.75v10.5L12 22.5l-9.1-5.25V6.75zm0 2.3L5.4 7.6l6.6 1.6 6.6-1.6zM4.6 9.2v7.1l5.9 3.4-1.9-8.8zm14.8 0-4 1.7-1.9 8.8 5.9-3.4zM12 10.9l-1.6 7.5h3.2z"/></svg></span><b data-t="md_fic"></b><i class="mbeta" data-t="beta_tag"></i></button>
+          <button type="button" class="mtile" data-act="modepick" data-v="pre" role="radio" aria-checked="false"><span class="opt-ic pre"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1.8c3.9 3.4 6 7.3 6 10.9 0 3.8-2.6 6.7-6 9.5-3.4-2.8-6-5.7-6-9.5 0-3.6 2.1-7.5 6-10.9zM12 6.2 9.9 10.4l2.1-.7 2.1.7zM9.3 12.7 12 18.2l2.7-5.5-2.7 1.1z"/></svg></span><b data-t="md_pre"></b><i class="mbeta" data-t="beta_tag"></i></button>
           <button type="button" class="mtile" data-act="modepick" data-v="free" role="radio" aria-checked="false"><span class="opt-ic crea"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.6 10 7 8.6 4.5 10 2 7.5 3.4 5 2l1.4 2.5L5 7zm12 9.8L17 14l1.4 2.5L17 19l2.5-1.4L22 19l-1.4-2.5L22 14zM22 2l-2.5 1.4L17 2l1.4 2.5L17 7l2.5-1.4L22 7l-1.4-2.5zm-7.63 5.29a1 1 0 0 0-1.41 0L1.29 18.96a1 1 0 0 0 0 1.41l2.34 2.34a1 1 0 0 0 1.41 0L16.7 11.05a1 1 0 0 0 0-1.41zm-1.03 5.49-2.12-2.12 2.44-2.44 2.12 2.12z"/></svg></span><b data-t="md_free"></b></button>
         </div>
         <div class="modepanel" id="fModePanel">
@@ -3106,9 +3179,22 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const BAIN_COLS = ['#3af4ff','#ff4fe0','#ffe84a','#ffffff','#b48cff'];   // 0.2.3d : les couleurs du thème Bain d'étoile
 const isBain = () => document.documentElement.dataset.skin === 'bain';
 let CTRY = 'fr';                                        // pays de la partie : 'fr' ou 'uk' (voir « Pays de la lignée »)
-const APP_VERSION = '0.3.2c';
+const APP_VERSION = '0.3.3a';
 /* Notes de mise à jour (la plus récente en premier) */
 const PATCHNOTES = [
+  {v:'0.3.3a', date:{fr:'29 novembre 2026', en:'November 29, 2026', de:'29. November 2026', es:'29 de noviembre de 2026'},
+   fr:['Nouveau mode Préhistoire (bêta) : ton clan de chasseurs-cueilleurs, de 12 000 av. J.-C. jusqu’à l’invention de l’écriture. Choisis son totem (loup, ours, aigle, cerf, corbeau ou mammouth), chacun avec son avantage. Seule ta lignée est dessinée dans l’arbre ; si elle s’éteint, le clan se choisit un nouveau chef.',
+       'Mode Préhistoire : la tribu doit manger. Chasseurs, cueilleurs, pêcheurs, puis agriculteurs et bergers remplissent les réserves ; les famines, les hivers terribles, le froid et les épidémies peuvent décimer le clan. Le climat change avec l’histoire (fin de la glaciation, Dryas récent, réchauffement de l’Holocène, coup de froid de −6200).',
+       'Mode Préhistoire : 29 découvertes sur 6 ères (Paléolithique, Mésolithique, Néolithique, Chalcolithique, âges du bronze et du fer) : propulseur, aiguille en os, art pariétal, arc, chien, pirogue, agriculture, élevage, poterie, roue, cuivre, calendrier, bronze, fer, écriture… Tu choisis l’idée que le clan creuse ; chaque eurêka a son animation et débloque de nouveaux métiers, de meilleures armes et armures.',
+       'Mode Préhistoire : les chasses se jouent dans l’arène de combat (petit gibier, gros gibier ou grande chasse au mammouth), avec 11 bêtes de l’ère glaciaire (lion des cavernes, tigre à dents de sabre, rhinocéros laineux, mammouth… et un mammouth blanc rarissime), des pouvoirs propres (cri du clan, torche, propulseur, volée de flèches, chiens, plantes) et 16 aventures aux dés.',
+       'Mode Préhistoire : une barre du clan au-dessus de l’arbre (ère, climat, population, réserves, découverte en cours), le panneau de la tribu (métiers, nourriture, chaleur, santé), une carte de la vallée qui change avec les ères, un album, des spectacles de la nature et sa propre musique (tambours, bourdon, flûte en os).',
+       'Correction : dans le mode Fictif, les prénoms ne se « glitchent » plus après l’an 2300, et l’arbre ne s’assombrit plus après l’an 3000.'],
+   en:['New Prehistory mode (beta): your clan of hunter-gatherers, from 12,000 BC to the invention of writing. Pick its totem (wolf, bear, eagle, stag, raven or mammoth), each with its own edge. Only your lineage is drawn in the tree; if it dies out, the clan picks a new chief.',
+       'Prehistory mode: the tribe must eat. Hunters, gatherers, fishers, then farmers and herders fill the stores; famines, terrible winters, cold and epidemics can wipe out the clan. The climate changes with history (end of the ice age, Younger Dryas, Holocene warming, the −6200 cold snap).',
+       'Prehistory mode: 29 discoveries across 6 eras (Palaeolithic, Mesolithic, Neolithic, Chalcolithic, Bronze and Iron Ages): spear-thrower, bone needle, cave art, bow, dog, canoe, farming, herding, pottery, wheel, copper, calendar, bronze, iron, writing… You choose the idea the clan pursues; each eureka has its animation and unlocks new jobs, better weapons and armour.',
+       'Prehistory mode: hunts are played in the combat arena (small game, big game or the great mammoth hunt), with 11 ice-age beasts (cave lion, sabre-toothed tiger, woolly rhino, mammoth… and an ultra-rare white mammoth), their own powers (clan war cry, torch, spear-thrower, arrow volley, dogs, herbs) and 16 dice adventures.',
+       'Prehistory mode: a clan bar above the tree (era, climate, population, stores, current discovery), the tribe panel (jobs, food, warmth, health), a valley map that changes with the eras, an album, nature spectacles and its own music (drums, drone, bone flute).',
+       'Fix: in Fictional mode, first names no longer “glitch” after year 2300, and the tree no longer darkens after year 3000.']},
   {v:'0.3.2c', date:{fr:'25 novembre 2026', en:'November 25, 2026', de:'25. November 2026', es:'25 de noviembre de 2026'},
    fr:['Mode Fictif : quand un dragon utilise « Le manger tout cru », l’écran plonge dans sa gueule, dessinée en gros plan : écailles, gencives, palais strié, glotte qui se balance, langue, deux rangées de crocs, filets de bave qui coulent et le feu qui rougeoie au fond de la gorge. La proie se débat pour ressortir : un QTE se lance, appuie au bon moment pour l’avaler. Le jet de Force décide d’où elle part ; si elle s’échappe, elle s’en tire presque indemne et le dragon souffre.',
        'Mode Fictif : 3 nouveaux ennemis dans les combats et le bestiaire : le Lézard possédé, la Vache ensorcelée et la Momie des temps anciens.',
@@ -4268,6 +4354,7 @@ function voidName(u){                                  // un nom venu de nulle p
   return Math.random() < u * .7 ? zal(o, u) : o;
 }
 function eraGlitch(n, y){                             // 0.2.5a : après 2300, les prénoms et les noms se corrompent de plus en plus, jusqu'en 4000
+  if(S && S.fic) return n;   // 0.3.3a : rien de tout ça dans le mode Fictif
   const cy = Math.max(y || 0, S ? yearOf(S.t) : 0); if(cy < 2300 || !n) return n;
   const u = corU(cy);
   if(Math.random() > Math.min(1, .18 + u * 2.4)) return n;
@@ -4294,7 +4381,7 @@ function eraGlitch(n, y){                             // 0.2.5a : après 2300, l
 }
 // 0.2.5a : les effets visuels des noms corrompus, selon l'année de naissance (6 niveaux jusqu'en 4000)
 const COR_Y = [2300, 2550, 2850, 3200, 3550, 3850];
-const corLvl = p => { const y = yearOf(bornD(p)); let l = 0; COR_Y.forEach((t0, i) => { if(y >= t0) l = i + 1; }); return l; };
+const corLvl = p => { if(S && S.fic) return 0; const y = yearOf(bornD(p)); let l = 0; COR_Y.forEach((t0, i) => { if(y >= t0) l = i + 1; }); return l; };
 const hsh = (id, k) => { let h = Math.imul((id + 1) * 2654435761 ^ (k + 7) * 40503, 2246822519) >>> 0; h ^= h >>> 15; h = Math.imul(h, 3266489917) >>> 0; h ^= h >>> 13; return (h % 10000) / 10000; };
 function corVars(p, L){
   const m = (k, a) => ((hsh(p.id, k) - .5) * 2 * a).toFixed(1);
@@ -8217,9 +8304,9 @@ const music = (() => {
   const gothOn = () => mode === 'calm' && document.documentElement.dataset.skin === 'goth';
   const ARCC = {bpm:150, chords:[[60,64,67]], mel:[72]}, GALC = {bpm:60, chords:[[55,59,62]], mel:[76]}, GOLDC = {bpm:92, chords:[[62,66,69]], mel:[74]};   // 0.2.5a : Arcade 90, Galaxie, Or
   const skinMus = () => mode === 'calm' ? document.documentElement.dataset.skin : '';
-  const FICC = {bpm:150, chords:[[50,57,62,65]], mel:[74]};   // 0.3.0a : mode Fictif (un pas = une croche, en 6/8)
-  const cfgOf = m => m === 'fic' ? FICC : m === 'zombie' ? ZOMB : m === 'tense' ? TENSE : m === 'fest' ? FEST : ({goth:DARKC, bain:STAR, arcade:ARCC, galaxy:GALC, gold:GOLDC})[skinMus()] || CALM;
-  const volOf = m => m === 'calm' ? 1 : m === 'fest' ? 1.25 : m === 'fic' ? 1.15 : TENSE_VOL;
+  const FICC = {bpm:150, chords:[[50,57,62,65]], mel:[74]}, PREC = {bpm:96, chords:[[38,45,50]], mel:[74]};   // 0.3.3a : PREC, le mode Préhistoire   // 0.3.0a : mode Fictif (un pas = une croche, en 6/8)
+  const cfgOf = m => m === 'fic' ? FICC : m === 'pre' ? PREC : m === 'zombie' ? ZOMB : m === 'tense' ? TENSE : m === 'fest' ? FEST : ({goth:DARKC, bain:STAR, arcade:ARCC, galaxy:GALC, gold:GOLDC})[skinMus()] || CALM;
+  const volOf = m => m === 'calm' ? 1 : m === 'fest' ? 1.25 : m === 'fic' || m === 'pre' ? 1.15 : TENSE_VOL;
   const TENSE = {bpm:92, chords:[[45,52,60,64],[41,48,57,60],[38,45,53,57],[40,47,56,59]], mel:[69,71,72,75,76,80,81]};  // La m · Fa · Ré m · Mi
   const mtof = m => 440 * Math.pow(2, (m-69)/12), TENSE_VOL = 1.7;   // la musique du criminel est plus forte
   function tone(f, t, dur, type, v, att){
@@ -8604,7 +8691,25 @@ const music = (() => {
     if(ph % 6 === 0) tone(74, t, .34, 'sine', .2, .004); else if(ph % 6 === 3) tone(98, t, .2, 'sine', .085, .004);   // tambour sur cadre
     if(ph % 6 === 5 && Math.random() < .5) tone(2600, t, .05, 'square', .005, .002);                                   // tambourin
   }
+  /* ===== 0.3.3a : la musique du mode Préhistoire — bourdon grave, tambours de peau, bâtons entrechoqués,
+     flûte en os sur une gamme pentatonique et un chant grave de temps en temps ===== */
+  const PRE_SC = [62, 65, 67, 69, 72, 74, 77, 79], PRE_RT = [38, 38, 41, 36, 38, 38, 43, 36];
+  let preMel = 3;
+  function playPre(s, t){
+    const st = 60 / PREC.bpm / 2, bar = Math.floor(s / 8), b = s % 8, r = PRE_RT[bar % PRE_RT.length];
+    if(b === 0){ tone(mtof(r - 12), t, st * 8.4, 'sawtooth', .011, .4); tone(mtof(r - 12) * 1.004, t, st * 8.4, 'sawtooth', .007, .5); tone(mtof(r - 5), t, st * 8.4, 'triangle', .02, .6); }   // le bourdon
+    if(b === 0 || b === 3 || (b === 6 && bar % 2)){ tone(72, t, .5, 'sine', .24, .004); tone(48, t, .55, 'sine', .12, .01); }   // la grosse peau
+    if(b === 2 || b === 5 || b === 7) tone(b === 5 ? 215 : 168, t, .15, 'triangle', .075, .002);                                   // le tambour à main
+    if(b % 2 === 1 && Math.random() < .6) tone(1900 + Math.random() * 400, t, .03, 'square', .006, .001);                           // les bâtons
+    if(bar % 8 >= 2 && b % 2 === 0 && Math.random() < .5){                                                                         // la flûte en os
+      preMel = Math.max(0, Math.min(PRE_SC.length - 1, preMel + pick([-2, -1, -1, 1, 1, 2, 0])));
+      const m = PRE_SC[preMel], L = Math.random() < .3 ? 4 : 2;
+      tone(mtof(m), t, st * L, 'sine', .045, .04); tone(mtof(m) * 1.006, t + .015, st * L * .8, 'sine', .012, .07); tone(mtof(m) * 2, t, st * L * .5, 'sine', .005, .05);
+    }
+    if(b === 0 && bar % 4 === 2) tone(mtof(r + 12), t, st * 6, 'triangle', .022, .35);                                            // le chant grave
+  }
   function play(s, t){
+    if(mode === 'pre'){ playPre(s, t); return; }
     if(mode === 'fic'){ playFic(s, t); return; }
     const sk = skinMus();                                 // 0.2.5a : chaque grand thème a sa musique
     if(sk !== 'goth') darkFrom = -1; if(sk !== 'bain') starFrom = -1; if(sk !== 'arcade') arcFrom = -1; if(sk !== 'galaxy') galFrom = -1; if(sk !== 'gold') goldFrom = -1;
@@ -8704,7 +8809,7 @@ function addPerson(o){
   S.people[p.id] = p; return p;
 }
 let lastSave = 0;
-function save(){ if(S && !S.headless){ store.set(S.fic ? FIC_KEY : S.creative ? FREE_KEY : SAVE_KEY, JSON.stringify(S)); lastSave = performance.now(); } }   // 0.2.6c : le mode libre a sa propre sauvegarde
+function save(){ if(S && !S.headless){ store.set(S.fic ? (S.fic.pre ? PRE_KEY : FIC_KEY) : S.creative ? FREE_KEY : SAVE_KEY, JSON.stringify(S)); lastSave = performance.now(); } }   // 0.2.6c : le mode libre a sa propre sauvegarde
 const saveSoon = () => { if(performance.now() - lastSave > 4000) save(); };
 document.addEventListener('visibilitychange', () => { if(document.hidden) save(); });
 addEventListener('pagehide', () => save());
@@ -9021,7 +9126,7 @@ function heirList(d){
 }
 function autoHeir(){
   const d = active(), h = heirList(d);
-  if(!h.length){ render(); gameOver(d); return; }
+  if(!h.length){ if(preNewChief(d)){ render(); centerOn(S.activeId, true); return; } render(); gameOver(d); return; }
   S.activeId = h[0].p.id; log('info','heir',[h[0].p.id, d.id]); followActive = true; lastFocusKey = '';
   render(); centerOn(S.activeId, true); save();
 }
@@ -10564,7 +10669,7 @@ addEventListener('resize', () => { if(S && S.vs && !$('#game').hidden) renderAi(
 let lastTick = performance.now(), pointerHeld = false, musicTick = 0, renderGap = 180;
 setInterval(() => {                                // musique du criminel tant qu'un criminel révélé est libre (en prison, il n'est plus un danger)
   const on = S && !$('#game').hidden;
-  music.setMode(achOpen ? 'fest' : on && S.fic ? 'fic' : on && S.zombie && S.zombie.began ? 'zombie' : on && living().some(p => p.crim && p.crim.declared && !jailed(p) && !(S.creative && ((p.crim.at ?? 0) > S.t || p.birth > S.t))) ? 'tense' : 'calm');
+  music.setMode(achOpen ? 'fest' : on && S.fic ? (S.fic.pre ? 'pre' : 'fic') : on && S.zombie && S.zombie.began ? 'zombie' : on && living().some(p => p.crim && p.crim.declared && !jailed(p) && !(S.creative && ((p.crim.at ?? 0) > S.t || p.birth > S.t))) ? 'tense' : 'calm');
   if(on){ albumScan(); royalHeirWatch(); }
 }, 1000);
 document.addEventListener('pointerdown', () => { pointerHeld = true; }, true);
@@ -10678,7 +10783,7 @@ function updateClock(){
 }
 function renderDecade(y, force){
   if(S && S.fic){ ficPills(); return; }
-  { const e0 = $('#decade'); if(e0.dataset.act === 'ficrace'){ delete e0.dataset.act; e0.removeAttribute('role'); } }
+  { const e0 = $('#decade'); if(e0.dataset.act === 'ficrace' || e0.dataset.act === 'pretree'){ delete e0.dataset.act; e0.removeAttribute('role'); } }
   const dy = dataYear(y) >= DATA_END ? 2099 : y;                   // après 2100, le texte n'est plus renouvelé
   const row = DECADES.find(r => dy >= r[0] && dy <= r[1]) || DECADES[DECADES.length-1];
   const wi = S.warIdx ?? -1;
@@ -10762,7 +10867,7 @@ function nodeHTML(p, x, y){
   if(rtt) cls.push('titled');
   else if(royalOn() && p.blood && p.death == null){ const nr = nobleRank(p); if(nr === 'dechu') cls.push('dechu'); else if(nr) cls.push('noble'); }
   const A = age(p), gone = p.cause && p.cause.vanished, yb = yShow(p, 'b'), yd = p.death != null ? yShow(p, 'd') : '', AT = ageTx(p, A);   // 0.2.6b : années cachées ou inconnues
-  const years = p.zombie ? `${yb} – ?` : p.death!=null ? (yb || yd ? `${yb || '…'} – ${yd || '…'}${gone ? ' ?' : ''}` : '') : (yb ? `${yb} –` : '');
+  const years = S.fic && S.fic.pre ? preYears(p) : p.zombie ? `${yb} – ?` : p.death!=null ? (yb || yd ? `${yb || '…'} – ${yd || '…'}${gone ? ' ?' : ''}` : '') : (yb ? `${yb} –` : '');
   const ageL = p.zombie ? `☣ ${AT}` : p.lost ? `⌛ ${AT}` : gone ? `${t('vanished_short', p)} · ${AT}` : p.death!=null ? `${isBain() ? '✦' : '✝'} ${AT}` : AT;
   const rib = p.crim ? `<em class="rib cr${jail ? ' jail' : ''}">${jail ? t('crim_jail', p) : p.crim.declared ? t('crim_now', p) : t('crim_future', p)}</em>`
     : pres ? `<em class="rib pr">${t('pres_rib', p)}</em>`
@@ -10898,7 +11003,7 @@ function renderEmptyTree(){                              // le fondateur n'est p
 }
 function renderTree0(){
   const {html, W, H, pos} = buildTree(), cv = $('#treeCanvas');
-  const er = eraLvl(yearOf(S.t)); if(er) document.body.dataset.era = er; else delete document.body.dataset.era;   // 0.2.5a : après 3000, l'arbre s'assombrit
+  const er = S.fic ? 0 : eraLvl(yearOf(S.t)); if(er) document.body.dataset.era = er; else delete document.body.dataset.era;   // 0.2.5a : après 3000, l'arbre s'assombrit
   cv.style.width = W+'px'; cv.style.height = H+'px';
   if(html !== cv._h){ cv._h = html; cv.innerHTML = html.split('@T@').join(animT()); }
   layout = pos; treeW = W; treeH = H; applyZoom();
@@ -10968,7 +11073,7 @@ function riskTile(p, short){
 }
 function renderSide(){                                  // 0.2.6b : en mode libre, le panneau suit la date du jeu
   const hud = $('#ficHud'); if(hud && !(S && S.fic)){ hud.hidden = true; const bx = hud.closest('.treebox'); if(bx) bx.classList.remove('fichud'); }   // 0.3.2a : la barre du héros du mode Fictif
-  if(S && S.fic){ ficHud(); ficSide(); return; }
+  if(S && S.fic){ (S.fic.pre ? preHud : ficHud)(); ficSide(); return; }
   if(S && S.creative){ const sh = cShadow(S.t); if(sh && sh.people[S.activeId]){ const S0 = S; S = sh; try{ renderSide0(); } finally { S = S0; } return; } }
   renderSide0();
 }
@@ -12488,7 +12593,7 @@ function refreshSetupCountry(changed){                   // écran de départ : 
   }
 }
 function cityXY(c){
-  if(S && S.fic) return ficXY(c);                        // 0.3.1a
+  if(S && S.fic) return S.fic.pre ? preXY(c) : ficXY(c);   // 0.3.1a
   if(CITY_POS[c]) return proj(CITY_POS[c]);
   const i = ((S && S.customCities) || []).indexOf(c);
   if(i < 0) return null;
@@ -12597,8 +12702,8 @@ function setMapZoom(z, sx, sy, fx, fy){
 })();
 function renderMap(){
   if(!S) return;
-  const mk = S.fic ? 'fic' : 'real', mvw = $('#mapView');   // 0.3.1a : la carte Fictif est vectorielle, comme celles des pays
-  if(!document.getElementById('mapDots') || mvw.dataset.mk !== mk){ if(S.fic) ficBuildMap(); else buildMap(); mvw.dataset.mk = mk; }
+  const mk = S.fic ? (S.fic.pre ? 'pre' + preEra() + preClim(yearOf(S.t))[2] + preCamps().length : 'fic') : 'real', mvw = $('#mapView');   // 0.3.1a : la carte Fictif est vectorielle, comme celles des pays
+  if(!document.getElementById('mapDots') || mvw.dataset.mk !== mk){ if(S.fic) (S.fic.pre ? preBuildMap : ficBuildMap)(); else buildMap(); mvw.dataset.mk = mk; }
   const counts = new Map();
   for(const p of living()){ if(!p.city || (S.fic && !inFamily(p))) continue; if(!counts.has(p.city)) counts.set(p.city, []); counts.get(p.city).push(p); }
   const layer = $('#mapDots'), me = active();
@@ -12607,7 +12712,7 @@ function renderMap(){
   }
   for(const [city, ppl] of counts){
     const xy = cityXY(city); if(!xy) continue;
-    const n = ppl.length, r = CITY_POS[city] || (S.fic && FIC_XY[city]) ? 8 + Math.min(10, (n-1)*1.6) : 8, mine = me && me.death == null && me.city === city;
+    const n = ppl.length, r = CITY_POS[city] || (S.fic && (FIC_XY[city] || PRE_PLACES[city])) ? 8 + Math.min(10, (n-1)*1.6) : 8, mine = me && me.death == null && me.city === city;
     const names = ppl.slice(0, 8).map(p => nm(p)).join(', ') + (n > 8 ? '…' : '');
     const inner = `<g class="mdot-in ${mine?'mine':''}">${mine ? `<circle r="${r+6}" class="mring"/>` : ''}<circle r="${r}" fill="url(#mDot)" stroke="#fff" stroke-width="2.5"/>
       <ellipse cx="${-r*.25}" cy="${-r*.4}" rx="${r*.5}" ry="${r*.28}" fill="#fff" opacity=".75"/>${n > 1 ? `<text class="mn" y="4">${n}</text>` : ''}
@@ -12887,7 +12992,7 @@ function relation(x, d){
 }
 function openHeir(){
   const d = active(), heirs = heirList(d);
-  if(!heirs.length){ gameOver(d); return; }
+  if(!heirs.length){ if(preNewChief(d)){ render(); centerOn(S.activeId, true); return; } gameOver(d); return; }
   openModal(`<div class="who">${orb(d,'xl')}<div><div class="eyebrow">${fmt(d.death)}</div><h2>${esc(t('left_us', d.first))}</h2>
       <p>${esc(S.fic ? ficDeathTxt(d) : t('death_sentence', d, age(d)))}</p>${d.reignStart != null ? `<p class="reignline">${esc(reignTxt(d))}</p>` : ''}</div></div>
     <p style="margin:0"><b>${t('who_next')}</b></p><p class="hint">${esc(t('heir_tree_hint', heirs.length))}</p>
@@ -13808,6 +13913,11 @@ document.addEventListener('change', e => {        // âge préféré : nouvelles
 function desktopPresence(){
   const fr = LANG === 'fr', de = LANG === 'de', es = LANG === 'es', L3 = (a, b, c, d) => fr ? a : de ? c : es ? d : b, gn = n => n > 1 ? L3('générations', 'generations', 'Generationen', 'generaciones') : L3('génération', 'generation', 'Generation', 'generación');
   if(!S || $('#game').hidden) return {details: L3('Crée sa lignée', 'Starting a bloodline', 'Gründet eine Blutlinie', 'Funda su linaje'), state: L3('Écran de départ', 'Start screen', 'Startbildschirm', 'Pantalla de inicio')};
+  if(S.fic && S.fic.pre){                              // 0.3.3a : le mode Préhistoire
+    const F = S.fic, me = active(), n = prePop();
+    const details = L3(`Mode Préhistoire · Clan ${F.clan}`, `Prehistory mode · The ${F.clan} clan`, `Urzeitmodus · Klan ${F.clan}`, `Modo Prehistoria · Clan ${F.clan}`);
+    return {details, state: [ficY(yearOf(S.t)), preEraN(preEra()), `👥 ${n}`, FB ? L3('à la chasse', 'hunting', 'auf der Jagd', 'de caza') : '', me && me.death == null ? me.first : ''].filter(Boolean).join(' · ')};
+  }
   if(S.fic){                                           // 0.3.2a : le mode Fictif
     const F = S.fic, me = active(), R0 = FIC_R[F.race], race = (fr ? R0.n[1] : R0.n[3]);
     const details = L3(`Mode Fictif · Famille ${F.clan}`, `Fictional mode · The ${F.clan} family`, `Fiktiver Modus · Familie ${F.clan}`, `Modo Ficticio · Familia ${F.clan}`) + ` · ${R0.e} ${race}`;
@@ -15407,9 +15517,10 @@ const ficNames = {}, ficSplit = (r, sex) => {             // les listes de noms,
 const ficName = (sex, r) => pick(ficSplit(r || S.fic.race, sex));
 const ficRaceName = (r, plural = true) => { const n = FIC_R[r].n; return LANG === 'fr' ? n[plural ? 1 : 0] : n[plural ? 3 : 2]; };
 const ficKr = r => Math.sqrt(FIC_R[r].life[0] * FIC_R[r].life[1]) / 80;   // le facteur de temps de la race (80 ans de vie humaine = 1)
-const ficK = () => ficKr(S.fic.race), ficMat = () => Math.round(18 * ficK()), ficFertEnd = () => Math.round(45 * ficK());
-const ficY = y => y < 0 ? '−' + cynFmt(-y) : cynFmt(y);
-const ficDate = d => FL('An ', 'Year ') + ficY(yearOf(d));
+const ficK = () => S.fic.pre ? 1 : ficKr(S.fic.race), ficMat = () => S.fic.pre ? 15 : Math.round(18 * ficK()), ficFertEnd = () => S.fic.pre ? 40 : Math.round(45 * ficK());
+const ficPace = () => S.fic.pre ? 8 : ficK();   // 0.3.3a : en Préhistoire, deux ans par seconde (vitesse ×1)
+const ficY = y => S && S.fic && S.fic.pre ? (y < 0 ? cynFmt(-y) + FL(' av. J.-C.', ' BC') : cynFmt(y) + FL(' apr. J.-C.', ' AD')) : y < 0 ? '−' + cynFmt(-y) : cynFmt(y);
+const ficDate = d => S && S.fic && S.fic.pre ? ficY(yearOf(d)) : FL('An ', 'Year ') + ficY(yearOf(d));
 const fMod = v => Math.floor((v - 10) / 2), fModT = m => (m >= 0 ? '+' : '−') + Math.abs(m);
 const fStat = i => FL(FSTAT[i][0], FSTAT[i][1]), fStatN = i => FL(FSTATN[i][0], FSTATN[i][1]);
 const d20 = () => 1 + Math.floor(Math.random() * 20), d6 = () => 1 + Math.floor(Math.random() * 6);
@@ -15528,10 +15639,10 @@ function ficStart(){
 
 /* ---------- le temps : seules les années passent ---------- */
 function ficAdvance(dt){
-  const before = S.t; S.t += dt * S.speed * 365.2425 / 4000 * ficK();
+  const before = S.t; S.t += dt * S.speed * 365.2425 / 4000 * ficPace();
   const y0 = yearOf(before), y1 = yearOf(S.t);
   for(let y = y0 + 1; y <= y1; y++){
-    ficYear(y - 1);                                      // l'année y - 1 vient de s'achever
+    (S.fic.pre ? preYear : ficYear)(y - 1);             // l'année y - 1 vient de s'achever
     if(blocked()){ S.t = Math.min(S.t, fromYMD(y, 0, 1) + .5); break; }
   }
 }
@@ -15547,7 +15658,7 @@ function ficSpouseDraft(p){                                // un(e) prétendant(
   const q = {first: n.first, last, sex, birth: Math.floor(S.t) - Math.round(sA * 365.25) - rnd(0, 300), blood: false, city: pick(R0.places.split('|'))};
   q.birthCity = q.city; q.st = ficStats(r); q.lifeEnd = ficLifeEnd(r); q.fint = []; q.appr = rnd(0, 9); ficEpi(q, r);
   if(q.lifeEnd <= sA + 1) q.lifeEnd = sA + Math.max(2, Math.round(rnd(5, 40) * k));
-  q.work = {s: 'fjob', j: rnd(0, 9), since: S.t};
+  q.work = {s: 'fjob', j: S.fic.pre ? preJobIdx() : rnd(0, 9), since: S.t};
   return q;
 }
 function ficMarry(p, draft, d){
@@ -15668,6 +15779,7 @@ function ficDone(){ const o = FIC_DICE; FIC_DICE = null; closeModal(true); ficCh
 
 /* ---------- les aventures ---------- */
 function ficOpenEvent(){
+  if(S.fic.pre) return preOpenEvent();                     // 0.3.3a : mode Préhistoire
   const id = S.fic.ev && S.fic.ev.id;                      // 0.3.2a : classes, monstres, donjons, guerre et maison rivale
   if(id === 'class') return ficClassPick();
   if(id === 'mob') return ficMobEvent();
@@ -15687,6 +15799,7 @@ function ficApply(ev, p, r){                               // les effets du jet,
   const R0 = FIC_R[S.fic.race], sp = R0.sp, out = [];
   if(r.ok){
     let g = ev.g ? rnd(ev.g[0], ev.g[1]) : 0; if(g && r.crit) g = g * 3 + 20; if(g && sp === 'lucky') g *= 2;
+    if(S.fic.pre){ preApplyOk(ev, r, out); g = 0; }
     if(g){ S.fic.gold += g; out.push(FL(`+${g} pièces d’or pour le trésor de la famille.`, `+${g} gold pieces for the family treasure.`)); }
     if(ev.sp === 'feast'){ const add = Math.max(1, Math.round((R0.life[1] - R0.life[0]) * .01 * (r.crit ? 3 : 1))); p.lifeEnd += add; out.push(FL(`Repu : +${cynFmt(add)} ans d’espérance de vie.`, `Well fed: +${cynFmt(add)} years of life.`)); }
     if(ev.sp === 'learn'){ const n = r.crit ? 2 : 1; p.st[ev.sst] = Math.min(22, p.st[ev.sst] + n); out.push(FL(`+${n} en ${fStatN(ev.sst)}.`, `+${n} ${fStatN(ev.sst)}.`)); }
@@ -15694,7 +15807,7 @@ function ficApply(ev, p, r){                               // les effets du jet,
     if(ev.sp === 'love' && p.blood && !currentUnion(p.id) && ageAt(p, S.t) >= ficMat()){ const s = ficMarry(p, ficSpouseDraft(p), Math.floor(S.t)); out.push(FL(`Coup de foudre : ${p.first} épouse ${s.first} !`, `Love at first sight: ${p.first} marries ${s.first}!`)); }
     return out;
   }
-  if(ev.lose){ const l = Math.min(S.fic.gold, rnd(ev.lose[0], ev.lose[1])); if(l){ S.fic.gold -= l; out.push(FL(`−${l} pièces d’or.`, `−${l} gold pieces.`)); } }
+  if(ev.lose){ const k = S.fic.pre ? 'food' : 'gold', l = Math.min(Math.floor(S.fic[k] || 0), rnd(ev.lose[0], ev.lose[1])); if(l){ S.fic[k] -= l; out.push(S.fic.pre ? FL(`🍖 −${l} de nourriture.`, `🍖 −${l} food.`) : FL(`−${l} pièces d’or.`, `−${l} gold pieces.`)); } }
   if(!ev.sev) return out;
   if(sp === 'flight' && ev.st === 1){ out.push(FL('… mais un coup d’ailes lui évite le pire : aucune blessure.', '… but a beat of the wings avoids the worst: no wound.')); return out; }
   const A = ageAt(p, S.t), left = Math.max(0, p.lifeEnd - A);
@@ -15743,14 +15856,14 @@ function ficSide(){
       <button class="me-head" data-act="fiche" data-id="${me.id}">${orb(me, 'xl')}<span><h3>${esc(nm(me))}</h3><p>${esc(ficBornLine(me))}</p></span></button>
       <dl class="facts">
         <div><dt>${t('f_age')}</dt><dd>${tA(A)}</dd></div>
-        <div><dt>${FL('Race', 'Race')}</dt><dd><button type="button" class="ficlink" data-act="ficrace">${R0.e} ${esc(ficRaceName(F.race, false))}</button></dd></div>
+        ${F.pre ? preSideRows(me) : `<div><dt>${FL('Race', 'Race')}</dt><dd><button type="button" class="ficlink" data-act="ficrace">${R0.e} ${esc(ficRaceName(F.race, false))}</button></dd></div>`}
         <div><dt>${t('f_gen')}</dt><dd>${genOf(me)}</dd></div>
         <div><dt>${t('f_kids')}</dt><dd>${kids}</dd></div>
         <div><dt>${t('f_city')}</dt><dd>${esc(me.city || '')}</dd></div>
         <div><dt>${t('f_activity')}</dt><dd>${esc(ficActivity(me))}</dd></div>
         <div class="span2"><dt>${FL('Caractéristiques', 'Abilities')}</dt><dd>${ficStatsHTML(me)}</dd></div>
         ${me.fint && me.fint.length ? `<div class="span2"><dt>${FL('Centres d’intérêt', 'Interests')}</dt><dd>${esc(me.fint.map(i => ficIntName(i)).join(' · '))}</dd></div>` : ''}
-        <div class="span2"><dt>${FL('Trésor de la famille', 'Family treasure')}</dt><dd>🪙 ${cynFmt(F.gold)} ${FL('pièces d’or', 'gold pieces')}</dd></div>
+        ${F.pre ? preSideRows2() : `<div class="span2"><dt>${FL('Trésor de la famille', 'Family treasure')}</dt><dd>🪙 ${cynFmt(F.gold)} ${FL('pièces d’or', 'gold pieces')}</dd></div>`}
       </dl>
       <button class="gel pink wide big" data-act="ficsm" ${can ? '' : 'disabled'}><span>🎲 ${t('find')}</span></button>
       ${hint ? `<p class="hint">${esc(hint)}</p>` : ''}
@@ -15804,6 +15917,7 @@ function ficFiche(id){
     <div class="m-actions">${p.death == null && !p.lost && p.id !== S.activeId ? `<button class="gel lime" data-act="ficplay" data-id="${p.id}"><span>${esc(FL('Incarner ' + p.first, 'Play as ' + p.first))}</span></button>` : ''}<button class="gel ghost" data-act="close"><span>${FL('Fermer', 'Close')}</span></button></div>`);
 }
 function ficPills(){
+  if(S.fic.pre) return prePills();
   const F = S.fic, R0 = FIC_R[F.race], key = 'fic' + F.race + LANG + (F.war ? F.war.e + F.war.from : '');
   if(key === lastDecade) return; lastDecade = key;
   const el = $('#decade'); el.hidden = false; el.dataset.act = 'ficrace'; el.setAttribute('role', 'button');
@@ -15811,8 +15925,8 @@ function ficPills(){
   const wb = $('#warb'); wb.hidden = !F.war;
   if(F.war) wb.innerHTML = `${icon('sword')}<span>${esc(FL(`Guerre contre les ${ficRaceName(F.war.e)}`, `War against the ${ficRaceName(F.war.e)}`))} · ${esc(FL('an', 'year'))} ${ficY(F.war.from)}–${ficY(F.war.to)}</span>`;
 }
-const ficPer = () => { const y = ficK() / 4 * S.speed; return y < 1.6 ? 1 : y < 16 ? 10 : 100; };
-const ficRate = () => { const y = ficK() / 4 * S.speed; return y >= 1 ? FL(`${y.toLocaleString(mLoc(), {maximumFractionDigits: 1})} ans / s`, `${y.toLocaleString(mLoc(), {maximumFractionDigits: 1})} yrs / s`) : FL(`1 an = ${(1 / y).toLocaleString(mLoc(), {maximumFractionDigits: 1})} s`, `1 yr = ${(1 / y).toLocaleString(mLoc(), {maximumFractionDigits: 1})} s`); };
+const ficPer = () => { const y = ficPace() / 4 * S.speed; return y < 1.6 ? 1 : y < 16 ? 10 : 100; };
+const ficRate = () => { const y = ficPace() / 4 * S.speed; return y >= 1 ? FL(`${y.toLocaleString(mLoc(), {maximumFractionDigits: 1})} ans / s`, `${y.toLocaleString(mLoc(), {maximumFractionDigits: 1})} yrs / s`) : FL(`1 an = ${(1 / y).toLocaleString(mLoc(), {maximumFractionDigits: 1})} s`, `1 yr = ${(1 / y).toLocaleString(mLoc(), {maximumFractionDigits: 1})} s`); };
 
 /* ================= 0.3.2a : LE JEU DE RÔLE DU MODE FICTIF ================= */
 // Classes et niveaux (XP), PV et mana, combats au tour par tour contre des monstres, donjons à plusieurs salles,
@@ -15929,7 +16043,7 @@ const addDice = (s, n) => { if(!n) return s; const m = /^(\d+)d(\d+)$/.exec(s); 
 const ficProf = p => 2 + Math.floor(((p.lv || 1) - 1) / 4);                  // le bonus de maîtrise (combats)
 const ficLvB = p => Math.floor((p.lv || 1) / 3);                           // le bonus d'expérience (aventures aux dés)
 const ficCl = p => FIC_CL[p && p.cl] || FIC_CL.guerrier;
-const ficClName = p => { const c = ficCl(p); return LANG === 'fr' ? c.n[p.sex === 'F' ? 1 : 0] : c.n[2]; };
+const ficClName = p => { if(S && S.fic && S.fic.pre && p && p.work && p.work.s === 'fjob') return ficJobName(p.work.j, p); const c = ficCl(p); return LANG === 'fr' ? c.n[p.sex === 'F' ? 1 : 0] : c.n[2]; };
 const ficNeed = L => 150 * L;                                              // XP pour passer du niveau L au suivant
 const ficTotXP = p => p && p.lv ? 75 * p.lv * (p.lv - 1) + (p.xp || 0) : 0;
 function ficEnsureF(){
@@ -15979,6 +16093,7 @@ function ficXP(p, x, out, silent, noKids){                // de l'expérience ; 
   }
 }
 function ficAbs(p){                                       // les pouvoirs que le héros peut utiliser en combat
+  if(S.fic.pre) return PRE_ABS.filter(x => !x[1] || preHas(x[1])).map(x => x[0]);   // 0.3.3a
   const r = 'r_' + S.fic.race, out = FIC_AB[r] ? [r] : []; if(S.fic.race === 'dragon') out.push('r_dragon2');
   return out.concat([1, 3, 6].map(l => (p.cl || 'guerrier') + l).filter(id => FIC_AB[id] && FIC_AB[id].lv <= (p.lv || 1)));
 }
@@ -16049,7 +16164,7 @@ const FIC_UNL = {3: ['Un nouveau pouvoir de classe', 'A new class power'], 5: ['
   10: ['Coups critiques sur 19 et 20', 'Critical hits on 19 and 20'], 15: ['Héros légendaire : +2 CA et +10 % de PV', 'Legendary hero: +2 AC and +10% HP'], 20: ['Mythique : +10 % d’espérance de vie', 'Mythic: +10% life expectancy']};
 function ficLvUp(){
   const me = active(); if(!me || !me.pts){ closeModal(true); const f = FIC_LVNEXT; FIC_LVNEXT = null; if(f) f(); return; }
-  const u = FIC_UNL[me.lv], nab = [1, 3, 6].map(l => me.cl + l).find(id => FIC_AB[id] && FIC_AB[id].lv === me.lv);
+  const u = S.fic.pre ? null : FIC_UNL[me.lv], nab = [1, 3, 6].map(l => me.cl + l).find(id => FIC_AB[id] && FIC_AB[id].lv === me.lv);
   openModal(`<div class="m-head"><div class="eyebrow">⬆️ ${FL('Niveau supérieur', 'Level up')}</div><h2>${esc(me.first)} · ${FL('niveau', 'level')} ${me.lv}</h2>
       <p class="fic-lvsum">❤️ ${FL('PV max', 'Max HP')} <b>${ficHpMax(me)}</b> · 💙 ${FL('Mana', 'Mana')} <b>${ficMpMax(me)}</b> · 🎯 ${FL('Maîtrise', 'Proficiency')} <b>+${ficProf(me)}</b> · 🎲 ${FL('Aventures', 'Adventures')} <b>+${ficLvB(me)}</b></p>
       ${u ? `<p class="fic-unl">🔓 ${esc(FL(u[0], u[1]))}${nab ? ` : <b>${FIC_AB[nab].e} ${esc(ficAbName(nab))}</b>` : ''}</p>` : ''}
@@ -16073,7 +16188,7 @@ const FIC_FX = {   // l'allure des pouvoirs : [projectile, couleur de la traîn�
   clerc6: ['☀️', '#ffe14d', ['#ffffff', '#ffe14d', '#ffb300'], 'zap', 'sky'], barde1: ['♪', '#ff7ad9', ['#ff7ad9', '#ffffff'], 'mock'], r_satyre: ['♫', '#ff7ad9', ['#ff7ad9', '#b07bff'], 'mock'],
   r_fee: ['✨', '#ffd6ff', ['#ffd6ff', '#ffffff', '#b8f4ff'], 'sleep'], barde6: ['🌀', '#b07bff', ['#b07bff', '#ffffff'], 'sleep'],
 };
-const FIC_BG = {wild: ['Plaine', 'Plains'], dj: ['Donjon', 'Dungeon'], war: ['Champ de bataille', 'Battlefield'], duel: ['Arène', 'Arena']};
+const FIC_BG = {tundra: ['Steppe', 'Steppe'], wild: ['Plaine', 'Plains'], dj: ['Donjon', 'Dungeon'], war: ['Champ de bataille', 'Battlefield'], duel: ['Arène', 'Arena']};
 function ficFight(foe, o){                                 // o : {eyebrow, title, intro, lethal, bank, bg, duel, onWin, onLose, onEnd(résultat), death}
   const me = active(); ficEnsure(me); ficEnsureF();
   FB = {foe, o, log: [], q: [], once: {}, busy: true, turn: 'start', ac: 0, shield: null, buff: 0, buffD: null, smite: null, stun: 0, deb: 0, over: null, ds: null, res: [], shown: 0, shownOld: 0,
@@ -16220,7 +16335,7 @@ async function faEvent(e){                                 // rejoue un moment d
   if(!$('#faStage')){ faSync(e); return; }
   const tgt = w => w === 'me' ? 'foe' : 'me';
   if(e.t === 'hit'){
-    const t = tgt(e.who), ranged = e.who === 'me' && FIC_RANGED.has(active().cl);
+    const t = tgt(e.who), ranged = e.who === 'me' && (FIC_RANGED.has(active().cl) || (S.fic.pre && preHas('arc')));
     if(ranged){ sfx.bow(); await faProj('me', 'foe', '➶', {rot: true, arc: 18, dur: 320}); }
     else { sfx.swing(); const ln = faLunge(e.who, e.who === 'foe'); await faSleep(e.who === 'foe' ? 330 : 250); if(e.who === 'foe') sfx.bite(); ln; }
     faSync(e);
@@ -16668,7 +16783,7 @@ const FIC_HAP = [   // en combat : [id, emoji, texte fr, texte en, effet]
   ['frogs', '🐸', 'Une chorale de grenouilles acclame {m} : la renommée grimpe !', 'A frog choir cheers for {m}: fame goes up!', 'fame'],
 ];
 function ficHap(me, f){                                     // un imprévu au début du tour du monstre (logique + moment à rejouer)
-  const pool = FIC_HAP.filter(h => h[4] !== 'mana' || ficMpMax(me) > 0), h = pick(pool), tx = FL(h[2], h[3]).replace('{f}', f.name).replace('{m}', me.first);
+  const pool = FIC_HAP.filter(h => (h[4] !== 'mana' || ficMpMax(me) > 0) && !(S.fic.pre && ['banana', 'bard', 'pixie'].includes(h[0]))), h = pick(pool), tx = FL(h[2], h[3]).replace('{f}', f.name).replace('{m}', me.first);
   let v = 0, who = 'foe';
   if(h[4] === 'stun') FB.stun = Math.max(FB.stun, 1);
   else if(h[4] === 'dmg'){ v = rollD(h[0] === 'bolt' ? '2d6' : '1d6') + Math.floor(f.lv / 2); f.hp -= v; }
@@ -16707,9 +16822,9 @@ const FIC_WHAP = [  // dans le monde : [emoji, fr, en, effet, style d'animation]
   ['🦄', 'Une licorne est aperçue à la lisière du bois de {c} !', 'A unicorn is spotted at the edge of the woods near {c}!', '', 'fly'],
   ['🎆', 'Feu d’artifice géant à {c} pour fêter un mariage royal !', 'A giant firework show in {c} to celebrate a royal wedding!', '', 'stars'],
 ];
-function ficWorldHap(d){                                    // un imprévu dans le monde, avec un petit spectacle au-dessus de l'arbre
-  const me = active(), w = pick(FIC_WHAP), F = S.fic, g = rnd(5, 25);
-  if(w[3] === 'gold') F.gold += g; else if(w[3] === 'fame') ficFame(1);
+function ficWorldHap(d, list){                              // un imprévu dans le monde, avec un petit spectacle au-dessus de l'arbre
+  const me = active(), w = pick(list || FIC_WHAP), F = S.fic, g = rnd(5, 25);
+  if(w[3] === 'gold') F.gold += g; else if(w[3] === 'fame') ficFame(1); else if(w[3] === 'idea') F.pts = (F.pts || 0) + g * 2; else if(w[3] === 'food') F.food = (F.food || 0) + g * 2;
   log('star', 'fic_msg', [w[0] + ' ' + FL(w[1], w[2]).replace('{c}', (me && me.city) || '').replace('{g}', g)], d, true);
   if(!SET.deco || reduced || document.hidden) return;
   const box = $('#treeScroll'); if(!box || !box.offsetParent) return; const r = box.getBoundingClientRect();
@@ -16876,6 +16991,597 @@ function ficRvNew(){
     fame: Math.max(30, Math.round((F.fame || 0) * .8 + 20 + 15 * F.rvGen)), gold: rnd(80, 200) * F.rvGen, next: yearOf(S.t) + Math.max(1, Math.round(rnd(6, 12) * ficK())), truce: -1e9, gen: F.rvGen};
 }
 /* ---------- la barre du héros, au-dessus de l'arbre ---------- */
+/* ================= 0.3.3a : MODE PRÉHISTOIRE (bêta) — un clan de chasseurs-cueilleurs, de 12 000 av. J.-C. jusqu'à l'invention de l'écriture ================= */
+// Il s'appuie sur le moteur du mode Fictif (S.fic, avec S.fic.pre = true et la « race » sapiens), mais vit sa propre année (preYear) :
+// nourriture et réserves, climat et hivers, maladies, métiers débloqués par les découvertes, recherche guidée par le joueur, ères, chasses en arène.
+const PRE_KEY = 'lignee.pre.v1';
+const PRE_CLANS = ['Bison-Blanc', 'Loup-Gris', 'Cerf-Rapide', 'Feu-Clair', 'Pierre-Noire', 'Aigle-Haut', 'Rivière-Calme', 'Ours-Brun', 'Corbeau-Sage', 'Renne-Pâle', 'Lune-Rousse',
+  'Mammouth-Tonnerre', 'Saule-Pleureur', 'Silex-Fendu', 'Vent-du-Nord', 'Hibou-Gris', 'Aurochs-Noir', 'Étoile-Filante', 'Lynx-Agile', 'Source-Vive'];
+const PRE_M = ['Tahn', 'Kaïo', 'Brok', 'Ulm', 'Daro', 'Nuk', 'Orrik', 'Sauk', 'Garr', 'Iko', 'Mahu', 'Ruun', 'Tor', 'Eskan', 'Velk', 'Arro', 'Duun', 'Kesh', 'Bairo', 'Ohan', 'Grom', 'Taku', 'Lenn', 'Hurr', 'Sorr', 'Mak', 'Ebbo', 'Yann-Ka', 'Rodo', 'Krii'];
+const PRE_F = ['Oura', 'Esha', 'Naïa', 'Iwa', 'Lhéa', 'Myra', 'Tali', 'Kora', 'Yena', 'Saa', 'Ilka', 'Neva', 'Ama', 'Riya', 'Elka', 'Suna', 'Mira', 'Odda', 'Haya', 'Wenna', 'Iska', 'Tova', 'Nahi', 'Aïko', 'Veya', 'Lua', 'Ommi', 'Kessa', 'Brynn', 'Dahla'];
+const PRE_JOBS = [   // [id, fr m, fr f, en, nourriture, idées, chaleur, outils, découverte requise]
+  ['chasseur', 'Chasseur', 'Chasseuse', 'Hunter', 1.5, 0, 0, 0, ''], ['cueilleur', 'Cueilleur', 'Cueilleuse', 'Gatherer', 1.3, 0, 0, 0, ''],
+  ['tailleur', 'Tailleur de silex', 'Tailleuse de silex', 'Flint knapper', .4, .3, 0, 1, ''], ['gardienfeu', 'Gardien du feu', 'Gardienne du feu', 'Fire keeper', .3, 0, .06, 0, ''],
+  ['chaman', 'Chaman', 'Chamane', 'Shaman', .2, .8, 0, 0, ''], ['conteur', 'Conteur', 'Conteuse', 'Storyteller', .3, .6, 0, 0, ''],
+  ['peintre', 'Peintre des cavernes', 'Peintre des cavernes', 'Cave painter', .2, 1, 0, 0, 'art'], ['couturier', 'Couturier de peaux', 'Couturière de peaux', 'Hide tailor', .3, 0, .08, 0, 'aiguille'],
+  ['pecheur', 'Pêcheur', 'Pêcheuse', 'Fisher', 1.6, 0, 0, 0, 'harpon'], ['maitrechien', 'Maître-chien', 'Maîtresse-chien', 'Dog handler', 1.3, 0, 0, 0, 'chien'],
+  ['agriculteur', 'Agriculteur', 'Agricultrice', 'Farmer', 2.6, 0, 0, 0, 'agriculture'], ['berger', 'Berger', 'Bergère', 'Herder', 2.1, 0, 0, 0, 'elevage'],
+  ['potier', 'Potier', 'Potière', 'Potter', .4, .2, 0, 0, 'poterie'], ['tisserand', 'Tisserand', 'Tisserande', 'Weaver', .4, 0, .07, 0, 'tissage'],
+  ['batisseur', 'Bâtisseur de mégalithes', 'Bâtisseuse de mégalithes', 'Megalith builder', .3, .5, 0, 0, 'megalithes'], ['mineur', 'Mineur de silex', 'Mineuse de silex', 'Flint miner', .4, .1, 0, 1, 'pierrepolie'],
+  ['fondeur', 'Fondeur de cuivre', 'Fondeuse de cuivre', 'Copper smelter', .3, .4, 0, 2, 'cuivre'], ['marchand', 'Marchand', 'Marchande', 'Trader', .9, .5, 0, 0, 'troc'],
+  ['astronome', 'Observateur des astres', 'Observatrice des astres', 'Sky watcher', .2, 1.1, 0, 0, 'calendrier'], ['bronzier', 'Forgeron du bronze', 'Forgeronne du bronze', 'Bronzesmith', .3, .3, 0, 3, 'bronze'],
+  ['forgefer', 'Forgeron du fer', 'Forgeronne du fer', 'Ironsmith', .3, .3, 0, 4, 'fer'], ['scribe', 'Scribe', 'Scribe', 'Scribe', .2, 1.5, 0, 0, 'ecriture']];
+const PRE_FOODJ = new Set(['chasseur', 'cueilleur', 'pecheur', 'maitrechien', 'agriculteur', 'berger', 'marchand']);
+const PRE_ERAS = [['Paléolithique supérieur', 'Upper Palaeolithic', '#b07a4a', 'Le temps des chasseurs de mammouths, des grottes peintes et du feu qu’on garde jalousement.', 'The age of mammoth hunters, painted caves and fire kept jealously alive.'],
+  ['Mésolithique', 'Mesolithic', '#5f9a52', 'Les glaces reculent, les forêts reviennent : arcs, chiens, pêche et pirogues.', 'The ice retreats and forests return: bows, dogs, fishing and canoes.'],
+  ['Néolithique', 'Neolithic', '#c9a13a', 'La grande révolution : on sème, on élève, on se pose. Les villages naissent.', 'The great revolution: sowing, herding, settling down. Villages are born.'],
+  ['Chalcolithique', 'Chalcolithic', '#c2683a', 'Le premier métal, le cuivre, la roue et les grands échanges.', 'The first metal, copper, the wheel and long-distance trade.'],
+  ['Âge du bronze', 'Bronze Age', '#b8862e', 'Le bronze change tout : armes, outils, richesse et chefs puissants. L’écriture n’est plus très loin…', 'Bronze changes everything: weapons, tools, wealth and mighty chiefs. Writing is not far away…'],
+  ['Âge du fer', 'Iron Age', '#7d8a96', 'Le fer, dur et abondant : les forgerons deviennent les maîtres du monde.', 'Iron, hard and plentiful: smiths become the masters of the world.']];
+// les découvertes : [id, emoji, fr, en, ère, coût en idées, prérequis, effet fr, effet en]
+const PRE_TECH = [
+  ['feu', '🔥', 'Maîtrise du feu', 'Mastery of fire', 0, 0, [], 'Chaleur, cuisson, et les bêtes ont peur des torches.', 'Warmth, cooking, and beasts fear torches.'],
+  ['silex', '🪨', 'Pierre taillée', 'Knapped stone', 0, 0, [], 'Des outils et des pointes de silex.', 'Flint tools and points.'],
+  ['lance', '🗡️', 'Lance', 'Spear', 0, 0, [], 'L’arme du chasseur.', 'The hunter’s weapon.'],
+  ['peaux', '🧥', 'Vêtements de peaux', 'Hide clothing', 0, 0, [], 'De quoi passer l’hiver.', 'Enough to get through winter.'],
+  ['propulseur', '🎯', 'Propulseur', 'Spear-thrower', 0, 110, ['lance'], 'Chasse +20 %, nouveau coup en combat.', 'Hunting +20%, a new combat move.'],
+  ['aiguille', '🪡', 'Aiguille en os', 'Bone needle', 0, 120, ['peaux'], 'Vêtements cousus : le froid tue beaucoup moins.', 'Sewn clothes: cold kills far less.'],
+  ['art', '🎨', 'Art pariétal', 'Cave art', 0, 130, [], 'Les peintres des cavernes : plus d’idées et de renommée.', 'Cave painters: more ideas and fame.'],
+  ['lampe', '🪔', 'Lampe à graisse', 'Fat lamp', 0, 100, ['feu'], 'Les longues nuits servent à réfléchir : +10 % d’idées.', 'Long nights for thinking: +10% ideas.'],
+  ['harpon', '🎣', 'Harpon', 'Harpoon', 0, 120, ['silex'], 'La pêche nourrit la tribu.', 'Fishing feeds the tribe.'],
+  ['plantes', '🌿', 'Plantes médicinales', 'Healing plants', 0, 120, [], 'Les maladies tuent moins, et le chaman soigne en combat.', 'Diseases kill less, and the shaman heals in combat.'],
+  ['chien', '🐕', 'Domestication du chien', 'Taming the dog', 1, 240, ['propulseur'], 'Chasse +15 %, les chiens gardent le camp et mordent en combat.', 'Hunting +15%, dogs guard the camp and bite in combat.'],
+  ['arc', '🏹', 'Arc et flèches', 'Bow and arrow', 1, 270, ['propulseur'], 'Chasse +25 %, on frappe de loin (volée de flèches en combat).', 'Hunting +25%, striking from afar (arrow volley in combat).'],
+  ['microlithes', '⚒️', 'Microlithes', 'Microliths', 1, 230, ['silex', 'harpon'], 'Des outils fins : toute la production s’améliore.', 'Fine tools: all production improves.'],
+  ['pirogue', '🛶', 'Pirogue', 'Dugout canoe', 1, 260, ['microlithes'], 'Pêche +50 %, et la tribu peut s’étendre au bord de l’eau.', 'Fishing +50%, and the tribe can spread along the water.'],
+  ['meule', '🌾', 'Meule à grains', 'Grinding stone', 1, 250, ['plantes'], 'Cueillette +30 %. Le premier pas vers l’agriculture.', 'Gathering +30%. The first step towards farming.'],
+  ['agriculture', '🌱', 'Agriculture', 'Agriculture', 2, 480, ['meule'], 'Les champs nourrissent bien plus de monde. Mais les maladies arrivent.', 'Fields feed far more people. But diseases come too.'],
+  ['elevage', '🐐', 'Élevage', 'Herding', 2, 450, ['chien', 'agriculture'], 'Des bergers, du lait, de la viande toute l’année.', 'Herders, milk, meat all year round.'],
+  ['poterie', '🏺', 'Poterie', 'Pottery', 2, 400, ['feu', 'agriculture'], 'Des réserves deux fois plus grandes.', 'Food stores twice as large.'],
+  ['pierrepolie', '🪓', 'Pierre polie', 'Polished stone', 2, 420, ['microlithes'], 'Haches polies, défrichage, mines de silex.', 'Polished axes, clearing land, flint mines.'],
+  ['tissage', '🧶', 'Tissage', 'Weaving', 2, 430, ['aiguille', 'elevage'], 'Des tissus chauds et solides.', 'Warm, sturdy cloth.'],
+  ['maison', '🛖', 'Maison longue', 'Longhouse', 2, 460, ['pierrepolie', 'agriculture'], 'Un vrai toit : le froid et les maladies reculent.', 'A real roof: cold and disease recede.'],
+  ['megalithes', '🗿', 'Mégalithes', 'Megaliths', 2, 550, ['maison'], 'Menhirs et dolmens : renommée et idées.', 'Menhirs and dolmens: fame and ideas.'],
+  ['roue', '🛞', 'Roue', 'Wheel', 3, 680, ['poterie', 'pierrepolie'], 'Toute la production +10 %, et les champs nourrissent 20 % de monde en plus.', 'All production +10%, and fields feed 20% more people.'],
+  ['cuivre', '🟠', 'Métallurgie du cuivre', 'Copper smelting', 3, 720, ['poterie'], 'Le premier métal : de meilleures armes.', 'The first metal: better weapons.'],
+  ['troc', '🐚', 'Commerce', 'Trade', 3, 640, ['roue'], 'Des marchands et des idées venues de loin.', 'Traders and ideas from afar.'],
+  ['calendrier', '☀️', 'Calendrier solaire', 'Solar calendar', 3, 700, ['megalithes'], 'Les astres règlent les semailles : récoltes +10 %.', 'The stars time the sowing: harvests +10%.'],
+  ['bronze', '🥉', 'Bronze', 'Bronze', 4, 900, ['cuivre', 'troc'], 'Armes et armures de bronze.', 'Bronze weapons and armour.'],
+  ['fer', '⚙️', 'Fer', 'Iron', 5, 1200, ['bronze'], 'Le métal le plus dur.', 'The hardest metal.'],
+  ['ecriture', '✍️', 'Écriture', 'Writing', 4, 1500, ['bronze', 'calendrier'], 'La fin de la Préhistoire : l’Histoire commence !', 'The end of Prehistory: History begins!']];
+const PRE_T = Object.fromEntries(PRE_TECH.map(r => [r[0], r]));
+const PRE_TOTEM = {
+  loup: ['🐺', 'Loup', 'Wolf', 'Les chasses rapportent 20 % de plus.', 'Hunts bring 20% more.', [2, 0, 0, 0, 0, 0]],
+  ours: ['🐻', 'Ours', 'Bear', 'Le froid tue 25 % de gens en moins.', 'Cold kills 25% fewer people.', [0, 0, 2, 0, 0, 0]],
+  aigle: ['🦅', 'Aigle', 'Eagle', 'La tribu trouve 20 % d’idées en plus.', 'The tribe finds 20% more ideas.', [0, 0, 0, 0, 2, 0]],
+  cerf: ['🦌', 'Cerf', 'Stag', 'Les naissances sont 20 % plus fréquentes.', 'Births are 20% more frequent.', [0, 2, 0, 0, 0, 0]],
+  corbeau: ['🐦‍⬛', 'Corbeau', 'Raven', 'Les découvertes coûtent 10 % de moins.', 'Discoveries cost 10% less.', [0, 0, 0, 2, 0, 0]],
+  mammouth: ['🦣', 'Mammouth', 'Mammoth', 'Des réserves de nourriture 30 % plus grandes.', 'Food stores 30% larger.', [0, 0, 0, 0, 0, 2]]};
+const PRE_CLIM = [[-99999, -10900, 'froid', ['Fin de la dernière glaciation', 'End of the last ice age'], .85, .5], [-10900, -9700, 'glacial', ['Dryas récent : le grand froid revient', 'Younger Dryas: the great cold returns'], .7, 1],
+  [-9700, -6300, 'doux', ['Holocène : le climat se réchauffe', 'Holocene: the climate warms'], 1.05, .2], [-6300, -6100, 'froid', ['Le coup de froid de l’an −6200', 'The −6200 cold snap'], .85, .6],
+  [-6100, 99999, 'tempere', ['Climat tempéré', 'Temperate climate'], 1.1, .1]];
+const PRE_PLACES = {'Grotte du Lion': [96, 150], 'Abri des Aigles': [168, 96], 'Vallée aux Bisons': [268, 168], 'Lac des Roseaux': [390, 240], 'Colline du Mammouth': [150, 300],
+  'Gué des Rennes': [300, 300], 'Falaise Rouge': [430, 120], 'Source Chaude': [210, 400], 'Forêt des Aurochs': [380, 400], 'Plage aux Coquillages': [470, 440]};
+const PRE_BEAST = [   // [id, emoji, fr, en, puissance, particularité, rare]
+  ['loups', '🐺', 'Meute de loups', 'Wolf pack', 2, 'frappe'], ['hyene', '🐆', 'Hyène des cavernes', 'Cave hyena', 2, 'drain'], ['aurochs', '🐂', 'Aurochs', 'Aurochs', 3, ''],
+  ['bison', '🦬', 'Bison des steppes', 'Steppe bison', 3, ''], ['megaceros', '🦌', 'Mégacéros', 'Giant deer', 4, 'frappe'], ['ours', '🐻', 'Ours des cavernes', 'Cave bear', 5, 'regen'],
+  ['lion', '🦁', 'Lion des cavernes', 'Cave lion', 6, 'frappe'], ['sabre', '🐯', 'Tigre à dents de sabre', 'Sabre-toothed tiger', 7, 'frappe'], ['rhino', '🦏', 'Rhinocéros laineux', 'Woolly rhinoceros', 7, ''],
+  ['mammouth', '🦣', 'Mammouth laineux', 'Woolly mammoth', 8, 'regen'], ['mammouthblanc', '🦣', 'Mammouth blanc', 'White mammoth', 0, 'regen', 'rare']];
+// les aventures aux dés (même format que le mode Fictif ; g = nourriture, sp 'idea' = idées)
+const PRE_EV = [
+  {id: 'p_baies', st: 4, dc: 11, sev: 0, g: [8, 20], t: ['Les baies du ravin', 'The ravine berries'], x: ['{n} trouve des buissons couverts de baies… mais certaines sont vénéneuses.', '{n} finds bushes heavy with berries… but some are poisonous.'], ok: ['{n} trie les bonnes baies : un vrai festin.', '{n} picks out the good ones: a real feast.'], ko: ['Mal au ventre pour tout le monde.', 'Stomach aches all round.']},
+  {id: 'p_rennes', st: 1, dc: 13, sev: 1, g: [20, 45], t: ['La migration des rennes', 'The reindeer migration'], x: ['Des milliers de rennes traversent la vallée. {n} se poste au gué.', 'Thousands of reindeer cross the valley. {n} waits at the ford.'], ok: ['Les sagaies font mouche : de la viande pour des semaines.', 'The spears hit home: meat for weeks.'], ko: ['{n} est piétiné par le troupeau.', '{n} gets trampled by the herd.']},
+  {id: 'p_silex', st: 3, dc: 12, sev: 0, sp: 'idea', t: ['Le gisement de silex', 'The flint seam'], x: ['{n} découvre une veine d’un silex magnifique.', '{n} discovers a seam of beautiful flint.'], ok: ['Les tailleurs ont de quoi expérimenter : la tribu a des idées !', 'The knappers can experiment: the tribe gets ideas!'], ko: ['Le silex se brise de travers.', 'The flint breaks the wrong way.']},
+  {id: 'p_orage', st: 2, dc: 12, sev: 1, sp: 'idea', t: ['L’orage', 'The storm'], x: ['La foudre embrase un arbre près du camp. {n} s’approche des flammes.', 'Lightning sets a tree ablaze near the camp. {n} edges towards the flames.'], ok: ['{n} observe le feu et comprend quelque chose de nouveau.', '{n} watches the fire and understands something new.'], ko: ['Une branche enflammée tombe sur {n}.', 'A burning branch falls on {n}.']},
+  {id: 'p_glace', st: 1, dc: 13, sev: 2, g: [10, 30], t: ['La rivière gelée', 'The frozen river'], x: ['{n} tente de pêcher à travers la glace.', '{n} tries fishing through the ice.'], ok: ['De beaux poissons sous la glace !', 'Fine fish under the ice!'], ko: ['La glace craque sous {n}.', 'The ice cracks under {n}.'], death: ['noyé sous la glace', 'drowned under the ice']},
+  {id: 'p_grotte', st: 4, dc: 13, sev: 1, sp: 'idea', t: ['La grotte inconnue', 'The unknown cave'], x: ['{n} s’enfonce dans une grotte jamais explorée, une torche à la main.', '{n} goes deep into an unexplored cave, torch in hand.'], ok: ['Au fond, des peintures d’un autre clan : de quoi rêver et réfléchir.', 'Deep inside, paintings by another clan: plenty to dream and think about.'], ko: ['La torche s’éteint, {n} se blesse en rampant dehors.', 'The torch goes out; {n} gets hurt crawling out.']},
+  {id: 'p_etranger', st: 5, dc: 12, sev: 0, sp: 'idea', t: ['Un étranger au camp', 'A stranger at the camp'], x: ['Un voyageur d’une tribu lointaine s’approche du feu.', 'A traveller from a distant tribe approaches the fire.'], ok: ['{n} l’accueille : il raconte des techniques inconnues.', '{n} welcomes him: he tells of unknown techniques.'], ko: ['Il repart avant l’aube… avec des provisions.', 'He leaves before dawn… with some supplies.']},
+  {id: 'p_rite', st: 2, dc: 13, sev: 1, sp: 'learn', sst: 2, t: ['Le rite de passage', 'The rite of passage'], x: ['Le chaman soumet {n} au rite de l’endurance.', 'The shaman puts {n} through the endurance rite.'], ok: ['{n} en sort plus fort.', '{n} comes out stronger.'], ko: ['{n} s’effondre d’épuisement.', '{n} collapses from exhaustion.']},
+  {id: 'p_transe', st: 4, dc: 14, sev: 0, sp: 'idea', t: ['La transe', 'The trance'], x: ['Au son des tambours, {n} entre en transe.', 'To the beat of the drums, {n} falls into a trance.'], ok: ['Les esprits montrent la voie : une idée fulgurante !', 'The spirits show the way: a flash of inspiration!'], ko: ['Rien que des visions confuses.', 'Nothing but confused visions.']},
+  {id: 'p_miel', st: 1, dc: 12, sev: 1, g: [10, 25], t: ['La ruche sauvage', 'The wild hive'], x: ['{n} grimpe vers une ruche, une torche fumante à la main.', '{n} climbs to a hive with a smoking torch.'], ok: ['Du miel ! Les enfants sont aux anges.', 'Honey! The children are delighted.'], ko: ['Les abeilles ne sont pas d’accord.', 'The bees disagree.']},
+  {id: 'p_eboul', st: 1, dc: 14, sev: 2, t: ['L’éboulement', 'The rockfall'], x: ['Le plafond de l’abri gronde au-dessus de {n}.', 'The shelter roof rumbles above {n}.'], ok: ['{n} plonge dehors juste à temps.', '{n} dives out just in time.'], ko: ['Les pierres s’abattent.', 'The stones come down.'], death: ['écrasé par un éboulement', 'crushed by a rockfall']},
+  {id: 'p_feu', st: 3, dc: 12, sev: 0, lose: [5, 15], t: ['Le feu s’éteint !', 'The fire goes out!'], x: ['La pluie a noyé le foyer. Il faut rallumer le feu.', 'The rain drowned the hearth. The fire must be relit.'], ok: ['{n} fait jaillir des étincelles du silex : le feu renaît.', '{n} strikes sparks from flint: the fire is reborn.'], ko: ['Une nuit froide, et de la viande gâtée.', 'A cold night, and spoiled meat.']},
+  {id: 'p_voisins', st: 5, dc: 13, sev: 1, g: [10, 30], sp: 'idea', t: ['La tribu voisine', 'The neighbouring tribe'], x: ['Des inconnus armés approchent. {n} part à leur rencontre.', 'Armed strangers approach. {n} goes to meet them.'], ok: ['On échange des coquillages et des secrets : amitié scellée.', 'Shells and secrets are swapped: friendship sealed.'], ko: ['Ça tourne mal : coups de lance et retraite.', 'It goes wrong: spear blows and retreat.']},
+  {id: 'p_hiver', st: 2, dc: 14, sev: 2, t: ['L’hiver interminable', 'The endless winter'], x: ['La neige ne fond plus. {n} part chercher du bois.', 'The snow won’t melt. {n} goes out for firewood.'], ok: ['{n} revient chargé de bois sec.', '{n} comes back loaded with dry wood.'], ko: ['Le blizzard le surprend.', 'The blizzard catches them.'], death: ['mort de froid', 'frozen to death']},
+  {id: 'p_lait', st: 5, dc: 12, sev: 0, g: [15, 35], need: 'elevage', t: ['La chèvre têtue', 'The stubborn goat'], x: ['La meilleure chèvre du troupeau refuse de se laisser traire.', 'The best goat in the herd refuses to be milked.'], ok: ['{n} la charme : du lait pour tous.', '{n} charms it: milk for everyone.'], ko: ['Un coup de corne bien placé.', 'A well-placed headbutt.']},
+  {id: 'p_moisson', st: 2, dc: 12, sev: 0, g: [25, 60], need: 'agriculture', t: ['La moisson', 'The harvest'], x: ['Les épis sont mûrs : il faut tout couper avant l’orage.', 'The ears are ripe: everything must be cut before the storm.'], ok: ['Les greniers débordent !', 'The granaries overflow!'], ko: ['La grêle gâche une partie de la récolte.', 'Hail ruins part of the harvest.']}];
+const PRE_WHAP = [
+  ['🌌', 'Une aurore boréale danse au-dessus de {c}. Le chaman y voit un présage.', 'Northern lights dance above {c}. The shaman sees an omen.', 'idea', 'stars'],
+  ['🦌', 'Un immense troupeau de rennes traverse la vallée : de la viande facile !', 'A huge reindeer herd crosses the valley: easy meat!', 'food', 'fly'],
+  ['🌑', 'Une éclipse plonge le monde dans le noir. Tout le monde a très peur.', 'An eclipse plunges the world into darkness. Everyone is terrified.', '', 'dance'],
+  ['☄️', 'Une comète traverse le ciel pendant des nuits entières.', 'A comet crosses the sky for nights on end.', 'idea', 'stars'],
+  ['🦣', 'Un troupeau de mammouths passe au loin en barrissant.', 'A herd of mammoths passes in the distance, trumpeting.', '', 'fly'],
+  ['🌈', 'Un double arc-en-ciel au-dessus du camp : les enfants courent après.', 'A double rainbow over the camp: the children chase it.', 'fame', 'bounce'],
+  ['🐋', 'Une baleine s’échoue sur la plage : un festin pour tout le clan !', 'A whale washes up on the beach: a feast for the whole clan!', 'food', 'fall'],
+  ['🌋', 'Un volcan gronde au loin et crache des cendres.', 'A volcano rumbles in the distance, spitting ash.', '', 'rain'],
+  ['🌠', 'Une pluie d’étoiles filantes : chacun fait un vœu.', 'A meteor shower: everyone makes a wish.', 'fame', 'stars'],
+  ['🦅', 'Un aigle géant tourne au-dessus du camp, puis disparaît.', 'A giant eagle circles above the camp, then vanishes.', '', 'fly']];
+const PRE_INTS = [['Contes au coin du feu', 'Fireside tales'], ['Danse des esprits', 'Spirit dance'], ['Peinture à l’ocre', 'Ochre painting'], ['Parures de coquillages', 'Shell jewellery'], ['Flûte en os', 'Bone flute'],
+  ['Observation des étoiles', 'Stargazing'], ['Pistage', 'Tracking'], ['Lutte', 'Wrestling'], ['Herbes médicinales', 'Healing herbs'], ['Sculpture sur ivoire', 'Ivory carving']];
+const PRE_ABS = [['p_clan', ''], ['p_torche', 'feu'], ['p_propulseur', 'propulseur'], ['p_volee', 'arc'], ['p_meute', 'chien'], ['p_plantes', 'plantes']];
+
+// la « race » du mode Préhistoire : des humains, sans magie ; elle n'apparaît pas dans le choix des races du mode Fictif
+FIC_R.sapiens = {e: '🦴', c: '#b8763c', life: [30, 72], mods: [0, 0, 0, 0, 0, 0], sur: 'list', fert: 1, sp: '', n: ['Humain', 'Humains', 'Human', 'Humans'],
+  d: ['Les premiers humains modernes, chasseurs-cueilleurs de la fin de l’ère glaciaire.', 'The first modern humans, hunter-gatherers at the end of the ice age.'],
+  spn: ['Homo sapiens', 'Homo sapiens'], spd: ['Aucune magie : seulement l’ingéniosité, le feu et le clan.', 'No magic: only ingenuity, fire and the clan.'],
+  places: Object.keys(PRE_PLACES).join('|'), M: PRE_M.flatMap(m => PRE_CLANS.map(c => m + ' ' + c)).join('|'), F: PRE_F.flatMap(m => PRE_CLANS.map(c => m + ' ' + c)).join('|'),
+  jobs: PRE_JOBS.map(r => [r[1], r[2], r[3]]), ints: PRE_INTS};
+FIC_CL.pre = {e: '🦴', n: ['Chasseur', 'Chasseuse', 'Hunter'], st: 0, hd: 10, mp: [0, 0], d: ['Lance, silex et courage.', 'Spear, flint and courage.']};
+FIC_MARTIAL.push('pre');
+Object.assign(FIC_AB, {
+  p_clan: {e: '📣', n: ['Cri du clan', 'Clan war cry'], once: 1, k: 'buff', v: 2},
+  p_torche: {e: '🔥', n: ['Torche enflammée', 'Burning torch'], once: 1, k: 'stun', v: 1},
+  p_propulseur: {e: '🎯', n: ['Tir au propulseur', 'Spear-thrower shot'], once: 1, k: 'adv', d: '1d10'},
+  p_volee: {e: '🏹', n: ['Volée de flèches', 'Arrow volley'], once: 1, k: 'multi', v: 2},
+  p_meute: {e: '🐕', n: ['Les chiens attaquent !', 'Sic ’em, dogs!'], once: 1, k: 'dmg', d: '2d6'},
+  p_plantes: {e: '🌿', n: ['Cataplasme de plantes', 'Herbal poultice'], once: 1, k: 'heal', d: '2d8'}});
+Object.assign(FIC_FX, {p_torche: ['🔥', '#ff8a00', ['#ffe14d', '#ff8a00', '#ff3b1f'], 'fire'], p_meute: ['🐕', '#c9a36a', ['#ffffff', '#c9a36a', '#7a4a1a'], 'zap', 'tri']});
+let PRE_SEL = 'loup';
+const preOn = () => !!(S && S.fic && S.fic.pre);
+const preHas = id => !!(S && S.fic && S.fic.tech && S.fic.tech[id]);
+const preEra = () => { let e = 0; for(const id in (S.fic.tech || {})) if(PRE_T[id]) e = Math.max(e, PRE_T[id][4]); return e; };
+const preClim = y => PRE_CLIM.find(c => y >= c[0] && y < c[1]) || PRE_CLIM[PRE_CLIM.length - 1];
+const preJobRow = p => p && p.work && p.work.s === 'fjob' ? PRE_JOBS[p.work.j] : null;
+const preCost = id => Math.round(PRE_T[id][5] * 2.8 * (S.fic.totem === 'corbeau' ? .9 : 1));
+const preAvail = () => PRE_TECH.filter(r => !preHas(r[0]) && r[6].every(preHas));
+const preTribe = () => Object.values(S.people).filter(p => p.death == null && !p.lost && inFamily(p));
+const preTN = r => FL(r[2], r[3]), preTE = r => FL(r[7], r[8]);
+const preEraN = i => FL(PRE_ERAS[i][0], PRE_ERAS[i][1]);
+const preXY = c => PRE_PLACES[c] || null;
+function preAlb(k, id){ const a = FICALB.pre || (FICALB.pre = {t: {}, b: {}, j: {}}); if(!a[k][id]){ a[k][id] = 1; ficAlbDirty = true; } }
+const preLifeBonus = () => (preHas('plantes') ? 3 : 0) + (preHas('agriculture') ? 2 : 0) + (preHas('maison') ? 3 : 0) + (preHas('poterie') ? 1 : 0) + (preHas('elevage') ? 1 : 0);
+function preGear(){ const F = ficEnsureF(); F.inv.wpn = preHas('fer') ? 4 : preHas('bronze') ? 3 : preHas('cuivre') ? 2 : preHas('arc') || preHas('propulseur') ? 1 : 0; F.inv.arm = preHas('bronze') ? 3 : preHas('tissage') ? 2 : preHas('aiguille') ? 1 : 0; }
+// le clan = des membres anonymes (S.fic.pop, un simple nombre) + ta lignée, dessinée dans l'arbre (seule elle a un nom)
+const PRE_T_JOB = Object.fromEntries(PRE_JOBS.map(r => [r[0], r]));
+const PRE_WF = {chasseur: 3, cueilleur: 3, pecheur: 2.5, maitrechien: 1.5, agriculteur: 7, berger: 4, marchand: 1};
+const PRE_WO = {tailleur: 3, gardienfeu: 2, chaman: 1.5, conteur: 1.5, peintre: 1, couturier: 2, potier: 2, tisserand: 2, batisseur: 1.5, mineur: 1.5, fondeur: 2, astronome: 1, bronzier: 2, forgefer: 2, scribe: 1.5};
+function preAlloc(adults){                                  // le clan répartit ses adultes entre les métiers débloqués (plus de bras pour manger quand la faim menace)
+  const F = S.fic, fs = Math.max(.45, Math.min(.92, F.fshare ?? .75)), nf = Math.round(adults * fs), out = {};
+  const ok = PRE_JOBS.filter(r => !r[8] || preHas(r[8])), food = ok.filter(r => PRE_FOODJ.has(r[0])), other = ok.filter(r => !PRE_FOODJ.has(r[0]));
+  const spread = (list, w, n) => { const tot = list.reduce((a, r) => a + w[r[0]], 0); let left = n;
+    list.forEach((r, i) => { const k = i === list.length - 1 ? left : Math.min(left, Math.round(n * w[r[0]] / tot)); if(k > 0) out[r[0]] = (out[r[0]] || 0) + k; left -= k; }); };
+  spread(food, PRE_WF, nf); spread(other, PRE_WO, adults - nf);
+  return out;
+}
+function preStats(){                                       // l'état du clan cette année : bouches à nourrir, production, idées, chaleur, réserves
+  const F = S.fic, fam = preTribe(), mat = ficMat(), cl = preClim(yearOf(S.t)), tot = F.totem, P = Math.max(0, Math.round(F.pop || 0));
+  let kids = Math.round(P * .35), old = Math.round(P * .1), adults = P - kids - old, intB = 0;
+  const jobs = preAlloc(adults);
+  for(const p of fam){ const A = ageAt(p, S.t); if(A < mat){ kids++; continue; } if(A > 55) old++; else adults++;
+    const j = preJobRow(p) || PRE_JOBS[1]; jobs[j[0]] = (jobs[j[0]] || 0) + 1; intB += Math.max(0, fMod(p.st[3])); }
+  const pop = P + fam.length, need = adults + old * .8 + kids * .5;
+  const hunt = 1 + (preHas('propulseur') ? .2 : 0) + (preHas('arc') ? .25 : 0) + (preHas('chien') ? .15 : 0) + (tot === 'loup' ? .2 : 0);
+  const gath = 1 + (preHas('meule') ? .3 : 0), fish = 1 + (preHas('pirogue') ? .5 : 0), farmM = 1 + (preHas('calendrier') ? .1 : 0) + (preHas('pierrepolie') ? .1 : 0);
+  let forage = kids * .08, farm = 0, trade = 0, ideasJ = 0, warmJ = 0, tools = 0;
+  for(const id in jobs){ const r = PRE_T_JOB[id], n = jobs[id]; if(!r || !n) continue;
+    const v = n * r[4] * (id === 'chasseur' || id === 'maitrechien' ? hunt : id === 'cueilleur' ? gath : id === 'pecheur' ? fish : id === 'agriculteur' || id === 'berger' ? farmM : 1);
+    if(id === 'agriculteur' || id === 'berger') farm += v; else if(id === 'marchand') trade += v; else forage += v;
+    ideasJ += n * r[5]; warmJ += n * r[6] * 100; tools += n * r[7]; }
+  // le territoire ne nourrit pas tout le monde : plus on est nombreux à chasser et cueillir, moins chacun rapporte
+  const capF = 60 * cl[4] * (1 + (preHas('propulseur') ? .12 : 0) + (preHas('arc') ? .15 : 0) + (preHas('chien') ? .1 : 0) + (preHas('harpon') ? .2 : 0) + (preHas('pirogue') ? .25 : 0) + (preHas('meule') ? .15 : 0) + (preHas('microlithes') ? .1 : 0));
+  const capA = preHas('agriculture') ? 95 * Math.min(1.1, cl[4]) * (1 + (preHas('elevage') ? .35 : 0) + (preHas('roue') ? .2 : 0) + (preHas('calendrier') ? .1 : 0) + (preHas('pierrepolie') ? .1 : 0) + (preHas('bronze') ? .15 : 0) + (preHas('fer') ? .2 : 0)) : 0;
+  const sat = (W, C) => C > 0 ? C * (1 - Math.exp(-W / C)) : 0;
+  const all = 1.6 * (1 + (preHas('microlithes') ? .05 : 0) + (preHas('roue') ? .1 : 0) + Math.min(.2, tools * .004));
+  const prod = (sat(forage, capF) + sat(farm, capA) + trade) * all;
+  const ideas = (.25 + .12 * Math.sqrt(adults) + .5 * Math.sqrt(ideasJ) + .04 * intB) * (1 + (preHas('art') ? .1 : 0) + (preHas('lampe') ? .1 : 0) + (preHas('calendrier') ? .1 : 0) + (preHas('megalithes') ? .1 : 0) + (tot === 'aigle' ? .2 : 0));
+  const warm = Math.min(.9, (preHas('peaux') ? .2 : 0) + (preHas('aiguille') ? .3 : 0) + (preHas('tissage') ? .15 : 0) + (preHas('maison') ? .2 : 0) + Math.min(.25, warmJ / Math.max(1, pop) * .3));
+  const cap = Math.round((need * 2 + 10) * (1 + (preHas('poterie') ? 1 : 0) + (preHas('troc') ? .3 : 0) + (tot === 'mammouth' ? .3 : 0)));
+  return {fam, P, pop, adults, kids, old, need, prod, ideas, warm, cap, jobs, cl, capF, capA};
+}
+function preJobIdx(){                                       // un métier débloqué ; quand la nourriture manque, la tribu envoie plus de monde chasser et cueillir
+  const F = S.fic, ok = PRE_JOBS.map((r, i) => [r, i]).filter(([r]) => !r[8] || preHas(r[8])), short = (F.lastProd || 0) < (F.lastNeed || 1) * 1.15;
+  const w = ok.map(([r]) => PRE_FOODJ.has(r[0]) ? (short ? 5 : 2) * r[4] : (short ? .35 : 1));
+  let x = Math.random() * w.reduce((a, b) => a + b, 0), i = 0; while(i < w.length - 1 && x > w[i]) x -= w[i++];
+  return ok[i][1];
+}
+function preJob(p, d){ const j = preJobIdx(); p.work = {s: 'fjob', j, since: d ?? S.t}; preAlb('j', PRE_JOBS[j][0]); }
+function preNewChief(d){                                   // la lignée s'est éteinte : le clan se choisit un nouveau chef (pas de fin de partie tant que le clan vit)
+  const F = S.fic; if(!F || !F.pre || (F.pop || 0) < 1) return false;
+  const sex = pick(['M', 'F']), n = ficName(sex), A = rnd(18, 28), city = (d && d.city) || 'Grotte du Lion';
+  const p = addPerson({first: n.first, last: F.clan, sex, birth: Math.floor(S.t) - Math.round(A * 365.25) - rnd(0, 300), blood: true, city, birthCity: city});
+  ficInit(p); p.lifeEnd = Math.max(p.lifeEnd, A + 12) + preLifeBonus(); p.cl = 'pre'; preJob(p, S.t); ficEnsure(p); F.pop--;
+  S.activeId = p.id; followActive = true; lastFocusKey = '';
+  log('star', 'fic_msg', [FL(`🔥 Ta lignée s’est éteinte… mais le clan ${F.clan} se choisit un nouveau chef : ${p.first}.`, `🔥 Your lineage has died out… but the ${F.clan} clan chooses a new chief: ${p.first}.`)], Math.floor(S.t), true);
+  dirty = true; save(); return true;
+}
+function preYears(p){                                      // 0.3.3a : les années d'une bulle de l'arbre, avant notre ère
+  const b = yearOf(bornD(p)), d = p.death != null ? yearOf(p.death) : null, f = y => cynFmt(Math.abs(y)), sx = y => y < 0 ? FL(' av.', ' BC') : FL(' apr.', ' AD');
+  if(d == null) return `${f(b)}${sx(b)} –`;
+  return (b < 0) === (d < 0) ? `${f(b)} – ${f(d)}${sx(d)}` : `${f(b)}${sx(b)} – ${f(d)}${sx(d)}`;
+}
+function preBirth(u, d){                                    // un enfant sur sept ne passe pas l'enfance (moins avec les plantes médicinales et un toit)
+  const c = ficBirth(u, d); c.lifeEnd += preLifeBonus();
+  if(Math.random() < .15 * (preHas('plantes') ? .7 : 1) * (preHas('maison') ? .7 : 1)) c.lifeEnd = rnd(0, 9);
+  return c;
+}
+const prePop = () => (S.fic.pop || 0) + preTribe().length;
+const preCamps = () => Object.keys(PRE_PLACES).slice(0, Math.min(10, 2 + Math.floor(prePop() / 25) + (preHas('pirogue') ? 1 : 0)));
+
+/* ---------- le départ ---------- */
+function preRandomName(){ const sx = fSex(); $('#fFirst').value = pick(sx === 'F' ? PRE_F : PRE_M); $('#fLast').value = pick(PRE_CLANS); FIC_AUTO = true; }
+function preSetupBox(){
+  const box = $('#fFicBox'); if(!box) return; const T = PRE_TOTEM[PRE_SEL];
+  let fs = null; try{ fs = JSON.parse(store.get(PRE_KEY)); }catch(e){}
+  const ok = !!(fs && fs.fic && fs.people && fs.people[fs.founderId]);
+  box.innerHTML = `<div class="pre-intro"><b>🦴 ${FL('12 000 ans avant notre ère.', '12,000 years before our era.')}</b> ${esc(FL('La glace recule à peine. Ton clan vit de chasse et de cueillette autour d’un feu. Nourris-le, protège-le du froid, des bêtes et des maladies, et guide ses idées : du propulseur à l’agriculture, du cuivre au bronze… jusqu’à l’écriture, qui met fin à la Préhistoire. Seule ta lignée apparaît dans l’arbre ; le reste du clan vit autour d’elle.', 'The ice has barely retreated. Your clan lives by hunting and gathering around a fire. Feed it, shield it from cold, beasts and disease, and guide its ideas: from the spear-thrower to farming, from copper to bronze… all the way to writing, which ends Prehistory. Only your lineage appears in the tree; the rest of the clan lives around it.'))}</div>
+    <span class="lab">${FL('Le totem du clan', 'The clan totem')}</span>
+    <div class="ficraces pre-tots">${Object.entries(PRE_TOTEM).map(([k, t]) => `<button type="button" class="ficrc" data-act="pretot" data-v="${k}" aria-pressed="${k === PRE_SEL}" style="--rc:#b8763c"><span class="fe">${t[0]}</span><b>${esc(FL(t[1], t[2]))}</b></button>`).join('')}</div>
+    <div class="ficdesc" style="--rc:#b8763c"><b>${T[0]} ${esc(FL(`Le clan ${/^[AEIOU]/.test(T[1]) ? 'de l’' : 'du '}${T[1]}`, `The ${T[2]} clan`))}</b><p>${esc(FL(T[3], T[4]))} ${esc(FL('Le fondateur reçoit aussi +2 dans une caractéristique.', 'The founder also gets +2 to one ability.'))}</p></div>
+    ${ok ? `<div class="freecard ficcard"><span class="fcic">🦴</span><div><b>${esc(t('family', fs.fic.clan))}</b><small>${esc(FL(`${Object.keys(fs.people).length} membres · ${preEraN(Math.max(0, ...Object.keys(fs.fic.tech || {}).map(id => PRE_T[id] ? PRE_T[id][4] : 0)))} · ${cynFmt(-yearOf(fs.t))} av. J.-C.`, `${Object.keys(fs.people).length} members · ${cynFmt(-yearOf(fs.t))} BC`))}</small></div><button type="button" class="gel lime" data-act="preresume"><span>${t('resume')}</span></button></div>` : ''}`;
+}
+function preStart(){
+  const err = $('#fErr'), first = $('#fFirst').value.trim(), last = $('#fLast').value.trim();
+  if(!first){ err.textContent = t('err_name'); err.hidden = false; sfx.refuse(); return; }
+  if(store.get(PRE_KEY) && !FIC_OK){ FIC_OK = true; err.textContent = FL('Une partie du mode Préhistoire est déjà enregistrée : appuie encore une fois pour la remplacer.', 'A Prehistory game is already saved: press again to replace it.'); err.hidden = false; sfx.refuse(); return; }
+  err.hidden = true; const tot = PRE_SEL, T = PRE_TOTEM[tot], Y0 = -12000;
+  S = newState(Y0); S.country = CTRY; S.noAch = true; S.familyAuto = true;
+  S.fic = {pre: true, race: 'sapiens', totem: tot, gold: 0, food: 30, pop: 15, popF: 0, fshare: .75, tech: {feu: {y: Y0}, silex: {y: Y0}, lance: {y: Y0}, peaux: {y: Y0}}, res: null, pts: 0, war: null,
+    nextEv: Y0 + rnd(8, 14), smCool: -1e9, huntCool: -1e9, clan: cap(last || first), era: 0};
+  ficEnsureF();
+  const city = 'Grotte du Lion';
+  const p = addPerson({first: cap(first), last: cap(last || first), sex: fSex(), birth: fromYMD(Y0 - 22, rnd(0, 11), rnd(1, 28)), blood: true, city, birthCity: city});
+  ficInit(p); T[5].forEach((v, i) => { p.st[i] = Math.min(22, p.st[i] + v); }); p.lifeEnd = Math.max(p.lifeEnd, 46) + preLifeBonus();
+  p.cl = 'pre'; S.activeId = S.founderId = p.id; preJob(p, S.t); p.work.j = 0; ficEnsure(p);
+  const sp = ficMarry(p, ficSpouseDraft(p), S.t - 365 * 4); sp.cl = 'pre'; preJob(sp, S.t); sp.work.j = 1;
+  const u = householdUnion(p.id); for(let i = 0; i < 2; i++){ const c = ficBirth(u, fromYMD(Y0 - rnd(1, 7), rnd(0, 11), rnd(1, 28))); c.lifeEnd = Math.max(c.lifeEnd, 30); }
+  const st0 = preStats(); S.fic.rate = st0.ideas; S.fic.lastCap = st0.cap; S.fic.lastProd = st0.prod; S.fic.lastNeed = st0.need;
+  preGear(); preAlb('t', 'feu'); preAlb('t', 'silex'); preAlb('t', 'lance'); preAlb('t', 'peaux');
+  log('info', 'fic_msg', [FL(`🔥 ${p.first} et le clan ${S.fic.clan} allument leur feu à la Grotte du Lion, 12 000 ans avant notre ère.`, `🔥 ${p.first} and the ${S.fic.clan} clan light their fire at the Lion Cave, 12,000 years before our era.`)], S.t);
+  S.fic.ev = {id: 'research'};
+  sfx.start(); store.del(PRE_KEY); aiZoom = null; FIC_OK = false; enterGame(); save(); ficAlbSave();
+}
+
+/* ---------- l'année ---------- */
+function preYear(y){
+  const F = S.fic, mat = ficMat(), fe = ficFertEnd(), d0 = fromYMD(y, 0, 1), dIn = () => d0 + rnd(0, 360);
+  const st = preStats(), cl = st.cl, harsh = Math.random() < .08, N0 = st.P;
+  // 1. la nourriture
+  const prod = st.prod * (harsh ? .75 : 1); F.food = (F.food || 0) + prod - st.need; F.lastProd = prod; F.lastNeed = st.need; F.lastCap = st.cap;
+  let famine = 0; if(F.food < 0){ famine = Math.min(1, -F.food / Math.max(1, st.need)); F.food = 0; } F.food = Math.min(F.food, st.cap);
+  // le clan envoie plus (ou moins) de monde chercher à manger l'an prochain
+  F.fshare = Math.max(.45, Math.min(.92, (F.fshare ?? .75) + (prod < st.need ? .04 : F.food > st.cap * .7 ? -.03 : F.food > st.need * 2 ? -.01 : .01)));
+  // 2. la vie et la mort dans le clan (les membres anonymes)
+  const coldK = cl[5] * (harsh ? 2.2 : 1) * (1 - st.warm) * (F.totem === 'ours' ? .75 : 1);
+  const epi = Math.random() < (.015 + (preHas('agriculture') ? .03 : 0) + (preHas('elevage') ? .02 : 0)) * (preHas('maison') ? .7 : 1) * (N0 > 120 ? 1.4 : 1);
+  const heal = Math.min(.6, (preHas('plantes') ? .35 : 0) + (st.jobs.chaman || 0) / Math.max(1, st.pop) * 4);
+  const fr = Math.max(.1, Math.min(1.3, (prod / Math.max(1, st.need)) ** 2)) * (.3 + .7 * Math.min(1, (F.food || 0) / Math.max(1, st.need * .5)));   // greniers vides : peu de naissances
+  const bR = .056 * fr * (preHas('agriculture') ? 1.15 : 1) * (F.totem === 'cerf' ? 1.2 : 1) * Math.max(.1, 1 - st.pop / 900);
+  const rF = famine * .16, rC = .004 * coldK, rE = epi ? .07 * (1 - heal) : 0, rB = .026 * (1 - Math.min(.35, preLifeBonus() * .03)) * (1 + 2 * Math.max(0, 1 - prod / Math.max(1, st.need)));
+  F.popF = (F.popF || 0) + N0 * (bR - rF - rC - rE - rB); const dP = Math.trunc(F.popF); F.popF -= dP; F.pop = Math.max(0, N0 + dP);
+  let nF = Math.round(N0 * rF), nC = Math.round(N0 * rC), nE = Math.round(N0 * rE);
+  // 3. ta lignée : chacun a sa propre histoire
+  for(const p of st.fam){ if(p.death != null) continue; const A = ageAt(p, S.t), weak = A < 5 || A > 55 ? 2 : 1; let cause = null;
+    if(A >= p.lifeEnd) cause = A < mat * .6 ? FL('d’une maladie infantile', 'of a childhood illness') : FL('de vieillesse', 'of old age');
+    else if(famine && Math.random() < famine * .2 * weak){ cause = FL('de faim', 'of hunger'); nF++; }
+    else if(Math.random() < .004 * coldK * weak){ cause = FL('de froid', 'of cold'); nC++; }
+    else if(epi && Math.random() < .06 * (1 - heal) * weak){ cause = FL('d’une épidémie', 'in an epidemic'); nE++; }
+    else if(p.id !== S.activeId && Math.random() < (preHas('chien') ? .0012 : .003)) cause = pick(FL(['attaqué par une bête sauvage', 'd’une mauvaise chute', 'noyé dans la rivière'], ['attacked by a wild beast', 'in a bad fall', 'drowned in the river']));
+    if(cause) ficDie(p, dIn(), cause);
+  }
+  const pl = n => n > 1 ? 's' : '';
+  if(nF) log('crime', 'fic_msg', [FL(`🍂 Famine : ${nF} membre${pl(nF)} du clan meur${nF > 1 ? 'ent' : 't'} de faim.`, `🍂 Famine: ${nF} clan member${pl(nF)} starve.`)], d0, true);
+  if(nE) log('crime', 'fic_msg', [FL(`🤒 Une épidémie frappe le camp : ${nE} mort${pl(nE)}.`, `🤒 An epidemic hits the camp: ${nE} dead.`)], d0, nE > 2);
+  if(harsh) log('info', 'fic_msg', [FL(`❄️ Un hiver terrible s’abat sur la vallée${nC ? ` : ${nC} mort${pl(nC)} de froid` : ''}.`, `❄️ A terrible winter grips the valley${nC ? `: ${nC} frozen to death` : ''}.`)], d0, !!nC);
+  const alive = st.fam.filter(p => p.death == null);
+  for(const p of alive){ const A = ageAt(p, S.t);
+    if(A >= Math.round(mat * .9) && (!p.work || p.work.s !== 'fjob' || (p.id !== S.activeId && Math.random() < .04))) preJob(p, dIn());
+    if(A >= Math.round(mat * .6) && (p.fint || []).length < 3 && Math.random() < ((p.fint || []).length ? .02 : .3)) ficInterest(p);
+    if(A >= mat){ ficEnsure(p); if(!p.cl) p.cl = 'pre'; if(p.id !== S.activeId) ficXP(p, 6, null, true); }
+    if(p.hp != null){ p.hp = ficHpMax(p); p.mp = ficMpMax(p); }
+  }
+  // 4. couples et naissances (la famille du héros d'abord ; le reste de la lignée reste raisonnable, les autres enfants rejoignent le clan)
+  const famN = alive.length, hm = active();
+  if(hm && hm.death == null && hm.blood && !householdUnion(hm.id) && ageAt(hm, S.t) >= 16 && ageAt(hm, S.t) <= fe && Math.random() < .25){   // le clan arrange l'union d'un chef resté seul
+    const d = dIn(), s = ficMarry(hm, ficSpouseDraft(hm), d); preJob(s, d); s.cl = 'pre';
+    log('love', 'fic_msg', [FL(`💞 Le clan arrange l’union de ${hm.first} et de ${s.first}.`, `💞 The clan arranges the union of ${hm.first} and ${s.first}.`)], d, true); }
+  for(const p of alive){ if(!p.blood || p.id === S.activeId || householdUnion(p.id)) continue; const A = ageAt(p, S.t); if(A < mat || A > fe) continue;
+    if(Math.random() < .08 * Math.max(.15, 1 - famN / 20)){ const d = dIn(), s = ficMarry(p, ficSpouseDraft(p), d); preJob(s, d); s.cl = 'pre';
+      if(Math.random() < .3){ const c = pick(preCamps()); if(c !== p.city) p.city = s.city = c; } } }   // certains jeunes couples fondent un nouveau camp
+  for(const u of S.unions){ if(u.end != null) continue; const a = P(u.a), b = P(u.b); if(!a || !b || a.death != null || b.death != null) continue;
+    const w = a.sex === 'F' ? a : b.sex === 'F' ? b : null; if(!w) continue; const Aw = ageAt(w, S.t); if(Aw < mat + 1 || Aw > fe) continue;
+    const hero = u.a === S.activeId || u.b === S.activeId, nk = Object.values(S.people).filter(c => c.parents && c.parents[0] === u.a && c.parents[1] === u.b).length;
+    const blood = alive.filter(q => q.blood).length;
+    const pr = .3 * Math.max(hero ? .55 : .35, Math.min(1, fr)) * (F.totem === 'cerf' ? 1.2 : 1) * (hero ? (nk >= 7 ? .3 : 1) : blood < 6 ? .8 : Math.max(0, 1 - famN / 14) * (nk >= 3 ? .2 : 1));
+    if(Math.random() < pr){ preBirth(u, dIn()); if(Math.random() < .03) preBirth(u, dIn()); } }
+  // 5. les idées : la découverte en cours avance
+  F.rate = st.ideas; F.pts = (F.pts || 0) + st.ideas;
+  if(!F.ev && F.res && F.pts >= preCost(F.res)) F.ev = {id: 'eureka', t: F.res};
+  else if(!F.ev && !F.res && preAvail().length) F.ev = {id: 'research'};
+  // 6. une aventure, ou une bête qui rôde autour du camp
+  const me = active();
+  if(me && me.death == null && !F.ev && y >= F.nextEv && ageAt(me, S.t) >= Math.round(mat * .7)){
+    F.ev = me.cl && Math.random() < .3 ? {id: 'pbeast'} : {id: pick(PRE_EV.filter(e => !e.need || preHas(e.need))).id};
+    F.nextEv = y + rnd(30, 55);
+  }
+  // 7. un spectacle de la nature ; les records de population
+  if(!F.ev && Math.random() < 1 / 90) ficWorldHap(dIn(), PRE_WHAP);
+  const pop = F.pop + alive.length; if(pop > (F.popMax || 0)){ F.popMax = pop; [50, 100, 200, 400].forEach(m => { if(pop >= m && (F.popMile || 0) < m){ F.popMile = m; log('star', 'fic_msg', [FL(`👥 Le clan ${F.clan} compte désormais ${m} membres !`, `👥 The ${F.clan} clan now has ${m} members!`)], d0, true); } }); }
+  if(F.pop + alive.length === 0) F.pop = 0;
+  preGear(); ficAlbSave(); dirty = true;
+}
+
+/* ---------- les découvertes ---------- */
+const preCard = (r, mode) => { const F = S.fic, c = preCost(r[0]), cur = F.res === r[0], pct = cur ? Math.min(100, Math.round((F.pts || 0) / c * 100)) : 0, yrs = Math.max(1, Math.round(Math.max(0, c - (cur ? F.pts : 0)) / Math.max(.3, F.rate || 1)));
+  return `<button type="button" class="pre-tc ${cur ? 'cur' : ''}" data-act="preres" data-v="${r[0]}" data-m="${mode}" style="--ec:${PRE_ERAS[r[4]][2]}"><span class="fe">${r[1]}</span><span class="pre-tx"><b>${esc(preTN(r))}</b><small>${esc(preTE(r))}</small>
+    <em>${esc(preEraN(r[4]))} · 💡 ${cynFmt(c)} · ~${cynFmt(yrs)} ${FL('ans', 'yrs')}</em>${cur ? `<i class="pre-pg"><i style="width:${pct}%"></i></i>` : ''}</span></button>`; };
+function preResearch(title){
+  const F = S.fic, av = preAvail();
+  if(!av.length){ F.res = null; F.ev = null; return; }
+  openModal(`<div class="m-head"><div class="eyebrow">💡 ${FL('Les idées du clan', 'The clan’s ideas')}</div><h2>${esc(title || FL('Sur quoi le clan doit-il réfléchir ?', 'What should the clan think about?'))}</h2>
+      <p class="hint">${esc(FL(`Chaque année, le clan trouve environ ${(F.rate || .8).toLocaleString(mLoc(), {maximumFractionDigits: 1})} idée${(F.rate || .8) >= 1.95 ? 's' : ''}. Les chamans, conteurs, peintres et tailleurs de silex en apportent beaucoup.`, `Each year the clan comes up with about ${(F.rate || .8).toLocaleString(mLoc(), {maximumFractionDigits: 1})} ideas. Shamans, storytellers, painters and flint knappers bring many.`))}${F.pts >= 1 ? esc(FL(` Déjà ${Math.floor(F.pts)} idées en réserve.`, ` ${Math.floor(F.pts)} ideas already saved up.`)) : ''}</p></div>
+    <div class="pre-av">${av.sort((a, b) => a[5] - b[5]).map(r => preCard(r, 'ev')).join('')}</div>
+    <div class="m-actions"><button class="gel ghost" data-act="preres" data-v="" data-m="ev"><span>🎲 ${FL('Laisser le clan décider', 'Let the clan decide')}</span></button></div>`, {locked: true});
+}
+function preSetRes(id, mode){
+  const F = S.fic, av = preAvail(); if(!av.length) return;
+  const r = (id && av.find(x => x[0] === id)) || pick(av.sort((a, b) => a[5] - b[5]).slice(0, 3));
+  F.res = r[0]; sfx.click();
+  if(F.ev && F.ev.id === 'research') F.ev = null;
+  if(!F.ev && F.pts >= preCost(F.res)) F.ev = {id: 'eureka', t: F.res};
+  dirty = true; save();
+  if(mode === 'ev' || F.ev){ closeModal(true); render(); } else preTree(true);
+}
+function preEureka(){
+  const F = S.fic, id = F.ev.t, r = PRE_T[id]; if(!r || preHas(id)){ F.ev = null; return; }
+  const mat = ficMat(), ad = preTribe().filter(p => ageAt(p, S.t) >= mat);
+  const inv = ad.length ? ad.map(p => [p, fMod(p.st[3]) + fMod(p.st[4]) + ((preJobRow(p) || [])[5] || 0) * 3 + Math.random() * 3]).sort((a, b) => b[1] - a[1])[0][0] : active();
+  F.tech[id] = {y: yearOf(S.t), by: inv ? inv.id : null}; F.pts = Math.max(0, F.pts - preCost(id)); F.res = null;
+  preAlb('t', id); ficFame(5 + r[4] * 5); if(inv) ficXP(inv, 40 + 25 * r[4], null, inv.id !== S.activeId); preGear();
+  log('star', 'fic_msg', [`${r[1]} ` + FL(`${inv ? inv.first : 'Le clan'} invente : ${r[2]} !`, `${inv ? inv.first : 'The clan'} invents: ${r[3]}!`)], Math.floor(S.t), false);
+  const era = preEra(), up = era > (F.era || 0); F.era = era;
+  const next = id === 'ecriture' ? 'victory' : up ? 'era' : 'research';
+  F.ev = {id: 'eurekashow', t: id, by: inv ? inv.id : null, next};
+  sfx.fame(); setTimeout(() => sfx.lvup(), 500); burst(['#ffd000', '#ffffff', '#ff9a3d', PRE_ERAS[r[4]][2]], 70);
+  preEurekaShow();
+}
+function preEurekaShow(){
+  const F = S.fic, e = F.ev, r = PRE_T[e.t], inv = e.by != null ? P(e.by) : null;
+  openModal(`<div class="pre-eu" style="--ec:${PRE_ERAS[r[4]][2]}"><div class="pre-rays"></div><div class="pre-big">${r[1]}</div></div>
+    <div class="m-head" style="text-align:center"><div class="eyebrow">💡 ${FL('Eurêka !', 'Eureka!')} · ${esc(fmt(S.t))}</div><h2>${esc(preTN(r))}</h2>
+      <p>${esc(inv ? FL(`${inv.first} a eu l’idée : ${lc(preTN(r))} !`, `${inv.first} came up with it: ${lc(preTN(r))}!`) : '')}</p><p class="pre-eff">✨ ${esc(preTE(r))}</p></div>
+    <div class="m-actions"><button class="gel lime big" data-act="preok"><span>${FL('Continuer', 'Continue')}</span></button></div>`, {locked: true});
+}
+function preEraOpen(){
+  const F = S.fic, i = F.era, E = PRE_ERAS[i];
+  openModal(`<div class="pre-erash" style="--ec:${E[2]}"><small>${FL('Une nouvelle ère commence', 'A new era begins')}</small><b>${esc(preEraN(i))}</b>
+      <div class="pre-tlbig">${PRE_ERAS.map((x, k) => `<i class="${k < i ? 'done' : k === i ? 'cur' : ''}" style="--ec:${x[2]}"><span>${esc(FL(x[0], x[1]))}</span></i>`).join('')}</div></div>
+    <p style="text-align:center">${esc(FL(E[3], E[4]))}</p>
+    <div class="m-actions"><button class="gel lime big" data-act="preok"><span>${FL('En avant !', 'Onwards!')}</span></button></div>`, {locked: true});
+  sfx.multi();
+}
+function preVictory(){
+  const F = S.fic, y = yearOf(S.t), took = y - (-12000), gens = Math.max(1, ...Object.values(S.people).filter(p => p.blood).map(genOf));
+  const a = FICALB.pre || (FICALB.pre = {t: {}, b: {}, j: {}}), best = a.best;
+  if(F.won == null){ F.won = y; if(!best || took < best){ a.best = took; ficAlbDirty = true; ficAlbSave(); }
+    log('star', 'fic_msg', [FL(`📜 Le clan ${F.clan} invente l’écriture : la Préhistoire est finie, l’Histoire commence !`, `📜 The ${F.clan} clan invents writing: Prehistory is over, History begins!`)], Math.floor(S.t), true); }
+  openModal(`<div class="pre-eu" style="--ec:#ffd000"><div class="pre-rays"></div><div class="pre-big">📜</div></div>
+    <div class="m-head" style="text-align:center"><div class="eyebrow">🏆 ${FL('Victoire', 'Victory')}</div><h2>${FL('La fin de la Préhistoire', 'The end of Prehistory')}</h2>
+      <p>${esc(FL(`En ${y < 0 ? cynFmt(-y) + ' av. J.-C.' : 'l’an ' + cynFmt(y)}, le clan ${F.clan} trace les premiers signes de l’écriture. Ce qui suit, ce sera de l’Histoire.`, `In ${y < 0 ? cynFmt(-y) + ' BC' : 'year ' + cynFmt(y)}, the ${F.clan} clan draws the first written signs. What follows is History.`))}</p></div>
+    <dl class="facts"><div><dt>${FL('Durée', 'Time taken')}</dt><dd>${cynFmt(took)} ${FL('ans', 'years')}</dd></div><div><dt>${FL('Générations', 'Generations')}</dt><dd>${gens}</dd></div>
+      <div><dt>${FL('Découvertes', 'Discoveries')}</dt><dd>${Object.keys(F.tech).length}/${PRE_TECH.length}</dd></div><div><dt>${FL('Record', 'Best')}</dt><dd>${cynFmt(Math.min(took, best || took))} ${FL('ans', 'years')}</dd></div></dl>
+    <div class="m-actions"><button class="gel lime big" data-act="preok"><span>${FL('Continuer la lignée', 'Keep the lineage going')}</span></button></div>`, {locked: true});
+  sfx.fame(); setTimeout(() => sfx.multi(), 600); burst(['#ffd000', '#ffffff', '#ff9a3d', '#3fd0ff'], 90);
+}
+function preOk(){
+  const F = S.fic, e = F.ev; closeModal(true);
+  if(e && e.id === 'eurekashow'){ F.ev = e.next === 'research' ? {id: 'research'} : {id: e.next}; }
+  else if(e && e.id === 'era') F.ev = preAvail().length ? {id: 'research'} : null;
+  else F.ev = F.res || !preAvail().length ? null : {id: 'research'};
+  dirty = true; render(); save();
+}
+function preTree(re){                                      // l'arbre des découvertes, par ère
+  const F = S.fic;
+  const cell = r => { if(preHas(r[0])){ const k = F.tech[r[0]], by = k && k.by != null ? P(k.by) : null;
+      return `<div class="pre-tk on" style="--ec:${PRE_ERAS[r[4]][2]}" title="${esc(preTE(r))}"><span>${r[1]}</span><b>${esc(preTN(r))}</b><small>${k && k.y != null ? (k.y < 0 ? cynFmt(-k.y) + FL(' av. J.-C.', ' BC') : cynFmt(k.y)) : ''}${by ? ' · ' + esc(by.first) : ''}</small></div>`; }
+    if(r[6].every(preHas)) return preCard(r, 'tree');
+    return `<div class="pre-tk lock" title="${esc(preTE(r))}"><span>🔒</span><b>${esc(preTN(r))}</b><small>${esc(r[6].filter(x => !preHas(x)).map(x => PRE_T[x][1] + ' ' + preTN(PRE_T[x])).join(', '))}</small></div>`; };
+  openModal(`<div class="m-head"><div class="eyebrow">💡 ${FL('Les découvertes', 'Discoveries')} · ${Object.keys(F.tech).length}/${PRE_TECH.length}</div><h2>${esc(preEraN(preEra()))}</h2>
+      <p class="hint">${esc(FL(`Environ ${(F.rate || 0).toLocaleString(mLoc(), {maximumFractionDigits: 1})} idées par an · ${Math.floor(F.pts || 0)} en réserve. Choisis la prochaine idée à creuser.`, `About ${(F.rate || 0).toLocaleString(mLoc(), {maximumFractionDigits: 1})} ideas a year · ${Math.floor(F.pts || 0)} saved. Pick the next idea to pursue.`))}</p></div>
+    <div class="pre-tree">${PRE_ERAS.map((E, i) => `<section style="--ec:${E[2]}"><h3>${esc(FL(E[0], E[1]))}</h3>${PRE_TECH.filter(r => r[4] === i).map(cell).join('')}</section>`).join('')}</div>`, {sound: !re});
+  $('#modal').classList.add('wide');
+}
+function preTribeOpen(re){                                 // la tribu : nourriture, chaleur, santé, métiers, et le rôle du héros
+  const F = S.fic, st = preStats(), me = active(), mat = ficMat(), cl = st.cl;
+  const bar = (v, m, c) => `<i class="pre-bar"><i style="width:${Math.max(0, Math.min(100, v / Math.max(1, m) * 100))}%;background:${c}"></i></i>`;
+  const jobs = Object.entries(st.jobs).sort((a, b) => b[1] - a[1]), mx = Math.max(1, ...jobs.map(x => x[1]));
+  const JN = id => { const r = PRE_JOBS.find(x => x[0] === id); return FL(r[1], r[3]); };
+  const can = PRE_JOBS.map((r, i) => [r, i]).filter(([r]) => !r[8] || preHas(r[8])), mine = me && me.work && me.work.s === 'fjob' ? me.work.j : -1;
+  openModal(`<div class="m-head"><div class="eyebrow">🏕️ ${FL('Le clan', 'The clan')} ${esc(F.clan)} · ${PRE_TOTEM[F.totem][0]} ${esc(FL(PRE_TOTEM[F.totem][1], PRE_TOTEM[F.totem][2]))}</div>
+      <h2>${cynFmt(st.pop)} ${FL('membres', 'members')}</h2><p class="hint">${st.adults} ${FL('adultes', 'adults')} · ${st.kids} ${FL('enfants', 'children')} · ${st.old} ${FL('anciens', 'elders')} · ${FL('dont', 'including')} ${st.fam.length} ${FL('de ta lignée', 'from your lineage')}${F.popMax ? ` · ${FL('record', 'record')} ${cynFmt(F.popMax)}` : ''}</p></div>
+    <dl class="facts pre-facts">
+      <div class="span2"><dt>🍖 ${FL('Nourriture par an', 'Food per year')}</dt><dd>${FL('produite', 'produced')} <b>${(F.lastProd ?? st.prod).toFixed(1)}</b> · ${FL('mangée', 'eaten')} <b>${st.need.toFixed(1)}</b>${bar(F.lastProd ?? st.prod, Math.max(st.need, F.lastProd ?? st.prod) * 1.1, (F.lastProd ?? st.prod) >= st.need ? '#3fbf5a' : '#e0243c')}</dd></div>
+      <div class="span2"><dt>🏺 ${FL('Réserves', 'Stores')}</dt><dd><b>${Math.floor(F.food || 0)}</b> / ${st.cap}${bar(F.food || 0, st.cap, '#c9a13a')}</dd></div>
+      <div class="span2"><dt>🌡️ ${FL('Climat', 'Climate')}</dt><dd>${esc(FL(cl[3][0], cl[3][1]))} · ${FL('protection contre le froid', 'cold protection')} <b>${Math.round(st.warm * 100)} %</b>${bar(st.warm, 1, '#ff9a3d')}</dd></div>
+      <div class="span2"><dt>🩺 ${FL('Santé', 'Health')}</dt><dd>${esc(preHas('plantes') ? FL('Les plantes médicinales protègent des maladies.', 'Healing plants protect against disease.') : FL('Aucune médecine : chaque épidémie fait des ravages.', 'No medicine: every epidemic wreaks havoc.'))}</dd></div>
+      <div class="span2"><dt>💡 ${FL('Idées', 'Ideas')}</dt><dd><b>${st.ideas.toFixed(1)}</b> ${FL('par an', 'a year')}${F.res ? ` · ${PRE_T[F.res][1]} ${esc(preTN(PRE_T[F.res]))} ${Math.min(100, Math.round((F.pts || 0) / preCost(F.res) * 100))} %` : ''}</dd></div>
+    </dl>
+    <div class="eyebrow sect">${FL('Les métiers du clan', 'Clan jobs')}</div>
+    <div class="pre-jobs">${jobs.map(([id, n]) => `<div><span>${esc(JN(id))}</span>${bar(n, mx, '#b8763c')}<b>${n}</b></div>`).join('')}</div>
+    ${me && me.death == null && ageAt(me, S.t) >= mat ? `<div class="eyebrow sect">${esc(FL(`Le rôle de ${me.first}`, `${me.first}’s role`))}</div>
+    <div class="pre-roles">${can.map(([r, i]) => `<button type="button" class="pre-role ${i === mine ? 'on' : ''}" data-act="prejob" data-v="${i}">${esc(FL(me.sex === 'F' ? r[2] : r[1], r[3]))}<small>${r[4] >= 1 ? '🍖' : ''}${r[5] ? '💡' : ''}${r[6] ? '🔥' : ''}${r[7] ? '⚒️' : ''}</small></button>`).join('')}</div>` : ''}
+    <div class="m-actions"><button class="gel ghost" data-act="close"><span>${FL('Fermer', 'Close')}</span></button></div>`, {sound: !re});
+  $('#modal').classList.add('wide');
+}
+
+/* ---------- les bêtes et les chasses ---------- */
+function preBeast(c, o = {}){
+  c = Math.max(1, Math.min(24, Math.round(c)));
+  let m = o.id && PRE_BEAST.find(x => x[0] === o.id);
+  if(!m && !o.pool && Math.random() < .02) m = PRE_BEAST.find(x => x[6] === 'rare');
+  if(!m){ const pool = (o.pool ? PRE_BEAST.filter(x => o.pool.includes(x[0])) : PRE_BEAST.filter(x => x[4])); const t = Math.min(c, 8);
+    const near = pool.filter(x => Math.abs(x[4] - t) <= 1); m = pick(near.length ? near : pool); }
+  const n = Math.max(1, Math.floor((c + 1) / 3)), hp = Math.round((5 + 5.5 * c) * (.9 + Math.random() * .2));
+  const r = {id: m[0], e: m[1], name: FL(m[2], m[3]), boss: false, sz: 'g', lv: c, hp, hpMax: hp, ac: 10 + Math.floor(c / 2), atk: 1 + Math.floor(c * .6), dmg: n + 'd6', dmgB: Math.floor(c / 3), sp: m[5],
+    xp: 30 + 30 * c, gold: 0, fame: Math.max(1, Math.round(c / 2)), food: Math.round((8 + c * 6) * (m[0].startsWith('mammouth') ? 2.2 : 1)), pre: true};
+  if(m[6] === 'rare'){ r.shiny = true; r.hp = r.hpMax = Math.round(r.hp * 1.5); r.atk++; r.xp *= 3; r.fame *= 4; r.food *= 3; }
+  return r;
+}
+const PRE_FEM = new Set(['loups', 'hyene']);
+const preLe = f => FL(PRE_FEM.has(f.id) ? 'la ' : /^[AEIOUÉ]/.test(f.name) ? 'l’' : 'le ', 'the ') + lc(f.name), preUn = f => FL(PRE_FEM.has(f.id) ? 'une ' : 'un ', /^[AEIOU]/.test(f.name) ? 'an ' : 'a ') + lc(f.name);
+const preFoodWin = f => out => { const F = S.fic; F.food = (F.food || 0) + f.food; out.push(FL(`🍖 +${f.food} de nourriture pour le clan.`, `🍖 +${f.food} food for the clan.`));
+  const a = FICALB.pre || (FICALB.pre = {t: {}, b: {}, j: {}}); if(!a.b[f.id]) out.push(FL(`📖 Nouvelle bête dans l’album : ${f.e} ${f.name}.`, `📖 New beast in the album: ${f.e} ${f.name}.`)); preAlb('b', f.id); ficAlbSave(); };
+function preHuntMenu(){
+  const F = S.fic, me = active(); if(!me || me.death != null || !me.cl) return; ficEnsure(me);
+  if(yearOf(S.t) < (F.huntCool ?? -1e9)){ sfx.refuse(); return; }
+  const L = me.lv || 1, opts = [
+    ['small', '🐇', FL('Petit gibier', 'Small game'), FL('Loups, hyènes, aurochs : une chasse sûre.', 'Wolves, hyenas, aurochs: a safe hunt.'), Math.max(1, L - 1), ['loups', 'hyene', 'aurochs', 'bison'], false],
+    ['big', '🦬', FL('Gros gibier', 'Big game'), FL('Bisons, mégacéros, ours : plus de viande, plus de risques.', 'Bison, giant deer, bears: more meat, more risk.'), L, ['bison', 'megaceros', 'ours', 'rhino'], false],
+    ['great', '🦣', FL('La grande chasse', 'The great hunt'), FL('Le mammouth ou le grand fauve. Tout le clan mange pendant des mois… si on en revient.', 'The mammoth or the great cat. The whole clan eats for months… if you come back.'), L + 2, ['mammouth', 'lion', 'sabre', 'rhino'], true]];
+  FIC_EXP = opts;
+  openModal(`<div class="m-head"><div class="eyebrow">🏹 ${FL('La chasse', 'The hunt')}</div><h2>${FL('Quel gibier traquer ?', 'What will you track?')}</h2>
+      <p class="hint">${esc(FL('Le clan entier part avec toi. La viande rapportée remplit les réserves. Pendant la grande chasse, tomber peut être mortel.', 'The whole clan comes along. The meat you bring back fills the stores. On the great hunt, falling can be deadly.'))}</p></div>
+    <div class="pastppl fic-exps">${opts.map((o, i) => `<button class="pickrow d${i}" data-act="prehuntgo" data-i="${i}"><span class="fe">${o[1]}</span><span><b>${esc(o[2])}</b><small>${esc(o[3])}</small><small>${FL('niv.', 'lv')} ${o[4]}</small></span><em>${'★'.repeat(i + 1)}</em></button>`).join('')}</div>
+    <div class="m-actions"><button class="gel ghost" data-act="close"><span>${FL('Plus tard', 'Later')}</span></button></div>`);
+}
+function preHuntGo(i){
+  const F = S.fic, o = FIC_EXP && FIC_EXP[i]; if(!o) return; FIC_EXP = null;
+  F.huntCool = yearOf(S.t) + rnd(6, 10);
+  const foe = preBeast(o[4], {pool: o[5]}), me = active();
+  ficFight(foe, {bg: 'tundra', eyebrow: `🏹 ${o[2]}`, title: `${foe.e} ${foe.name}`, lethal: o[6], death: ['tué pendant une chasse', 'killed on a hunt'],
+    intro: FL(`Le clan encercle ${preLe(foe)}. ${me.first} s’avance, la lance à la main.`, `The clan surrounds ${preLe(foe)}. ${me.first} steps forward, spear in hand.`),
+    onWin: out => { preFoodWin(foe)(out); ficMsg(FL(`🍖 ${me.first} ramène ${preLe(foe)} au camp : le clan festoie !`, `🍖 ${me.first} brings back ${preUn(foe)}: the clan feasts!`)); },
+    onEnd: () => { dirty = true; render(); save(); }});
+}
+function preBeastEvent(){
+  const F = S.fic, me = active(); if(!me || me.death != null || !me.cl){ F.ev = null; return; } ficEnsure(me);
+  const foe = preBeast((me.lv || 1) + rnd(-1, 1), {pool: ['loups', 'hyene', 'ours', 'lion', 'sabre']}), x = pick([
+    ['{m} rôde autour du camp en pleine nuit. {n} saisit une torche !', '{m} prowls around the camp at night. {n} grabs a torch!'],
+    ['Des cris d’enfants : {m} s’approche de la grotte ! {n} se jette entre eux.', 'Children screaming: {m} approaches the cave! {n} jumps between them.'],
+    ['Au retour de la cueillette, {m} barre le chemin de {n}.', 'Coming back from gathering, {m} blocks {n}’s path.']]);
+  ficFight(foe, {bg: 'tundra', eyebrow: FL('Danger !', 'Danger!') + ' · ' + ficDate(S.t), title: `${foe.e} ${foe.name}`, intro: cap(FL(x[0], x[1]).replace('{m}', preUn(foe)).replace('{n}', me.first)),
+    onWin: out => { preFoodWin(foe)(out); }, onLose: out => { const l = Math.min(Math.floor(S.fic.food || 0), rnd(5, 15)); if(l){ S.fic.food -= l; out.push(FL(`🍖 −${l} de nourriture volée.`, `🍖 −${l} food stolen.`)); } },
+    onEnd: () => { F.ev = null; }});
+}
+
+/* ---------- les aventures du mode Préhistoire ---------- */
+function preOpenEvent(){
+  const F = S.fic, id = F.ev && F.ev.id;
+  if(id === 'research') return preResearch();
+  if(id === 'eureka') return preEureka();
+  if(id === 'eurekashow') return preEurekaShow();
+  if(id === 'era') return preEraOpen();
+  if(id === 'victory') return preVictory();
+  if(id === 'pbeast') return preBeastEvent();
+  const me = active(), ev = PRE_EV.find(e => e.id === id);
+  if(!ev || !me || me.death != null){ F.ev = null; return; }
+  const tx = a => FL(a[0], a[1]).replace(/\{n\}/g, me.first);
+  ficDiceModal({who: me, st: ev.st, dc: ev.dc, eyebrow: FL('Aventure', 'Adventure'), title: tx(ev.t), text: tx(ev.x),
+    onResult: r => { const out = [tx(r.ok ? ev.ok : ev.ko)].concat(ficApply(ev, me, r)); if(me.death == null){ ficEnsure(me); if(r.ok){ ficXP(me, (15 + 10 * me.lv) * (r.crit ? 2 : 1), out); ficFame(2); } else ficXP(me, 5, out); }
+      log(r.ok ? 'star' : 'crime', 'fic_roll', [me.id, tx(ev.t), r.ok ? 1 : 0, r.nat, r.tot], Math.floor(S.t), false); return out; },
+    onDone: () => { F.ev = null; }});
+}
+function preApplyOk(ev, r, out){                            // ce qu'une aventure réussie rapporte : de la nourriture, des idées
+  const F = S.fic;
+  let g = ev.g ? rnd(ev.g[0], ev.g[1]) : 0; if(g && r.crit) g = g * 2 + 10;
+  if(g){ F.food = (F.food || 0) + g; out.push(FL(`🍖 +${g} de nourriture pour le clan.`, `🍖 +${g} food for the clan.`)); }
+  if(ev.sp === 'idea'){ const n = Math.round((20 + 15 * preEra()) * (r.crit ? 2 : 1)); F.pts = (F.pts || 0) + n; out.push(FL(`💡 +${n} idées pour le clan.`, `💡 +${n} ideas for the clan.`)); }
+}
+
+/* ---------- la barre du clan (au-dessus de l'arbre) ---------- */
+const PRE_ERAE = ['🦣', '🏹', '🌾', '🟠', '🥉', '⚙️'];
+const PRE_CLIME = {froid: '❄️', glacial: '🥶', doux: '🌤️', tempere: '☀️'};
+function preHud(){
+  const el = $('#ficHud'); if(!el) return; const me = S && S.fic && active(), box = el.closest('.treebox'); if(!me){ el.hidden = true; if(box) box.classList.remove('fichud'); return; }
+  el.hidden = false; const F = ficEnsureF(); if(me.death == null && me.cl) ficEnsure(me);
+  const A = ageAt(me, S.t), mat = ficMat(), y = yearOf(S.t), era = preEra(), E = PRE_ERAS[era], cl = preClim(y);
+  const res = F.res && PRE_T[F.res], cool = y < (F.huntCool ?? -1e9), canHunt = me.death == null && !!me.cl && !cool;
+  let hero;
+  if(me.death != null) hero = `<div class="fh-wait">🕯️ ${esc(FL(`${me.first} n’est plus. Choisis qui guide le clan.`, `${me.first} is gone. Choose who leads the clan.`))}</div>`;
+  else hero = `<button class="fh-me" data-act="fiche" data-id="${me.id}"><span class="fh-av">${orb(me, 'lg')}${me.cl ? `<span class="fh-cl">🦴</span><span class="fh-lv">${me.lv}</span>` : ''}</span>
+      <span class="fh-id"><b>${esc(me.first)} <small>${esc(me.cl ? ficClName(me) : FL('enfant du clan', 'child of the clan'))}</small></b>${me.cl ? ficBar(me.hp, ficHpMax(me), 'hp', '❤️') + ficBar(me.xp, ficNeed(Math.min(me.lv, 20)), 'xp', me.lv >= 20 ? '🌟' : '✨') : `<small>${esc(FL(`Adulte à ${mat} ans : chasses et combats à ce moment-là.`, `Adult at ${mat}: hunts and fights start then.`))}</small>${ficBar(A, mat, 'xp', '🌱')}`}</span></button>`;
+  const h = `<div class="pre-era" style="--ec:${E[2]}" data-act="pretree" role="button" tabindex="0"><span class="pre-ee">${PRE_ERAE[era]}</span><span><b>${esc(preEraN(era))}</b><span class="pre-tl">${PRE_ERAS.map((x, k) => `<i class="${k < era ? 'done' : k === era ? 'cur' : ''}" style="--ec:${x[2]}"></i>`).join('')}</span><small>${PRE_CLIME[cl[2]]} ${esc(FL(cl[3][0], cl[3][1]))}</small></span></div>
+    ${hero}
+    <div class="pre-res">
+      <span title="${esc(FL('Membres du clan', 'Clan members'))}"><em>👥</em><b class="prp"></b></span>
+      <span class="pre-food" title="${esc(FL('Réserves de nourriture (et ce qu’il en reste après une année)', 'Food stores (and what is left after a year)'))}"><em>🍖</em><b class="prf"></b><i class="pre-mini"><i class="prfb"></i></i><small class="prn"></small></span>
+      <span class="pre-idea" title="${esc(FL('La découverte en cours', 'The discovery in progress'))}"><em>${res ? res[1] : '💡'}</em><b class="pri"></b><i class="pre-mini idea"><i class="prib"></i></i><small>${res ? esc(preTN(res)) : esc(FL('à choisir', 'to choose'))}</small></span>
+    </div>
+    <div class="fh-acts">${me.pts && me.death == null ? `<button class="gel lime fh-btn pulse" data-act="ficlvup"><span class="ic">⬆️</span><b>${FL('Niveau !', 'Level up!')}</b><small>${me.pts} ${FL('point', 'point')}${me.pts > 1 ? 's' : ''}</small></button>` : ''}
+      <button class="gel gold fh-btn ${!F.res && preAvail().length ? 'pulse' : ''}" data-act="pretree"><span class="ic">💡</span><b>${FL('Découvertes', 'Discoveries')}</b><small>${Object.keys(F.tech).length}/${PRE_TECH.length}</small></button>
+      <button class="gel lime fh-btn ${canHunt ? 'pulse' : ''}" data-act="prehunt" ${canHunt ? '' : 'disabled'}><span class="ic">🏹</span><b>${FL('Chasse', 'Hunt')}</b><small>${me.death != null ? '—' : !me.cl ? FL(`à ${mat} ans`, `at ${mat}`) : cool ? esc(ficY(F.huntCool)) : FL('Prête !', 'Ready!')}</small></button>
+      <button class="gel shopb fh-btn" data-act="pretribe"><span class="ic">🏕️</span><b>${FL('Le clan', 'The clan')}</b><small>${esc(F.clan)}</small></button></div>`;
+  if(el._h !== h){ el._h = h; el.innerHTML = h; }
+  if(box){ box.classList.add('fichud'); box.style.setProperty('--fhh', el.offsetHeight + 8 + 'px'); }
+  const pop = prePop(), cap = F.lastCap || 30, food = Math.floor(F.food || 0), net = (F.lastProd || 0) - (F.lastNeed || 0), pct = res ? Math.min(100, Math.round((F.pts || 0) / preCost(F.res) * 100)) : 0;
+  const q = s => el.querySelector(s), set = (s, v) => { const e = q(s); if(e && e.textContent !== v) e.textContent = v; };
+  set('.prp', cynFmt(pop)); set('.prf', cynFmt(food)); set('.prn', `${net >= 0 ? '+' : '−'}${Math.abs(net).toLocaleString(mLoc(), {maximumFractionDigits: 1})} ${FL('/ an', '/ yr')}`);
+  set('.pri', res ? pct + ' %' : '—');
+  const fb = q('.prfb'), ib = q('.prib'), fd = q('.pre-food'); if(fb) fb.style.width = Math.min(100, food / Math.max(1, cap) * 100) + '%'; if(ib) ib.style.width = pct + '%';
+  if(fd) fd.classList.toggle('low', net < 0 || food < (F.lastNeed || 0) * .5);
+}
+function prePills(){
+  const F = S.fic, y = yearOf(S.t), cl = preClim(y), era = preEra(), key = 'pre' + era + cl[2] + LANG;
+  if(key === lastDecade) return; lastDecade = key;
+  const el = $('#decade'); el.hidden = false; el.dataset.act = 'pretree'; el.setAttribute('role', 'button');
+  el.innerHTML = `<span class="di fdi">${PRE_ERAE[era]}</span><span>${esc(preEraN(era))} · <b>${PRE_CLIME[cl[2]]} ${esc(FL(cl[3][0], cl[3][1]))}</b></span>`;
+  const wb = $('#warb'); if(wb) wb.hidden = true;
+}
+const preSideRows = (me) => { const F = S.fic, T = PRE_TOTEM[F.totem] || PRE_TOTEM.loup;
+  return `<div><dt>${FL('Totem', 'Totem')}</dt><dd><button type="button" class="ficlink" data-act="pretribe">${T[0]} ${esc(FL(T[1], T[2]))}</button></dd></div>`; };
+const preSideRows2 = () => { const F = S.fic;
+  return `<div class="span2"><dt>${FL('Réserves du clan', 'Clan stores')}</dt><dd>🍖 ${cynFmt(Math.floor(F.food || 0))} / ${cynFmt(F.lastCap || 30)} · 💡 ${cynFmt(Math.floor(F.pts || 0))} ${FL('idées', 'ideas')}</dd></div>`; };
+
+/* ---------- la carte : la vallée du clan ---------- */
+const PRE_CAMPE = {'Grotte du Lion': '🕳️', 'Abri des Aigles': '🪨', 'Vallée aux Bisons': '🦬', 'Lac des Roseaux': '🌾', 'Colline du Mammouth': '🦣', 'Gué des Rennes': '🦌', 'Falaise Rouge': '🟥', 'Source Chaude': '♨️', 'Forêt des Aurochs': '🌲', 'Plage aux Coquillages': '🐚'};
+function preBuildMap(){
+  const era = preEra(), cl = preClim(yearOf(S.t)), snow = cl[5] >= .5, open = new Set(preCamps());
+  let seed = 7; const rr = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const g0 = snow ? '#eef4f6' : '#cfe3a0', g1 = snow ? '#cfdcd6' : '#93c063', g2 = snow ? '#aebfb8' : '#6a9c48';
+  const mts = [[20, 40, 150, 0], [90, 70, 120, 1], [170, 30, 110, 0], [250, 60, 90, 1], [0, 140, 90, 1], [340, 20, 80, 0]].map(([x, y, w, k]) => { const h = w * .75;
+    return `<path d="M${x} ${y + h} L${x + w * .5} ${y} L${x + w} ${y + h}Z" fill="${k ? '#8b8f99' : '#9aa0aa'}" stroke="#6c707a" stroke-width="1.4" stroke-linejoin="round"/><path d="M${x + w * .5} ${y} L${x + w * .36} ${y + h * .3} L${x + w * .45} ${y + h * .26} L${x + w * .5} ${y + h * .34} L${x + w * .56} ${y + h * .25} L${x + w * .64} ${y + h * .3}Z" fill="#fff" opacity=".92"/>`; }).join('');
+  let trees = ''; for(let i = 0; i < 46; i++){ const x = 310 + rr() * 150, y = 350 + rr() * 110; if(Math.hypot(x - 380, y - 400) > 80) continue; const s = 7 + rr() * 6;
+    trees += `<path d="M${x.toFixed(1)} ${(y - s * 1.6).toFixed(1)} L${(x - s).toFixed(1)} ${y.toFixed(1)} L${(x + s).toFixed(1)} ${y.toFixed(1)}Z" fill="${snow ? '#4f7a5c' : '#2f7a3a'}" stroke="#1d4f26" stroke-width=".8"/>`; }
+  for(let i = 0; i < 22; i++){ const x = 40 + rr() * 200, y = 230 + rr() * 140, s = 5 + rr() * 4; trees += `<path d="M${x.toFixed(1)} ${(y - s * 1.6).toFixed(1)} L${(x - s).toFixed(1)} ${y.toFixed(1)} L${(x + s).toFixed(1)} ${y.toFixed(1)}Z" fill="${snow ? '#5d8466' : '#3d8a46'}" opacity=".85"/>`; }
+  let fields = '';
+  if(era >= 2) Object.entries(PRE_PLACES).forEach(([c, [x, y]]) => { if(!open.has(c) || c === 'Plage aux Coquillages') return; for(let i = 0; i < 3; i++){ const fx = x + (i - 1) * 16 - 7, fy = y + 14 + (i % 2) * 5;
+      fields += `<rect x="${fx}" y="${fy}" width="14" height="10" rx="1.5" fill="${i % 2 ? '#e8c75a' : '#d9b443'}" stroke="#a5852a" stroke-width=".7" transform="rotate(${(i - 1) * 8} ${fx + 7} ${fy + 5})"/><path d="M${fx + 2} ${fy + 3}h10M${fx + 2} ${fy + 6}h10" stroke="#a5852a" stroke-width=".5"/>`; } });
+  const roads = era >= 3 ? `<path d="M96 150 Q170 120 268 168 Q330 210 390 240 M268 168 Q290 240 300 300 Q340 360 380 400 M150 300 Q220 330 300 300 M210 400 Q260 360 300 300" fill="none" stroke="#b08a5a" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round" opacity=".8"/>` : '';
+  const megal = era >= 2 && preHas('megalithes') ? `<g transform="translate(232 238)"><rect x="-14" y="-12" width="6" height="16" rx="1.5" fill="#8b8f99"/><rect x="8" y="-12" width="6" height="16" rx="1.5" fill="#8b8f99"/><rect x="-16" y="-17" width="32" height="6" rx="1.5" fill="#9aa0aa"/><title>${esc(FL('Le dolmen', 'The dolmen'))}</title></g>` : '';
+  const towns = Object.entries(PRE_PLACES).map(([c, [x, y]]) => `<g class="pre-camp ${open.has(c) ? 'on' : ''}" transform="translate(${x} ${y})"><text class="pre-cic" y="-12" text-anchor="middle">${PRE_CAMPE[c]}</text><circle r="2.4" fill="#fff" stroke="rgba(0,0,0,.4)" stroke-width=".7"/><title>${esc(c)}</title></g>`).join('');
+  const all = FL('Toute la vallée', 'The whole valley');
+  $('#mapView').innerHTML = `<div class="mapwrap"><svg class="francemap ficvmap premap" viewBox="0 0 540 530" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(t('view_map'))}">
+    <defs>
+      <radialGradient id="pGround" gradientUnits="userSpaceOnUse" cx="270" cy="260" r="420"><stop offset="0" stop-color="${g0}"/><stop offset=".6" stop-color="${g1}"/><stop offset="1" stop-color="${g2}"/></radialGradient>
+      <linearGradient id="pWater" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fdcff"/><stop offset="1" stop-color="#2f8fd8"/></linearGradient>
+      <radialGradient id="mDot" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ffcf7a"/><stop offset="1" stop-color="#b8521c"/></radialGradient>
+    </defs>
+    <rect x="-1600" y="-1600" width="3740" height="3730" fill="${g2}"/><rect width="540" height="530" fill="url(#pGround)"/>
+    <path d="M540 380 Q470 420 450 470 Q440 505 400 530 L540 530Z" fill="url(#pWater)"/><path d="M540 372 Q462 414 442 466 Q432 500 392 530" fill="none" stroke="#f3e3b0" stroke-width="9" opacity=".9"/>
+    <path d="M512 0 Q470 70 430 110 Q392 150 400 200 Q404 228 392 240" fill="none" stroke="url(#pWater)" stroke-width="8" stroke-linecap="round"/>
+    <ellipse cx="392" cy="246" rx="44" ry="22" fill="url(#pWater)" stroke="${snow ? '#e8f6ff' : '#6fc3e8'}" stroke-width="2"/>
+    <path d="M400 266 Q380 310 320 300 Q280 296 300 330 Q330 380 420 380 Q480 380 500 420" fill="none" stroke="url(#pWater)" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="210" cy="402" r="9" fill="#7fd6e8" stroke="#fff" stroke-width="1.5"/><path class="pre-steam" d="M206 390q-4 -6 0 -12M214 390q4 -6 0 -12" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/>
+    <g>${mts}</g>
+    <path d="M78 156 Q96 128 114 156Z" fill="#2a1d14" stroke="#5a4636" stroke-width="2"/>
+    <path d="M410 100 Q440 92 470 112 L466 132 Q440 124 412 128Z" fill="#c2552c" opacity=".85"/>
+    ${roads}${fields}${megal}<g>${trees}</g>
+    <g id="mapTowns">${towns}</g><g id="mapDots"></g>
+  </svg>
+  <div class="pills mapctl" role="group">
+    <button data-act="mapzoom" data-v="1" aria-label="${esc(t('map_zoom_in'))}" title="${esc(t('map_zoom_in'))}">+</button>
+    <button data-act="mapzoom" data-v="-1" aria-label="${esc(t('map_zoom_out'))}" title="${esc(t('map_zoom_out'))}">−</button>
+    <button data-act="mapzoom" data-v="0" aria-label="${esc(all)}" title="${esc(all)}">⟲</button>
+  </div>
+  <p class="maplegend" id="mapLegend"></p></div>`;
+  dotEls = new Map();
+  applyMapZoom();
+}
+
+/* ---------- l'album du mode Préhistoire ---------- */
+function preAlbum(re){
+  const a = FICALB.pre || {t: {}, b: {}, j: {}}, mob = FICALB.mob || {};
+  const nT = PRE_TECH.filter(r => a.t[r[0]]).length, nB = PRE_BEAST.filter(b => a.b[b[0]]).length, nJ = PRE_JOBS.filter(j => a.j[j[0]]).length;
+  openModal(`<div class="m-head"><div class="eyebrow">🦴 ${FL('Album du mode Préhistoire', 'Prehistory mode album')}</div><h2>${FL('Les trésors du clan', 'The clan’s treasures')}</h2>
+      <p class="hint">${esc(a.best ? FL(`Record : la Préhistoire terminée en ${cynFmt(a.best)} ans.`, `Best: Prehistory finished in ${cynFmt(a.best)} years.`) : FL('Invente l’écriture pour finir la Préhistoire et établir un record.', 'Invent writing to end Prehistory and set a record.'))}</p></div>
+    <div class="eyebrow sect">💡 ${FL('Découvertes', 'Discoveries')} · ${nT}/${PRE_TECH.length}</div>
+    <ul class="ficalb pre-alb">${PRE_TECH.map(r => `<li class="${a.t[r[0]] ? 'on' : ''}" style="--ec:${PRE_ERAS[r[4]][2]}">${a.t[r[0]] ? `${r[1]} ${esc(preTN(r))}` : '???'}</li>`).join('')}</ul>
+    <div class="eyebrow sect">🐾 ${FL('Bêtes affrontées', 'Beasts faced')} · ${nB}/${PRE_BEAST.length}</div>
+    <ul class="ficalb fbest">${PRE_BEAST.map(b => { const on = a.b[b[0]]; return `<li class="${on ? 'on' : ''} ${b[6] ? 'rare' : ''}">${on ? `${b[1]} ${esc(FL(b[2], b[3]))}${mob[b[0]] ? ` <small>×${mob[b[0]]}</small>` : ''}` : b[6] ? '✨ ???' : '???'}</li>`; }).join('')}</ul>
+    <div class="eyebrow sect">⚒️ ${FL('Métiers', 'Jobs')} · ${nJ}/${PRE_JOBS.length}</div>
+    <ul class="ficalb">${PRE_JOBS.map(j => `<li class="${a.j[j[0]] ? 'on' : ''}">${a.j[j[0]] ? esc(LANG === 'fr' ? (j[1] === j[2] ? j[1] : `${j[1]} / ${j[2]}`) : j[3]) : '???'}</li>`).join('')}</ul>`, {sound: !re});
+  $('#modal').classList.add('wide');
+}
+
 function ficHud(){
   const el = $('#ficHud'); if(!el) return; const me = S && S.fic && active(), box = el.closest('.treebox'); if(!me){ el.hidden = true; if(box) box.classList.remove('fichud'); return; }
   el.hidden = false; const F = ficEnsureF(); if(me.death == null) ficEnsure(me); const A = ageAt(me, S.t), mat = ficMat(), y = yearOf(S.t), rv = F.rv;
@@ -17048,7 +17754,7 @@ Object.assign(TX.fr, {
   log_fic_war: (e, n) => `⚔ La guerre contre les ${ficRaceName(e)} éclate !`,
   log_fic_peace: e => `🕊 La paix revient avec les ${ficRaceName(e)}.`,
   log_fic_roll: (id, title, ok, nat, tot) => `🎲 ${per(id).first} · ${title} : ${ok ? 'réussite' : 'échec'} (d20 = ${nat}, total ${tot}).`,
-  md_fic: 'Fictif', beta_tag: 'bêta', fic_hint: 'Mode en bêta : il évolue encore et peut garder quelques bugs. Une lignée de créatures fantastiques à partir de l’an 0 : elfes, nains, dragons… Les années passent au rythme de ta race, et les aventures se jouent aux dés (d20).',
+  md_fic: 'Fictif', md_pre: 'Préhistoire', pre_hint: 'Mode en bêta : il évolue encore et peut garder quelques bugs. Ton clan de chasseurs-cueilleurs, de 12 000 av. J.-C. jusqu’à l’invention de l’écriture : nourriture, froid, bêtes sauvages, maladies, et des dizaines de découvertes à faire, de l’aiguille en os au bronze.', beta_tag: 'bêta', fic_hint: 'Mode en bêta : il évolue encore et peut garder quelques bugs. Une lignée de créatures fantastiques à partir de l’an 0 : elfes, nains, dragons… Les années passent au rythme de ta race, et les aventures se jouent aux dés (d20).',
 });
 Object.assign(TX.en, {
   log_fic_msg: s => s,
@@ -17059,7 +17765,7 @@ Object.assign(TX.en, {
   log_fic_war: (e, n) => `⚔ War against the ${ficRaceName(e)} breaks out!`,
   log_fic_peace: e => `🕊 Peace returns with the ${ficRaceName(e)}.`,
   log_fic_roll: (id, title, ok, nat, tot) => `🎲 ${per(id).first} · ${title}: ${ok ? 'success' : 'failure'} (d20 = ${nat}, total ${tot}).`,
-  md_fic: 'Fictional', beta_tag: 'beta', fic_hint: 'Beta mode: it is still evolving and may have a few bugs. A lineage of fantasy creatures from year 0: elves, dwarves, dragons… Years pass at your race’s pace, and adventures are played with dice (d20).',
+  md_fic: 'Fictional', md_pre: 'Prehistory', pre_hint: 'Beta mode: it is still evolving and may have a few bugs. Your clan of hunter-gatherers, from 12,000 BC to the invention of writing: food, cold, wild beasts, diseases, and dozens of discoveries to make, from the bone needle to bronze.', beta_tag: 'beta', fic_hint: 'Beta mode: it is still evolving and may have a few bugs. A lineage of fantasy creatures from year 0: elves, dwarves, dragons… Years pass at your race’s pace, and adventures are played with dice (d20).',
 });
 
 const ficDeathTxt = p => FL(`${nm(p)} est ${gx(p, 'mort', 'morte')} ${lc(p.cause && p.cause.custom || '')}, à ${tA(age(p))}.`, `${nm(p)} died ${lc(p.cause && p.cause.custom || '')}, aged ${age(p)}.`);
@@ -17275,6 +17981,11 @@ const ACT = {
   modepick(d){ setMode(d.v); sfx.click(); },
   ficpick(d){ FIC_SEL = d.v; if(FIC_AUTO || !$('#fFirst').value.trim()) ficRandomName(); ficSetupBox(); sfx.click(); },   // 0.3.0a : mode Fictif
   ficresume(){ try{ S = JSON.parse(store.get(FIC_KEY)); }catch(e){ S = null; } if(S && S.fic){ sfx.init(); music.ensure(); enterGame(); } },
+  pretot(d){ PRE_SEL = d.v; preSetupBox(); sfx.click(); },   // 0.3.3a : mode Préhistoire
+  preresume(){ try{ S = JSON.parse(store.get(PRE_KEY)); }catch(e){ S = null; } if(S && S.fic){ sfx.init(); music.ensure(); enterGame(); } },
+  preres(d){ if(preOn()) preSetRes(d.v, d.m); }, preok(){ if(preOn()) preOk(); }, pretree(){ if(preOn()) preTree(); }, pretribe(){ if(preOn()) preTribeOpen(); },
+  prejob(d){ const me = preOn() && active(); if(!me || me.death != null || !PRE_JOBS[+d.v]) return; me.work = {s: 'fjob', j: +d.v, since: S.t}; preAlb('j', PRE_JOBS[+d.v][0]); ficAlbSave(); sfx.click(); dirty = true; save(); render(); preTribeOpen(true); },
+  prehunt(){ if(preOn()) preHuntMenu(); }, prehuntgo(d){ if(preOn()) preHuntGo(+d.i); },
   ficrace(){ if(S && S.fic) ficRaceInfo(); },
   ficsm(){ if(S && S.fic) ficSoulmate(); },
   ficbaby(){ if(S && S.fic) ficBaby(); },
@@ -17328,7 +18039,7 @@ const ACT = {
   },
   famauto(d, b){ S.familyAuto = !!b.checked; dirty = true; save(); },
   achs(){ openAchievements(); },
-  album(){ if(S && S.fic && !$('#game').hidden){ FIC_ALBR = null; ficAlbum(); } else openAlbum(); },
+  album(){ if(S && S.fic && !$('#game').hidden){ FIC_ALBR = null; if(S.fic.pre) preAlbum(); else ficAlbum(); } else openAlbum(); },
   albcat(d){ openAlbum(d.v, true); },
   patchnotes(){ openPatchnotes(); },
   anyage(){ S.seekAge = null; cands = genCands(); sfx.pop(); openSoulmate(true); },
@@ -17528,14 +18239,15 @@ function setMode(m){                                   // un seul mode à la foi
 function modeUI(){
   const noVs = vsNoHere();
   $$('#fModes .mtile').forEach(b => { b.setAttribute('aria-checked', String(b.dataset.v === SMODE)); if(b.dataset.v === 'vs') b.hidden = noVs; });
-  $('#fModeDesc').textContent = t({normal:'normal_hint', vs:'vs_hint', royal:'royal_hint', zombie:'zombie_hint', money:'money_hint', free:'creative_hint', fic:'fic_hint'}[SMODE]);
-  const fic = SMODE === 'fic', sf = $('#setupForm');                 // 0.3.0a : mode Fictif, pas de pays ni de date de naissance
+  $('#fModeDesc').textContent = t({normal:'normal_hint', vs:'vs_hint', royal:'royal_hint', zombie:'zombie_hint', money:'money_hint', free:'creative_hint', fic:'fic_hint', pre:'pre_hint'}[SMODE]);
+  const fic = SMODE === 'fic' || SMODE === 'pre', pre = SMODE === 'pre', sf = $('#setupForm');                 // 0.3.0a : mode Fictif, pas de pays ni de date de naissance
   if(!sf.dataset.ficm){ sf.dataset.ficm = 1; [$('#fStart').closest('.row2'), $('#fDay').closest('fieldset'), $('.agebox'), $('#fAtout').closest('.row2'), $('#fAtoutNote')].forEach(e => e && e.classList.add('fichide')); }
-  if(fic && !sf.classList.contains('ficform')) ficRandomName(); else if(!fic && sf.classList.contains('ficform') && FIC_AUTO){ FIC_AUTO = false; randomFounder(); }
-  sf.classList.toggle('ficform', fic); $('#fFicBox').hidden = !fic; if(fic) ficSetupBox();
-  $('#fStartBtn').textContent = fic ? FL('Commencer en l’an 0', 'Start in year 0') : t('start_btn', startYear() || 1780);
-  const shn = $('#setupForm [data-t="setup_hint"]'); if(shn) shn.textContent = fic ? FL('Les années passent au rythme de ta race. Trouve l’âme sœur aux dés, vis des aventures au d20, et passe le flambeau à tes enfants… pour des siècles, voire des millénaires.', 'Years pass at your race’s pace. Win true love with the dice, live d20 adventures, and pass the torch to your children… for centuries, even millennia.') : t('setup_hint');
-  $('#fModePanel').dataset.m = SMODE; $('#fFamRow').hidden = SMODE === 'free' || SMODE === 'fic';
+  if(fic && sf.dataset.fm !== SMODE) (pre ? preRandomName : ficRandomName)(); else if(!fic && sf.classList.contains('ficform') && FIC_AUTO){ FIC_AUTO = false; randomFounder(); }
+  sf.dataset.fm = fic ? SMODE : '';
+  sf.classList.toggle('ficform', fic); $('#fFicBox').hidden = !fic; if(fic) (pre ? preSetupBox : ficSetupBox)();
+  $('#fStartBtn').textContent = pre ? FL('Commencer en 12 000 av. J.-C.', 'Start in 12,000 BC') : fic ? FL('Commencer en l’an 0', 'Start in year 0') : t('start_btn', startYear() || 1780);
+  const shn = $('#setupForm [data-t="setup_hint"]'); if(shn) shn.textContent = pre ? FL('Deux ans passent chaque seconde (vitesse ×1). Nourris le clan, protège-le du froid et des bêtes, choisis ses idées : de la lance à l’écriture, des milliers d’années d’ingéniosité.', 'Two years pass every second (×1 speed). Feed the clan, shield it from cold and beasts, choose its ideas: from the spear to writing, thousands of years of ingenuity.') : fic ? FL('Les années passent au rythme de ta race. Trouve l’âme sœur aux dés, vis des aventures au d20, et passe le flambeau à tes enfants… pour des siècles, voire des millénaires.', 'Years pass at your race’s pace. Win true love with the dice, live d20 adventures, and pass the torch to your children… for centuries, even millennia.') : t('setup_hint');
+  $('#fModePanel').dataset.m = SMODE; $('#fFamRow').hidden = SMODE === 'free' || SMODE === 'fic' || SMODE === 'pre';
   let fs = null; if(SMODE === 'free'){ try{ fs = JSON.parse(store.get(FREE_KEY)); }catch(e){} }   // 0.2.6c : l'arbre libre enregistré
   const fb = $('#fFreeBox'), fok = !!(fs && fs.people && fs.people[fs.founderId]); fb.hidden = !fok;
   if(fok){ const ff = fs.people[fs.founderId]; fb.innerHTML = `<div class="freecard"><span class="fcic">${icon('tree')}</span><div><b>${esc(t('family', ff.maiden || ff.last))}</b><small>${esc(t('free_saved', Object.keys(fs.people).length, fmt(fs.t)))}</small></div><button type="button" class="gel lime" data-act="resumefree"><span>${t('resume')}</span></button></div>`; }
@@ -17598,6 +18310,7 @@ function setAge(a){
 fStart.addEventListener('input', () => { const a = +fRange.value; if(startYear()) setAge(a); else refreshAge(); });
 fRange.addEventListener('input', () => setAge(+fRange.value));
 function randomFounder(){
+  if(SMODE === 'pre'){ preRandomName(); sfx.pop(); return; }   // 0.3.3a
   if(SMODE === 'fic'){ ficRandomName(); sfx.pop(); return; }
   const sex = fSex(), s = startYear() || 1900, a = rnd(18, 32);
   fDay.value = rnd(1, 28); fMonth.value = rnd(0, 11);
@@ -17607,6 +18320,7 @@ function randomFounder(){
 }
 $('#setupForm').addEventListener('submit', e => {
   e.preventDefault(); sfx.init(); music.ensure();
+  if(SMODE === 'pre'){ preStart(); return; }           // 0.3.3a : mode Préhistoire
   if(SMODE === 'fic'){ ficStart(); return; }           // 0.3.0a : mode Fictif
   const err = $('#fErr'), first = $('#fFirst').value.trim(), last = $('#fLast').value.trim(), s = startYear();
   const y = +fYear.value, m = +fMonth.value, d = +fDay.value;
@@ -17654,7 +18368,7 @@ $('#setupForm').addEventListener('submit', e => {
 });
 
 function showSetup(){
-  $('#game').hidden = true; $('#setup').hidden = false; delete document.body.dataset.era; document.body.classList.remove('ficmode'); delete document.body.dataset.race;
+  $('#game').hidden = true; $('#setup').hidden = false; delete document.body.dataset.era; document.body.classList.remove('ficmode', 'premode'); delete document.body.dataset.race;
   refreshSetupCountry(applyCountry(SET.country)); setupCountryUI();   // l'écran de départ suit le pays choisi (drapeaux)
   if(modalOpen) closeModal(true);
   let saved = null; try{ saved = JSON.parse(store.get(SAVE_KEY)); }catch(e){}
@@ -17684,8 +18398,9 @@ function enterGame(){
   }));   // anciennes parties : chacun reçoit son atout
   if(!UNL.neon && Object.values(S.people).some(p => p.blood && genOf(p) >= 16)) unlockSkin('neon');
   if(!S.fic) albumScan(true); cynPend = 0; cynShow();
+  document.body.classList.toggle('premode', !!(S.fic && S.fic.pre));
   document.body.classList.toggle('ficmode', !!S.fic); if(S.fic) document.body.dataset.race = S.fic.race; else delete document.body.dataset.race;   // 0.3.0a
-  if(S.fic){ const pl = FIC_R[S.fic.race].places.split('|'), mv = new Map(), to = c => { if(!c || FIC_XY[c]) return c; if(!mv.has(c)) mv.set(c, pick(pl)); return mv.get(c); };
+  if(S.fic && !S.fic.pre){ const pl = FIC_R[S.fic.race].places.split('|'), mv = new Map(), to = c => { if(!c || FIC_XY[c]) return c; if(!mv.has(c)) mv.set(c, pick(pl)); return mv.get(c); };
     Object.values(S.people).forEach(p => { p.city = to(p.city); p.birthCity = to(p.birthCity); p.deathCity = to(p.deathCity); }); }   // les villes de la carte remplacent les anciennes
   if(modalOpen) closeModal(true);
   dirty = true; lastYear = null; lastDecade = null;
@@ -17795,7 +18510,7 @@ document.addEventListener('keydown', e => {
   else if((e.key === 'Enter' || e.key === 'ArrowRight') && !(tutoList[tutoI] && tutoList[tutoI].live)){ e.preventDefault(); ACT.tnext(); }
   else if(e.key === 'ArrowLeft' && tutoI > 0){ e.preventDefault(); tutoShow(tutoI - 1); }
 }, true);
-function newGame(){ document.body.classList.remove('zmode', 'vsmode', 'ficmode'); ttFx(true); document.querySelectorAll('#ttFx').forEach(e => e.remove()); const wasFic = !!(S && S.fic); S = null; store.del(wasFic ? FIC_KEY : SAVE_KEY); cands = []; showSetup(); window.scrollTo(0,0); }
+function newGame(){ document.body.classList.remove('zmode', 'vsmode', 'ficmode', 'premode'); ttFx(true); document.querySelectorAll('#ttFx').forEach(e => e.remove()); const wasFic = !!(S && S.fic), wasPre = !!(S && S.fic && S.fic.pre); S = null; store.del(wasPre ? PRE_KEY : wasFic ? FIC_KEY : SAVE_KEY); cands = []; showSetup(); window.scrollTo(0,0); }
 
 /* ================= Démarrage ================= */
 (() => {

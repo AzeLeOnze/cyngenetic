@@ -2,6 +2,15 @@
 
 Jouer : https://azeleonze.github.io/cyngenetic/
 
+## v0.3.3a — 29 novembre 2026
+
+- Nouveau mode Préhistoire (bêta) : ton clan de chasseurs-cueilleurs, de 12 000 av. J.-C. jusqu'à l'invention de l'écriture. Choisis son totem (loup, ours, aigle, cerf, corbeau ou mammouth), chacun avec son avantage. Seule ta lignée est dessinée dans l'arbre ; si elle s'éteint, le clan se choisit un nouveau chef.
+- Mode Préhistoire : la tribu doit manger. Chasseurs, cueilleurs, pêcheurs, puis agriculteurs et bergers remplissent les réserves ; les famines, les hivers terribles, le froid et les épidémies peuvent décimer le clan. Le climat change avec l'histoire (fin de la glaciation, Dryas récent, réchauffement de l'Holocène, coup de froid de −6200).
+- Mode Préhistoire : 29 découvertes sur 6 ères (Paléolithique, Mésolithique, Néolithique, Chalcolithique, âges du bronze et du fer) : propulseur, aiguille en os, art pariétal, arc, chien, pirogue, agriculture, élevage, poterie, roue, cuivre, calendrier, bronze, fer, écriture… Tu choisis l'idée que le clan creuse ; chaque eurêka a son animation et débloque de nouveaux métiers, de meilleures armes et armures.
+- Mode Préhistoire : les chasses se jouent dans l'arène de combat (petit gibier, gros gibier ou grande chasse au mammouth), avec 11 bêtes de l'ère glaciaire (lion des cavernes, tigre à dents de sabre, rhinocéros laineux, mammouth… et un mammouth blanc rarissime), des pouvoirs propres (cri du clan, torche, propulseur, volée de flèches, chiens, plantes) et 16 aventures aux dés.
+- Mode Préhistoire : une barre du clan au-dessus de l'arbre (ère, climat, population, réserves, découverte en cours), le panneau de la tribu (métiers, nourriture, chaleur, santé), une carte de la vallée qui change avec les ères, un album, des spectacles de la nature et sa propre musique (tambours, bourdon, flûte en os).
+- Correction : dans le mode Fictif, les prénoms ne se « glitchent » plus après l'an 2300, et l'arbre ne s'assombrit plus après l'an 3000.
+
 ## v0.3.2c — 25 novembre 2026
 
 - Mode Fictif : quand un dragon utilise « Le manger tout cru », l'écran plonge dans sa gueule, dessinée en gros plan : écailles, gencives, palais strié, glotte qui se balance, langue, deux rangées de crocs, filets de bave qui coulent et le feu qui rougeoie au fond de la gorge. La proie se débat pour ressortir : un QTE se lance, appuie au bon moment pour l'avaler. Le jet de Force décide d'où elle part ; si elle s'échappe, elle s'en tire presque indemne et le dragon souffre.
