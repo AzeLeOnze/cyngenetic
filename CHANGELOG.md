@@ -2,6 +2,14 @@
 
 Jouer : https://azeleonze.github.io/cyngenetic/
 
+## v0.3.4a — 30 novembre 2026
+
+- Nouveau : le niveau du compte, de 1 à 99 (puis des étoiles de prestige). Il ne se perd jamais : chaque génération, naissance, minute de jeu, succès, entrée d'album, défi et exploit de mode rapporte de l'XP, dans tous les modes (sauf le mode libre). Ce que tu as déjà accompli compte dès le départ.
+- Niveau du compte : un anneau de niveau en haut de l'écran, des « +XP » qui s'envolent, et une grande animation à chaque niveau, avec les récompenses qui se retournent comme des cartes.
+- Niveau du compte : des récompenses à chaque niveau : 13 cadres de portrait (dont 5 animés), 10 effets autour de ta bulle, 8 styles de fils pour l'arbre, 7 animations de naissance, 21 titres, des cadeaux, des Cyn, des indices sur les thèmes secrets, un totem secret en Préhistoire et deux thèmes exclusifs (Parchemin ancestral au niveau 30, Or céleste au niveau 99).
+- Niveau du compte : 3 défis du jour (+100 XP chacun, et un bonus pour les trois), les Chroniques de Cyn (20 pages de l'histoire de la mascotte, une tous les 5 niveaux) et un code pour transférer ton compte d'un appareil à l'autre.
+- Mode Préhistoire : sur téléphone, la barre du clan tient sur une seule ligne compacte (ère, population, réserves, idées et boutons en icônes) : l'arbre généalogique redevient visible.
+
 ## v0.3.3a — 29 novembre 2026
 
 - Nouveau mode Préhistoire (bêta) : ton clan de chasseurs-cueilleurs, de 12 000 av. J.-C. jusqu'à l'invention de l'écriture. Choisis son totem (loup, ours, aigle, cerf, corbeau ou mammouth), chacun avec son avantage. Seule ta lignée est dessinée dans l'arbre ; si elle s'éteint, le clan se choisit un nouveau chef.

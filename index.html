@@ -2394,6 +2394,217 @@ body[data-era="3"] .treebox::before{content:"";position:absolute;inset:0;z-index
 .premap .pre-camp:not(.on) circle{opacity:.45}
 .premap .pre-steam{animation:presteam 2.4s ease-in-out infinite}
 @keyframes presteam{0%,100%{transform:translateY(0);opacity:.8}50%{transform:translateY(-4px);opacity:.3}}
+/* 0.3.4a : le niveau du compte */
+.accring{position:relative;display:inline-grid;place-items:center;width:var(--sz);height:var(--sz);flex:none}
+.accring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.accring .ar-bg{fill:rgba(255,255,255,.75);stroke:color-mix(in srgb,var(--ink) 16%,transparent);stroke-width:4.5}
+.accring .ar-fg{fill:none;stroke-width:4.5;stroke-linecap:round;transition:stroke-dasharray .7s cubic-bezier(.3,.8,.3,1);filter:drop-shadow(0 0 2px rgba(125,255,58,.6))}
+.accring b{position:relative;font:900 calc(var(--sz) * .36)/1 var(--font-display);color:#2b3a10;letter-spacing:-.02em}
+.accring .ar-st{position:absolute;right:-7px;top:-7px;font:900 10px/1 var(--font-display);font-style:normal;color:#7a4a00;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+.accring.big b{font-size:38px}
+.gel.round.accb{padding:0;overflow:visible}
+.accset{position:relative;display:inline-flex!important;align-items:center;gap:8px;padding:3px 14px 3px 4px!important}
+.accset>span:not(.accring){display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}.accset b{font:800 13.5px var(--font-display)}.accset small{font-size:11px;opacity:.85}
+.accdot{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#ff3b5c;color:#fff;font:800 11px/19px var(--font-display);font-style:normal;box-shadow:0 2px 6px rgba(200,0,40,.4)}
+.accbump{animation:accbump .7s cubic-bezier(.3,1.8,.5,1)}
+@keyframes accbump{30%{transform:scale(1.22) rotate(-6deg)}}
+.accfloat{position:fixed;left:0;top:0;z-index:310;pointer-events:none;padding:4px 11px;border-radius:99px;font:900 14px var(--font-display);color:#2a5200;background:linear-gradient(180deg,#f6ffe0,#b8ff6a);box-shadow:0 4px 12px rgba(60,140,0,.35),inset 0 1px 0 #fff;white-space:nowrap}
+.acctoast{position:fixed;left:50%;bottom:96px;z-index:305;display:flex;gap:12px;align-items:center;padding:11px 16px;border-radius:16px;background:linear-gradient(180deg,#34206e,#1a0f3a);color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.2);transform:translateX(-50%);animation:acctin .5s cubic-bezier(.3,1.5,.5,1) both;max-width:calc(100vw - 32px);font-size:13.5px}
+.acctoast em{font-style:normal;font:900 14px var(--font-display);color:#b8ff6a;white-space:nowrap}
+.acctoast.out{animation:acctout .45s ease both}
+@keyframes acctin{from{transform:translate(-50%,30px) scale(.9);opacity:0}}
+@keyframes acctout{to{transform:translate(-50%,20px);opacity:0}}
+/* les cadres de portrait */
+body.accfr :is(.node.active .orb,.me-head .orb,.fh-av .orb),.accpv .orb{box-shadow:var(--afr);animation:var(--afa)}
+@keyframes afr-braise{0%,100%{box-shadow:inset 0 -5px 9px rgba(0,0,0,.2),0 0 0 3px #ffb347,0 0 0 5.5px #c2410c,0 0 12px 2px rgba(255,120,0,.75)}50%{box-shadow:inset 0 -5px 9px rgba(0,0,0,.2),0 0 0 3px #ffe14d,0 0 0 6px #ff5a1f,0 0 22px 6px rgba(255,80,0,.9)}}
+@keyframes afr-arcenciel{0%,100%{box-shadow:inset 0 -5px 9px rgba(0,0,0,.2),0 0 0 3px #ff4f6d,0 0 0 6px #ff9a2e,0 0 16px rgba(255,79,109,.8)}20%{box-shadow:inset 0 -5px 9px rgba(0,0,0,.2),0 0 0 3px #ff9a2e,0 0 0 6px #ffe14d,0 0 16px rgba(255,154,46,.8)}40%{box-shadow:inset 0 -5px 9px rgba(0,0,0,.2),0 0 0 3px #ffe14d,0 0 0 6px #3fd46b,0 0 16px rgba(255,225,77,.8)}60%{box-shadow:inset 0 -5px 9px rgba(0,0,0,.2),0 0 0 3px #3fd46b,0 0 0 6px #3fa9ff,0 0 16px rgba(63,212,107,.8)}80%{box-shadow:inset 0 -5px 9px rgba(0,0,0,.2),0 0 0 3px #3fa9ff,0 0 0 6px #8f6bff,0 0 16px rgba(63,169,255,.8)}}
+@keyframes afr-cosmos{0%,100%{box-shadow:inset 0 -5px 9px rgba(0,0,0,.2),0 0 0 3px #2a1a6e,0 0 0 5.5px #8a5cff,0 0 14px rgba(138,92,255,.7)}50%{box-shadow:inset 0 -5px 9px rgba(0,0,0,.2),0 0 0 3px #ffffff,0 0 0 6.5px #4b2fd0,0 0 26px 6px rgba(120,160,255,.9)}}
+@keyframes afr-cyn{0%,100%{box-shadow:inset 0 -5px 9px rgba(0,0,0,.2),0 0 0 3px #b8ff3a,0 0 0 6px #19c37d,0 0 16px rgba(130,255,60,.8)}50%{box-shadow:inset 0 -5px 9px rgba(0,0,0,.2),0 0 0 3px #7ff0ff,0 0 0 6px #1a8cff,0 0 24px 5px rgba(60,200,255,.85)}}
+@keyframes afr-celeste{0%,100%{box-shadow:inset 0 -5px 9px rgba(0,0,0,.2),0 0 0 3px #fffbe0,0 0 0 6px #e0a800,0 0 0 8px rgba(255,255,255,.8),0 0 20px 4px rgba(255,215,0,.8)}50%{box-shadow:inset 0 -5px 9px rgba(0,0,0,.2),0 0 0 3px #ffffff,0 0 0 6.5px #ffd54a,0 0 0 10px rgba(255,236,150,.9),0 0 34px 12px rgba(255,225,80,.75)}}
+/* les effets autour de ta bulle */
+.accfx{position:absolute;inset:-16px;pointer-events:none;z-index:6}
+.accfx b{position:absolute;left:var(--x);top:var(--y);width:9px;height:9px;opacity:0;animation:var(--an,accrise) var(--du,3.2s) var(--dl) ease-in-out infinite;font:700 13px/1 system-ui,sans-serif;text-align:center}
+.accfx b::before{display:block;line-height:1}
+.accfx b:nth-child(1){--x:4%;--y:72%;--dl:0s;--dx:-10px}.accfx b:nth-child(2){--x:20%;--y:86%;--dl:.5s;--dx:8px}.accfx b:nth-child(3){--x:38%;--y:78%;--dl:1.1s;--dx:-6px}
+.accfx b:nth-child(4){--x:58%;--y:88%;--dl:1.6s;--dx:10px}.accfx b:nth-child(5){--x:76%;--y:74%;--dl:2.1s;--dx:-8px}.accfx b:nth-child(6){--x:92%;--y:82%;--dl:2.6s;--dx:6px}.accfx b:nth-child(7){--x:48%;--y:62%;--dl:.9s;--dx:0px}
+@keyframes accrise{0%{transform:translate(0,0) scale(.5);opacity:0}20%{opacity:1}80%{opacity:.9}100%{transform:translate(var(--dx),-110px) scale(1.1);opacity:0}}
+@keyframes accfall{0%{transform:translate(0,-130px) rotate(0) scale(.7);opacity:0}20%{opacity:1}100%{transform:translate(var(--dx),10px) rotate(220deg);opacity:0}}
+@keyframes accfly{0%,100%{transform:translate(0,0);opacity:0}25%{opacity:1;transform:translate(var(--dx),-30px)}50%{transform:translate(calc(var(--dx) * -1),-60px);opacity:.8}75%{opacity:1;transform:translate(var(--dx),-42px)}}
+@keyframes acctwk{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(90deg)}}
+@keyframes accaur{0%,100%{opacity:0;transform:translateX(-12px) skewX(-20deg) scaleX(.8)}50%{opacity:.85;transform:translateX(12px) skewX(20deg) scaleX(1.1)}}
+.fx-lucioles b{--an:accfly;--du:4s;border-radius:50%;width:8px;height:8px;background:radial-gradient(circle,#fffbd0,#ffe14d 45%,rgba(255,225,77,0) 72%);box-shadow:0 0 8px #ffe14d}
+.fx-bulles b{border-radius:50%;width:12px;height:12px;border:1.5px solid rgba(255,255,255,.95);background:radial-gradient(circle at 30% 30%,#fff,rgba(160,220,255,.4) 40%,rgba(255,255,255,.05));box-shadow:0 0 4px rgba(80,170,255,.5)}
+.fx-flocons b{--an:accfall;--du:4.2s;width:auto;height:auto;color:#bfe8ff;text-shadow:0 0 4px #fff,0 0 2px #3f9fd8}.fx-flocons b::before{content:'❄'}
+.fx-petales b{--an:accfall;--du:4.4s;width:10px;height:7px;border-radius:70% 0 70% 0;background:linear-gradient(135deg,#ffe0ee,#ff8fc0);box-shadow:0 1px 2px rgba(200,60,120,.3)}
+.fx-etoiles b{--an:acctwk;--du:2.2s;width:auto;height:auto;color:#ffe066;text-shadow:0 0 6px #ffd000;font-size:15px}.fx-etoiles b::before{content:'✦'}
+.fx-braises b{--du:2.4s;border-radius:50%;width:5px;height:5px;background:#ffb347;box-shadow:0 0 6px 1px #ff6a00}
+.fx-coeurs b{width:auto;height:auto;color:#ff5c93;text-shadow:0 0 4px rgba(255,255,255,.9);font-size:14px}.fx-coeurs b::before{content:'♥'}
+.fx-notes b{width:auto;height:auto;color:#7c5cff;text-shadow:0 0 4px #fff;font-size:15px}.fx-notes b::before{content:'♪'}.fx-notes b:nth-child(even)::before{content:'♫';color:#ff5ad8}
+.fx-pixels b{--du:2.6s;width:6px;height:6px;animation-timing-function:steps(7);background:#39ff88;box-shadow:0 0 0 1px rgba(0,0,0,.25)}.fx-pixels b:nth-child(3n){background:#ff4fd8}.fx-pixels b:nth-child(3n+1){background:#3fd0ff}
+.fx-aurore b{--an:accaur;--du:5s;left:0;width:100%;height:10px;border-radius:9px;background:linear-gradient(90deg,transparent,#5fffc8,#7f6bff,#ff8fe0,transparent);filter:blur(2.5px)}
+.fx-aurore b:nth-child(1){top:-2%}.fx-aurore b:nth-child(2){top:6%}.fx-aurore b:nth-child(3){top:14%}.fx-aurore b:nth-child(n+4){display:none}
+/* les fils de l'arbre */
+body[class*="acl-"] .tree-canvas .lnf{filter:none!important}
+:is(body.acl-dores .tree-canvas,.acclnpv.acl-dores) svg .ln-wire{stroke:#ffd54a;stroke-width:3}
+:is(body.acl-dores .tree-canvas,.acclnpv.acl-dores) svg .ln-wire-under{stroke:rgba(184,134,11,.45);stroke-width:7}
+:is(body.acl-etoiles .tree-canvas,.acclnpv.acl-etoiles) svg .ln-wire{stroke:#fff6c2;stroke-width:4;stroke-dasharray:.1 9;filter:drop-shadow(0 0 2px #ffd54a)}
+:is(body.acl-etoiles .tree-canvas,.acclnpv.acl-etoiles) svg .ln-wire-under{stroke:rgba(110,80,255,.35);stroke-width:6}
+:is(body.acl-racines .tree-canvas,.acclnpv.acl-racines) svg .ln-wire{stroke:#9a6334;stroke-width:4.5}
+:is(body.acl-racines .tree-canvas,.acclnpv.acl-racines) svg .ln-wire-under{stroke:rgba(70,40,15,.35);stroke-width:10}
+:is(body.acl-neon .tree-canvas,.acclnpv.acl-neon) svg .ln-wire{stroke:#ff6ae0;stroke-width:2.8;filter:drop-shadow(0 0 3px #ff5ad8) drop-shadow(0 0 7px #ff5ad8)}
+:is(body.acl-neon .tree-canvas,.acclnpv.acl-neon) svg .ln-wire-under{stroke:rgba(255,90,216,.22);stroke-width:8}
+:is(body.acl-lianes .tree-canvas,.acclnpv.acl-lianes) svg .ln-wire{stroke:#3fbf5a;stroke-width:3.2;stroke-dasharray:14 3 3 3}
+:is(body.acl-lianes .tree-canvas,.acclnpv.acl-lianes) svg .ln-wire-under{stroke:#ff9cc8;stroke-width:7;stroke-dasharray:.1 16;opacity:.9}
+:is(body.acl-arcenciel .tree-canvas,.acclnpv.acl-arcenciel) svg .ln-wire{stroke-width:3.2;animation:accrb 6s linear infinite}
+:is(body.acl-arcenciel .tree-canvas,.acclnpv.acl-arcenciel) svg .ln-wire-under{stroke:rgba(255,255,255,.35)}
+@keyframes accrb{0%,100%{stroke:#ff4f6d}17%{stroke:#ff9a2e}33%{stroke:#ffe14d}50%{stroke:#3fd46b}67%{stroke:#3fa9ff}83%{stroke:#8f6bff}}
+:is(body.acl-cristal .tree-canvas,.acclnpv.acl-cristal) svg .ln-wire{stroke:#d6f7ff;stroke-width:3;stroke-dasharray:10 5;animation:accflow 1.6s linear infinite;filter:drop-shadow(0 0 2px #7fe3ff)}
+:is(body.acl-cristal .tree-canvas,.acclnpv.acl-cristal) svg .ln-wire-under{stroke:rgba(80,190,230,.45)}
+@keyframes accflow{to{stroke-dashoffset:-15}}
+:is(body.acl-comete .tree-canvas,.acclnpv.acl-comete) svg .ln-wire{stroke:#fff6c0;stroke-width:3.6;stroke-dasharray:22 140;animation:acccom 2.4s linear infinite;filter:drop-shadow(0 0 4px #ffd54a)}
+:is(body.acl-comete .tree-canvas,.acclnpv.acl-comete) svg .ln-wire-under{stroke:rgba(255,200,80,.5);stroke-width:4}
+@keyframes acccom{to{stroke-dashoffset:-162}}
+.acclnpv{display:inline-block}.acclnpv svg{width:64px;height:34px;overflow:visible}
+/* les animations de naissance */
+.accbfx{position:fixed;left:0;top:0;z-index:45;pointer-events:none;line-height:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
+.accbfx.mid{font-size:32px}.accbfx.big{font-size:56px}.accbfx.big small{display:block;font-size:26px;margin:-12px 0 0 24px}
+.accbfx.spark{width:7px;height:7px;border-radius:50%;box-shadow:0 0 10px 2px rgba(255,255,255,.7);filter:none}
+.accbfx.rocket{width:4px;height:18px;border-radius:4px;background:linear-gradient(#fff,#ffb347);box-shadow:0 0 10px #ffd000}
+.accbfx.band{height:140px;border-radius:50%;background:linear-gradient(90deg,transparent,rgba(255,220,120,.6),rgba(255,160,220,.5),rgba(140,220,255,.55),transparent);filter:blur(14px)}
+/* le passage de niveau */
+.acclv{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px;overflow:auto;animation:acclvin .35s ease both}
+.acclv.out{animation:acclvout .38s ease both}
+.acclv-bg{position:fixed;inset:0;background:radial-gradient(circle at 50% 38%,rgba(70,36,150,.93),rgba(14,8,40,.96) 55%,rgba(4,4,16,.98))}
+.acclv-rays{position:fixed;left:50%;top:38%;width:1400px;height:1400px;margin:-700px 0 0 -700px;pointer-events:none;background:repeating-conic-gradient(from 0deg,rgba(255,240,170,.17) 0 6deg,transparent 6deg 18deg);animation:prerays 16s linear infinite;-webkit-mask:radial-gradient(circle,#000 8%,transparent 58%);mask:radial-gradient(circle,#000 8%,transparent 58%)}
+.acclv-box{position:relative;text-align:center;color:#fff;max-width:680px;width:100%}
+.acclv-ring{position:relative;width:150px;height:150px;margin:0 auto 6px;animation:acclvpop .8s cubic-bezier(.3,1.6,.5,1) .1s both}
+.acclv-ring svg{width:100%;height:100%;transform:rotate(-90deg);filter:drop-shadow(0 0 18px rgba(125,255,58,.65))}
+.acclv-ring .r0{fill:rgba(255,255,255,.08);stroke:rgba(255,255,255,.2);stroke-width:9}
+.acclv-ring .r1{fill:none;stroke:url(#aclg);stroke-width:9;stroke-linecap:round;stroke-dasharray:0 100;animation:acclvdraw 1.1s .35s cubic-bezier(.3,.8,.3,1) forwards}
+.acclv-ring b{position:absolute;inset:0;display:grid;place-items:center;font:900 62px/1 var(--font-display);color:#fff6b0;text-shadow:0 3px 0 rgba(120,70,0,.6),0 0 24px rgba(255,220,80,.9);animation:acclvnum .7s cubic-bezier(.3,1.8,.5,1) .9s both}
+.acclv-eb{display:block;font:800 13px var(--font-display);letter-spacing:.18em;text-transform:uppercase;color:#b8ff6a;animation:preup .5s .6s both}
+.acclv h2{margin:4px 0 6px;font:900 34px/1.1 var(--font-display);color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.3),0 0 24px rgba(125,255,58,.5);animation:preup .5s .7s both}
+.acclv-p{margin:0 auto 6px;max-width:460px;font-size:14px;opacity:.9;animation:preup .5s .8s both}
+.acclv-cards{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0 18px;perspective:800px}
+.acclv-c{width:150px;padding:12px 10px;border-radius:18px;background:linear-gradient(180deg,rgba(120,90,220,.55),rgba(50,30,110,.75));border:1px solid rgba(255,255,255,.38);box-shadow:0 10px 24px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.4);animation:acclvcard .75s cubic-bezier(.3,1.4,.5,1) calc(1.1s + var(--i) * .14s) both}
+.acclv-c b{display:block;font:800 13px/1.2 var(--font-display);margin-top:6px}.acclv-c small{display:block;font-size:11px;opacity:.85;margin-top:3px}
+.acclv-c.more{display:flex;flex-direction:column;justify-content:center}.acclv-c.more b{font-size:26px}
+.acclv-ce{display:grid;place-items:center;height:58px}
+.acclv-acts{display:flex;gap:8px;justify-content:center;animation:preup .5s 1.5s both}
+@keyframes acclvin{from{opacity:0}}
+@keyframes acclvout{to{opacity:0;transform:scale(1.04)}}
+@keyframes acclvpop{from{transform:scale(.2) rotate(-90deg);opacity:0}}
+@keyframes acclvdraw{to{stroke-dasharray:100 100}}
+@keyframes acclvnum{from{transform:scale(0) rotate(-30deg);opacity:0}}
+@keyframes acclvcard{from{transform:translateY(40px) rotateY(90deg) scale(.7);opacity:0}}
+@media (max-width:520px){ .acclv-c{width:calc(50% - 6px)} .acclv h2{font-size:27px} .acclv-ring{width:120px;height:120px} .acclv-ring b{font-size:50px} }
+/* l'écran du compte */
+.acchead{display:flex;gap:18px;align-items:center;margin-bottom:8px}
+.acchead>div{flex:1;min-width:0}.acchead h2{margin:2px 0}
+.acchead-t{margin:0 0 6px;font-weight:700}
+.acchead small{font-size:12px;opacity:.8}
+.accbar{display:block;height:10px;border-radius:99px;overflow:hidden;background:color-mix(in srgb,var(--ink) 14%,transparent)}
+.accbar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffe14d,#7dff3a 55%,#3fd0ff);transition:width .6s}
+.accbar.big{height:14px;margin-bottom:3px;box-shadow:inset 0 1px 2px rgba(0,0,0,.15)}
+.accnext{margin:6px 0 0;font-size:13px}
+.acctabs button{--rc:#7dd63a;min-width:76px;font-size:20px}.acctabs button small{font-size:10.5px}
+.acctrack{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px;max-height:236px;overflow:auto;padding:6px;margin:6px 0 10px;border-radius:14px;background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.acct{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 2px 4px;border-radius:12px;border:2px solid transparent;background:rgba(128,128,128,.14);cursor:pointer;font:inherit;color:var(--ink);opacity:.55;transition:transform .12s}
+.acct:hover{transform:translateY(-2px);opacity:.85}
+.acct.got{opacity:1;background:linear-gradient(180deg,#f4ffd9,#c9f59a);border-color:#8fd94a;color:#2a5200}
+.acct.next{opacity:1;border-color:#ffb300;animation:accnext 1.6s ease-in-out infinite}
+.acct.sel{box-shadow:0 0 0 3px #3fa9ff}
+.acct.big b{color:#c2410c}
+.acct b{font:900 12px var(--font-display)}
+.acct-e{display:grid;place-items:center;height:30px}.acct-e .accrw-em{font-size:19px}
+.acct-e .accpv .orb{width:24px;height:24px;font-size:11px}.acct-e .acclnpv svg{width:30px;height:18px}.acct-e .accrw-th{width:28px;height:20px}
+@keyframes accnext{50%{box-shadow:0 0 0 4px rgba(255,179,0,.4)}}
+.accdet{padding:10px 12px;border-radius:16px;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.accdet-r{display:flex;gap:12px;align-items:center;padding:7px 0}.accdet-r+.accdet-r{border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.accdet-r>div{flex:1;min-width:0}.accdet-r b{display:block;font:800 14px var(--font-display)}.accdet-r small{display:block;font-size:12.5px;opacity:.85}
+.accdet-r.lock{opacity:.6}.accdet-e{display:grid;place-items:center;width:56px;height:52px;flex:none}
+.accdet-b{flex:none}
+.accrw-em{font-size:30px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.2))}
+.accrw-th.skin{display:block;width:48px;height:34px;padding:0;border:0;background:none;border-radius:10px}.accrw-th.skin i{display:block;height:100%;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.25),inset 0 2px 6px rgba(255,255,255,.6)}
+.accday{display:flex;flex-direction:column;gap:8px}
+.accd{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,var(--ink) 6%,transparent);border:2px solid transparent}
+.accd>div{flex:1;min-width:0}.accd b{display:block;font:800 14px var(--font-display);margin-bottom:5px}.accd small{font-size:12px;opacity:.8}
+.accd-ic{font-size:26px}.accd em{font-style:normal;font:900 14px var(--font-display);color:#4a8a00;white-space:nowrap}
+.accd.done{background:linear-gradient(180deg,#f2ffd8,#d5f7b0);border-color:#8fd94a;color:#2a5200}
+.accd.bonus{border-style:dashed;border-color:color-mix(in srgb,var(--ink) 22%,transparent)}.accd.bonus.done{border-style:solid}
+.acccol{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin:4px 0 10px}
+.accc{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px 8px;border-radius:16px;border:2px solid transparent;background:color-mix(in srgb,var(--ink) 6%,transparent);cursor:pointer;font:inherit;color:var(--ink);transition:transform .15s}
+.accc:hover:not(:disabled){transform:translateY(-2px)}
+.accc.on{border-color:#7dd63a;background:linear-gradient(180deg,#f4ffe0,#dcf9bd);color:#2a5200}
+.accc.lock{opacity:.45;cursor:default}.accc.lock .accc-pv{filter:grayscale(1)}
+.accc b{font:800 12.5px/1.2 var(--font-display);text-align:center}.accc small{font-size:11px;opacity:.8}
+.accc-pv{display:grid;place-items:center;height:62px;width:100%}
+.accpv{display:inline-block}.orb.acco{display:grid;place-items:center;font-size:20px}.orb.acco i{font-style:normal;position:relative;z-index:1}
+.accfxpv{position:relative;display:inline-block}
+.acccx{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+.acccx-b{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 8px;border-radius:14px;cursor:pointer;font:inherit;color:#4a3218;background:linear-gradient(180deg,#fff7e2,#f1dfb6);border:1px solid #e0c48a;box-shadow:0 3px 8px rgba(110,74,31,.18);transition:transform .15s}
+.acccx-b:hover:not(:disabled){transform:translateY(-2px) rotate(-1deg)}
+.acccx-b span{font-size:28px}.acccx-b b{font:700 12.5px/1.2 Georgia,'Times New Roman',serif;text-align:center}.acccx-b small{font-size:10.5px;opacity:.7}
+.acccx-b.lock{opacity:.5;filter:grayscale(.8);cursor:default}
+.acccx-page{position:relative;padding:24px 28px 26px;border-radius:18px;color:#3b2611;text-align:center;background:radial-gradient(circle at 50% 0,rgba(255,255,255,.75),transparent 60%),linear-gradient(180deg,#fff6dc,#efd9a8);border:1px solid #d9b877;box-shadow:inset 0 0 44px rgba(150,100,30,.28),0 10px 26px rgba(80,50,10,.25);font-family:Georgia,'Times New Roman',serif;animation:acccxin .65s cubic-bezier(.3,1.2,.5,1) both;transform-origin:left center}
+@keyframes acccxin{from{transform:perspective(900px) rotateY(-75deg);opacity:0}}
+.acccx-page small{font:700 11px var(--font-display);letter-spacing:.12em;text-transform:uppercase;color:#8a5f2a}
+.acccx-big{font-size:66px;margin:10px 0 4px;animation:prebig .9s cubic-bezier(.3,1.5,.5,1) .25s both}
+.acccx-page h3{font:700 25px Georgia,'Times New Roman',serif;margin:4px 0 10px;color:#4a2c0c}
+.acccx-page p{font-size:16.5px;line-height:1.65;margin:0 auto;max-width:520px;text-align:left}
+.acccx-page p::first-letter{float:left;font-size:3.1em;line-height:.9;margin:4px 8px 0 0;color:#9a5a12}
+.accsrc{display:grid;gap:4px;margin:4px 0 8px}.accsrc div{display:flex;justify-content:space-between;gap:12px;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--ink) 5%,transparent);font-size:13px}.accsrc dt{min-width:0}.accsrc dd{margin:0;font-weight:800;white-space:nowrap}
+.acccode{display:flex;gap:8px;align-items:stretch;margin:6px 0}.acccode textarea{flex:1;min-width:0;font:12px/1.3 ui-monospace,Consolas,monospace;resize:none}
+.acctit{display:inline-block;margin-top:4px;padding:2px 9px;border-radius:99px;font:800 11px var(--font-display);font-style:normal;color:#6a4a00;background:linear-gradient(180deg,#fff6c8,#ffd65a);box-shadow:0 1px 3px rgba(0,0,0,.18),inset 0 1px 0 #fff}
+@media (max-width:520px){ .acchead{flex-direction:column;text-align:center;gap:8px} .acccode{flex-direction:column} .accsrc div{flex-direction:column;gap:2px} }
+/* les thèmes exclusifs du compte : Parchemin ancestral (niveau 30) et Or céleste (niveau 99) */
+:root[data-skin="parch"]{--sky-top:#cdb68a;--sky-mid:#ead9b4;--sky-low:#f7ecd4;--sky-haze:#fff8e6;--aqua:#b07a3a;--aqua-deep:#6e4a1f;
+  --g1:#fff1d0;--g2:#e8c58a;--g3:#c9984f;--gedge:#9a6b2e;--lcd-a:#ecd8ae;--lcd-b:#b8894a;--lcd-c:#8a5f2a;--lcd-d:#d0ad74;--lcd-edge:#6e4a1f;--lcd-glow:rgba(255,245,220,.95);
+  --hill-a1:#d9c896;--hill-a2:#bfae78;--hill-a3:#a3925c;--hill-b1:#e8d3a6;--hill-b2:#d4b67c;--ink:#4a3218;--ink-soft:#7a5a36;--ink-faint:#b09a78;
+  --shadow:0 14px 34px rgba(110,74,31,.25);--font-display:Georgia,"Palatino Linotype","Book Antiqua","Times New Roman",serif}
+:root[data-skin="parch"] .glass{background:linear-gradient(180deg,rgba(255,250,235,.93) 0%,rgba(248,236,208,.9) 60%,rgba(240,224,188,.88) 100%);border-color:#e3cb98;border-radius:18px;box-shadow:inset 0 0 30px rgba(170,120,50,.18),var(--shadow)}
+:root[data-skin="parch"].noblur .modal.glass{background:linear-gradient(180deg,#fffaf0,#f6e8c8)}
+:root[data-skin="parch"] .sky-sun{background:radial-gradient(circle,rgba(255,240,200,.9) 0 12%,rgba(230,190,120,.45) 32%,rgba(255,255,255,0) 62%)}
+:root[data-skin="parch"] .logo{background:linear-gradient(90deg,#7a4a12,#c08a3a 50%,#7a4a12);-webkit-background-clip:text;background-clip:text}
+:root[data-skin="parch"] .logo span{background:linear-gradient(90deg,#9a5a12,#e0b060 50%,#8a5f2a);-webkit-background-clip:text;background-clip:text}
+:root[data-skin="parch"] .gel.lime{--c1:#f4f0d8;--c2:#cfd99a;--c3:#9fb35a;--edge:#7a8f3a;--ts:rgba(50,60,10,.45)}
+:root[data-skin="parch"] .gel.gold{--c1:#fff4d6;--c2:#f0cf8a;--c3:#d6a04a;--edge:#a8742a;--txt:#5a3810;--ts:rgba(255,255,255,.6)}
+:root[data-skin="parch"] .gel.pink{--c1:#fbe6dc;--c2:#e9b5a0;--c3:#c9826a;--edge:#9a5a44}
+:root[data-skin="parch"] .node{border-radius:12px;border-color:#e2c891;background:linear-gradient(180deg,#fffaf0,#f7ead0 60%,#efdcb6);box-shadow:0 6px 14px rgba(110,74,31,.22),inset 0 0 14px rgba(170,120,50,.15)}
+:root[data-skin="parch"] .n-band{background:linear-gradient(90deg,#e8d2a4,#d9bd86);color:#5a3810}
+:root[data-skin="parch"] .ln-wire{stroke:#7a4a1a}:root[data-skin="parch"] .ln-wire-under{stroke:rgba(150,100,40,.25)}
+.skin.sk-parch i{background:radial-gradient(circle at 75% 35%,#fff6dc 0 10%,rgba(255,255,255,0) 24%),linear-gradient(180deg,#cdb68a,#ead9b4 50%,#f7ecd4 70%,#bfae78)}
+:root[data-skin="celeste"]{--sky-top:#8fcbff;--sky-mid:#dff2ff;--sky-low:#fffaf0;--sky-haze:#fffdf5;--aqua:#e0a800;--aqua-deep:#8a6400;
+  --g1:#fffbe6;--g2:#ffe28a;--g3:#f0b830;--gedge:#c08a00;--lcd-a:#fff1b8;--lcd-b:#f0c040;--lcd-c:#c08a00;--lcd-d:#ffe07a;--lcd-edge:#9a6a00;--lcd-glow:rgba(255,250,220,.95);
+  --hill-a1:#fff6d6;--hill-a2:#ffe8a8;--hill-a3:#f6d27a;--hill-b1:#ffffff;--hill-b2:#fff1c4;--ink:#3a2c0a;--ink-soft:#7a6430;--ink-faint:#bfae80;
+  --shadow:0 14px 36px rgba(200,150,0,.28);--font-display:"Fredoka","M PLUS Rounded 1c","Segoe UI",system-ui,sans-serif}
+:root[data-skin="celeste"] .glass{background:linear-gradient(180deg,rgba(255,255,255,.94) 0%,rgba(255,250,232,.88) 60%,rgba(255,244,210,.84) 100%);border-color:#ffe08a;box-shadow:0 0 0 1px rgba(255,255,255,.8),0 0 26px rgba(255,210,80,.35),var(--shadow)}
+:root[data-skin="celeste"].noblur .modal.glass{background:linear-gradient(180deg,#fff,#fff6dc)}
+:root[data-skin="celeste"] .sky-sun{background:radial-gradient(circle,rgba(255,255,240,1) 0 14%,rgba(255,220,100,.55) 34%,rgba(255,255,255,0) 64%)}
+:root[data-skin="celeste"] .logo{background:linear-gradient(90deg,#c08a00,#ffe066 40%,#fff6c0 55%,#e0a800);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 8px rgba(255,210,60,.6))}
+:root[data-skin="celeste"] .logo span{background:linear-gradient(90deg,#3fa9ff,#a8e0ff 50%,#3fa9ff);-webkit-background-clip:text;background-clip:text}
+:root[data-skin="celeste"] .gel.lime{--c1:#fffde8;--c2:#ffe98a;--c3:#f5c330;--edge:#c89500;--ts:rgba(120,80,0,.4)}
+:root[data-skin="celeste"] .gel.gold{--c1:#fffbea;--c2:#ffe48a;--c3:#f0b830;--edge:#b88400;--txt:#5a3c00;--ts:rgba(255,255,255,.7)}
+:root[data-skin="celeste"] .node{border-color:#ffe08a;background:linear-gradient(180deg,#ffffff,#fffaf0 55%,#fff1cc);box-shadow:0 0 0 1px rgba(255,255,255,.9),0 7px 18px rgba(200,150,0,.25),0 0 18px rgba(255,220,100,.3)}
+:root[data-skin="celeste"] .n-band{background:linear-gradient(90deg,#fff0b8,#ffe07a);color:#6a4a00}
+:root[data-skin="celeste"] .ln-wire{stroke:#ffd54a}:root[data-skin="celeste"] .ln-wire-under{stroke:rgba(255,190,0,.35)}
+.skin.sk-celeste i{background:radial-gradient(circle at 75% 30%,#fffff0 0 12%,rgba(255,220,100,.5) 24%,rgba(255,255,255,0) 40%),linear-gradient(180deg,#8fcbff,#dff2ff 45%,#fffaf0 70%,#ffe8a8)}
+/* 0.3.4a : la barre du mode Préhistoire, compacte sur téléphone (l'arbre reste visible) */
+@media (max-width:640px){
+  .premode .fhud{gap:5px;padding:5px 6px;margin:0 6px 6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .premode .fhud::-webkit-scrollbar{display:none}
+  .premode .fhud .fh-me,.premode .fhud .fh-wait{display:none}
+  .premode .pre-era{flex:none;padding:3px 6px 3px 3px;gap:4px}.premode .pre-era>span:last-child{display:none}.premode .pre-ee{font-size:22px}
+  .premode .pre-res{flex:none;flex-wrap:nowrap;gap:6px}
+  .premode .pre-res>span{display:flex;align-items:center;gap:2px;min-width:0}
+  .premode .pre-res em{font-size:16px}.premode .pre-res b{font-size:13px}
+  .premode .pre-res small,.premode .pre-res .pre-mini{display:none}
+  .premode .fhud .fh-acts{width:auto;flex:none;flex-wrap:nowrap;gap:4px;margin-left:auto}
+  .premode .fhud .fh-btn{flex:none;width:36px;min-width:0;height:38px;min-height:0;padding:0;border-radius:12px}
+  .premode .fhud .fh-btn b,.premode .fhud .fh-btn small{display:none}
+  .premode .fhud .fh-btn .ic{font-size:18px;line-height:1}
+}
+@media (max-width:640px){ .ctrls .accb{order:-99} }
 #setupForm.ficform .ctryfield,#setupForm.ficform .fichide{display:none!important}
 .ficraces{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px;margin:6px 0 8px}
 .ficrc{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 4px 6px;border-radius:14px;border:2px solid color-mix(in srgb,var(--rc) 35%,transparent);background:color-mix(in srgb,var(--rc) 22%,transparent);cursor:pointer;font:inherit;color:var(--ink);transition:transform .15s}
@@ -2992,6 +3203,7 @@ html:root[data-skin="minidark"] .ln-wire-under{stroke:rgba(255,255,255,.06)}
 <section id="setup" class="setup">
   <div class="setup-inner">
     <div class="setup-top">
+      <button class="gel accset" data-act="acc" id="accSet"></button>
       <button class="gel ghost quitb" data-act="quit" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 2h2v10h-2zM5.6 5.6 7 7a7 7 0 1 0 10 0l1.4-1.4A9 9 0 1 1 5.6 5.6z"/></svg><span data-t="quit"></span></button>
       <button class="gel gold" data-act="achs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 7.4 12H7a4 4 0 0 1-4-4V5h4zM5 7v1a2 2 0 0 0 2 2V7zm12 0v3a2 2 0 0 0 2-2V7z"/></svg><span data-t="ach_title"></span></button>
       <button class="gel shopb" data-act="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7V6a4 4 0 0 1 8 0v1h-2V6a2 2 0 0 0-4 0v1zM4.2 8h15.6l-1.1 12.2A2 2 0 0 1 16.7 22H7.3a2 2 0 0 1-2-1.8z"/></svg><span data-t="shop"></span></button>
@@ -3088,6 +3300,7 @@ html:root[data-skin="minidark"] .ln-wire-under{stroke:rgba(255,255,255,.06)}
       <div class="era"><div class="decade" id="decade"></div><div class="warb" id="warb" hidden></div></div>
     </div>
     <div class="ctrls" role="toolbar">
+      <button class="gel round accb" data-act="acc" id="accTop" aria-label="Compte"></button>
       <button class="gel round ghost" data-act="settings" data-ta="settings" data-tt="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 2h3.4l.5 2.6 1.6.7 2.2-1.5 2.4 2.4-1.5 2.2.7 1.6 2.4.5v3.4l-2.6.5-.7 1.6 1.5 2.2-2.4 2.4-2.2-1.5-1.6.7-.5 2.6h-3.4l-.5-2.6-1.6-.7-2.2 1.5-2.4-2.4 1.5-2.2-.7-1.6L2 13.7v-3.4l2.6-.5.7-1.6-1.5-2.2 2.4-2.4 2.2 1.5 1.6-.7zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/></svg></button>
       <button class="gel round ghost" data-act="custom" data-ta="custom" data-tt="custom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h9.2a3 3 0 0 1 5.6 0H21v2h-3.2a3 3 0 0 1-5.6 0H3zm12 2a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM3 11h3.2a3 3 0 0 1 5.6 0H21v2h-9.2a3 3 0 0 1-5.6 0H3zm6 2a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-6 4h11.2a3 3 0 0 1 5.6 0H21v2h-1.2a3 3 0 0 1-5.6 0H3zm14 2a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg></button>
       <button class="gel round ghost" data-act="themes" data-ta="themes" data-tt="themes"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A5.6 5.6 0 0 0 22 9.8C22 5.5 17.5 2 12 2zM6.5 13a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg></button>
@@ -3179,9 +3392,20 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const BAIN_COLS = ['#3af4ff','#ff4fe0','#ffe84a','#ffffff','#b48cff'];   // 0.2.3d : les couleurs du thème Bain d'étoile
 const isBain = () => document.documentElement.dataset.skin === 'bain';
 let CTRY = 'fr';                                        // pays de la partie : 'fr' ou 'uk' (voir « Pays de la lignée »)
-const APP_VERSION = '0.3.3a';
+const APP_VERSION = '0.3.4a';
 /* Notes de mise à jour (la plus récente en premier) */
 const PATCHNOTES = [
+  {v:'0.3.4a', date:{fr:'30 novembre 2026', en:'November 30, 2026', de:'30. November 2026', es:'30 de noviembre de 2026'},
+   fr:['Nouveau : le niveau du compte, de 1 à 99 (puis des étoiles de prestige). Il ne se perd jamais : chaque génération, naissance, minute de jeu, succès, entrée d’album, défi et exploit de mode rapporte de l’XP, dans tous les modes (sauf le mode libre). Ce que tu as déjà accompli compte dès le départ.',
+       'Niveau du compte : un anneau de niveau en haut de l’écran, des « +XP » qui s’envolent, et une grande animation à chaque niveau, avec les récompenses qui se retournent comme des cartes.',
+       'Niveau du compte : des récompenses à chaque niveau : 13 cadres de portrait (dont 5 animés), 10 effets autour de ta bulle, 8 styles de fils pour l’arbre, 7 animations de naissance, 21 titres, des cadeaux, des Cyn, des indices sur les thèmes secrets, un totem secret en Préhistoire et deux thèmes exclusifs (Parchemin ancestral au niveau 30, Or céleste au niveau 99).',
+       'Niveau du compte : 3 défis du jour (+100 XP chacun, et un bonus pour les trois), les Chroniques de Cyn (20 pages de l’histoire de la mascotte, une tous les 5 niveaux) et un code pour transférer ton compte d’un appareil à l’autre.',
+       'Mode Préhistoire : sur téléphone, la barre du clan tient sur une seule ligne compacte (ère, population, réserves, idées et boutons en icônes) : l’arbre généalogique redevient visible.'],
+   en:['New: account level, from 1 to 99 (then prestige stars). It is never lost: every generation, birth, minute of play, achievement, album entry, challenge and mode feat earns XP, in every mode (except free mode). What you already achieved counts from the start.',
+       'Account level: a level ring at the top of the screen, “+XP” pop-ups, and a big animation at every level, with rewards flipping over like cards.',
+       'Account level: rewards at every level: 13 portrait frames (5 animated), 10 effects around your bubble, 8 tree thread styles, 7 birth animations, 21 titles, gifts, Cyn, clues about the secret themes, a secret Prehistory totem and two exclusive themes (Ancestral parchment at level 30, Celestial gold at level 99).',
+       'Account level: 3 daily challenges (+100 XP each, plus a bonus for all three), the Chronicles of Cyn (20 pages of the mascot’s story, one every 5 levels) and a code to transfer your account from one device to another.',
+       'Prehistory mode: on phones, the clan bar fits on one compact line (era, population, stores, ideas and icon buttons): the family tree is visible again.']},
   {v:'0.3.3a', date:{fr:'29 novembre 2026', en:'November 29, 2026', de:'29. November 2026', es:'29 de noviembre de 2026'},
    fr:['Nouveau mode Préhistoire (bêta) : ton clan de chasseurs-cueilleurs, de 12 000 av. J.-C. jusqu’à l’invention de l’écriture. Choisis son totem (loup, ours, aigle, cerf, corbeau ou mammouth), chacun avec son avantage. Seule ta lignée est dessinée dans l’arbre ; si elle s’éteint, le clan se choisit un nouveau chef.',
        'Mode Préhistoire : la tribu doit manger. Chasseurs, cueilleurs, pêcheurs, puis agriculteurs et bergers remplissent les réserves ; les famines, les hivers terribles, le froid et les épidémies peuvent décimer le clan. Le climat change avec l’histoire (fin de la glaciation, Dryas récent, réchauffement de l’Holocène, coup de froid de −6200).',
@@ -4162,7 +4386,7 @@ function cyn(n, pid){
   if(S && (S.over || S.end2100 >= 1 || S.creative)) return;          // partie terminée (ou mode Créatif) : plus de Cyn
   if(S && S.headless){ S.cynAI = (S.cynAI || 0) + Math.max(1, Math.round(n * VS_DIFF[S.aiDiff].gain)); return; }   // Versus : les Cyn de l'IA
   if(S && S.auto) n = Math.max(1, Math.round(n * .25)); // mode auto : 25 % des gains
-  CYN += n; cynPend += n; store.set(CYN_KEY, String(CYN));
+  CYN += n; cynPend += n; store.set(CYN_KEY, String(CYN)); if(n > 0) accEv('cyn', n);
   if(pid != null){ const e = cynFx.get(pid) || {n:0, tries:0}; e.n += n; cynFx.set(pid, e); }
 }
 function cynFxTick(){                                 // « +10 [ADN] » qui monte au-dessus de la bulle puis disparaît en fondu
@@ -4194,7 +4418,19 @@ function cynShow(){                                   // compteur + petite anima
   cynPend = 0;
 }
 setInterval(cynShow, 600);
-let UNL = loadJSON(UNL_KEY);                                         // déblocages (thème Nuit…)
+let UNL = loadJSON(UNL_KEY);
+/* 0.3.4a : le niveau du compte (gardé d'une partie à l'autre, comme les Cyn) — le cœur doit exister tôt : les thèmes l'interrogent au démarrage */
+const ACC_KEY = 'lignee.account.v1', ACC_MAX = 99, ACC_PRESTIGE = 5000;
+let ACC = loadJSON(ACC_KEY), ACCLV = false, ACC_READY = false;   // ACC_READY : le reste du système (plus bas dans le script) est chargé
+const accNeed = n => 60 + 20 * n;                                    // XP pour passer du niveau n au suivant
+const ACC_CUM = (() => { const c = [0, 0]; for(let n = 1; n < ACC_MAX; n++) c[n + 1] = c[n] + accNeed(n); return c; })();   // XP totale pour atteindre chaque niveau
+function accLvOf(xp){ let L = 1; while(L < ACC_MAX && xp >= ACC_CUM[L + 1]) L++; return L; }
+function accLv(){ return accLvOf((ACC && ACC.xp) || 0); }
+function accStars(){ return Math.max(0, Math.floor((((ACC && ACC.xp) || 0) - ACC_CUM[ACC_MAX]) / ACC_PRESTIGE)); }
+function accProg(){ const xp = ACC.xp || 0, L = accLvOf(xp);
+  if(L >= ACC_MAX){ const over = Math.max(0, xp - ACC_CUM[ACC_MAX]); return {L, cur: over % ACC_PRESTIGE, need: ACC_PRESTIGE, max: true}; }
+  return {L, cur: xp - ACC_CUM[L], need: accNeed(L)}; }
+                                         // déblocages (thème Nuit…)
 const saveRules = () => store.set(RULES_KEY, JSON.stringify(R));
 const DAY = 86400000, BASE = Date.UTC(1500,0,1);
 const toDate = d => new Date(BASE + Math.floor(d)*DAY);
@@ -5493,7 +5729,7 @@ fr:{
   log_zrepel:p=>`🛡️ ${nm(p)} repousse l'attaque d'un zombie ! ${g(per(p),'Il','Elle')} ne pourra pas le refaire.`,
   skin_vwave:'Vaporwave', skin_coral:'Corail', shop_coral:'Thème Corail', shop_coral_d:"Plonge dans les abysses : une eau profonde et sombre, illuminée de bioluminescence.",
   skin_locked_vwave:'Se débloque quand un membre de la famille est fan de vaporwave.', skin_locked_coral:"S'achète dans la boutique pour 3 400 Cyn.",
-  skin_mini:'Minimaliste', skin_minidark:'Minimaliste sombre', skin_locked_mini:'Se débloque en gagnant une partie en Versus.', skin_how_mini:'A été débloqué en gagnant une partie en Versus.', skin_how_minidark:'A été débloqué en gagnant une partie en Versus.',
+  skin_parch:'Parchemin ancestral', skin_celeste:'Or céleste', skin_locked_parch:'Se débloque au niveau 30 du compte.', skin_locked_celeste:'Se débloque au niveau 99 du compte.', skin_how_parch:'Récompense du niveau 30 du compte.', skin_how_celeste:'Récompense du niveau 99 du compte : la légende.', skin_mini:'Minimaliste', skin_minidark:'Minimaliste sombre', skin_locked_mini:'Se débloque en gagnant une partie en Versus.', skin_how_mini:'A été débloqué en gagnant une partie en Versus.', skin_how_minidark:'A été débloqué en gagnant une partie en Versus.',
   log_mini_skin:()=>'Victoire en Versus ! Les thèmes Minimaliste et Minimaliste sombre sont débloqués dans le menu Thèmes.', skin_bain:"Bain d'étoile", skin_locked_bain:"S'achète dans la boutique pour 10 000 Cyn.", skin_how_bain:"A été débloqué en l'achetant dans la boutique (10 000 Cyn).",
   shop_bain:"Thème Bain d'étoile", shop_bain_d:"Plonge dans une pluie d'étoiles vivante : un vrai ciel animé, des étoiles filantes, de la poussière d'étoiles au bout des doigts et une musique céleste.",
   skin_how_vwave:"A été débloqué quand quelqu'un est devenu fan de vaporwave.", skin_how_coral:"A été débloqué en l'achetant dans la boutique (3 400 Cyn).",
@@ -6013,7 +6249,7 @@ en:{
   log_zrepel:p=>`🛡️ ${nm(p)} fights off a zombie attack! It won't work twice.`,
   skin_vwave:'Vaporwave', skin_coral:'Coral', shop_coral:'Coral theme', shop_coral_d:'Dive into the abyss: deep, dark water lit by bioluminescence.',
   skin_locked_vwave:'Unlocks when a family member is a vaporwave fan.', skin_locked_coral:'Buy it in the shop for 3,400 Cyn.',
-  skin_mini:'Minimalist', skin_minidark:'Minimalist dark', skin_locked_mini:'Unlock it by winning a Versus game.', skin_how_mini:'Unlocked by winning a Versus game.', skin_how_minidark:'Unlocked by winning a Versus game.',
+  skin_parch:'Ancestral parchment', skin_celeste:'Celestial gold', skin_locked_parch:'Unlocks at account level 30.', skin_locked_celeste:'Unlocks at account level 99.', skin_how_parch:'Account level 30 reward.', skin_how_celeste:'Account level 99 reward: the legend.', skin_mini:'Minimalist', skin_minidark:'Minimalist dark', skin_locked_mini:'Unlock it by winning a Versus game.', skin_how_mini:'Unlocked by winning a Versus game.', skin_how_minidark:'Unlocked by winning a Versus game.',
   log_mini_skin:()=>'Versus victory! The Minimalist and Minimalist dark themes are now available in the Themes menu.', skin_bain:'Starbath', skin_locked_bain:'Buy it in the shop for 10,000 Cyn.', skin_how_bain:'Unlocked by buying it in the shop (10,000 Cyn).',
   shop_bain:'Starbath theme', shop_bain_d:'Dive into a living rain of stars: a real animated sky, shooting stars, stardust at your fingertips and celestial music.',
   skin_how_vwave:'Unlocked when someone became a vaporwave fan.', skin_how_coral:'Unlocked by buying it in the shop (3,400 Cyn).',
@@ -8022,7 +8258,7 @@ function unlock(id){
   ACH[id] = {y: S ? yearOf(S.t) : null, f: S ? familyName(P(S.founderId)) : ''};
   const rw = ACH_CYN[ACHV[id][2]] || 0; if(rw) setTimeout(() => payCyn(-rw), 0);
   if(!hadGold && goldUnlocked()) setTimeout(() => { toast({d: S ? today() : 0, kind:'star', k:'gold', a:[]}); sfx.fame(); }, 3600);
-  store.set(ACH_KEY, JSON.stringify(ACH));
+  store.set(ACH_KEY, JSON.stringify(ACH)); accEv('ach', ACHV[id][2]);   // 0.3.4a : XP de compte
   if(S) log('ach','ach',[id], undefined, false);
   achQueue.push(id); if(!achBusy) nextAch();
   if(/^vs_[nrz]_/.test(id) && ACHS.filter(a => /^vs_[nrz]_/.test(a[0])).every(a => ACH[a[0]])) unlock('vs_all');   // Maître du duel : les 12 victoires Versus
@@ -8824,6 +9060,7 @@ function log(kind, k, a, d, forceToast){
   if((kind === 'work' || (kind === 'move' && (k === 'travel' || k === 'travel_back'))) && a && a[0] != null && S.people) recWork(S.people[a[0]], d ?? today());
   if((S.auto || S.familyAuto) && (kind === 'work' || kind === 'move' || kind === 'interest') && a && a[0] !== S.activeId) return;   // mode auto : journal centré sur l'essentiel
   const e = {d: d ?? today(), kind, k, a: a || []};
+  if(kind === 'birth' && k !== 'multi' && !VSH && !S.headless) accBirth(k === 'ev_a_log' || k === 'it_clone' ? e.a[1] : e.a[0]);   // 0.3.4a : XP de compte
   S.log.push(e); if(S.log.length > 500) S.log.splice(0, S.log.length-500);
   if(!VSH && !S.ttFF && ((TOAST_KINDS.has(kind) && forceToast !== false) || forceToast === true)) toast(e);
   dirty = true;
@@ -10315,6 +10552,7 @@ function openDevise(){                                 // 0.2.6i : nom, signe et
   });
 }
 function openMoneyWin(){
+  accEv('moneywin');
   const f = P(S.founderId); sfx.fame(); burst(['#ffd000','#ffffff','#3fd46b','#ffb300'], 60);
   openModal(`<div class="m-head"><div class="eyebrow">${fmt(S.t)}</div><h2>${t('mw_title')}</h2><p>${esc(t('mw_txt', familyName(f), mEuro(S.money.goal), yearOf(S.t)))}</p></div>
     <div class="m-actions"><button class="gel lime big" data-act="mkeep"><span>${t('keep_playing')}</span></button><button class="gel ghost big" data-act="newgame"><span>${t('new_line')}</span></button></div>`, {locked:true, sound:false});
@@ -10568,7 +10806,7 @@ function openVsEnd(kind){                              // 2100 (ou l'IA élimin�
   let res, note;
   if(kind === 'ai_out'){ res = 'win'; note = t('vs_ai_dead', b.name); }
   else ({res, note} = vsCompare(a, b, V.goal));
-  V.done = true; V.result = res;
+  V.done = true; V.result = res; accEv(res === 'win' ? 'vswin' : 'vsplay');
   const reward = res === 'win' ? (V.mode === 'zombie' ? VS_REWARD_Z : VS_REWARD[V.diff]) : 0;   // victoire : des Cyn selon la difficulté (900 en Zombie)
   if(reward){ CYN += reward; store.set(CYN_KEY, String(CYN)); cynPend += reward; cynShow(); V.reward = reward; a.cyn = CYN; }
   if(res === 'win') unlock('vs_' + {normal:'n', royal:'r', zombie:'z'}[V.mode] + '_' + V.diff);   // succès Versus
@@ -10682,7 +10920,7 @@ setInterval(() => {
     if(S.over){ S.familyAuto = S.ttFF.fam; S.ttFF = null; ttFx(true); }
     else { ttStep(); updateClock(); return; }
   }
-  if(!S.paused && !modalOpen && !TPICK && !S.over && !blocked()) advance(dt);
+  if(!S.paused && !modalOpen && !TPICK && !S.over && !blocked() && !ACCLV) advance(dt);
   updateClock();
   if(!modalOpen && !TPICK){
     if(vsAiOut() && !S.over){ render(); openVsEnd('ai_out'); return; }
@@ -10879,7 +11117,7 @@ function nodeHTML(p, x, y){
   const sparkles = p.star ? '<i class="tw" style="left:8px;top:46px"></i><i class="tw" style="right:10px;top:30px;animation-delay:calc(var(--t,0s) + .6s)"></i><i class="tw" style="right:22px;bottom:30px;animation-delay:calc(var(--t,0s) + 1.1s)"></i>' : '';
   const flames = p.crim && p.crim.declared && p.death == null && !jail ? `<span class="flames" style="left:${x-12}px;top:${y-50}px"></span>` : '';
   return `${flames}<button class="${cls.join(' ')}" style="left:${x}px;top:${y}px;width:${nodeWidths[p.id] || NW}px;--t:@T@${CL ? corVars(p, CL) : ''}" data-act="fiche" data-id="${p.id}" aria-label="${esc(nm(p))}">${S.fic ? `<i class="frace"></i><i class="frb">${FIC_R[S.fic.race].e}</i>` : ''}
-    ${p.id===S.activeId && !S.creative?`<em class="rib you">${t('you')}</em>`:''}${rib}${sparkles}${!p.ill && p.death==null && mildOn(p).length ? `<em class="rib sick">${t('sick_rib', p)}</em>` : ''}${dazedOn(p) ? `<em class="rib dazed">${t('dazed_rib', p)}</em>` : ''}${p.race ? `<em class="rib race" title="${esc(p.race)}">🐾 ${esc(p.race)}</em>` : ''}
+    ${p.id===S.activeId && !S.creative?`<em class="rib you">${t('you')}</em>`:''}${p.id === S.activeId && !VSH ? accFxHTML() : ''}${rib}${sparkles}${!p.ill && p.death==null && mildOn(p).length ? `<em class="rib sick">${t('sick_rib', p)}</em>` : ''}${dazedOn(p) ? `<em class="rib dazed">${t('dazed_rib', p)}</em>` : ''}${p.race ? `<em class="rib race" title="${esc(p.race)}">🐾 ${esc(p.race)}</em>` : ''}
     ${isKing || isHeir ? `<i class="crownfx ${isHeir ? 'small' : ''}">${CROWN_SVG}</i>` : ''}
     <span class="n-top"><span class="orbw">${orb(p)}${nodeBadges(p)}</span><span class="nt"><b class="${rtt ? 'tt' : ''}"${CL >= 3 ? ` data-g="${esc(p.first||'…')}"` : ''}>${rtt ? `<small class="rtt">${esc(rtt.replace(' consort', ''))}</small>` : ''}${esc(p.first||'…')}</b><span${CL >= 3 ? ` data-g="${esc(p.last)}"` : ''}>${esc(p.last)}</span></span></span>
     <span class="n-life"><span>${years}</span><b>${ageL}</b></span>
@@ -11101,7 +11339,7 @@ function renderSide0(){
   const sideEl = $('#side'); sideEl.innerHTML = `${S.vs ? vsCard() : ''}
     <section class="glass card">
       <div class="eyebrow">${t(S.creative ? 'free_sel' : 'you_play')}</div>
-      <button class="me-head" data-act="fiche" data-id="${me.id}">${orb(me,'xl')}<span><h3>${esc(nm(me))}</h3><p>${esc(bornLine(me))}</p></span></button>
+      <button class="me-head" data-act="fiche" data-id="${me.id}">${orb(me,'xl')}<span><h3>${esc(nm(me))}</h3><p>${esc(bornLine(me))}</p>${accTitleChip()}</span></button>
       <dl class="facts">
         <div><dt>${t('f_age')}</dt><dd>${ageTx(me, a)}${leapTxt(me)}</dd></div>
         <div><dt>${t('f_gen')}</dt><dd>${genOf(me)}</dd></div>
@@ -13003,6 +13241,7 @@ function statsBlock(){
   return `<div class="bigstats"><div><b>${yearOf(S.t)-S.startYear}</b><span>${t('years')}</span></div><div><b>${all.length}</b><span>${t('members')}</span></div><div><b>${gens}</b><span>${t('gens', gens)}</span></div></div>`;
 }
 function gameOver(d, royal){
+  try{ accEv('end', Object.values(S.people).filter(p => p.blood).reduce((m, p) => Math.max(m, genOf(p)), 1)); }catch(e){}
   S.over = true; const vsLost = S.vs && !S.vs.done; if(vsLost){ S.vs.done = true; S.vs.result = 'lose'; } save();
   const f = P(S.founderId);
   openModal(`<div class="m-head"><div class="eyebrow">${fmt(S.t)}</div><h2>${esc(royal === 'money' ? t('over_money_title') : royal === 'zombie' ? t('over_zombie_title') : royal ? t('over_royal_title', familyName(f)) : t('over_title', familyName(f)))}</h2>
@@ -13082,7 +13321,7 @@ const deathKey = p => { const c = p.cause || {}; return c.old ? 'old' : c.war ? 
 function albumScan(force){
   if(!S || S.creative) return;
   let ch = false;
-  const mark = (k, id) => { if(id != null && !ALB[k][id]){ ALB.n = (ALB.n || 1) + 1; ALB[k][id] = ALB.n; ch = true; } };   // numéro d'ordre de découverte
+  const mark = (k, id) => { if(id != null && !ALB[k][id]){ ALB.n = (ALB.n || 1) + 1; ALB[k][id] = ALB.n; ch = true; accEv('album'); } };   // numéro d'ordre de découverte
   for(const p of Object.values(S.people)){
     interestsOf(p).forEach(id => mark('i', id));
     (p.mild || []).forEach(m => mark('m', m.dz));
@@ -13272,8 +13511,8 @@ function openAlbum(k, re){
 }
 
 /* ================= Paramètres & personnalisation ================= */
-const SKINS = ['aqua','orange','xp','vapor','vwave','arcade','kid','pastel','night','moon','galaxy','coral','hacker','cyber','dark','goth','gold','bain','mini','minidark'];
-const SKIN_LOCK = {mini:'skin_locked_mini', minidark:'skin_locked_mini', bain:'skin_locked_bain', vwave:'skin_locked_vwave', arcade:'skin_locked_arcade', coral:'skin_locked_coral', hacker:'skin_locked_hacker', cyber:'skin_locked_cyber', pastel:'skin_locked_pastel', moon:'skin_locked_moon', galaxy:'skin_locked_galaxy', goth:'skin_locked_goth', gold:'skin_locked', night:'skin_locked_night', vapor:'skin_locked_neon', kid:'skin_locked_kid', orange:'skin_locked_orange', dark:'skin_locked_dark', xp:'skin_locked_xp'};
+const SKINS = ['aqua','orange','xp','vapor','vwave','arcade','kid','pastel','night','moon','galaxy','coral','hacker','cyber','dark','goth','gold','bain','mini','minidark','parch','celeste'];
+const SKIN_LOCK = {parch:'skin_locked_parch', celeste:'skin_locked_celeste', mini:'skin_locked_mini', minidark:'skin_locked_mini', bain:'skin_locked_bain', vwave:'skin_locked_vwave', arcade:'skin_locked_arcade', coral:'skin_locked_coral', hacker:'skin_locked_hacker', cyber:'skin_locked_cyber', pastel:'skin_locked_pastel', moon:'skin_locked_moon', galaxy:'skin_locked_galaxy', goth:'skin_locked_goth', gold:'skin_locked', night:'skin_locked_night', vapor:'skin_locked_neon', kid:'skin_locked_kid', orange:'skin_locked_orange', dark:'skin_locked_dark', xp:'skin_locked_xp'};
 function skinHint(v){                                 // thème bloqué : on explique comment le débloquer
   const h = $('#skinHint'); if(!h) return;
   h.innerHTML = `${icon('lock')}<span><b>${esc(t('skin_' + v))}</b> · ${esc(t(SKIN_LOCK[v]))}</span>`; h.hidden = false;
@@ -13284,7 +13523,7 @@ function skinGot(v){                                  // thème débloqué chois
   h.innerHTML = `${icon('trophy')}<span><b>${esc(t('skin_' + v))}</b> · ${esc(t('skin_how_' + v))}</span>`; h.hidden = false;
   h.classList.remove('pop'); void h.offsetWidth; h.classList.add('pop');
 }
-const skinLocked = s => ((s === 'mini' || s === 'minidark') && !UNL.mini) || (s === 'bain' && !UNL.bain) || (s === 'vwave' && !UNL.vwave) || (s === 'arcade' && !UNL.arcade) || (s === 'coral' && !UNL.coral) || (s === 'hacker' && !UNL.hacker) || (s === 'cyber' && !UNL.cyber) || (s === 'pastel' && !UNL.pastel) || (s === 'moon' && !UNL.moon) || (s === 'galaxy' && !UNL.galaxy) || (s === 'xp' && !UNL.xp) || (s === 'goth' && !UNL.goth) || (s === 'dark' && !UNL.dark) || (s === 'orange' && !UNL.orange) || (s === 'gold' && !goldUnlocked()) || (s === 'night' && !UNL.night) || (s === 'vapor' && !UNL.neon) || (s === 'kid' && !UNL.kid);
+const skinLocked = s => (s === 'parch' && accLv() < 30) || (s === 'celeste' && accLv() < 99) || ((s === 'mini' || s === 'minidark') && !UNL.mini) || (s === 'bain' && !UNL.bain) || (s === 'vwave' && !UNL.vwave) || (s === 'arcade' && !UNL.arcade) || (s === 'coral' && !UNL.coral) || (s === 'hacker' && !UNL.hacker) || (s === 'cyber' && !UNL.cyber) || (s === 'pastel' && !UNL.pastel) || (s === 'moon' && !UNL.moon) || (s === 'galaxy' && !UNL.galaxy) || (s === 'xp' && !UNL.xp) || (s === 'goth' && !UNL.goth) || (s === 'dark' && !UNL.dark) || (s === 'orange' && !UNL.orange) || (s === 'gold' && !goldUnlocked()) || (s === 'night' && !UNL.night) || (s === 'vapor' && !UNL.neon) || (s === 'kid' && !UNL.kid);
 function unlockSkin(key){                            // Néon (16 générations), Enfantin (quadruplés)
   if(UNL[key] || VSH || (S && S.creative)) return; UNL[key] = true; store.set(UNL_KEY, JSON.stringify(UNL));
   setTimeout(() => { toast({d: S ? today() : 0, kind:'star', k: key + '_skin', a:[]}); sfx.ach(); }, 1500);
@@ -15568,7 +15807,7 @@ const ficClose = p => { const me = active(); if(!me || !p) return false; if(p.id
   return !!(p.parents && p.parents.some(x => { const q = P(x); return q && q.parents && q.parents.includes(me.id); })); };
 
 /* ---------- l'album du mode Fictif ---------- */
-function ficAlbMark(kind, idx){ const r = S && S.fic && S.fic.race; if(!r) return; const a = FICALB[r] || (FICALB[r] = {j: {}, i: {}}); if(!a[kind][idx]){ a[kind][idx] = 1; ficAlbDirty = true; } }
+function ficAlbMark(kind, idx){ const r = S && S.fic && S.fic.race; if(!r) return; const a = FICALB[r] || (FICALB[r] = {j: {}, i: {}}); if(!a[kind][idx]){ a[kind][idx] = 1; ficAlbDirty = true; accEv('album'); } }
 function ficAlbSave(){ if(ficAlbDirty){ ficAlbDirty = false; store.set(FICALB_KEY, JSON.stringify(FICALB)); } }
 function ficAlbum(re){
   const r = FIC_ALBR || (S && S.fic ? S.fic.race : FIC_SEL), R0 = FIC_R[r], a = FICALB[r] || {j: {}, i: {}};
@@ -15759,7 +15998,7 @@ function ficDiceModal(o){                                  // la fenêtre du jet
 }
 function ficRollGo(){
   const o = FIC_DICE; if(!o || o.r) return; const b = $('#ficRollB'); if(b) b.disabled = true;
-  const r = o.r = ficRoll(o.who, o.st, o.dc), el = $('#ficD20'), nEl = $('#ficDN'); sfx.click();
+  const r = o.r = ficRoll(o.who, o.st, o.dc), el = $('#ficD20'), nEl = $('#ficDN'); sfx.click(); if(r.crit) accEv('crit');
   el.classList.remove('roll'); void el.offsetWidth; el.classList.add('roll');
   let n = 0; const iv = setInterval(() => { if(nEl) nEl.textContent = d20(); if(++n % 3 === 0) sfx.click(); }, 70);
   setTimeout(() => {
@@ -15853,7 +16092,7 @@ function ficSide(){
   const journal = S.log.slice(-150).reverse().map(e => `<li class="k-${e.kind}"><i></i><div><time>${fmt(e.d)}</time><p>${esc(logText(e))}</p></div></li>`).join('');
   $('#side').innerHTML = `<section class="glass card">
       <div class="eyebrow">${t('you_play')}</div>
-      <button class="me-head" data-act="fiche" data-id="${me.id}">${orb(me, 'xl')}<span><h3>${esc(nm(me))}</h3><p>${esc(ficBornLine(me))}</p></span></button>
+      <button class="me-head" data-act="fiche" data-id="${me.id}">${orb(me, 'xl')}<span><h3>${esc(nm(me))}</h3><p>${esc(ficBornLine(me))}</p>${accTitleChip()}</span></button>
       <dl class="facts">
         <div><dt>${t('f_age')}</dt><dd>${tA(A)}</dd></div>
         ${F.pre ? preSideRows(me) : `<div><dt>${FL('Race', 'Race')}</dt><dd><button type="button" class="ficlink" data-act="ficrace">${R0.e} ${esc(ficRaceName(F.race, false))}</button></dd></div>`}
@@ -16078,7 +16317,7 @@ function ficXP(p, x, out, silent, noKids){                // de l'expérience ; 
   p.xp += x; if(out) out.push(`✨ +${x} XP`);
   while(p.xp >= ficNeed(Math.min(p.lv, 20))){
     p.xp -= ficNeed(Math.min(p.lv, 20));
-    const up = p.lv < 20; if(up){ p.lv++; if(p.lv === 20) p.lifeEnd += Math.round(FIC_R[S.fic.race].life[1] * .1); }
+    const up = p.lv < 20; if(up){ p.lv++; if(p.lv === 20) p.lifeEnd += Math.round(FIC_R[S.fic.race].life[1] * .1); if(p.id === S.activeId && (p.lv === 10 || p.lv === 20)) accEv('lv' + p.lv); }
     if(p.st.every(v => v >= 25)) continue;
     p.pts = (p.pts || 0) + 1;
     if(p.id !== S.activeId || silent) ficAutoPts(p);
@@ -16480,6 +16719,8 @@ function ficFbWin(){
   if(g){ if(o.bank === false && F.dj) F.dj.gold += g; else F.gold += g; out.push(FL(`🪙 +${g} pièces d’or${o.bank === false ? ' (dans le sac du donjon)' : ''}.`, `🪙 +${g} gold${o.bank === false ? ' (in the dungeon bag)' : ''}.`)); }
   const lv0 = me.lv; ficXP(me, f.xp, out); if(o.bank === false && F.dj) F.dj.xp += f.xp;
   if(f.fame){ ficFame(f.fame); out.push(FL(`⭐ +${f.fame} de renommée.`, `⭐ +${f.fame} fame.`)); }
+  if(f.id && FIC_MOB.some(x => x[0] === f.id) && !(FICALB.mob || {})[f.id]) accEv('album');
+  accEv('fight', f);   // 0.3.4a
   if(f.id){ const b = FICALB.mob || (FICALB.mob = {}), m = FIC_MOB.find(x => x[0] === f.id); if(!b[f.id] && m) out.push(FL(`📖 Nouveau dans le bestiaire : ${m[1]} ${m[2]}.`, `📖 New in the bestiary: ${m[1]} ${m[3]}.`)); b[f.id] = (b[f.id] || 0) + 1; ficAlbDirty = true; ficAlbSave(); }
   if(f.id && Math.random() < (f.boss ? .6 : .25)){ const k = Math.random() < .3 ? 'mpot' : 'pot'; if(F.inv[k] < 9){ F.inv[k]++; out.push(FL(`${FIC_POT[k].e} Butin : ${FIC_POT[k].n[0].toLowerCase()}.`, `${FIC_POT[k].e} Loot: ${FIC_POT[k].n[1].toLowerCase()}.`)); } }
   ficFbLog(FL(`🏆 Victoire sur ${f.name} !`, `🏆 ${f.name} is defeated!`)); FB.shown = FB.log.length;
@@ -16930,7 +17171,7 @@ function ficDjLeave(why){                                  // on rentre : avec l
   const F = S.fic, dj = F.dj, me = active(); F.dj = null; if(F.ev && F.ev.id === 'dj') F.ev = null; if(!dj) return;
   if(why === 'out' && me && me.death == null){
     const D = FIC_DIFF[dj.diff], done = dj.i >= dj.rooms.length, T = FIC_DJ[dj.t];
-    F.gold += dj.gold; if(done) ficFame(D.fame);
+    F.gold += dj.gold; if(done){ ficFame(D.fame); accEv('dj', dj.diff); }
     ficMsg(done ? FL(`🏆 ${me.first} vient à bout de « ${T[0]} » (${D.n[0].toLowerCase()}) et rapporte ${cynFmt(dj.gold)} pièces d’or.`, `🏆 ${me.first} clears “${T[1]}” (${D.n[1].toLowerCase()}) and brings back ${cynFmt(dj.gold)} gold.`)
       : FL(`🎒 ${me.first} rentre de « ${T[0]} » avec ${cynFmt(dj.gold)} pièces d’or.`, `🎒 ${me.first} comes back from “${T[1]}” with ${cynFmt(dj.gold)} gold.`));
     if(done){ sfx.fame(); burst(['#ffd000', '#ffffff', '#ffb300'], 50); } else sfx.pop();
@@ -16974,7 +17215,7 @@ function ficBuy(v){
   if(FIC_GEAR[v]){ const G = FIC_GEAR[v], t = F.inv[v]; if(t + 1 < G.cost.length){ c = ficPrice(G.cost[t + 1]); if(F.gold >= c){ F.inv[v]++; ok = true; msg = FL(`${G.e} ${me.first} s’équipe : ${G.n[t + 1][0].toLowerCase()}.`, `${G.e} ${me.first} gears up: ${G.n[t + 1][1].toLowerCase()}.`); } } }
   else if(FIC_POT[v]){ const P0 = FIC_POT[v]; c = ficPrice(P0.cost); if(F.gold >= c && F.inv[v] < P0.max){ F.inv[v]++; ok = true; } }
   else if(v.startsWith('d:')){ const k = v.slice(2), B = FIC_DOM[k], l = F.dom[k] || 0; if(B && l < 3){ c = ficPrice(Math.round(FIC_DOMC[l] * B.m)); if(F.gold >= c){ F.dom[k] = l + 1; ok = true; msg = FL(`${B.e} Le domaine s’agrandit : ${B.n[0].toLowerCase()} niveau ${l + 1}.`, `${B.e} The estate grows: ${B.n[1].toLowerCase()} level ${l + 1}.`); } } }
-  else if(v.startsWith('t:')){ const r = +v.slice(2), x = FIC_TIT[r]; if(x && r === F.title + 1 && F.fame >= x[0]){ c = ficPrice(x[1]); if(F.gold >= c){ F.title = r; ok = true; msg = FL(`👑 La famille ${S.fic.clan} est anoblie : ${me.first} devient ${ficTitName(r, me)} !`, `👑 The ${S.fic.clan} family is ennobled: ${me.first} becomes ${ficTitName(r, me)}!`); } } }
+  else if(v.startsWith('t:')){ const r = +v.slice(2), x = FIC_TIT[r]; if(x && r === F.title + 1 && F.fame >= x[0]){ c = ficPrice(x[1]); if(F.gold >= c){ F.title = r; ok = true; accEv('title'); msg = FL(`👑 La famille ${S.fic.clan} est anoblie : ${me.first} devient ${ficTitName(r, me)} !`, `👑 The ${S.fic.clan} family is ennobled: ${me.first} becomes ${ficTitName(r, me)}!`); } } }
   if(!ok){ sfx.refuse(); return; }
   F.gold -= c; if(msg) ficMsg(msg); if(v.startsWith('t:')){ sfx.fame(); burst(['#ffd000', '#ffffff', '#b07bff'], 50); } else sfx.sparkle();
   me.hp = Math.min(me.hp, ficHpMax(me)); dirty = true; save(); ficShop();
@@ -17056,7 +17297,8 @@ const PRE_TOTEM = {
   aigle: ['🦅', 'Aigle', 'Eagle', 'La tribu trouve 20 % d’idées en plus.', 'The tribe finds 20% more ideas.', [0, 0, 0, 0, 2, 0]],
   cerf: ['🦌', 'Cerf', 'Stag', 'Les naissances sont 20 % plus fréquentes.', 'Births are 20% more frequent.', [0, 2, 0, 0, 0, 0]],
   corbeau: ['🐦‍⬛', 'Corbeau', 'Raven', 'Les découvertes coûtent 10 % de moins.', 'Discoveries cost 10% less.', [0, 0, 0, 2, 0, 0]],
-  mammouth: ['🦣', 'Mammouth', 'Mammoth', 'Des réserves de nourriture 30 % plus grandes.', 'Food stores 30% larger.', [0, 0, 0, 0, 0, 2]]};
+  mammouth: ['🦣', 'Mammouth', 'Mammoth', 'Des réserves de nourriture 30 % plus grandes.', 'Food stores 30% larger.', [0, 0, 0, 0, 0, 2]],
+  lynx: ['🐈', 'Lynx des neiges', 'Snow lynx', 'Totem secret (niveau 20 du compte) : les bêtes chassées rapportent 15 % de nourriture en plus.', 'Secret totem (account level 20): hunted beasts bring 15% more food.', [0, 2, 0, 0, 0, 0]]};
 const PRE_CLIM = [[-99999, -10900, 'froid', ['Fin de la dernière glaciation', 'End of the last ice age'], .85, .5], [-10900, -9700, 'glacial', ['Dryas récent : le grand froid revient', 'Younger Dryas: the great cold returns'], .7, 1],
   [-9700, -6300, 'doux', ['Holocène : le climat se réchauffe', 'Holocene: the climate warms'], 1.05, .2], [-6300, -6100, 'froid', ['Le coup de froid de l’an −6200', 'The −6200 cold snap'], .85, .6],
   [-6100, 99999, 'tempere', ['Climat tempéré', 'Temperate climate'], 1.1, .1]];
@@ -17128,7 +17370,7 @@ const preTribe = () => Object.values(S.people).filter(p => p.death == null && !p
 const preTN = r => FL(r[2], r[3]), preTE = r => FL(r[7], r[8]);
 const preEraN = i => FL(PRE_ERAS[i][0], PRE_ERAS[i][1]);
 const preXY = c => PRE_PLACES[c] || null;
-function preAlb(k, id){ const a = FICALB.pre || (FICALB.pre = {t: {}, b: {}, j: {}}); if(!a[k][id]){ a[k][id] = 1; ficAlbDirty = true; } }
+function preAlb(k, id){ const a = FICALB.pre || (FICALB.pre = {t: {}, b: {}, j: {}}); if(!a[k][id]){ a[k][id] = 1; ficAlbDirty = true; accEv('album'); } }
 const preLifeBonus = () => (preHas('plantes') ? 3 : 0) + (preHas('agriculture') ? 2 : 0) + (preHas('maison') ? 3 : 0) + (preHas('poterie') ? 1 : 0) + (preHas('elevage') ? 1 : 0);
 function preGear(){ const F = ficEnsureF(); F.inv.wpn = preHas('fer') ? 4 : preHas('bronze') ? 3 : preHas('cuivre') ? 2 : preHas('arc') || preHas('propulseur') ? 1 : 0; F.inv.arm = preHas('bronze') ? 3 : preHas('tissage') ? 2 : preHas('aiguille') ? 1 : 0; }
 // le clan = des membres anonymes (S.fic.pop, un simple nombre) + ta lignée, dessinée dans l'arbre (seule elle a un nom)
@@ -17205,7 +17447,7 @@ function preSetupBox(){
   const ok = !!(fs && fs.fic && fs.people && fs.people[fs.founderId]);
   box.innerHTML = `<div class="pre-intro"><b>🦴 ${FL('12 000 ans avant notre ère.', '12,000 years before our era.')}</b> ${esc(FL('La glace recule à peine. Ton clan vit de chasse et de cueillette autour d’un feu. Nourris-le, protège-le du froid, des bêtes et des maladies, et guide ses idées : du propulseur à l’agriculture, du cuivre au bronze… jusqu’à l’écriture, qui met fin à la Préhistoire. Seule ta lignée apparaît dans l’arbre ; le reste du clan vit autour d’elle.', 'The ice has barely retreated. Your clan lives by hunting and gathering around a fire. Feed it, shield it from cold, beasts and disease, and guide its ideas: from the spear-thrower to farming, from copper to bronze… all the way to writing, which ends Prehistory. Only your lineage appears in the tree; the rest of the clan lives around it.'))}</div>
     <span class="lab">${FL('Le totem du clan', 'The clan totem')}</span>
-    <div class="ficraces pre-tots">${Object.entries(PRE_TOTEM).map(([k, t]) => `<button type="button" class="ficrc" data-act="pretot" data-v="${k}" aria-pressed="${k === PRE_SEL}" style="--rc:#b8763c"><span class="fe">${t[0]}</span><b>${esc(FL(t[1], t[2]))}</b></button>`).join('')}</div>
+    <div class="ficraces pre-tots">${Object.entries(PRE_TOTEM).filter(([k]) => k !== 'lynx' || accLv() >= ACC_TOTEM).map(([k, t]) => `<button type="button" class="ficrc" data-act="pretot" data-v="${k}" aria-pressed="${k === PRE_SEL}" style="--rc:#b8763c"><span class="fe">${t[0]}</span><b>${esc(FL(t[1], t[2]))}</b></button>`).join('')}</div>
     <div class="ficdesc" style="--rc:#b8763c"><b>${T[0]} ${esc(FL(`Le clan ${/^[AEIOU]/.test(T[1]) ? 'de l’' : 'du '}${T[1]}`, `The ${T[2]} clan`))}</b><p>${esc(FL(T[3], T[4]))} ${esc(FL('Le fondateur reçoit aussi +2 dans une caractéristique.', 'The founder also gets +2 to one ability.'))}</p></div>
     ${ok ? `<div class="freecard ficcard"><span class="fcic">🦴</span><div><b>${esc(t('family', fs.fic.clan))}</b><small>${esc(FL(`${Object.keys(fs.people).length} membres · ${preEraN(Math.max(0, ...Object.keys(fs.fic.tech || {}).map(id => PRE_T[id] ? PRE_T[id][4] : 0)))} · ${cynFmt(-yearOf(fs.t))} av. J.-C.`, `${Object.keys(fs.people).length} members · ${cynFmt(-yearOf(fs.t))} BC`))}</small></div><button type="button" class="gel lime" data-act="preresume"><span>${t('resume')}</span></button></div>` : ''}`;
 }
@@ -17326,9 +17568,9 @@ function preEureka(){
   const mat = ficMat(), ad = preTribe().filter(p => ageAt(p, S.t) >= mat);
   const inv = ad.length ? ad.map(p => [p, fMod(p.st[3]) + fMod(p.st[4]) + ((preJobRow(p) || [])[5] || 0) * 3 + Math.random() * 3]).sort((a, b) => b[1] - a[1])[0][0] : active();
   F.tech[id] = {y: yearOf(S.t), by: inv ? inv.id : null}; F.pts = Math.max(0, F.pts - preCost(id)); F.res = null;
-  preAlb('t', id); ficFame(5 + r[4] * 5); if(inv) ficXP(inv, 40 + 25 * r[4], null, inv.id !== S.activeId); preGear();
+  preAlb('t', id); ficFame(5 + r[4] * 5); accEv('eureka'); if(inv) ficXP(inv, 40 + 25 * r[4], null, inv.id !== S.activeId); preGear();
   log('star', 'fic_msg', [`${r[1]} ` + FL(`${inv ? inv.first : 'Le clan'} invente : ${r[2]} !`, `${inv ? inv.first : 'The clan'} invents: ${r[3]}!`)], Math.floor(S.t), false);
-  const era = preEra(), up = era > (F.era || 0); F.era = era;
+  const era = preEra(), up = era > (F.era || 0); F.era = era; if(up) accEv('era');
   const next = id === 'ecriture' ? 'victory' : up ? 'era' : 'research';
   F.ev = {id: 'eurekashow', t: id, by: inv ? inv.id : null, next};
   sfx.fame(); setTimeout(() => sfx.lvup(), 500); burst(['#ffd000', '#ffffff', '#ff9a3d', PRE_ERAS[r[4]][2]], 70);
@@ -17352,7 +17594,7 @@ function preEraOpen(){
 function preVictory(){
   const F = S.fic, y = yearOf(S.t), took = y - (-12000), gens = Math.max(1, ...Object.values(S.people).filter(p => p.blood).map(genOf));
   const a = FICALB.pre || (FICALB.pre = {t: {}, b: {}, j: {}}), best = a.best;
-  if(F.won == null){ F.won = y; if(!best || took < best){ a.best = took; ficAlbDirty = true; ficAlbSave(); }
+  if(F.won == null){ F.won = y; accEv('prewin', !!best && took < best); if(!best || took < best){ a.best = took; ficAlbDirty = true; ficAlbSave(); }
     log('star', 'fic_msg', [FL(`📜 Le clan ${F.clan} invente l’écriture : la Préhistoire est finie, l’Histoire commence !`, `📜 The ${F.clan} clan invents writing: Prehistory is over, History begins!`)], Math.floor(S.t), true); }
   openModal(`<div class="pre-eu" style="--ec:#ffd000"><div class="pre-rays"></div><div class="pre-big">📜</div></div>
     <div class="m-head" style="text-align:center"><div class="eyebrow">🏆 ${FL('Victoire', 'Victory')}</div><h2>${FL('La fin de la Préhistoire', 'The end of Prehistory')}</h2>
@@ -17412,7 +17654,7 @@ function preBeast(c, o = {}){
     const near = pool.filter(x => Math.abs(x[4] - t) <= 1); m = pick(near.length ? near : pool); }
   const n = Math.max(1, Math.floor((c + 1) / 3)), hp = Math.round((5 + 5.5 * c) * (.9 + Math.random() * .2));
   const r = {id: m[0], e: m[1], name: FL(m[2], m[3]), boss: false, sz: 'g', lv: c, hp, hpMax: hp, ac: 10 + Math.floor(c / 2), atk: 1 + Math.floor(c * .6), dmg: n + 'd6', dmgB: Math.floor(c / 3), sp: m[5],
-    xp: 30 + 30 * c, gold: 0, fame: Math.max(1, Math.round(c / 2)), food: Math.round((8 + c * 6) * (m[0].startsWith('mammouth') ? 2.2 : 1)), pre: true};
+    xp: 30 + 30 * c, gold: 0, fame: Math.max(1, Math.round(c / 2)), food: Math.round((8 + c * 6) * (m[0].startsWith('mammouth') ? 2.2 : 1) * (S.fic.totem === 'lynx' ? 1.15 : 1)), pre: true};
   if(m[6] === 'rare'){ r.shiny = true; r.hp = r.hpMax = Math.round(r.hp * 1.5); r.atk++; r.xp *= 3; r.fame *= 4; r.food *= 3; }
   return r;
 }
@@ -17439,7 +17681,7 @@ function preHuntGo(i){
   const foe = preBeast(o[4], {pool: o[5]}), me = active();
   ficFight(foe, {bg: 'tundra', eyebrow: `🏹 ${o[2]}`, title: `${foe.e} ${foe.name}`, lethal: o[6], death: ['tué pendant une chasse', 'killed on a hunt'],
     intro: FL(`Le clan encercle ${preLe(foe)}. ${me.first} s’avance, la lance à la main.`, `The clan surrounds ${preLe(foe)}. ${me.first} steps forward, spear in hand.`),
-    onWin: out => { preFoodWin(foe)(out); ficMsg(FL(`🍖 ${me.first} ramène ${preLe(foe)} au camp : le clan festoie !`, `🍖 ${me.first} brings back ${preUn(foe)}: the clan feasts!`)); },
+    onWin: out => { preFoodWin(foe)(out); accEv('hunt'); ficMsg(FL(`🍖 ${me.first} ramène ${preLe(foe)} au camp : le clan festoie !`, `🍖 ${me.first} brings back ${preUn(foe)}: the clan feasts!`)); },
     onEnd: () => { dirty = true; render(); save(); }});
 }
 function preBeastEvent(){
@@ -17581,6 +17823,417 @@ function preAlbum(re){
     <ul class="ficalb">${PRE_JOBS.map(j => `<li class="${a.j[j[0]] ? 'on' : ''}">${a.j[j[0]] ? esc(LANG === 'fr' ? (j[1] === j[2] ? j[1] : `${j[1]} / ${j[2]}`) : j[3]) : '???'}</li>`).join('')}</ul>`, {sound: !re});
   $('#modal').classList.add('wide');
 }
+
+
+/* ================= 0.3.4a : LE NIVEAU DU COMPTE — XP, défis du jour, récompenses jusqu'au niveau 99, Chroniques de Cyn ================= */
+// L'XP ne se perd jamais : elle vient des parties (générations, naissances, temps de jeu), des succès, des albums, des exploits de chaque mode
+// et des défis du jour. Chaque niveau donne quelque chose : cadres, effets, liens, titres, animations de naissance, thèmes, pages de lore, indices, cadeaux.
+const ACC_FR = [   // cadres de portrait : [id, emoji, fr, en, niveau, ombre (vide = animé)]
+  ['bronze', '🥉', 'Bronze', 'Bronze', 2, '0 0 0 3px #e0a46a,0 0 0 5.5px #7a4a1f,0 3px 8px rgba(0,0,0,.3)'],
+  ['argent', '🥈', 'Argent', 'Silver', 6, '0 0 0 3px #f4f7fb,0 0 0 5.5px #8c99a8,0 0 10px rgba(255,255,255,.9)'],
+  ['or', '🥇', 'Or', 'Gold', 12, '0 0 0 3px #ffe066,0 0 0 5.5px #b8860b,0 0 14px rgba(255,200,0,.75)'],
+  ['emeraude', '💚', 'Émeraude', 'Emerald', 18, '0 0 0 3px #5ff0a8,0 0 0 5.5px #0d7a4c,0 0 14px rgba(40,220,140,.6)'],
+  ['saphir', '💙', 'Saphir', 'Sapphire', 24, '0 0 0 3px #7fc0ff,0 0 0 5.5px #1546a8,0 0 14px rgba(60,140,255,.6)'],
+  ['rubis', '❤️', 'Rubis', 'Ruby', 32, '0 0 0 3px #ff7a90,0 0 0 5.5px #9a0f2c,0 0 14px rgba(255,60,90,.6)'],
+  ['amethyste', '💜', 'Améthyste', 'Amethyst', 40, '0 0 0 3px #d2a8ff,0 0 0 5.5px #5b25a8,0 0 14px rgba(170,100,255,.6)'],
+  ['glace', '❄️', 'Glace éternelle', 'Eternal ice', 48, '0 0 0 3px #e8fbff,0 0 0 6px #7fd3ee,0 0 0 8px rgba(255,255,255,.7),0 0 18px rgba(150,230,255,.9)'],
+  ['braise', '🔥', 'Braise vivante', 'Living ember', 56, ''], ['arcenciel', '🌈', 'Arc-en-ciel', 'Rainbow', 64, ''], ['cosmos', '🌌', 'Cosmique', 'Cosmic', 75, ''],
+  ['cyn', '🧬', 'Cœur de Cyn', 'Heart of Cyn', 90, ''], ['celeste', '👑', 'Couronne céleste', 'Celestial crown', 99, '']];
+const ACC_FX = [   // effets autour de ta bulle dans l'arbre
+  ['lucioles', '✨', 'Lucioles', 'Fireflies', 8], ['bulles', '🫧', 'Bulles', 'Bubbles', 14], ['flocons', '❄️', 'Flocons', 'Snowflakes', 21], ['petales', '🌸', 'Pétales', 'Petals', 28],
+  ['etoiles', '⭐', 'Étoiles scintillantes', 'Twinkling stars', 36], ['braises', '🔥', 'Braises', 'Embers', 44], ['coeurs', '💗', 'Cœurs', 'Hearts', 52], ['notes', '🎵', 'Notes de musique', 'Music notes', 60],
+  ['pixels', '👾', 'Pixels', 'Pixels', 68], ['aurore', '🌠', 'Aurore boréale', 'Northern lights', 80]];
+const ACC_LN = [   // les fils de l'arbre
+  ['dores', '🪙', 'Fils d’or', 'Golden threads', 10], ['etoiles', '✨', 'Chemin d’étoiles', 'Starry path', 17], ['racines', '🌳', 'Racines', 'Roots', 25], ['neon', '💡', 'Néon', 'Neon', 35],
+  ['lianes', '🌿', 'Lianes fleuries', 'Flowering vines', 46], ['arcenciel', '🌈', 'Arc-en-ciel', 'Rainbow', 58], ['cristal', '💎', 'Cristal', 'Crystal', 70], ['comete', '☄️', 'Comètes', 'Comets', 85]];
+const ACC_TI = [   // titres affichés sous ton nom
+  ['t1', 'Apprenti généalogiste', 'Apprentice genealogist', 1], ['t5', 'Gardien de lignée', 'Keeper of the line', 5], ['t9', 'Conteur de familles', 'Family storyteller', 9],
+  ['t13', 'Archiviste', 'Archivist', 13], ['t19', 'Chroniqueur des âges', 'Chronicler of ages', 19], ['t23', 'Architecte des branches', 'Branch architect', 23],
+  ['t29', 'Maître des racines', 'Master of roots', 29], ['t33', 'Ancêtre vénéré', 'Revered ancestor', 33], ['t38', 'Tisseur de destins', 'Weaver of fates', 38],
+  ['t42', 'Archiviste du temps', 'Archivist of time', 42], ['t47', 'Voyageur des siècles', 'Traveller of centuries', 47], ['t53', 'Sage des générations', 'Sage of generations', 53],
+  ['t57', 'Gardien des mémoires', 'Keeper of memories', 57], ['t63', 'Esprit de la forêt', 'Spirit of the forest', 63], ['t67', 'Mémoire vivante', 'Living memory', 67],
+  ['t73', 'Oracle de Cyn', 'Oracle of Cyn', 73], ['t78', 'Immortel', 'Immortal', 78], ['t83', 'Bâtisseur de dynasties', 'Dynasty builder', 83], ['t88', 'Éternel', 'Eternal', 88],
+  ['t95', 'Gardien du Grand Arbre', 'Keeper of the Great Tree', 95], ['t99', 'Légende de Cyngenetic', 'Legend of Cyngenetic', 99]];
+const ACC_BI = [   // une animation à chaque naissance dans ta famille
+  ['cigogne', '🕊️', 'La colombe porteuse', 'The carrier dove', 7], ['etoiles', '🌟', 'Pluie d’étoiles', 'Star shower', 16], ['bulles', '🫧', 'Bulles de savon', 'Soap bubbles', 27],
+  ['petales', '🌸', 'Pluie de pétales', 'Petal rain', 39], ['feux', '🎆', 'Feu d’artifice', 'Fireworks', 50], ['papillons', '🦋', 'Envol de papillons', 'Butterfly flight', 62], ['aurore', '🌅', 'Aurore dorée', 'Golden dawn', 81]];
+const ACC_TH = [['parch', 30], ['celeste', 99]];   // thèmes exclusifs du compte
+const ACC_HINT = [[4, 'neon'], [11, 'kid'], [15, 'mini'], [22, 'hacker'], [26, 'goth'], [31, 'cyber'], [37, 'moon'], [43, 'galaxy'], [49, 'vwave'], [54, 'arcade'], [61, 'gold']];
+const ACC_HINTX = {   // des indices, pas des réponses
+  neon: ['Une lignée qui traverse seize générations finit par briller comme un tube de néon.', 'A bloodline that spans sixteen generations ends up glowing like a neon tube.'],
+  kid: ['Quatre berceaux le même jour ? On dit que ça rend le monde plus enfantin.', 'Four cradles on the same day? They say it makes the world more childlike.'],
+  mini: ['Bats l’ordinateur en duel, et le monde se simplifie.', 'Beat the computer in a duel, and the world gets simpler.'],
+  hacker: ['Un ancêtre trop accro aux écrans pourrait bien ouvrir une porte dans le code…', 'An ancestor too hooked on screens might just open a door into the code…'],
+  goth: ['Les âmes sombres s’accumulent : à force de crimes, l’arbre s’habille de noir.', 'Dark souls pile up: after enough crimes, the tree dresses in black.'],
+  cyber: ['Atteins l’an 2300 sans jamais remonter le temps : le futur t’ouvrira ses néons.', 'Reach the year 2300 without ever going back in time: the future will light up for you.'],
+  moon: ['Quelqu’un de la famille qui travaille sur la Lune ? Le ciel s’en souviendra.', 'Someone in the family working on the Moon? The sky will remember.'],
+  galaxy: ['Un astronaute dans la famille, et les étoiles changent de couleur.', 'An astronaut in the family, and the stars change colour.'],
+  vwave: ['Une passion pour une certaine esthétique rétro, toute en rose et en palmiers…', 'A passion for a certain retro look, all pink and palm trees…'],
+  arcade: ['Quelqu’un passe sa vie dans les salles de jeux, entre deux bornes qui clignotent…', 'Someone spends their life in game rooms, between blinking cabinets…'],
+  gold: ['Complète une catégorie entière de succès, et tout deviendra or.', 'Complete a whole category of achievements, and everything turns to gold.']};
+const ACC_ITEM = {3: ['cadeau', 1], 13: ['cadeau', 2], 20: ['etoile', 1], 34: ['coeur', 1], 45: ['cadeau', 3], 51: ['etoile', 1], 66: ['cadeau', 3], 77: ['cadeau', 3], 87: ['coeur', 1], 93: ['etoile', 2]};
+const ACC_TOTEM = 20;   // le totem secret du mode Préhistoire
+const ACC_CODEX = [   // les Chroniques de Cyn : [niveau, emoji, titre fr, titre en, texte fr, texte en]
+  [5, '🌱', 'La première étincelle', 'The first spark', 'Avant les arbres, avant les noms, il n’y avait qu’une petite étincelle d’ADN qui flottait dans le noir. On l’appela Cyn, parce qu’elle chantonnait « cyn… cyn… » en tournant sur elle-même.', 'Before the trees, before the names, there was only a tiny spark of DNA floating in the dark. They called it Cyn, because it hummed “cyn… cyn…” as it spun.'],
+  [10, '🔥', 'Le feu des premiers', 'The first fire', 'Cyn se posa près d’un feu où un clan racontait ses ancêtres à voix haute. À chaque nom prononcé, une branche lumineuse poussait dans l’air. Cyn comprit que les souvenirs pouvaient devenir des arbres.', 'Cyn settled near a fire where a clan was telling its ancestors out loud. With every name spoken, a glowing branch grew in the air. Cyn understood that memories could become trees.'],
+  [15, '🌳', 'Le Grand Arbre', 'The Great Tree', 'Quelque part entre les mondes pousse un arbre immense dont chaque feuille est une vie. Cyn en devint la gardienne : elle court le long des branches pour que personne ne soit oublié.', 'Somewhere between the worlds grows a huge tree where every leaf is a life. Cyn became its keeper: she runs along the branches so that no one is forgotten.'],
+  [20, '🧬', 'La monnaie des souvenirs', 'The currency of memories', 'Les petites hélices que tu ramasses, les Cyn, sont des éclats d’elle-même. Quand une famille vit quelque chose de grand, Cyn se divise un peu et laisse une trace brillante.', 'The little helixes you collect, the Cyn, are shards of herself. When a family lives something great, Cyn splits a little and leaves a shining trace.'],
+  [25, '👑', 'Les couronnes de papier', 'Paper crowns', 'Cyn vit naître des rois et tomber des reines. Elle remarqua que les couronnes s’oubliaient vite, mais que les berceaux, eux, laissaient des branches qui duraient des siècles.', 'Cyn saw kings born and queens fall. She noticed that crowns were quickly forgotten, but cradles left branches that lasted for centuries.'],
+  [30, '📜', 'Le parchemin ancestral', 'The ancestral parchment', 'Pour ne rien perdre, Cyn apprit à écrire sur une écorce dorée, à l’encre de noix. C’est ce parchemin qui colore aujourd’hui le thème qui porte son nom.', 'So as to lose nothing, Cyn learned to write on golden bark, in walnut ink. That parchment is what colours the theme named after it today.'],
+  [35, '🧟', 'La nuit des revenants', 'The night of the risen', 'Une nuit, des familles entières se relevèrent de leurs tombes. Cyn trembla : un arbre peut-il pousser à l’envers ? Elle découvrit que même les revenants gardent le nom de leurs parents.', 'One night, whole families rose from their graves. Cyn trembled: can a tree grow upside down? She found that even the risen keep their parents’ names.'],
+  [40, '⚔️', 'Le duel des lignées', 'The duel of bloodlines', 'Un jour, une autre étincelle, froide et calculatrice, défia Cyn : laquelle ferait pousser l’arbre le plus grand ? C’est depuis ce jour que les duels du Versus existent.', 'One day another spark, cold and calculating, challenged Cyn: which of them could grow the tallest tree? Versus duels have existed ever since.'],
+  [45, '💰', 'La fortune et l’oubli', 'Fortune and oblivion', 'Cyn suivit une famille qui ne pensait qu’à l’argent. Ses branches s’enrichissaient, mais s’amincissaient. Elle sut alors que la vraie richesse d’un arbre, ce sont ses feuilles.', 'Cyn followed a family that thought only of money. Its branches grew richer, but thinner. She knew then that a tree’s true wealth is its leaves.'],
+  [50, '🐉', 'Les mondes de l’autre côté', 'The worlds beyond', 'En passant derrière une feuille, Cyn tomba dans un monde d’elfes, de nains et de dragons. Les arbres y vivaient des milliers d’années, et les fées s’y faisaient parfois croquer.', 'Slipping behind a leaf, Cyn fell into a world of elves, dwarves and dragons. Trees there lived for thousands of years, and fairies sometimes got gobbled up.'],
+  [55, '🦣', 'Retour à la glace', 'Back to the ice', 'Cyn remonta si loin qu’elle trouva un clan autour d’un feu, 12 000 ans avant notre ère. Elle souffla une idée à l’oreille d’une chasseuse : et si l’on cousait les peaux avec un os ?', 'Cyn went back so far that she found a clan around a fire, 12,000 years before our era. She whispered an idea to a hunter: what if we sewed hides with a bone?'],
+  [60, '⏳', 'Les voyageurs du temps', 'The time travellers', 'Certains ancêtres voulurent retourner dans le passé. Cyn les laissa faire, mais elle nota chaque voyage dans la marge du Grand Arbre, pour que les branches ne s’emmêlent pas.', 'Some ancestors wanted to go back to the past. Cyn let them, but she noted every journey in the margin of the Great Tree, so the branches would not tangle.'],
+  [65, '📺', 'Les années qui grésillent', 'The flickering years', 'Après l’an 2300, les noms se mirent à grésiller. Cyn comprit que le futur lointain ronge les souvenirs, comme un vieil écran. Elle répara ce qu’elle put… et garda le reste en mémoire.', 'After the year 2300, names began to flicker. Cyn understood that the far future gnaws at memories, like an old screen. She mended what she could… and kept the rest in mind.'],
+  [70, '🐈', 'Le chat de l’arbre', 'The tree cat', 'Un chat s’installa un jour sur une branche et refusa d’en descendre. Cyn le laissa : un arbre où dort un chat est un arbre heureux.', 'One day a cat settled on a branch and refused to come down. Cyn let it be: a tree with a sleeping cat is a happy tree.'],
+  [75, '🌌', 'La galaxie des noms', 'The galaxy of names', 'Vu de très haut, le Grand Arbre ressemble à une galaxie : chaque famille est une spirale, chaque naissance une étoile qui s’allume.', 'Seen from far above, the Great Tree looks like a galaxy: every family is a spiral, every birth a star lighting up.'],
+  [80, '🕯️', 'Ceux qu’on oublie', 'The forgotten ones', 'Il existe des branches sans nom, des enfants que personne n’a jamais racontés. Cyn leur garde une petite lueur, au cas où quelqu’un se souviendrait d’eux un jour.', 'There are nameless branches, children no one ever told about. Cyn keeps a small glow for them, in case someone remembers them one day.'],
+  [85, '☄️', 'La comète', 'The comet', 'Tous les mille ans, une comète traverse le ciel du Grand Arbre. Cyn dit qu’elle emporte les familles éteintes vers un autre monde, où elles recommencent.', 'Every thousand years, a comet crosses the sky of the Great Tree. Cyn says it carries the families that died out to another world, where they start again.'],
+  [90, '💚', 'Le cœur de Cyn', 'The heart of Cyn', 'Au centre de Cyn bat un cœur minuscule, fait de toutes les histoires que tu as jouées. Plus tu joues, plus il brille. C’est lui que tu portes désormais autour de ton portrait.', 'At Cyn’s centre beats a tiny heart, made of every story you have played. The more you play, the brighter it shines. It is what you now wear around your portrait.'],
+  [95, '🌍', 'Le gardien', 'The keeper', 'Cyn a fini par comprendre qu’elle n’était pas seule : quelqu’un, de l’autre côté de l’écran, faisait pousser les arbres avec elle. Ce quelqu’un, c’est toi.', 'Cyn finally understood she was not alone: someone, on the other side of the screen, was growing the trees with her. That someone is you.'],
+  [99, '👑', 'La légende', 'The legend', 'Au sommet du Grand Arbre, Cyn a gravé ton nom sur une feuille d’or. Elle dit que les légendes ne meurent jamais tant qu’il reste une branche pour les raconter. Merci d’avoir joué. — Aze Le Onze', 'At the top of the Great Tree, Cyn engraved your name on a golden leaf. She says legends never die as long as one branch is left to tell them. Thank you for playing. — Aze Le Onze']];
+const ACC_DAY = [   // défis du jour : [id, évènement, objectif, fr, en, groupe (0 partout, 1 un mode)]
+  ['gen3', 'gen', 3, 'Atteins la 3e génération dans une partie', 'Reach the 3rd generation in a game', 0], ['gen5', 'gen', 5, 'Atteins la 5e génération dans une partie', 'Reach the 5th generation in a game', 0],
+  ['born8', 'birth', 8, 'Accueille 8 naissances dans ta famille', 'Welcome 8 births in your family', 0], ['born20', 'birth', 20, 'Accueille 20 naissances dans ta famille', 'Welcome 20 births in your family', 0],
+  ['alb3', 'album', 3, 'Découvre 3 nouvelles entrées d’album', 'Discover 3 new album entries', 0], ['play15', 'time', 900, 'Joue 15 minutes', 'Play for 15 minutes', 0],
+  ['play30', 'time', 1800, 'Joue 30 minutes', 'Play for 30 minutes', 0], ['cyn300', 'cyn', 300, 'Gagne 300 Cyn', 'Earn 300 Cyn', 0], ['ach1', 'ach', 1, 'Débloque un succès', 'Unlock an achievement', 0],
+  ['fight3', 'fight', 3, 'Gagne 3 combats (mode Fictif ou Préhistoire)', 'Win 3 fights (Fictional or Prehistory mode)', 1], ['crit1', 'crit', 1, 'Fais un 20 naturel au d20', 'Roll a natural 20 on the d20', 1],
+  ['eureka2', 'eureka', 2, 'Fais 2 découvertes en mode Préhistoire', 'Make 2 discoveries in Prehistory mode', 1], ['hunt2', 'hunt', 2, 'Réussis 2 chasses en mode Préhistoire', 'Win 2 hunts in Prehistory mode', 1],
+  ['vs1', 'vsplay', 1, 'Termine un duel en Versus', 'Finish a Versus duel', 1], ['m_royal', 'tm_royal', 300, 'Joue 5 minutes en mode Royal', 'Play 5 minutes in Royal mode', 1],
+  ['m_zombie', 'tm_zombie', 300, 'Joue 5 minutes en mode Zombie', 'Play 5 minutes in Zombie mode', 1], ['m_money', 'tm_money', 300, 'Joue 5 minutes en mode Argent', 'Play 5 minutes in Money mode', 1],
+  ['m_fic', 'tm_fic', 300, 'Joue 5 minutes en mode Fictif', 'Play 5 minutes in Fictional mode', 1], ['m_pre', 'tm_pre', 300, 'Joue 5 minutes en mode Préhistoire', 'Play 5 minutes in Prehistory mode', 1],
+  ['m_normal', 'tm_normal', 300, 'Joue 5 minutes en mode Normal', 'Play 5 minutes in Normal mode', 1]];
+const ACC_DAYXP = 100;
+const ACC_ACHXP = {bronze: 50, silver: 80, gold: 120, platinum: 160, special: 150, legend: 300};
+const ACC_N = a => FL(a[2], a[3]);
+const accTiN = id => { const x = ACC_TI.find(t => t[0] === id) || ACC_TI[0]; return FL(x[1], x[2]); };
+
+/* ---------- les données du compte ---------- */
+function accSave(){ store.set(ACC_KEY, JSON.stringify(ACC)); }
+function accInit(){                                         // la première fois : ce que tu as déjà accompli compte (succès, albums, thèmes secrets)
+  if(ACC.made) return;
+  ACC = {xp: 0, got: {1: 1}, eq: {fr: '', fx: '', ln: '', ti: 't1', bi: ''}, day: null, play: 0, made: Date.now()};
+  let x = 0;
+  for(const id in ACH) if(ACHV[id]) x += ACC_ACHXP[ACHV[id][2]] || 50;
+  ['i', 'c', 'j', 'e', 'm', 'd', 'a', 'r', 't'].forEach(k => { x += Object.keys(ALB[k] || {}).length * 10; });
+  FIC_IDS.forEach(r => { const a = FICALB[r]; if(a) x += (Object.keys(a.j || {}).length + Object.keys(a.i || {}).length) * 10; });
+  x += Object.keys(FICALB.mob || {}).length * 10;
+  if(FICALB.pre) x += (Object.keys(FICALB.pre.t || {}).length + Object.keys(FICALB.pre.b || {}).length + Object.keys(FICALB.pre.j || {}).length) * 10;
+  x += ['neon', 'kid', 'mini', 'hacker', 'goth', 'cyber', 'moon', 'galaxy', 'vwave', 'arcade'].filter(k => UNL[k]).length * 60;
+  accSave();
+  if(x > 0){ ACC.welcome = 1; accGain(x, true); }
+}
+const accOK = () => !VSH && !window.__wiping && !(S && (S.headless || S.creative));
+const accMode = () => !S ? '' : S.vs ? 'vs' : S.fic ? (S.fic.pre ? 'pre' : 'fic') : S.zombie ? 'zombie' : S.money ? 'money' : royalOn() ? 'royal' : 'normal';
+function accGameInit(){                                     // les compteurs de la partie en cours (gardés dans la sauvegarde)
+  if(!ACC_READY || !S || S.acc || !S.people) return; let g = 1;
+  for(const p of Object.values(S.people)) if(p.blood){ const x = genOf(p); if(x > g) g = x; }
+  S.acc = {g, b: 0, t: 0, end: 0, won: 0};
+}
+
+/* ---------- gagner de l'XP ---------- */
+function accGain(x, silent){
+  if(!x || x <= 0) return;
+  if(S && S.auto) x = Math.max(1, Math.round(x * .25));
+  const L0 = accLv(), s0 = accStars(); ACC.xp = (ACC.xp || 0) + Math.round(x); const L1 = accLv(), s1 = accStars();
+  const rws = []; for(let L = L0 + 1; L <= L1; L++){ const r = accGrant(L); rws.push(...r.map(z => Object.assign({L}, z))); }
+  accSave(); accBadges();
+  if(!silent) accFloat(Math.round(x));
+  if(L1 > L0 || s1 > s0){ ACC_LQ.push({from: L0, to: L1, rws, stars: s1 > s0 ? s1 : 0, welcome: !!ACC.welcome}); delete ACC.welcome; accSave(); }
+}
+function accEv(type, v){                                    // un évènement du jeu : de l'XP et/ou la progression d'un défi
+  if(!ACC_READY || !accOK()) return; accGameInit();
+  const A = S && S.acc; let x = 0;
+  switch(type){
+    case 'ach': x = ACC_ACHXP[v] || 50; break;
+    case 'album': x = 10; break;
+    case 'gen': x = 20 * (v || 1); break;
+    case 'birth': if(A && A.b < 150){ x = 3; A.b += 3; } break;
+    case 'time': if(A && A.t < 900){ x = 1; A.t += 1; } break;
+    case 'vswin': x = 150; accDay('vsplay', 1); break;
+    case 'vsplay': x = 40; break;
+    case 'eureka': x = 15; break;
+    case 'era': x = 40; break;
+    case 'prewin': x = v ? 400 : 300; break;
+    case 'hunt': x = 8; break;
+    case 'fight': x = v && v.shiny ? 40 : v && v.boss ? 15 : 5; break;
+    case 'lv10': x = 50; break;
+    case 'lv20': x = 100; break;
+    case 'dj': x = 20 * ((v || 0) + 1); break;
+    case 'title': x = 30; break;
+    case 'moneywin': if(A && !A.won){ A.won = 1; x = 200; } break;
+    case 'end': if(A && !A.end){ A.end = 1; x = (v || 0) >= 3 ? Math.min(150, v * 10) : 0; } break;
+  }
+  if(x) accGain(x);
+  if(!{gen: 1, birth: 1, vswin: 1, end: 1}[type]) accDay(type, type === 'time' ? 10 : type === 'cyn' ? v : 1);
+}
+function accBirth(id){                                      // une naissance dans la famille : XP, génération atteinte, défis, animation
+  if(!ACC_READY || !accOK() || !S || !S.people) return; const c = S.people[id]; if(!c || !c.blood) return; accGameInit();
+  accEv('birth'); accDay('birth', 1);
+  const g = genOf(c); if(g > S.acc.g){ const n = g - S.acc.g; S.acc.g = g; accEv('gen', n); }
+  accDay('gen', g, true);
+  if(ACC.eq && ACC.eq.bi && !S.ttFF) accBirthFx(ACC.eq.bi);
+}
+
+/* ---------- les défis du jour ---------- */
+const accToday = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+function accDayList(){
+  const k = accToday();
+  if(!ACC.day || ACC.day.d !== k){
+    let h = 0; for(const ch of k) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    const rnd0 = () => (h = (h * 1103515245 + 12345) >>> 0) / 4294967296;
+    const g0 = ACC_DAY.filter(x => !x[5]), g1 = ACC_DAY.filter(x => x[5]), ids = [];
+    const take = pool => { const c = pool.filter(x => !ids.includes(x[0])); ids.push(c[Math.floor(rnd0() * c.length)][0]); };
+    take(g0); take(g1); take(ACC_DAY);
+    ACC.day = {d: k, ids, p: {}, done: {}, all: 0}; accSave();
+  }
+  return ACC.day;
+}
+function accDay(ev, v, isMax){
+  if(!ev || !accOK()) return; const D = accDayList(); let ch = false;
+  for(const id of D.ids){ const c = ACC_DAY.find(x => x[0] === id); if(!c || c[1] !== ev || D.done[id]) continue;
+    D.p[id] = isMax ? Math.max(D.p[id] || 0, v) : (D.p[id] || 0) + v; ch = true;
+    if(D.p[id] >= c[2]){ D.done[id] = 1; accDayDone(c); } }
+  if(ch){ accSave(); if(modalOpen && ACC_TAB === 'day' && $('#modal .accday')) openAcc('day', true); }
+}
+function accDayDone(c){
+  const D = ACC.day; toastAcc(`🎯 ${FL('Défi du jour réussi', 'Daily challenge done')} : ${FL(c[3], c[4])}`, `+${ACC_DAYXP} XP`); sfx.ach();
+  accGain(ACC_DAYXP, true);
+  if(!D.all && D.ids.every(i => D.done[i])){ D.all = 1; setTimeout(() => { toastAcc(`🏆 ${FL('Les 3 défis du jour sont réussis !', 'All 3 daily challenges done!')}`, `+${ACC_DAYXP} XP`); accGain(ACC_DAYXP, true); sfx.fame(); }, 1800); }
+}
+function toastAcc(a, b){
+  const el = document.createElement('div'); el.className = 'acctoast'; el.innerHTML = `<b>${esc(a)}</b>${b ? `<em>${esc(b)}</em>` : ''}`; document.body.appendChild(el);
+  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 500); }, 3800);
+}
+
+/* ---------- le temps de jeu ---------- */
+setInterval(() => {
+  if(!S || $('#game').hidden || S.paused || modalOpen || S.over || document.hidden || ACCLV || !accOK()) return;
+  ACC.play = (ACC.play || 0) + 10; accEv('time'); accDay('tm_' + accMode(), 10); accSave();
+}, 10000);
+
+/* ---------- les récompenses de chaque niveau ---------- */
+function accRw(L){
+  const r = [];
+  ACC_FR.forEach(x => { if(x[4] === L) r.push({k: 'fr', id: x[0]}); });
+  ACC_FX.forEach(x => { if(x[4] === L) r.push({k: 'fx', id: x[0]}); });
+  ACC_LN.forEach(x => { if(x[4] === L) r.push({k: 'ln', id: x[0]}); });
+  ACC_BI.forEach(x => { if(x[4] === L) r.push({k: 'bi', id: x[0]}); });
+  ACC_TI.forEach(x => { if(x[3] === L && L > 1) r.push({k: 'ti', id: x[0]}); });
+  ACC_TH.forEach(([s, l]) => { if(l === L) r.push({k: 'th', id: s}); });
+  ACC_CODEX.forEach((c, i) => { if(c[0] === L) r.push({k: 'cx', id: i}); });
+  ACC_HINT.forEach(([l, s]) => { if(l === L) r.push({k: 'hint', id: s}); });
+  if(ACC_ITEM[L]) r.push({k: 'item', id: ACC_ITEM[L][0], n: ACC_ITEM[L][1]});
+  if(L === ACC_TOTEM) r.push({k: 'totem', id: 'lynx'});
+  if(r.every(x => x.k === 'cx' || x.k === 'hint' || x.k === 'ti')) r.push({k: 'cyn', n: 50 + 8 * L});
+  return r;
+}
+const accHintDone = s => s === 'gold' ? goldUnlocked() : !!UNL[s];
+function accGrant(L){                                       // ce qu'on reçoit une seule fois : Cyn, objets
+  const r = accRw(L); ACC.got = ACC.got || {}; if(ACC.got[L]) return r; ACC.got[L] = 1;
+  for(const z of r){
+    if(z.k === 'cyn' || (z.k === 'hint' && accHintDone(z.id))){ const n = z.k === 'cyn' ? z.n : 100; CYN += n; cynPend += n; store.set(CYN_KEY, String(CYN)); }
+    if(z.k === 'item') invAdd(z.id, z.n);
+  }
+  return r;
+}
+function accRwInfo(z){                                      // l'aspect d'une récompense : icône, nom, description
+  const fr = ACC_FR.find(x => x[0] === z.id), row = (t0) => t0.find(x => x[0] === z.id);
+  switch(z.k){
+    case 'fr': return {e: accOrbPv(z.id), n: FL(`Cadre « ${ACC_N(fr)} »`, `“${ACC_N(fr)}” frame`), d: FL('Autour de ton portrait et de ta bulle dans l’arbre.', 'Around your portrait and your bubble in the tree.'), eq: ['fr', z.id]};
+    case 'fx': { const x = row(ACC_FX); return {e: `<span class="accrw-em">${x[1]}</span>`, n: FL(`Effet « ${ACC_N(x)} »`, `“${ACC_N(x)}” effect`), d: FL('Il flotte autour de ta bulle dans l’arbre.', 'It floats around your bubble in the tree.'), eq: ['fx', z.id]}; }
+    case 'ln': { const x = row(ACC_LN); return {e: accLnPv(z.id), n: FL(`Liens « ${ACC_N(x)} »`, `“${ACC_N(x)}” links`), d: FL('Les fils qui relient ton arbre.', 'The threads linking your tree.'), eq: ['ln', z.id]}; }
+    case 'bi': { const x = row(ACC_BI); return {e: `<span class="accrw-em">${x[1]}</span>`, n: FL(`Naissance « ${ACC_N(x)} »`, `“${ACC_N(x)}” birth`), d: FL('Une animation à chaque naissance dans ta famille.', 'An animation for every birth in your family.'), eq: ['bi', z.id]}; }
+    case 'ti': return {e: '<span class="accrw-em">🏷️</span>', n: FL(`Titre « ${accTiN(z.id)} »`, `“${accTiN(z.id)}” title`), d: FL('Affiché sous ton nom.', 'Shown under your name.'), eq: ['ti', z.id]};
+    case 'th': return {e: `<span class="skin sk-${z.id} accrw-th"><i></i></span>`, n: FL(`Thème « ${t('skin_' + z.id)} »`, `“${t('skin_' + z.id)}” theme`), d: FL('Un thème exclusif du compte, dans le menu des thèmes.', 'An account-exclusive theme, in the themes menu.'), th: z.id};
+    case 'cx': { const c = ACC_CODEX[z.id]; return {e: `<span class="accrw-em">📖</span>`, n: FL(`Chroniques de Cyn · page ${z.id + 1}`, `Chronicles of Cyn · page ${z.id + 1}`), d: `${c[1]} ${FL(c[2], c[3])}`, cx: z.id}; }
+    case 'hint': { const done = accHintDone(z.id); return {e: '<span class="accrw-em">🔍</span>', n: FL(`Indice : le thème ${t('skin_' + (z.id === 'neon' ? 'vapor' : z.id))}`, `Clue: the ${t('skin_' + (z.id === 'neon' ? 'vapor' : z.id))} theme`), d: accLv() < (ACC_HINT.find(h => h[1] === z.id) || [0])[0] ? FL('Atteins ce niveau pour lire l’indice…', 'Reach this level to read the clue…') : done ? FL('Déjà découvert ! +100 Cyn à la place.', 'Already found! +100 Cyn instead.') : FL(ACC_HINTX[z.id][0], ACC_HINTX[z.id][1])}; }
+    case 'item': return {e: `<span class="accrw-em">${ITEMS[z.id] || '🎁'}</span>`, n: `${z.n} × ${t('it_' + z.id)}`, d: FL('Dans ton inventaire.', 'In your inventory.')};
+    case 'totem': return {e: '<span class="accrw-em">🐈</span>', n: FL('Totem secret : le Lynx des neiges', 'Secret totem: the Snow lynx'), d: FL('Un nouveau totem dans le mode Préhistoire.', 'A new totem in Prehistory mode.')};
+    case 'cyn': return {e: `<span class="accrw-em">🧬</span>`, n: `+${cynFmt(z.n)} Cyn`, d: FL('Directement dans ta réserve.', 'Straight into your stash.')};
+  }
+  return {e: '', n: '', d: ''};
+}
+
+/* ---------- l'apparence : cadres, effets, liens, titres ---------- */
+const accFrCss = id => { const x = ACC_FR.find(f => f[0] === id); return x ? (x[5] ? `--afr:inset 0 -5px 9px rgba(0,0,0,.2),${x[5]};--afa:none` : `--afr:inset 0 -5px 9px rgba(0,0,0,.2),0 0 0 3px #fff;--afa:afr-${id} 2.4s ease-in-out infinite`) : '--afr:inset 0 -5px 9px rgba(0,0,0,.2),0 3px 7px rgba(0,40,120,.28);--afa:none'; };
+const accOrbPv = id => `<span class="accpv" style="${accFrCss(id)}"><span class="orb acco"><i>🧬</i></span></span>`;
+const accLnPv = id => `<span class="acclnpv acl-${id}"><svg viewBox="0 0 64 34"><path class="ln-wire-under" d="M8 4V17H56V30"/><path class="ln-wire" d="M8 4V17H56V30"/></svg></span>`;
+const accUnlocked = (k, id) => { const L = accLv(), T = {fr: ACC_FR, fx: ACC_FX, ln: ACC_LN, bi: ACC_BI}[k];
+  if(k === 'ti'){ const x = ACC_TI.find(t => t[0] === id); return !!x && L >= x[3]; } const x = T && T.find(t => t[0] === id); return !!x && L >= x[4]; };
+function accApply(){                                        // met en place ce qui est équipé
+  const e = (ACC && ACC.eq) || {}, b = document.body;
+  [...b.classList].filter(c => c.startsWith('acl-') || c.startsWith('accfr')).forEach(c => b.classList.remove(c));
+  const fr = e.fr && accUnlocked('fr', e.fr) ? e.fr : '', ln = e.ln && accUnlocked('ln', e.ln) ? e.ln : '';
+  b.style.removeProperty('--afr'); b.style.removeProperty('--afa');
+  if(fr){ b.classList.add('accfr'); accFrCss(fr).split(';').forEach(p => { const i = p.indexOf(':'); if(i > 0) b.style.setProperty(p.slice(0, i), p.slice(i + 1)); }); }
+  if(ln) b.classList.add('acl-' + ln);
+  dirty = true; if(S && !$('#game').hidden){ try{ render(); }catch(err){} }
+}
+const accFxHTML = () => { if(!ACC_READY) return ''; const f = ACC && ACC.eq && ACC.eq.fx; return f && accUnlocked('fx', f) ? `<i class="accfx fx-${f}" aria-hidden="true">${'<b></b>'.repeat(7)}</i>` : ''; };
+const accTiCur = () => { const id = ACC && ACC.eq && ACC.eq.ti; return id && accUnlocked('ti', id) ? id : 't1'; };
+const accTitleChip = () => ACC_READY ? `<em class="acctit">🏷️ ${esc(accTiN(accTiCur()))}</em>` : '';
+function accEquip(k, id){
+  if(id && !accUnlocked(k, id)){ sfx.refuse(); return; }
+  ACC.eq = ACC.eq || {}; ACC.eq[k] = ACC.eq[k] === id && k !== 'ti' ? '' : id; accSave(); accApply(); sfx.pop();
+  if(k === 'bi' && ACC.eq.bi) accBirthFx(ACC.eq.bi, true);
+}
+
+/* ---------- les animations de naissance ---------- */
+function accBirthFx(id, force){
+  if(!force && (!SET.deco || !SET.anim || reduced || document.hidden || (S && S.speed > 4))) return;
+  const now = Date.now(); if(!force && now - (accBirthFx.t || 0) < 7000) return; accBirthFx.t = now;
+  const box = $('#treeScroll'), ok = box && box.offsetParent && !$('#game').hidden, r = ok ? box.getBoundingClientRect() : {left: 0, top: 0, width: innerWidth, height: innerHeight};
+  const L = r.left, T = r.top, W = r.width, H = r.height;
+  const one = (html, kf, dur, delay, cls) => { const el = document.createElement('div'); el.className = 'accbfx ' + (cls || ''); el.innerHTML = html; document.body.appendChild(el);
+    el.animate(kf, {duration: dur, delay, easing: 'ease-in-out', fill: 'both'}).finished.then(() => el.remove(), () => el.remove()); return el; };
+  const tr = (x, y, ex = '') => `translate(${x}px,${y}px) ${ex}`;
+  if(id === 'cigogne'){ const y = T + H * .22;
+    one('🕊️<small>👶</small>', [{transform: tr(L - 90, y), opacity: 0}, {opacity: 1, offset: .08}, {transform: tr(L + W * .3, y - 30), offset: .35}, {transform: tr(L + W * .55, y + 12), offset: .6}, {transform: tr(L + W * .8, y - 22), offset: .85, opacity: 1}, {transform: tr(L + W + 60, y - 4), opacity: 0}], 4200, 0, 'big');
+    one('💗', [{transform: tr(L + W * .55, y + 40, 'scale(.2)'), opacity: 0}, {transform: tr(L + W * .55, y + 60, 'scale(1.3)'), opacity: 1, offset: .3}, {transform: tr(L + W * .55, y + 120, 'scale(1)'), opacity: 0}], 1800, 2300, 'mid'); }
+  else if(id === 'etoiles') for(let i = 0; i < 16; i++){ const x = L + W * Math.random(); one(i % 3 ? '⭐' : '✨', [{transform: tr(x, T - 30, 'rotate(0)'), opacity: 0}, {opacity: 1, offset: .15}, {transform: tr(x - 120, T + H * .75, 'rotate(200deg)'), opacity: 0}], 1500 + Math.random() * 600, i * 140, 'mid'); }
+  else if(id === 'bulles') for(let i = 0; i < 16; i++){ const x = L + W * Math.random(), s = .6 + Math.random() * .9; one('🫧', [{transform: tr(x, T + H + 20, `scale(${s})`), opacity: 0}, {opacity: .95, offset: .12}, {transform: tr(x + (Math.random() - .5) * 80, T + H * .45, `scale(${s})`), opacity: .9, offset: .7}, {transform: tr(x + (Math.random() - .5) * 120, T + H * .2, `scale(${s * 1.25})`), opacity: 0}], 2600, i * 130, 'mid'); }
+  else if(id === 'petales') for(let i = 0; i < 18; i++){ const x = L + W * Math.random(); one('🌸', [{transform: tr(x, T - 30, 'rotate(0)'), opacity: 0}, {opacity: 1, offset: .1}, {transform: tr(x + 60, T + H * .35, 'rotate(140deg)'), offset: .45}, {transform: tr(x - 40, T + H * .65, 'rotate(260deg)'), offset: .75}, {transform: tr(x + 30, T + H * .9, 'rotate(380deg)'), opacity: 0}], 3200, i * 120, 'mid'); }
+  else if(id === 'feux') for(let k = 0; k < 3; k++){ const cx = L + W * (.25 + k * .25), cy = T + H * (.25 + (k % 2) * .12), col = [['#ff4f6d', '#ffe14d'], ['#3fa9ff', '#ffffff'], ['#3fd46b', '#ff9a2e']][k];
+    one('', [{transform: tr(cx, T + H, 'scale(.6)'), opacity: 1}, {transform: tr(cx, cy, 'scale(.6)'), opacity: 1}], 500, k * 450, 'rocket');
+    for(let i = 0; i < 18; i++){ const a = i / 18 * Math.PI * 2, d = 60 + Math.random() * 40; one('', [{transform: tr(cx, cy, 'scale(1)'), opacity: 1, background: col[i % 2]}, {transform: tr(cx + Math.cos(a) * d, cy + Math.sin(a) * d + 30, 'scale(.3)'), opacity: 0, background: col[i % 2]}], 1100, k * 450 + 480, 'spark'); } }
+  else if(id === 'papillons') for(let i = 0; i < 8; i++){ const x = L + W * (.1 + Math.random() * .8); one('🦋', [{transform: tr(x, T + H, 'rotate(0)'), opacity: 0}, {opacity: 1, offset: .1}, {transform: tr(x + 50, T + H * .7, 'rotate(15deg)'), offset: .35}, {transform: tr(x - 40, T + H * .45, 'rotate(-15deg)'), offset: .6}, {transform: tr(x + 30, T + H * .1, 'rotate(10deg)'), opacity: 0}], 3400, i * 220, 'mid'); }
+  else if(id === 'aurore'){ one('', [{transform: tr(L - W, T + H * .15), opacity: 0}, {opacity: .9, offset: .3}, {transform: tr(L + W, T + H * .15), opacity: 0}], 3000, 0, 'band').style.width = W + 'px';
+    for(let i = 0; i < 6; i++){ const x = L + W * (.2 + i * .12); one('🌟', [{transform: tr(x, T + H * .6, 'scale(.3)'), opacity: 0}, {transform: tr(x, T + H * .3, 'scale(1.2)'), opacity: 1, offset: .5}, {transform: tr(x, T + H * .1, 'scale(.6)'), opacity: 0}], 2000, 600 + i * 150, 'mid'); } }
+  sfx.sparkle();
+}
+
+/* ---------- l'anneau de niveau (barre du haut, écran de départ) ---------- */
+const accRing = (sz, cls) => { const p = accProg(), pct = Math.max(0, Math.min(100, p.cur / p.need * 100)), st = accStars();
+  return `<span class="accring ${cls || ''}" style="--sz:${sz}px"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="arg${cls || ''}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe14d"/><stop offset=".5" stop-color="#7dff3a"/><stop offset="1" stop-color="#3fd0ff"/></linearGradient></defs><circle class="ar-bg" cx="20" cy="20" r="16"/><circle class="ar-fg" cx="20" cy="20" r="16" pathLength="100" stroke="url(#arg${cls || ''})" stroke-dasharray="${pct.toFixed(1)} 100"/></svg><b>${p.L}</b>${st ? `<i class="ar-st">⭐${st > 1 ? st : ''}</i>` : ''}</span>`; };
+function accBadges(){
+  if(!ACC_READY) return;
+  const top = $('#accTop'), set = $('#accSet');
+  if(top){ const h = accRing(36, 'tp'); if(top._h !== h){ top._h = h; top.innerHTML = h; } top.title = FL(`Niveau ${accLv()} · ${accTiN(accTiCur())}`, `Level ${accLv()} · ${accTiN(accTiCur())}`); }
+  if(set){ const p = accProg(), h = `${accRing(40, 'st')}<span><b>${FL('Niveau', 'Level')} ${p.L}</b><small>${esc(accTiN(accTiCur()))}</small></span>${accDayLeft() ? `<i class="accdot">${accDayLeft()}</i>` : ''}`; if(set._h !== h){ set._h = h; set.innerHTML = h; } }
+}
+const accDayLeft = () => { const D = accDayList(); return D.ids.filter(i => !D.done[i]).length; };
+let ACC_FL = 0, ACC_FLT = null;
+function accFloat(n){                                       // « +20 XP » qui monte vers l'anneau
+  ACC_FL += n; if(ACC_FLT) return;
+  ACC_FLT = setTimeout(() => { const v = ACC_FL; ACC_FL = 0; ACC_FLT = null; if(document.hidden) return;
+    const tgt = [$('#accTop'), $('#accSet')].find(e => e && e.offsetParent); const r = tgt ? tgt.getBoundingClientRect() : {left: innerWidth / 2, top: 10, width: 0, height: 0};
+    const el = document.createElement('div'); el.className = 'accfloat'; el.textContent = `+${cynFmt(v)} XP`; document.body.appendChild(el);
+    const x = r.left + r.width / 2, y = r.top + r.height + 6;
+    el.animate([{transform: `translate(${x}px,${y + 26}px) translate(-50%,0) scale(.6)`, opacity: 0}, {transform: `translate(${x}px,${y + 8}px) translate(-50%,0) scale(1.1)`, opacity: 1, offset: .25}, {transform: `translate(${x}px,${y}px) translate(-50%,0) scale(1)`, opacity: 1, offset: .7}, {transform: `translate(${x}px,${y - 14}px) translate(-50%,0) scale(.9)`, opacity: 0}], {duration: 1500, easing: 'ease-out', fill: 'both'}).finished.then(() => el.remove(), () => el.remove());
+    if(tgt){ tgt.classList.remove('accbump'); void tgt.offsetWidth; tgt.classList.add('accbump'); } }, 650);
+}
+
+/* ---------- le passage de niveau : une grande animation ---------- */
+const ACC_LQ = [];
+setInterval(() => { if(ACCLV || !ACC_LQ.length || document.hidden || (typeof FB !== 'undefined' && FB) || (S && S.ttFF)) return; accLvShow(ACC_LQ.shift()); }, 500);
+function accLvShow(q){
+  while(ACC_LQ.length && !q.welcome){ const n = ACC_LQ.shift(); q = {from: q.from, to: n.to, rws: q.rws.concat(n.rws), stars: n.stars || q.stars}; }
+  ACCLV = true; const L = q.to, stars = q.stars, one = L - q.from <= 1;
+  const main = q.rws.filter(z => z.k !== 'cyn'), cy = q.rws.filter(z => z.k === 'cyn').reduce((a, z) => a + z.n, 0);
+  const cap = q.welcome ? 5 : 8;
+  const cards = main.slice(0, cap).map((z, i) => { const f = accRwInfo(z); return `<div class="acclv-c" style="--i:${i}"><span class="acclv-ce">${f.e}</span><b>${esc(f.n)}</b><small>${esc(f.d)}</small></div>`; }).join('')
+    + (main.length > cap ? `<div class="acclv-c more" style="--i:${cap}"><b>+${main.length - cap}</b><small>${FL('autres récompenses', 'more rewards')}</small></div>` : '')
+    + (cy ? `<div class="acclv-c" style="--i:${Math.min(9, main.length)}"><span class="acclv-ce"><span class="accrw-em">🧬</span></span><b>+${cynFmt(cy)} Cyn</b><small>${FL('Dans ta réserve.', 'In your stash.')}</small></div>` : '');
+  const el = document.createElement('div'); el.className = 'acclv'; el.id = 'accLv';
+  el.innerHTML = `<div class="acclv-bg"></div><div class="acclv-rays"></div><div class="acclv-box">
+      <div class="acclv-ring"><svg viewBox="0 0 120 120"><defs><linearGradient id="aclg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6a8"/><stop offset=".5" stop-color="#7dff3a"/><stop offset="1" stop-color="#3fd0ff"/></linearGradient></defs><circle cx="60" cy="60" r="52" class="r0"/><circle cx="60" cy="60" r="52" class="r1" pathLength="100"/></svg><b>${stars && L >= ACC_MAX ? '⭐' : L}</b></div>
+      <small class="acclv-eb">${q.welcome ? FL('Ton compte s’éveille', 'Your account awakens') : stars ? FL('Prestige', 'Prestige') : FL('Niveau supérieur !', 'Level up!')}</small>
+      <h2>${q.welcome ? FL(`Niveau ${L} d’emblée !`, `Level ${L} right away!`) : stars ? FL(`Étoile de prestige n° ${stars}`, `Prestige star #${stars}`) : one ? FL(`Niveau ${L}`, `Level ${L}`) : FL(`Niveaux ${q.from + 1} à ${L}`, `Levels ${q.from + 1} to ${L}`)}</h2>
+      ${q.welcome ? `<p class="acclv-p">${esc(FL('Tout ce que tu as déjà accompli (succès, albums, thèmes secrets) compte pour ton nouveau niveau de compte.', 'Everything you already achieved (achievements, albums, secret themes) counts towards your new account level.'))}</p>` : ''}
+      <div class="acclv-cards">${cards}</div>
+      <div class="acclv-acts"><button class="gel lime big" data-act="acclvok"><span>${FL('Super !', 'Awesome!')}</span></button>${main.some(z => ['fr', 'fx', 'ln', 'ti', 'bi'].includes(z.k)) ? `<button class="gel ghost" data-act="acclvgo"><span>${FL('Équiper', 'Equip')}</span></button>` : ''}</div></div>`;
+  document.body.appendChild(el);
+  sfx.lvup(); setTimeout(() => sfx.fame(), 420); setTimeout(() => burst(['#ffe14d', '#7dff3a', '#3fd0ff', '#ffffff', '#ff8fd0'], 90), 380);
+}
+function accLvClose(go){
+  const el = $('#accLv'); if(!el){ ACCLV = false; return; }
+  el.classList.add('out'); setTimeout(() => { el.remove(); ACCLV = false; if(go) openAcc('col'); }, 380);
+}
+
+/* ---------- l'écran du compte ---------- */
+let ACC_TAB = 'prog', ACC_SEL = null, ACC_PAGE = null;
+function openAcc(tab, re){
+  if(tab) ACC_TAB = tab; accDayList(); const p = accProg(), st = accStars(), keep = re ? ($('#modal') || {}).scrollTop : 0;
+  const next = (() => { for(let L = p.L + 1; L <= ACC_MAX; L++){ const r = accRw(L).filter(z => z.k !== 'cyn'); if(r.length) return [L, r[0]]; } return null; })();
+  const tabs = [['prog', '📈', FL('Progression', 'Progress')], ['day', '🎯', FL('Défis du jour', 'Daily')], ['col', '🎨', FL('Collection', 'Collection')], ['cx', '📖', FL('Chroniques', 'Chronicles')], ['more', '⚙️', FL('Plus', 'More')]];
+  let body = '';
+  if(ACC_TAB === 'prog'){
+    const sel = ACC_SEL || Math.min(ACC_MAX, p.L + 1);
+    body = `<div class="acctrack">${Array.from({length: ACC_MAX - 1}, (_, i) => i + 2).map(L => { const r = accRw(L), f = accRwInfo(r.find(z => z.k !== 'cyn' && z.k !== 'ti') || r[0]);
+        return `<button type="button" class="acct ${L <= p.L ? 'got' : L === p.L + 1 ? 'next' : ''} ${L === sel ? 'sel' : ''} ${L % 10 === 0 || L === 99 ? 'big' : ''}" data-act="acclvsel" data-v="${L}"><span class="acct-e">${f.e}</span><b>${L}</b></button>`; }).join('')}</div>
+      <div class="accdet">${accDetail(sel)}</div>`;
+  } else if(ACC_TAB === 'day'){
+    const D = ACC.day, ms = (() => { const n = new Date(), m = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1); return m - n; })(), h = Math.floor(ms / 3.6e6), mn = Math.floor(ms / 6e4) % 60;
+    body = `<div class="accday">${D.ids.map(id => { const c = ACC_DAY.find(x => x[0] === id), v = Math.min(c[2], D.p[id] || 0), done = !!D.done[id], tm = c[1] === 'time' || c[1].startsWith('tm_');
+        return `<div class="accd ${done ? 'done' : ''}"><span class="accd-ic">${done ? '✅' : '🎯'}</span><div><b>${esc(FL(c[3], c[4]))}</b><i class="accbar"><i style="width:${v / c[2] * 100}%"></i></i><small>${tm ? `${Math.floor(v / 60)} / ${Math.floor(c[2] / 60)} min` : `${v} / ${c[2]}`}</small></div><em>+${ACC_DAYXP} XP</em></div>`; }).join('')}
+      <div class="accd bonus ${D.all ? 'done' : ''}"><span class="accd-ic">${D.all ? '🏆' : '🎁'}</span><div><b>${FL('Les 3 défis réussis', 'All 3 challenges done')}</b><small>${FL('Un bonus en plus.', 'An extra bonus.')}</small></div><em>+${ACC_DAYXP} XP</em></div>
+      <p class="hint">⏳ ${esc(FL(`Nouveaux défis dans ${h} h ${String(mn).padStart(2, '0')}.`, `New challenges in ${h} h ${String(mn).padStart(2, '0')}.`))}</p></div>`;
+  } else if(ACC_TAB === 'col'){
+    const e = ACC.eq || {}, sec = (k, title, list, lvI, prev) => `<div class="eyebrow sect">${title}</div><div class="acccol">
+        ${k !== 'ti' ? `<button type="button" class="accc ${!e[k] ? 'on' : ''}" data-act="accequip" data-k="${k}" data-v=""><span class="accc-pv">${k === 'fr' ? accOrbPv('') : '<span class="accrw-em">∅</span>'}</span><b>${FL('Aucun', 'None')}</b><small>${!e[k] ? FL('Équipé', 'Equipped') : FL('Retirer', 'Remove')}</small></button>` : ''}
+        ${list.map(x => { const lv = x[lvI], ok = accLv() >= lv, on = e[k] === x[0];
+          return `<button type="button" class="accc ${on ? 'on' : ''} ${ok ? '' : 'lock'}" data-act="accequip" data-k="${k}" data-v="${x[0]}" ${ok ? '' : 'disabled'}><span class="accc-pv">${prev(x)}</span><b>${esc(k === 'ti' ? FL(x[1], x[2]) : ACC_N(x))}</b><small>${ok ? (on ? FL('Équipé', 'Equipped') : FL('Équiper', 'Equip')) : FL(`Niveau ${lv}`, `Level ${lv}`)}</small></button>`; }).join('')}</div>`;
+    body = sec('fr', `🖼️ ${FL('Cadres', 'Frames')}`, ACC_FR, 4, x => accOrbPv(x[0]))
+      + sec('fx', `✨ ${FL('Effets autour de ta bulle', 'Effects around your bubble')}`, ACC_FX, 4, x => `<span class="accfxpv"><i class="accfx fx-${x[0]}">${'<b></b>'.repeat(7)}</i><span class="orb acco"><i>${x[1]}</i></span></span>`)
+      + sec('ln', `🧵 ${FL('Liens de l’arbre', 'Tree links')}`, ACC_LN, 4, x => accLnPv(x[0]))
+      + sec('bi', `👶 ${FL('Animations de naissance', 'Birth animations')}`, ACC_BI, 4, x => `<span class="accrw-em">${x[1]}</span>`)
+      + sec('ti', `🏷️ ${FL('Titres', 'Titles')}`, ACC_TI, 3, x => '<span class="accrw-em">🏷️</span>')
+      + `<p class="hint">${esc(FL('Les animations de naissance se rejouent quand tu les équipes. Les thèmes exclusifs se choisissent dans le menu des thèmes.', 'Birth animations replay when you equip them. Exclusive themes are picked in the themes menu.'))}</p>`;
+  } else if(ACC_TAB === 'cx'){
+    if(ACC_PAGE != null && accLv() >= ACC_CODEX[ACC_PAGE][0]){ const i = ACC_PAGE, c = ACC_CODEX[i], prev = i > 0 && accLv() >= ACC_CODEX[i - 1][0], nxt = i < ACC_CODEX.length - 1 && accLv() >= ACC_CODEX[i + 1][0];
+      body = `<div class="acccx-page" style="--k:${i}"><small>${FL('Chroniques de Cyn', 'Chronicles of Cyn')} · ${FL('page', 'page')} ${i + 1} / ${ACC_CODEX.length}</small><div class="acccx-big">${c[1]}</div><h3>${esc(FL(c[2], c[3]))}</h3><p>${esc(FL(c[4], c[5]))}</p></div>
+        <div class="m-actions"><button class="gel ghost" data-act="accpage" data-v="${prev ? i - 1 : -1}" ${prev ? '' : 'disabled'}><span>◀ ${FL('Page précédente', 'Previous')}</span></button><button class="gel ghost" data-act="accpage" data-v="-1"><span>📚 ${FL('Sommaire', 'Contents')}</span></button><button class="gel ghost" data-act="accpage" data-v="${nxt ? i + 1 : -1}" ${nxt ? '' : 'disabled'}><span>${FL('Page suivante', 'Next')} ▶</span></button></div>`; }
+    else body = `<p class="hint">${esc(FL('Une page de l’histoire de Cyn tous les 5 niveaux, jusqu’au niveau 99.', 'A page of Cyn’s story every 5 levels, up to level 99.'))}</p><div class="acccx">${ACC_CODEX.map((c, i) => { const ok = accLv() >= c[0];
+        return `<button type="button" class="acccx-b ${ok ? '' : 'lock'}" data-act="accpage" data-v="${i}" ${ok ? '' : 'disabled'}><span>${ok ? c[1] : '🔒'}</span><b>${ok ? esc(FL(c[2], c[3])) : FL(`Niveau ${c[0]}`, `Level ${c[0]}`)}</b><small>${FL('Page', 'Page')} ${i + 1}</small></button>`; }).join('')}</div>`;
+  } else {
+    const src = [[FL('Une nouvelle génération dans une partie', 'A new generation in a game'), '+20'], [FL('Une naissance dans ta famille (jusqu’à 150 XP par partie)', 'A birth in your family (up to 150 XP per game)'), '+3'],
+      [FL('Une minute de jeu (jusqu’à 900 XP par partie)', 'A minute of play (up to 900 XP per game)'), '+6'], [FL('Un succès', 'An achievement'), '+50 → +300'], [FL('Une nouvelle entrée d’album ou de bestiaire', 'A new album or bestiary entry'), '+10'],
+      [FL('Un défi du jour (et les 3 réussis)', 'A daily challenge (and all 3 done)'), `+${ACC_DAYXP}`], [FL('Une victoire en Versus (ou un duel terminé)', 'A Versus win (or a finished duel)'), '+150 (+40)'],
+      [FL('Préhistoire : découverte, nouvelle ère, chasse, écriture', 'Prehistory: discovery, new era, hunt, writing'), '+15 · +40 · +8 · +300'], [FL('Fictif : combat, donjon, titre, niveaux 10 et 20', 'Fictional: fight, dungeon, title, levels 10 and 20'), '+5 · +20→80 · +30 · +50/100'],
+      [FL('Mode Argent : objectif atteint', 'Money mode: goal reached'), '+200'], [FL('Fin d’une partie de 3 générations ou plus', 'End of a game of 3+ generations'), FL('+10 par génération', '+10 per generation')]];
+    body = `<div class="eyebrow sect">💡 ${FL('Comment gagner de l’XP', 'How to earn XP')}</div><dl class="accsrc">${src.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+      <p class="hint">${esc(FL('Pas d’XP dans le mode libre. En mode automatique, l’XP est réduite à 25 %. Après le niveau 99, chaque tranche de 5 000 XP donne une étoile de prestige.', 'No XP in free mode. In auto mode, XP is cut to 25%. After level 99, every 5,000 XP gives a prestige star.'))}</p>
+      <div class="eyebrow sect">📊 ${FL('Statistiques', 'Stats')}</div><dl class="facts"><div><dt>${FL('XP totale', 'Total XP')}</dt><dd>${cynFmt(ACC.xp || 0)}</dd></div><div><dt>${FL('Temps de jeu', 'Play time')}</dt><dd>${Math.floor((ACC.play || 0) / 3600)} h ${String(Math.floor((ACC.play || 0) / 60) % 60).padStart(2, '0')}</dd></div>
+        <div><dt>${FL('Récompenses', 'Rewards')}</dt><dd>${Object.keys(ACC.got || {}).length} / ${ACC_MAX}</dd></div><div><dt>${FL('Étoiles de prestige', 'Prestige stars')}</dt><dd>${st}</dd></div></dl>
+      <div class="eyebrow sect">🔁 ${FL('Transférer ton compte', 'Transfer your account')}</div>
+      <p class="hint">${esc(FL('Ton niveau est gardé sur cet appareil. Copie ce code et colle-le sur un autre appareil (téléphone, ordinateur) pour y retrouver ton niveau, tes récompenses et ta tenue.', 'Your level is kept on this device. Copy this code and paste it on another device (phone, computer) to get your level, rewards and look there.'))}</p>
+      <div class="acccode"><textarea class="inp" id="accCode" readonly rows="2">${accExport()}</textarea><button class="gel" data-act="acccopy"><span>📋 ${FL('Copier', 'Copy')}</span></button></div>
+      <div class="acccode"><textarea class="inp" id="accImp" rows="2" placeholder="${esc(FL('Colle ici un code de compte…', 'Paste an account code here…'))}"></textarea><button class="gel lime" data-act="accimport"><span>📥 ${FL('Importer', 'Import')}</span></button></div><p class="hint" id="accImpMsg" hidden></p>`;
+  }
+  openModal(`<div class="acchead">${accRing(96, 'big')}<div><div class="eyebrow">${FL('Ton compte Cyngenetic', 'Your Cyngenetic account')}${st ? ` · ⭐ ${st}` : ''}</div><h2>${p.max ? FL('Niveau max', 'Max level') : FL(`Niveau ${p.L}`, `Level ${p.L}`)}</h2>
+      <p class="acchead-t">🏷️ ${esc(accTiN(accTiCur()))}</p><i class="accbar big"><i style="width:${p.cur / p.need * 100}%"></i></i><small>${cynFmt(p.cur)} / ${cynFmt(p.need)} XP${p.max ? FL(' vers la prochaine étoile', ' to the next star') : ''}</small>
+      ${next ? `<p class="accnext">🎁 ${FL(`Niveau ${next[0]}`, `Level ${next[0]}`)} : <b>${esc(accRwInfo(next[1]).n)}</b></p>` : ''}</div></div>
+    <div class="ficalbtabs acctabs">${tabs.map(([k, e, n]) => `<button type="button" data-act="acctab" data-v="${k}" aria-pressed="${ACC_TAB === k}">${e}<small>${esc(n)}${k === 'day' && accDayLeft() ? ` (${accDayLeft()})` : ''}</small></button>`).join('')}</div>
+    ${body}`, {sound: !re});
+  $('#modal').classList.add('wide', 'accm'); if(re) $('#modal').scrollTop = keep;
+  if(!re && ACC_TAB === 'prog'){ const s = $('#modal .acct.sel'); if(s) s.scrollIntoView({block: 'nearest'}); }
+}
+function accDetail(L){
+  const r = accRw(L), got = accLv() >= L;
+  return `<div class="eyebrow">${got ? '✅' : '🔒'} ${FL(`Niveau ${L}`, `Level ${L}`)}${got ? '' : ` · ${cynFmt(Math.max(0, ACC_CUM[L] - (ACC.xp || 0)))} XP ${FL('restants', 'to go')}`}</div>
+    <div class="accdet-l">${r.map(z => { const f = accRwInfo(z), eq = f.eq && got ? `<button class="gel ${ACC.eq && ACC.eq[f.eq[0]] === f.eq[1] ? 'lime' : 'ghost'} accdet-b" data-act="accequip" data-k="${f.eq[0]}" data-v="${f.eq[1]}"><span>${ACC.eq && ACC.eq[f.eq[0]] === f.eq[1] ? FL('Équipé', 'Equipped') : FL('Équiper', 'Equip')}</span></button>`
+        : f.cx != null && got ? `<button class="gel ghost accdet-b" data-act="accread" data-v="${f.cx}"><span>${FL('Lire', 'Read')}</span></button>` : f.th && got ? `<button class="gel ghost accdet-b" data-act="themes"><span>${FL('Thèmes', 'Themes')}</span></button>` : '';
+      return `<div class="accdet-r ${got ? '' : 'lock'}"><span class="accdet-e">${f.e}</span><div><b>${esc(f.n)}</b><small>${esc(f.d)}</small></div>${eq}</div>`; }).join('')}</div>`;
+}
+
+/* ---------- le transfert entre appareils ---------- */
+const accHash = s => { let h = 5381; for(let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return h.toString(36); };
+function accExport(){ const j = JSON.stringify({x: ACC.xp || 0, g: Object.keys(ACC.got || {}).map(Number), e: ACC.eq || {}, p: ACC.play || 0}); const b = btoa(unescape(encodeURIComponent(j))); return `CYN1-${b}-${accHash(b)}`; }
+function accImport(code){
+  const m = /^CYN1-([A-Za-z0-9+/=]+)-([a-z0-9]+)$/.exec((code || '').trim()); if(!m || accHash(m[1]) !== m[2]) return false;
+  let d; try{ d = JSON.parse(decodeURIComponent(escape(atob(m[1])))); }catch(e){ return false; }
+  if(!d || typeof d.x !== 'number' || d.x < 0) return false;
+  const L0 = accLv(); ACC.xp = Math.max(ACC.xp || 0, Math.round(d.x)); ACC.play = Math.max(ACC.play || 0, d.p || 0); ACC.got = ACC.got || {};
+  (d.g || []).forEach(L => { ACC.got[L] = 1; });
+  const L1 = accLv(); for(let L = L0 + 1; L <= L1; L++) accGrant(L);   // les cadeaux des niveaux pas encore reçus ici
+  if(d.e && typeof d.e === 'object') ACC.eq = Object.assign({fr: '', fx: '', ln: '', ti: 't1', bi: ''}, ACC.eq || {}, d.e);
+  accSave(); accApply(); accBadges(); return true;
+}
+ACC_READY = true;
+setTimeout(() => { try{ accInit(); accApply(); accBadges(); }catch(e){ console.warn(e); } }, 0);
 
 function ficHud(){
   const el = $('#ficHud'); if(!el) return; const me = S && S.fic && active(), box = el.closest('.treebox'); if(!me){ el.hidden = true; if(box) box.classList.remove('fichud'); return; }
@@ -17981,7 +18634,18 @@ const ACT = {
   modepick(d){ setMode(d.v); sfx.click(); },
   ficpick(d){ FIC_SEL = d.v; if(FIC_AUTO || !$('#fFirst').value.trim()) ficRandomName(); ficSetupBox(); sfx.click(); },   // 0.3.0a : mode Fictif
   ficresume(){ try{ S = JSON.parse(store.get(FIC_KEY)); }catch(e){ S = null; } if(S && S.fic){ sfx.init(); music.ensure(); enterGame(); } },
-  pretot(d){ PRE_SEL = d.v; preSetupBox(); sfx.click(); },   // 0.3.3a : mode Préhistoire
+  pretot(d){ PRE_SEL = d.v; preSetupBox(); sfx.click(); },
+  acc(){ ACC_SEL = null; ACC_PAGE = null; openAcc(); },   // 0.3.4a : le niveau du compte
+  acctab(d){ ACC_PAGE = null; openAcc(d.v, true); sfx.click(); },
+  acclvsel(d){ ACC_SEL = +d.v; const el = $('#modal .accdet'); if(el) el.innerHTML = accDetail(ACC_SEL); $$('#modal .acct').forEach(b => b.classList.toggle('sel', +b.dataset.v === ACC_SEL)); sfx.click(); },
+  accequip(d){ accEquip(d.k, d.v); if(modalOpen && $('#modal.accm')) openAcc(ACC_TAB, true); },
+  accpage(d){ ACC_PAGE = +d.v < 0 ? null : +d.v; openAcc('cx', true); sfx.click(); },
+  accread(d){ ACC_PAGE = +d.v; openAcc('cx', true); sfx.click(); },
+  acclvok(){ accLvClose(false); }, acclvgo(){ accLvClose(true); },
+  acccopy(){ const ta = $('#accCode'); if(!ta) return; ta.select(); let ok = false; try{ ok = document.execCommand('copy'); }catch(e){} try{ navigator.clipboard.writeText(ta.value).catch(() => {}); ok = true; }catch(e){} sfx.pop(); toastAcc(ok ? FL('Code copié !', 'Code copied!') : FL('Sélectionne le code et copie-le.', 'Select the code and copy it.')); },
+  accimport(){ const ta = $('#accImp'), m = $('#accImpMsg'); if(!ta || !m) return; const ok = accImport(ta.value); m.hidden = false;
+    m.textContent = ok ? FL('✅ Compte importé : ton niveau et ta tenue sont à jour.', '✅ Account imported: your level and look are up to date.') : FL('❌ Ce code n’est pas valide.', '❌ This code is not valid.');
+    if(ok){ sfx.fame(); setTimeout(() => openAcc('more', true), 1200); } else sfx.refuse(); },   // 0.3.3a : mode Préhistoire
   preresume(){ try{ S = JSON.parse(store.get(PRE_KEY)); }catch(e){ S = null; } if(S && S.fic){ sfx.init(); music.ensure(); enterGame(); } },
   preres(d){ if(preOn()) preSetRes(d.v, d.m); }, preok(){ if(preOn()) preOk(); }, pretree(){ if(preOn()) preTree(); }, pretribe(){ if(preOn()) preTribeOpen(); },
   prejob(d){ const me = preOn() && active(); if(!me || me.death != null || !PRE_JOBS[+d.v]) return; me.work = {s: 'fjob', j: +d.v, since: S.t}; preAlb('j', PRE_JOBS[+d.v][0]); ficAlbSave(); sfx.click(); dirty = true; save(); render(); preTribeOpen(true); },
@@ -18397,7 +19061,7 @@ function enterGame(){
     if(p.work && p.work.s === 'job' && p.work.job === 'militaire'){ const A = ageAt(p, St.t); p.work = {s:'mil', rank: Math.max(0, Math.min(9, Math.floor((A - 18) / 4))), since: St.t, ret: Math.max(A + 1, rnd(48, 58))}; }
   }));   // anciennes parties : chacun reçoit son atout
   if(!UNL.neon && Object.values(S.people).some(p => p.blood && genOf(p) >= 16)) unlockSkin('neon');
-  if(!S.fic) albumScan(true); cynPend = 0; cynShow();
+  if(!S.fic) albumScan(true); cynPend = 0; cynShow(); accGameInit(); accBadges();
   document.body.classList.toggle('premode', !!(S.fic && S.fic.pre));
   document.body.classList.toggle('ficmode', !!S.fic); if(S.fic) document.body.dataset.race = S.fic.race; else delete document.body.dataset.race;   // 0.3.0a
   if(S.fic && !S.fic.pre){ const pl = FIC_R[S.fic.race].places.split('|'), mv = new Map(), to = c => { if(!c || FIC_XY[c]) return c; if(!mv.has(c)) mv.set(c, pick(pl)); return mv.get(c); };
