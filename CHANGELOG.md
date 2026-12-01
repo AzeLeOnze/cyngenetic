@@ -2,6 +2,10 @@
 
 Jouer : https://azeleonze.github.io/cyngenetic/
 
+## v0.3.4c — 1er décembre 2026
+
+- Mode Préhistoire : 35 nouveaux prénoms inventés par Aze Le Onze (Edrevo, Hua-Hu, Juxiel, Yoem-Huda, Illilith, Aba Aba, Kuzya-Rhan, Urmum-Horr…), adaptés en anglais, en espagnol et en allemand pour qu'ils sonnent bien dans chaque langue.
+
 ## v0.3.4b — 1er décembre 2026
 
 - Correction : les effets autour de ta bulle, les cadres animés et les fils animés de l'arbre ne recommencent plus à zéro à chaque mise à jour de l'arbre : leurs animations vont jusqu'au bout.

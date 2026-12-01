@@ -3392,9 +3392,12 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const BAIN_COLS = ['#3af4ff','#ff4fe0','#ffe84a','#ffffff','#b48cff'];   // 0.2.3d : les couleurs du thème Bain d'étoile
 const isBain = () => document.documentElement.dataset.skin === 'bain';
 let CTRY = 'fr';                                        // pays de la partie : 'fr' ou 'uk' (voir « Pays de la lignée »)
-const APP_VERSION = '0.3.4b';
+const APP_VERSION = '0.3.4c';
 /* Notes de mise à jour (la plus récente en premier) */
 const PATCHNOTES = [
+  {v:'0.3.4c', date:{fr:'1er décembre 2026', en:'December 1, 2026', de:'1. Dezember 2026', es:'1 de diciembre de 2026'},
+   fr:['Mode Préhistoire : 35 nouveaux prénoms inventés par Aze Le Onze (Edrevo, Hua-Hu, Juxiel, Yoem-Huda, Illilith, Aba Aba, Kuzya-Rhan, Urmum-Horr…), adaptés en anglais, en espagnol et en allemand pour qu’ils sonnent bien dans chaque langue.'],
+   en:['Prehistory mode: 35 new first names invented by Aze Le Onze (Edrevo, Hwa-Hoo, Zhuxiel, Yoem-Hooda, Illilith, Aba Aba, Koozya-Rhan, Oormoom-Horr…), adapted into English, Spanish and German so they sound right in each language.']},
   {v:'0.3.4b', date:{fr:'1er décembre 2026', en:'December 1, 2026', de:'1. Dezember 2026', es:'1 de diciembre de 2026'},
    fr:['Correction : les effets autour de ta bulle, les cadres animés et les fils animés de l’arbre ne recommencent plus à zéro à chaque mise à jour de l’arbre : leurs animations vont jusqu’au bout.',
        'Correction : avec les thèmes Parchemin ancestral et Or céleste, les bulles des criminels, militaires, élus, stars et malades gardent leur style, et ta bulle garde sa lueur verte.',
@@ -15765,7 +15768,7 @@ const ficNames = {}, ficSplit = (r, sex) => {             // les listes de noms,
     if(R0.sur === 'list'){ const i = s.indexOf(' '); return {first: s.slice(0, i), last: s.slice(i + 1)}; }
     return {first: cap(s), last: ''}; });
 };
-const ficName = (sex, r) => pick(ficSplit(r || S.fic.race, sex));
+const ficName = (sex, r) => { const n = pick(ficSplit(r || S.fic.race, sex)); return (r || S.fic.race) === 'sapiens' ? {first: preNX(n.first.replace(/ /g, ' ')), last: n.last} : n; };
 const ficRaceName = (r, plural = true) => { const n = FIC_R[r].n; return LANG === 'fr' ? n[plural ? 1 : 0] : n[plural ? 3 : 2]; };
 const ficKr = r => Math.sqrt(FIC_R[r].life[0] * FIC_R[r].life[1]) / 80;   // le facteur de temps de la race (80 ans de vie humaine = 1)
 const ficK = () => S.fic.pre ? 1 : ficKr(S.fic.race), ficMat = () => S.fic.pre ? 15 : Math.round(18 * ficK()), ficFertEnd = () => S.fic.pre ? 40 : Math.round(45 * ficK());
@@ -17264,6 +17267,10 @@ const PRE_JOBS = [   // [id, fr m, fr f, en, nourriture, idées, chaleur, outils
   ['fondeur', 'Fondeur de cuivre', 'Fondeuse de cuivre', 'Copper smelter', .3, .4, 0, 2, 'cuivre'], ['marchand', 'Marchand', 'Marchande', 'Trader', .9, .5, 0, 0, 'troc'],
   ['astronome', 'Observateur des astres', 'Observatrice des astres', 'Sky watcher', .2, 1.1, 0, 0, 'calendrier'], ['bronzier', 'Forgeron du bronze', 'Forgeronne du bronze', 'Bronzesmith', .3, .3, 0, 3, 'bronze'],
   ['forgefer', 'Forgeron du fer', 'Forgeronne du fer', 'Ironsmith', .3, .3, 0, 4, 'fer'], ['scribe', 'Scribe', 'Scribe', 'Scribe', .2, 1.5, 0, 0, 'ecriture']];
+PRE_M.push('Edrevo', 'Chexpin', 'Lillio', 'Hua-Hu', 'Maek', 'Kriog', 'Arveren', 'Ohi', 'Oïji', 'Juxiel', 'Ompo', 'Houbaem', 'Houmbe', 'Acaiyo', 'Yoem-Huda', 'Dunnurah', 'Uhrm');   // 0.3.4c : prénoms inventés par le créateur
+PRE_F.push('Jinnitt', 'Jaudri', 'Fuhuna', 'Doa', 'Illilith', 'Gurud', 'Gergurud', 'Kradurud', 'Fantt', 'Aba Aba', 'Arcena', 'Ohra', 'Truara', 'Oderréa', 'Kuzya-Rhan', 'Tillède', 'Urmum-Horr', 'Dunoura');
+const PRE_NX = {'Edrevo': {en: 'Edrevo', es: 'Edrevo', de: 'Edrewo'}, 'Chexpin': {en: 'Shexpin', es: 'Chexpín', de: 'Schexpin'}, 'Lillio': {en: 'Lilio', es: 'Lilio', de: 'Lillio'}, 'Hua-Hu': {en: 'Hwa-Hoo', es: 'Jua-Ju', de: 'Hua-Hu'}, 'Maek': {en: 'Mayek', es: 'Maek', de: 'Mäk'}, 'Kriog': {en: 'Kriog', es: 'Criog', de: 'Kriog'}, 'Arveren': {en: 'Arveren', es: 'Arverén', de: 'Arweren'}, 'Ohi': {en: 'Ohee', es: 'Ohi', de: 'Ohi'}, 'Oïji': {en: 'Oiji', es: 'Oiyi', de: 'Oischi'}, 'Juxiel': {en: 'Zhuxiel', es: 'Yuxiel', de: 'Schuxiel'}, 'Ompo': {en: 'Ompo', es: 'Ompo', de: 'Ompo'}, 'Houbaem': {en: 'Hoobaem', es: 'Jubaem', de: 'Hubaem'}, 'Houmbe': {en: 'Hoombe', es: 'Jumbe', de: 'Humbe'}, 'Acaiyo': {en: 'Akaiyo', es: 'Acaiyo', de: 'Akaijo'}, 'Yoem-Huda': {en: 'Yoem-Hooda', es: 'Yoem-Juda', de: 'Joem-Huda'}, 'Dunnurah': {en: 'Dunnurah', es: 'Dunurá', de: 'Dunnurah'}, 'Uhrm': {en: 'Oorm', es: 'Urm', de: 'Uhrm'}, 'Jinnitt': {en: 'Jinnitt', es: 'Yinnit', de: 'Dschinnitt'}, 'Jaudri': {en: 'Jodree', es: 'Yodri', de: 'Schodri'}, 'Fuhuna': {en: 'Foohoona', es: 'Fujuna', de: 'Fuhuna'}, 'Doa': {en: 'Doa', es: 'Doa', de: 'Doa'}, 'Illilith': {en: 'Illilith', es: 'Ililith', de: 'Illilith'}, 'Gurud': {en: 'Goorood', es: 'Gurud', de: 'Gurud'}, 'Gergurud': {en: 'Gergoorood', es: 'Guergurud', de: 'Gergurud'}, 'Kradurud': {en: 'Kradoorood', es: 'Cradurud', de: 'Kradurud'}, 'Fantt': {en: 'Fantt', es: 'Fant', de: 'Fantt'}, 'Aba Aba': {en: 'Aba Aba', es: 'Aba Aba', de: 'Aba Aba'}, 'Arcena': {en: 'Arsena', es: 'Arcena', de: 'Arzena'}, 'Ohra': {en: 'Ohra', es: 'Ohra', de: 'Ohra'}, 'Truara': {en: 'Truara', es: 'Truara', de: 'Truara'}, 'Oderréa': {en: 'Oderrea', es: 'Oderrea', de: 'Oderrea'}, 'Kuzya-Rhan': {en: 'Koozya-Rhan', es: 'Kuzia-Ran', de: 'Kusja-Rhan'}, 'Tillède': {en: 'Tillaid', es: 'Tiledé', de: 'Tilläde'}, 'Urmum-Horr': {en: 'Oormoom-Horr', es: 'Urmum-Jor', de: 'Urmum-Horr'}, 'Dunoura': {en: 'Dunoora', es: 'Dunura', de: 'Dunura'}};   // leur version anglaise, espagnole et allemande
+const preNX = n => { const x = PRE_NX[n]; return x && x[LANG] ? x[LANG] : n; };
 const PRE_FOODJ = new Set(['chasseur', 'cueilleur', 'pecheur', 'maitrechien', 'agriculteur', 'berger', 'marchand']);
 const PRE_ERAS = [['Paléolithique supérieur', 'Upper Palaeolithic', '#b07a4a', 'Le temps des chasseurs de mammouths, des grottes peintes et du feu qu’on garde jalousement.', 'The age of mammoth hunters, painted caves and fire kept jealously alive.'],
   ['Mésolithique', 'Mesolithic', '#5f9a52', 'Les glaces reculent, les forêts reviennent : arcs, chiens, pêche et pirogues.', 'The ice retreats and forests return: bows, dogs, fishing and canoes.'],
@@ -17358,7 +17365,7 @@ const PRE_ABS = [['p_clan', ''], ['p_torche', 'feu'], ['p_propulseur', 'propulse
 FIC_R.sapiens = {e: '🦴', c: '#b8763c', life: [30, 72], mods: [0, 0, 0, 0, 0, 0], sur: 'list', fert: 1, sp: '', n: ['Humain', 'Humains', 'Human', 'Humans'],
   d: ['Les premiers humains modernes, chasseurs-cueilleurs de la fin de l’ère glaciaire.', 'The first modern humans, hunter-gatherers at the end of the ice age.'],
   spn: ['Homo sapiens', 'Homo sapiens'], spd: ['Aucune magie : seulement l’ingéniosité, le feu et le clan.', 'No magic: only ingenuity, fire and the clan.'],
-  places: Object.keys(PRE_PLACES).join('|'), M: PRE_M.flatMap(m => PRE_CLANS.map(c => m + ' ' + c)).join('|'), F: PRE_F.flatMap(m => PRE_CLANS.map(c => m + ' ' + c)).join('|'),
+  places: Object.keys(PRE_PLACES).join('|'), M: PRE_M.flatMap(m => PRE_CLANS.map(c => m.replace(/ /g, ' ') + ' ' + c)).join('|'), F: PRE_F.flatMap(m => PRE_CLANS.map(c => m.replace(/ /g, ' ') + ' ' + c)).join('|'),
   jobs: PRE_JOBS.map(r => [r[1], r[2], r[3]]), ints: PRE_INTS};
 FIC_CL.pre = {e: '🦴', n: ['Chasseur', 'Chasseuse', 'Hunter'], st: 0, hd: 10, mp: [0, 0], d: ['Lance, silex et courage.', 'Spear, flint and courage.']};
 FIC_MARTIAL.push('pre');
@@ -17452,7 +17459,7 @@ const prePop = () => (S.fic.pop || 0) + preTribe().length;
 const preCamps = () => Object.keys(PRE_PLACES).slice(0, Math.min(10, 2 + Math.floor(prePop() / 25) + (preHas('pirogue') ? 1 : 0)));
 
 /* ---------- le départ ---------- */
-function preRandomName(){ const sx = fSex(); $('#fFirst').value = pick(sx === 'F' ? PRE_F : PRE_M); $('#fLast').value = pick(PRE_CLANS); FIC_AUTO = true; }
+function preRandomName(){ const sx = fSex(); $('#fFirst').value = preNX(pick(sx === 'F' ? PRE_F : PRE_M)); $('#fLast').value = pick(PRE_CLANS); FIC_AUTO = true; }
 function preSetupBox(){
   const box = $('#fFicBox'); if(!box) return; const T = PRE_TOTEM[PRE_SEL];
   let fs = null; try{ fs = JSON.parse(store.get(PRE_KEY)); }catch(e){}
