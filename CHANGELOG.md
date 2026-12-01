@@ -2,6 +2,13 @@
 
 Jouer : https://azeleonze.github.io/cyngenetic/
 
+## v0.3.4b — 1er décembre 2026
+
+- Correction : les effets autour de ta bulle, les cadres animés et les fils animés de l'arbre ne recommencent plus à zéro à chaque mise à jour de l'arbre : leurs animations vont jusqu'au bout.
+- Correction : avec les thèmes Parchemin ancestral et Or céleste, les bulles des criminels, militaires, élus, stars et malades gardent leur style, et ta bulle garde sa lueur verte.
+- Prénoms : les prénoms d'une époque voisine ne sont plus proposés trop tôt (plus de Germaine ou de Marcel en 1840). Zoé dans les années 1840 est normal : c'était un prénom courant en France entre 1800 et 1860.
+- Prénoms : en France, les prénoms bretons, corses et occitans sont nettement plus rares.
+
 ## v0.3.4a — 30 novembre 2026
 
 - Nouveau : le niveau du compte, de 1 à 99 (puis des étoiles de prestige). Il ne se perd jamais : chaque génération, naissance, minute de jeu, succès, entrée d'album, défi et exploit de mode rapporte de l'XP, dans tous les modes (sauf le mode libre). Ce que tu as déjà accompli compte dès le départ.
