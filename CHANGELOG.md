@@ -2,6 +2,16 @@
 
 Jouer : https://azeleonze.github.io/cyngenetic/
 
+## v0.3.5a — 2 décembre 2026
+
+- Nouveau mode « Personnalisée » : toutes les règles du jeu au même endroit, et tout reste modifiable pendant la partie (bouton « Règles de la partie » en haut de l'écran).
+- Partie personnalisée : 19 mutateurs farfelus qui se cumulent : toujours des jumeaux, fondateur immortel, la Faucheuse, héritage par les femmes, destin aléatoire, ressemblance familiale, prénoms de famille, sans médecine ou médecine du futur, vies éclair ou doyens, coup de foudre ou cœurs solitaires, familles nombreuses, pluie de stars, la pègre, monde en guerre ou paix éternelle, monde fermé.
+- Partie personnalisée : des curseurs pour le monde (vieillesse, âge maximum, maladies, guerres, déménagements, stars, criminels, addictions, naissances) et pour le mode auto et la famille autonome (envie de couple, âges du premier couple, mariages, séparations, enfants par couple, écart entre les naissances, taille de la famille, qui reprend le flambeau).
+- Partie personnalisée : on mélange les modes (Royal et Zombie à la fois, ou Argent), on se fixe un objectif (générations, membres vivants, taille de l'arbre, année à atteindre, stars, doyen) avec un écran de victoire et un chrono, et on emprunte les outils du mode libre : modifier ou ajouter des personnes en pleine partie, monde figé, calendrier inventé.
+- Partie personnalisée : 8 préréglages (Peste noire, Dynastie maudite, Paradis, Chaos total…), tes propres préréglages, et un code à partager pour qu'un ami joue avec exactement les mêmes règles. Pas de succès dans ce mode ; l'XP du compte va de 0 à 150 % selon la difficulté.
+- Le menu « Personnalisation » disparaît : les autres modes se jouent toujours avec les règles normales. Tes anciens réglages (et ton calendrier inventé) sont repris dans la partie personnalisée.
+- Écran de départ : les modes sont rangés en trois familles (Classiques, Défis et autres mondes, Création), chacun avec une petite phrase qui le décrit.
+
 ## v0.3.4c — 1er décembre 2026
 
 - Mode Préhistoire : 35 nouveaux prénoms inventés par Aze Le Onze (Edrevo, Hua-Hu, Juxiel, Yoem-Huda, Illilith, Aba Aba, Kuzya-Rhan, Urmum-Horr…), adaptés en anglais, en espagnol et en allemand pour qu'ils sonnent bien dans chaque langue.
