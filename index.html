@@ -2395,6 +2395,19 @@ body[data-era="3"] .treebox::before{content:"";position:absolute;inset:0;z-index
 .premap .pre-steam{animation:presteam 2.4s ease-in-out infinite}
 @keyframes presteam{0%,100%{transform:translateY(0);opacity:.8}50%{transform:translateY(-4px);opacity:.3}}
 /* 0.3.6a : statistiques et biographie de la lignée */
+/* 0.3.7a : métiers sur mesure */
+.cjm .gel.sm{padding:7px 11px;min-height:0;font-size:13px;border-radius:12px}
+.cj-count{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:2px 10px;margin:4px 0 12px}.cj-count b{font:900 24px var(--font-display);font-variant-numeric:tabular-nums}.cj-count span{font-size:13px;opacity:.8}
+.cj-count i{grid-column:1/-1;height:8px;border-radius:5px;background:color-mix(in srgb,var(--ink) 10%,transparent);position:relative;overflow:hidden}.cj-count i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);border-radius:5px;background:linear-gradient(90deg,#7dff3a,#3fd0ff)}
+.cj-count small{grid-column:1/-1;font-size:12px;opacity:.75}
+.cj-new{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px;padding:12px;border-radius:16px;background:color-mix(in srgb,var(--ink) 5%,transparent)}.cj-new .gel,.cj-new .cj-me,.cj-new .cj-err{grid-column:1/-1}
+.cj-me{display:flex;align-items:center;gap:8px;font-size:14px}.cj-err{margin:0;color:#d02040;font-weight:700;font-size:13px}
+.cj-list{display:flex;flex-direction:column;gap:6px}
+.cj-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:color-mix(in srgb,var(--ink) 5%,transparent);border:1px solid color-mix(in srgb,var(--ink) 9%,transparent)}
+.cj-row.edit{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cj-row.edit .cj-btns{grid-column:1/-1;justify-content:flex-end}.cj-row.del{border-color:#ef4a63}
+.cj-ic{font-size:20px}.cj-n{flex:1;min-width:0;display:flex;flex-direction:column}.cj-n b{font:800 14.5px var(--font-display);overflow-wrap:anywhere}.cj-n small{font-size:12px;opacity:.75}
+.cj-btns{display:flex;gap:6px;flex:none;flex-wrap:wrap}
+@media (max-width:520px){ .cj-new,.cj-row.edit{grid-template-columns:1fr} .cj-row{flex-wrap:wrap} .cj-btns{margin-left:auto} }
 .stm{--st-surface:#fff;--st-ink:var(--ink);--st-ink2:var(--ink-soft);--st-grid:color-mix(in srgb,var(--ink) 11%,transparent)}
 :root:is([data-skin="dark"],[data-skin="goth"],[data-skin="moon"],[data-skin="galaxy"],[data-skin="hacker"],[data-skin="cyber"],[data-skin="vwave"],[data-skin="coral"],[data-skin="arcade"],[data-skin="bain"],[data-skin="minidark"]) .stm{--st-surface:#191919}
 .sttabs button{--rc:#257de0;min-width:96px;font-size:19px}.sttabs button small{font-size:11px}
@@ -3515,9 +3528,18 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const BAIN_COLS = ['#3af4ff','#ff4fe0','#ffe84a','#ffffff','#b48cff'];   // 0.2.3d : les couleurs du thème Bain d'étoile
 const isBain = () => document.documentElement.dataset.skin === 'bain';
 let CTRY = 'fr';                                        // pays de la partie : 'fr' ou 'uk' (voir « Pays de la lignée »)
-const APP_VERSION = '0.3.6a';
+const APP_VERSION = '0.3.7a';
 /* Notes de mise à jour (la plus récente en premier) */
 const PATCHNOTES = [
+  {v:'0.3.7a', date:{fr:'6 décembre 2026', en:'December 6, 2026', de:'6. Dezember 2026', es:'6 de diciembre de 2026'},
+   fr:['Nouveau : les métiers sur mesure. Invente le métier de ton choix (au masculin et au féminin), pendant une partie depuis la fiche de ton personnage, ou dans les Paramètres. Ils restent pour toutes tes parties suivantes, et se modifient ou se suppriment quand tu veux.',
+       'Les métiers sur mesure se débloquent au niveau 15 du compte (jusqu’à 10 métiers), puis au niveau 30 (jusqu’à 20). Ton personnage peut l’exercer tout de suite.',
+       'Ils apparaissent à toutes les époques, un peu plus souvent qu’un métier ordinaire, et en mode Argent ils rapportent autant qu’un comptable. Ils ne comptent pas dans l’album.',
+       'Deux succès : « Créateur de métiers » (10 métiers sur mesure) et « Bureau des métiers » (20).'],
+   en:['New: custom jobs. Invent the job of your choice (masculine and feminine forms), during a game from your character’s sheet, or in Settings. They stay for all your future games, and can be edited or deleted whenever you like.',
+       'Custom jobs unlock at account level 15 (up to 10 jobs), then at level 30 (up to 20). Your character can take one right away.',
+       'They show up in every era, slightly more often than an ordinary job, and in Money mode they earn as much as an accountant. They don’t count in the album.',
+       'Two achievements: “Job creator” (10 custom jobs) and “Jobs bureau” (20).']},
   {v:'0.3.6a', date:{fr:'6 décembre 2026', en:'December 6, 2026', de:'6. Dezember 2026', es:'6 de diciembre de 2026'},
    fr:['Nouveau : les statistiques de la lignée (bouton « Statistiques » au-dessus de l’arbre) : chiffres clés, courbe des vivants au fil du temps, naissances et décès par période, âge au décès selon l’époque, pyramide des âges, prénoms, métiers, causes de décès et villes les plus courants. Survole les graphiques pour voir les valeurs, ou ouvre « Voir les chiffres ».',
        'Nouveau : la biographie de la famille, un vrai récit écrit génération après génération (naissances, métiers, mariages, enfants, destins). Elle se lit dans le jeu, se copie, ou se télécharge en jolie page.',
@@ -5168,7 +5190,7 @@ const RARITY = {                                      // 0.2.2a : Rare (un peu r
 ['synesthesie','albinisme','prosopagnosie'].forEach(x => RARITY.r.c.add(x)); RARITY.e.c.add('oreilleabs');   // 0.3.1a
 const rarityOf = (k, id) => LEGS[k] && LEGS[k].has(id) ? 'l' : RARITY.e[k] && RARITY.e[k].has(id) ? 'e' : RARITY.r[k] && RARITY.r[k].has(id) ? 'r' : 'c';
 const RAR_W = {c:1, r:.25, e:.07, l:0};                  // poids au tirage
-const rarW = (k, id) => RAR_W[rarityOf(k, id)];
+const rarW = (k, id) => k === 'j' && isCJ(id) ? 1.15 : RAR_W[rarityOf(k, id)];   // 0.3.7a : métiers sur mesure, un peu plus fréquents
 function pickRar(rows, k){                             // tirage pondéré par la rareté
   let tot = rows.reduce((a, r) => a + rarW(k, r[0]), 0), x = Math.random() * tot;
   for(const r of rows){ x -= rarW(k, r[0]); if(x <= 0) return r; }
@@ -5231,7 +5253,7 @@ const pickJob = (y, p, noPol) => {
   if(p && p.parents && custMut('heredity') && Math.random() < .7){ const pj = p.parents.map(i => S.people[i]).filter(q => q && q.work && q.work.s === 'job' && JOBS.some(r => r[0] === q.work.job && inRange(r, y))).map(q => q.work.job); if(pj.length) return pick(pj); }   // 0.3.5a : ressemblance familiale
   if(!noPol && Math.random() < (p && hasAtout(p, 'ambition') ? .3 : .02/1.4)){ const j = pickPol(y); if(j) return j; }   // atout Ambition : 30 % en politique (sinon 1,4 %)
   if(!noPol){ const lg = JOBS.filter(r => LEGS.j.has(r[0]) && inRange(r,y) && Math.random() < LEG_P); if(lg.length) return lg[0][0]; }   // métiers légendaires
-  return pickRar(JOBS.filter(r => inRange(r,y) && !isPol(r[0]) && !LEGS.j.has(r[0]) && r[0] !== 'militaire'), 'j')[0];
+  return pickRar(JOBS.filter(r => inRange(r,y) && !isPol(r[0]) && !LEGS.j.has(r[0]) && r[0] !== 'militaire').concat(cjRows()), 'j')[0];   // 0.3.7a : + métiers sur mesure
 };
 const pickStarJob = y => { y = dataYear(y); return pick(STARJOBS.filter(r => inRange(r,y)))[0]; };
 // [id, fr, en, depuis, métier visé]
@@ -5835,6 +5857,7 @@ fr:{
   para_res_new:(p,q,s)=>`${p.first} a tué ${nm(q)}, ${g(q,'son propre ancêtre','sa propre ancêtre')}. L'histoire s'est réécrite : ${p.first} revient au même instant dans une toute nouvelle lignée, avec de nouveaux parents${s.length ? ` et ${s.length > 1 ? s.length + ' frères et sœurs' : g(s[0],'un frère','une sœur')}` : ', sans frère ni sœur'}.`,
   para_res_cut:(p,q)=>`${p.first} a tué ${nm(q)}, ${g(q,'son propre ancêtre','sa propre ancêtre')}. ${g(p,'Il','Elle')} revient au même instant, mais plus rien ne ${g(p,'le','la')} relie au passé : plus de parents, plus de casier, juste un fil en pointillés jusqu'à ${q.first}. Le paradoxe ${g(p,'le','la')} ronge : il lui reste 8 à 10 ans.`,
   f_egg:'Trait unique', egg_aze:'Le Onze', ach_secret:'Succès secret', leap_age:n=>`« vrai » âge : ${n} an${n > 1 ? 's' : ''}`, cat_aria:'Caresser le chat',
+  log_cj_take:(p,j)=>`🛠️ ${nm(p)} se lance dans un métier tout neuf : ${lc(jobName(j, per(p)))}.`,
   log_mars_first:p=>`🚀 ${nm(p)} part vivre sur Mars : c’est ${g(per(p),'le premier','la première')} de la famille à quitter la Terre !`, log_mars_all:()=>'🔴 2300 : la Terre est devenue inhabitable, toute l’humanité vit désormais sur Mars.', st_btn:'Statistiques',
   log_cat_in:()=>"🐈 Un chat s'est installé dans l'arbre généalogique. Il paraît qu'il adore les caresses.", log_cat_out:()=>"🐈 Le chat de l'arbre est reparti vers d'autres branches.",
   egg_c:['Un jeu de','Aze Le Onze','Idée, game design et tests','Aze Le Onze','Code','Claude','Bulles','Frutiger Aero','Chats dans les arbres','1 sur 2 000','Et surtout',"Toi. Merci d'avoir joué !"],
@@ -6356,6 +6379,7 @@ en:{
   para_res_new:(p,q,s)=>`${p.first} killed ${nm(q)}, ${g(p,'his','her')} own ancestor. History has rewritten itself: ${p.first} returns to the same moment in a brand-new bloodline, with new parents${s.length ? ` and ${s.length > 1 ? s.length + ' siblings' : g(s[0],'a brother','a sister')}` : ' and no siblings'}.`,
   para_res_cut:(p,q)=>`${p.first} killed ${nm(q)}, ${g(p,'his','her')} own ancestor. ${g(p,'He','She')} returns to the same moment, but nothing ties ${g(p,'him','her')} to the past anymore: no parents, no criminal record, just a dotted thread to ${q.first}. The paradox is eating ${g(p,'him','her')} away: 8 to 10 years left.`,
   f_egg:'Unique trait', egg_aze:'Le Onze', ach_secret:'Secret achievement', leap_age:n=>`“real” age: ${n}`, cat_aria:'Pet the cat',
+  log_cj_take:(p,j)=>`🛠️ ${nm(p)} starts a brand-new job: ${lc(jobName(j, per(p)))}.`,
   log_mars_first:p=>`🚀 ${nm(p)} moves to Mars: the first of the family to leave Earth!`, log_mars_all:()=>'🔴 2300: Earth has become uninhabitable, all of humanity now lives on Mars.', st_btn:'Statistics',
   log_cat_in:()=>'🐈 A cat has settled in the family tree. Rumour has it, it loves being petted.', log_cat_out:()=>'🐈 The tree cat has left for other branches.',
   egg_c:['A game by','Aze Le Onze','Idea, game design and testing','Aze Le Onze','Code','Claude','Bubbles','Frutiger Aero','Cats in trees','1 in 2,000','And above all','You. Thanks for playing!'],
@@ -8450,6 +8474,8 @@ ACHS.push(
  ['px_all','pre','platinum','Toutes les idées','Faire les 29 découvertes','Every idea','Make all 29 discoveries'],
  ['px_fast','pre','special','Plus vite que l’Histoire','Inventer l’écriture avant 6 000 av. J.-C.','Faster than History','Invent writing before 6,000 BC'],
  ['px_white','pre','special','Le mammouth blanc','Vaincre le mammouth blanc','The white mammoth','Defeat the white mammoth']);
+ACHS.push(['cj10','other','silver','Créateur de métiers','Créer 10 métiers sur mesure','Job creator','Create 10 custom jobs'],
+ ['cj20','other','gold','Bureau des métiers','Créer 20 métiers sur mesure','Jobs bureau','Create 20 custom jobs']);   // 0.3.7a
 const ACHV = byId(ACHS);
 const SECRET_ACH = new Set(['logo11']);                  // 0.2.3c : cachés tant qu'ils ne sont pas débloqués
 const ACH_CYN = {bronze:75, silver:150, gold:300, platinum:500, special:400, legend:1000};   // 0.2.0a : chaque succès rapporte des Cyn
@@ -11371,6 +11397,69 @@ function achEv(type, v){
   } }catch(e){}
 }
 
+/* ================= 0.3.7a : LES MÉTIERS SUR MESURE (niveau 15 du compte : 10 métiers ; niveau 30 : 20) ================= */
+// Gardés d'une partie à l'autre (lignee.cjobs.v1). Un métier supprimé reste connu (del) pour ceux qui l'exercent déjà, mais n'est plus tiré.
+// Tirés un peu plus souvent qu'un métier ordinaire (poids 1,15 dans pickRar), payés comme un comptable, absents de l'album.
+const CJ_KEY = 'lignee.cjobs.v1', CJ_LV = 15, CJ_LV2 = 30;
+let CJ = []; try{ CJ = JSON.parse(store.get(CJ_KEY)) || []; }catch(e){ CJ = []; } if(!Array.isArray(CJ)) CJ = [];
+let CJ_EDIT = null, CJ_DEL = null;
+const isCJ = id => typeof id === 'string' && id.startsWith('cj_');
+const cjMax = () => accLv() >= CJ_LV2 ? 20 : accLv() >= CJ_LV ? 10 : 0;
+const cjLive = () => CJ.filter(j => !j.del);
+const cjRows = () => cjLive().map(j => JOB[j.id]).filter(Boolean);
+const cjOn = () => !!(S && !S.fic && !S.creative && !S.vs);
+const cjMeOk = me => !!(me && me.death == null && !me.lost && !me.zombie && !jailed(me) && ageAt(me, S.t) >= 16 && (!me.work || me.work.s === 'job' || me.work.s === 'unemp'));
+function cjSync(){ for(const j of CJ){ JOB[j.id] = [j.id, j.m, j.f || j.m, j.m, j.f || j.m, -1e9, 1e9]; JOB_TIER[j.id] = JOB_TIER.comptable || 1.3; } }
+cjSync();
+function cjAch(){ const n = cjLive().length; if(n >= 10) unlock('cj10'); if(n >= 20) unlock('cj20'); }
+function cjSave(){ store.set(CJ_KEY, JSON.stringify(CJ)); cjSync(); cjAch(); }
+function cjName(m, f, not){                                 // un nom valable : 2 à 40 caractères, pas en double
+  m = (m || '').replace(/\s+/g, ' ').trim().slice(0, 40); f = (f || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+  if(m.length < 2) return {err: FL('Donne un nom d’au moins 2 lettres.', 'Give a name of at least 2 letters.')};
+  if(cjLive().some(j => j.id !== not && j.m.toLowerCase() === m.toLowerCase())) return {err: FL('Ce métier existe déjà.', 'This job already exists.')};
+  return {m: cap(m), f: f ? cap(f) : ''};
+}
+function cjTake(id){                                        // ton personnage se lance dans ce métier
+  const me = active(); if(!cjOn() || !cjMeOk(me) || !JOB[id]) return false;
+  me.work = {s: 'job', job: id}; log('work', 'cj_take', [me.id, id], Math.floor(S.t), true); sfx.fame(); dirty = true; render(); save(); return true;
+}
+function openCJ(re){
+  const keep = re ? ($('#modal') || {}).scrollTop : 0, max = cjMax(), live = cjLive();
+  const me = S && !$('#game').hidden && cjOn() ? active() : null, canMe = cjMeOk(me);
+  if(!max){ openModal(`<div class="m-head"><div class="eyebrow">🛠️ ${FL('Personnalisation', 'Customisation')}</div><h2>${FL('Métiers sur mesure', 'Custom jobs')}</h2>
+    <p>${esc(FL(`Atteins le niveau ${CJ_LV} du compte pour inventer tes propres métiers (tu es niveau ${accLv()}).`, `Reach account level ${CJ_LV} to invent your own jobs (you are level ${accLv()}).`))}</p></div>
+    <div class="m-actions"><button class="gel lime" data-act="close"><span>${FL('Fermer', 'Close')}</span></button></div>`); return; }
+  const row = j => CJ_EDIT === j.id ? `<div class="cj-row edit"><input class="inp" id="cjEm" maxlength="40" value="${esc(j.m)}" aria-label="${esc(FL('Nom du métier', 'Job name'))}"><input class="inp" id="cjEf" maxlength="40" value="${esc(j.f || '')}" placeholder="${esc(FL('Au féminin (facultatif)', 'Feminine form (optional)'))}" aria-label="${esc(FL('Au féminin', 'Feminine form'))}">
+      <span class="cj-btns"><button class="gel lime sm" data-act="cjsave" data-v="${j.id}"><span>${FL('Enregistrer', 'Save')}</span></button><button class="gel ghost sm" data-act="cjedit" data-v=""><span>${FL('Annuler', 'Cancel')}</span></button></span></div>`
+    : CJ_DEL === j.id ? `<div class="cj-row del"><span class="cj-n"><b>${esc(FL(`Supprimer « ${j.m} » ?`, `Delete “${j.m}”?`))}</b><small>${esc(FL('Ceux qui l’exercent déjà le gardent, mais plus personne ne le choisira.', 'People who already have it keep it, but nobody will get it any more.'))}</small></span>
+      <span class="cj-btns"><button class="gel danger sm" data-act="cjdel" data-v="${j.id}" data-step="1"><span>${FL('Supprimer', 'Delete')}</span></button><button class="gel ghost sm" data-act="cjdel" data-v=""><span>${FL('Annuler', 'Cancel')}</span></button></span></div>`
+    : `<div class="cj-row"><span class="cj-ic">🛠️</span><span class="cj-n"><b>${esc(j.m)}</b>${j.f && j.f !== j.m ? `<small>${esc(j.f)}</small>` : ''}</span>
+      <span class="cj-btns">${canMe ? `<button class="gel ghost sm" data-act="cjtake" data-v="${j.id}" ${me.work && me.work.job === j.id ? 'disabled' : ''}><span>${me.work && me.work.job === j.id ? FL('Son métier', 'Their job') : FL('L’exercer', 'Take it')}</span></button>` : ''}
+      <button class="gel ghost sm" data-act="cjedit" data-v="${j.id}" title="${esc(FL('Modifier', 'Edit'))}" aria-label="${esc(FL('Modifier', 'Edit'))}">✏️</button><button class="gel ghost sm" data-act="cjdel" data-v="${j.id}" title="${esc(FL('Supprimer', 'Delete'))}" aria-label="${esc(FL('Supprimer', 'Delete'))}">🗑️</button></span></div>`;
+  openModal(`<div class="m-head"><div class="eyebrow">🛠️ ${FL('Personnalisation', 'Customisation')}</div><h2>${FL('Métiers sur mesure', 'Custom jobs')}</h2>
+    <p>${esc(FL('Invente tes propres métiers : ils apparaissent dans toutes tes parties (sauf Fictif et Préhistoire), un peu plus souvent qu’un métier ordinaire, à toutes les époques, et paient autant qu’un comptable. Ils ne comptent pas dans l’album.',
+      'Invent your own jobs: they show up in all your games (except Fictional and Prehistory), slightly more often than an ordinary job, in every era, and pay as much as an accountant. They don’t count in the album.'))}</p></div>
+    <div class="cj-count"><b>${live.length} / ${max}</b><span>${FL('métiers créés', 'jobs created')}</span><i style="--p:${Math.round(live.length / max * 100)}%"></i>${max < 20 ? `<small>${FL(`Jusqu’à 20 au niveau ${CJ_LV2}.`, `Up to 20 at level ${CJ_LV2}.`)}</small>` : ''}</div>
+    ${live.length < max ? `<form class="cj-new" id="cjNew" autocomplete="off"><input class="inp" id="cjM" maxlength="40" placeholder="${esc(FL('Nom du métier', 'Job name'))}" aria-label="${esc(FL('Nom du métier', 'Job name'))}">
+      <input class="inp" id="cjF" maxlength="40" placeholder="${esc(FL('Au féminin (facultatif)', 'Feminine form (optional)'))}" aria-label="${esc(FL('Au féminin', 'Feminine form'))}">
+      ${canMe ? `<label class="cj-me"><input type="checkbox" id="cjMe" checked> ${esc(FL(`${me.first} l’exerce dès maintenant`, `${me.first} takes it right away`))}</label>` : ''}
+      <button class="gel lime" type="submit"><span>${FL('Créer le métier', 'Create the job')}</span></button><p class="cj-err" id="cjErr" hidden></p></form>`
+      : `<p class="hint">${esc(max < 20 ? FL(`Tu as créé tes ${max} métiers. Supprime-en un, ou atteins le niveau ${CJ_LV2} pour en créer jusqu’à 20.`, `You created your ${max} jobs. Delete one, or reach level ${CJ_LV2} to create up to 20.`) : FL('Tu as créé tes 20 métiers. Supprime-en un pour en inventer un autre.', 'You created your 20 jobs. Delete one to invent another.'))}</p>`}
+    <div class="cj-list">${live.map(row).join('') || `<p class="hint">${FL('Aucun métier pour l’instant : à toi d’inventer le premier !', 'No jobs yet: invent the first one!')}</p>`}</div>
+    <div class="m-actions"><button class="gel lime" data-act="close"><span>${FL('Fermer', 'Close')}</span></button></div>`, {sound: !re});
+  $('#modal').classList.add('cjm'); if(re) $('#modal').scrollTop = keep;
+}
+function cjErr(msg){ const e = $('#cjErr'); if(e){ e.textContent = msg; e.hidden = false; } sfx.refuse(); }
+document.addEventListener('submit', e => {                  // créer un métier
+  if(!e.target || e.target.id !== 'cjNew') return; e.preventDefault();
+  if(cjLive().length >= cjMax()) return cjErr(FL('Tu as atteint la limite.', 'You reached the limit.'));
+  const n = cjName($('#cjM').value, $('#cjF').value); if(n.err) return cjErr(n.err);
+  const id = 'cj_' + Date.now().toString(36) + Math.floor(Math.random() * 36).toString(36);
+  CJ.push({id, m: n.m, f: n.f, at: Date.now()}); cjSave(); sfx.sparkle();
+  const mc = $('#cjMe'); if(mc && mc.checked) cjTake(id);
+  CJ_EDIT = CJ_DEL = null; openCJ(true);
+});
+
 function processDay(day){
   if(S.creative || (S.cust && S.cust.tools.freeze)){ freeDay(day); return; }   // 0.2.6b : mode libre (0.3.5a : ou monde figé)
   if(S.cust) custDay(day);
@@ -13999,6 +14088,7 @@ function openFiche0(id, extra){
   } else if(p.blood && p.death==null && !p.lost){
     actions = `<div class="acts" style="margin-top:14px"><button class="gel wide" data-act="incarnate" data-id="${p.id}"><span>${esc(t('incarnate', p.first))}</span></button><p class="note">${t('note_incarnate')}</p></div>`;
   }
+  if(isMe && cjOn() && cjMax() && p.death == null) actions += `<div class="acts" style="margin-top:10px"><button class="gel ghost wide" data-act="cjopen"><span>🛠️ ${FL('Créer un métier sur mesure', 'Create a custom job')}</span></button></div>`;   // 0.3.7a
   if(isMe && isTT(me) && !royalOn() && !S.headless && !S.zombie && !S.vs && !S.creative) actions += ttWatchHTML(me);
   if(S.creative || custEdit()) actions += extra || '';   // mode libre (0.3.5a : et outils de création de la partie personnalisée) : créer, modifier, supprimer
   const par = p.parents ? p.parents.map(P) : null;
@@ -14142,7 +14232,7 @@ function albumScan(force){
     else if(p.princeAct && p.death == null && royalOn() && heirId() === p.id && ageAt(p, S.t) >= 16) mark('r', p.princeAct);
     else if(p.work && p.work.s === 'noble' && p.death == null) mark('r', p.work.act);
     (p.conds || []).forEach(id => mark('c', id));
-    if(p.work && (p.work.s === 'job' || p.work.s === 'star')) mark('j', p.work.job);
+    if(p.work && (p.work.s === 'job' || p.work.s === 'star') && !isCJ(p.work.job)) mark('j', p.work.job);   // 0.3.7a : les métiers sur mesure restent hors album
     if(p.work && p.work.s === 'mil') mark('j', 'mil_' + p.work.rank);
     if(p.work && p.work.s === 'travel') mark('j', 'trv_' + p.work.ctry);   // 0.2.2a
     if(p.trip) mark('j', 'trv_' + p.trip.ctry);   // 0.2.3a
@@ -14843,6 +14933,7 @@ function openSettings(re){
     ${sw('data-set','events',SET.events,t('set_events'),t('set_events_hint'))}
     ${sw('data-set','map',SET.map,t('set_map'),t('set_map_hint'))}
     ${sw('data-set','regnal',SET.regnal,t('set_regnal'),t('set_regnal_hint'))}
+    <div class="setrow"><span><b>🛠️ ${FL('Métiers sur mesure', 'Custom jobs')}</b><small>${esc(cjMax() ? FL(`${cjLive().length} / ${cjMax()} métiers créés, utilisés dans toutes tes parties.`, `${cjLive().length} / ${cjMax()} jobs created, used in all your games.`) : FL(`Se débloque au niveau ${CJ_LV} du compte.`, `Unlocks at account level ${CJ_LV}.`))}</small></span><button class="gel ghost" data-act="cjopen" ${cjMax() ? '' : 'disabled'}><span>${FL('Gérer', 'Manage')}</span></button></div>
     <div class="setrow"><span><b>${t('set_reset_ach')}</b><small>${t('set_reset_ach_hint')}</small></span><button class="gel ghost" data-act="resetach"><span>${t('reset')}</span></button></div>
     <div class="setrow"><span><b>${t('pn_title')}</b><small>${t('pn_hint', APP_VERSION)}</small></span><button class="gel ghost" data-act="patchnotes"><span>${t('pn_open')}</span></button></div>
     <div class="setrow"><span><b>${t('tuto_set')}</b><small>${t('tuto_set_hint')}</small></span><button class="gel ghost" data-act="tutostart"><span>${t('tuto_set_btn')}</span></button></div>
@@ -18821,6 +18912,7 @@ function accRw(L){
   ACC_HINT.forEach(([l, s]) => { if(l === L) r.push({k: 'hint', id: s}); });
   if(ACC_ITEM[L]) r.push({k: 'item', id: ACC_ITEM[L][0], n: ACC_ITEM[L][1]});
   if(L === ACC_TOTEM) r.push({k: 'totem', id: 'lynx'});
+  if(L === CJ_LV || L === CJ_LV2) r.push({k: 'cj', n: L === CJ_LV ? 10 : 20});   // 0.3.7a : métiers sur mesure
   if(r.every(x => x.k === 'cx' || x.k === 'hint' || x.k === 'ti')) r.push({k: 'cyn', n: 50 + 8 * L});
   return r;
 }
@@ -18846,6 +18938,7 @@ function accRwInfo(z){                                      // l'aspect d'une r�
     case 'hint': { const done = accHintDone(z.id); return {e: '<span class="accrw-em">🔍</span>', n: FL(`Indice : le thème ${t('skin_' + (z.id === 'neon' ? 'vapor' : z.id))}`, `Clue: the ${t('skin_' + (z.id === 'neon' ? 'vapor' : z.id))} theme`), d: accLv() < (ACC_HINT.find(h => h[1] === z.id) || [0])[0] ? FL('Atteins ce niveau pour lire l’indice…', 'Reach this level to read the clue…') : done ? FL('Déjà découvert ! +100 Cyn à la place.', 'Already found! +100 Cyn instead.') : FL(ACC_HINTX[z.id][0], ACC_HINTX[z.id][1])}; }
     case 'item': return {e: `<span class="accrw-em">${ITEMS[z.id] || '🎁'}</span>`, n: `${z.n} × ${t('it_' + z.id)}`, d: FL('Dans ton inventaire.', 'In your inventory.')};
     case 'totem': return {e: '<span class="accrw-em">🐈</span>', n: FL('Totem secret : le Lynx des neiges', 'Secret totem: the Snow lynx'), d: FL('Un nouveau totem dans le mode Préhistoire.', 'A new totem in Prehistory mode.')};
+    case 'cj': return {e: '<span class="accrw-em">🛠️</span>', n: z.n === 10 ? FL('Métiers sur mesure', 'Custom jobs') : FL('20 métiers sur mesure', '20 custom jobs'), d: z.n === 10 ? FL('Invente jusqu’à 10 métiers : Paramètres, ou la fiche de ton personnage.', 'Invent up to 10 jobs: Settings, or your character’s sheet.') : FL('Tu peux maintenant inventer jusqu’à 20 métiers.', 'You can now invent up to 20 jobs.')};
     case 'cyn': return {e: `<span class="accrw-em">🧬</span>`, n: `+${cynFmt(z.n)} Cyn`, d: FL('Directement dans ta réserve.', 'Straight into your stash.')};
   }
   return {e: '', n: '', d: ''};
@@ -19275,6 +19368,11 @@ const ACT = {
   rulepick(d){ const s2 = $('#fRule'); s2.value = d.v; s2.dispatchEvent(new Event('change')); },
   tuto(d){ if(d.v === 'yes') startTuto(); else { store.set(TUTO_KEY, 'skip'); closeModal(true); } },
   tutom(d){ if(d.v === 'yes') startTutoMode(); else { if(S && S.fic) store.set(S.fic.pre ? 'lignee.tuto.pre.v1' : 'lignee.tuto.fic.v1', 'skip'); closeModal(true); } },   // 0.3.6a
+  cjopen(){ CJ_EDIT = CJ_DEL = null; openCJ(); },   // 0.3.7a : métiers sur mesure
+  cjedit(d){ CJ_EDIT = d.v || null; CJ_DEL = null; openCJ(true); sfx.click(); },
+  cjsave(d){ const j = CJ.find(x => x.id === d.v); if(!j) return; const n = cjName($('#cjEm').value, $('#cjEf').value, j.id); if(n.err){ sfx.refuse(); const el = $('#cjEm'); if(el){ el.setCustomValidity(n.err); el.reportValidity(); } return; } j.m = n.m; j.f = n.f; cjSave(); CJ_EDIT = null; sfx.sparkle(); if(S && !$('#game').hidden){ dirty = true; render(); } openCJ(true); },
+  cjdel(d){ if(d.step === '1'){ const j = CJ.find(x => x.id === d.v); if(j){ j.del = 1; cjSave(); sfx.pop(); } CJ_DEL = null; } else { CJ_DEL = d.v || null; sfx.click(); } CJ_EDIT = null; openCJ(true); },
+  cjtake(d){ if(cjTake(d.v)) openCJ(true); },
   stats(){ openStats('stats'); }, sttab(d){ openStats(d.v, true); }, biodl(){ bioDownload(); },
   biocopy(){ const tx = bioText(); (navigator.clipboard ? navigator.clipboard.writeText(tx) : Promise.reject()).then(() => { sfx.sparkle(); const b = document.querySelector('[data-act="biocopy"] span'); if(b) b.textContent = '✅ ' + FL('Copié !', 'Copied!'); }, () => sfx.refuse()); },
   tnext(){ const n = tutoList.length; if(tutoI >= n - 1) endTuto(); else tutoShow(tutoI + 1); },
@@ -19897,6 +19995,7 @@ function enterGame(){
   if(S.over){ gameOver(active()); }
   else if(!S.creative && !S.fic) setTimeout(tutoCheck, 1500);
   else if(S.fic) setTimeout(tutoModeCheck, 1500);   // 0.3.6a
+  setTimeout(cjAch, 3000);   // 0.3.7a
 }
 /* ================= Tutoriel (nouveaux joueurs, ou après une remise à zéro) ================= */
 const TUTO_KEY = 'lignee.tuto.v1';

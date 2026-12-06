@@ -2,6 +2,13 @@
 
 Jouer : https://azeleonze.github.io/cyngenetic/
 
+## v0.3.7a — 6 décembre 2026
+
+- Nouveau : les métiers sur mesure. Invente le métier de ton choix (au masculin et au féminin), pendant une partie depuis la fiche de ton personnage, ou dans les Paramètres. Ils restent pour toutes tes parties suivantes, et se modifient ou se suppriment quand tu veux.
+- Les métiers sur mesure se débloquent au niveau 15 du compte (jusqu'à 10 métiers), puis au niveau 30 (jusqu'à 20). Ton personnage peut l'exercer tout de suite.
+- Ils apparaissent à toutes les époques, un peu plus souvent qu'un métier ordinaire, et en mode Argent ils rapportent autant qu'un comptable. Ils ne comptent pas dans l'album.
+- Deux succès : « Créateur de métiers » (10 métiers sur mesure) et « Bureau des métiers » (20).
+
 ## v0.3.6a — 6 décembre 2026
 
 - Nouveau : les statistiques de la lignée (bouton « Statistiques » au-dessus de l'arbre) : chiffres clés, courbe des vivants au fil du temps, naissances et décès par période, âge au décès selon l'époque, pyramide des âges, prénoms, métiers, causes de décès et villes les plus courants. Survole les graphiques pour voir les valeurs, ou ouvre « Voir les chiffres ».
