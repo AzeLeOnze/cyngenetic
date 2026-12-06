@@ -2,6 +2,18 @@
 
 Jouer : https://azeleonze.github.io/cyngenetic/
 
+## v0.3.6a — 6 décembre 2026
+
+- Nouveau : les statistiques de la lignée (bouton « Statistiques » au-dessus de l'arbre) : chiffres clés, courbe des vivants au fil du temps, naissances et décès par période, âge au décès selon l'époque, pyramide des âges, prénoms, métiers, causes de décès et villes les plus courants. Survole les graphiques pour voir les valeurs, ou ouvre « Voir les chiffres ».
+- Nouveau : la biographie de la famille, un vrai récit écrit génération après génération (naissances, métiers, mariages, enfants, destins). Elle se lit dans le jeu, se copie, ou se télécharge en jolie page.
+- Mode Fictif : 16 succès rien qu'à lui (classe, 20 naturel, combats, niveaux 10 et 20, donjons, titres jusqu'au trône, maison rivale, monstres rares, Aze et Rypoint…). Ce sont les premiers succès possibles dans ce mode.
+- Mode Préhistoire : 15 succès (découvertes, chasses, ères, Dryas récent, mammouths, taille du clan, écriture, et l'écriture avant 6 000 av. J.-C.).
+- Tutoriels pour le mode Fictif et le mode Préhistoire, proposés à la première partie de chacun. On peut les passer.
+- Modes Normal, Royal, Zombie, Argent… : après 2090, des membres de la famille partent vivre sur Mars ; après 2150, c'est très courant ; en 2300, toute l'humanité vit sur Mars. La carte compte les habitants de Mars.
+- Mode Préhistoire : quand la lignée ne tient plus qu'à une personne, elle peut adopter un enfant orphelin du clan.
+- Mode Fictif sur téléphone : la barre du héros est bien plus compacte, l'arbre a plus de place.
+- Ménage dans le code : l'ancien écran de personnalisation, remplacé par la partie personnalisée, est supprimé.
+
 ## v0.3.5a — 2 décembre 2026
 
 - Nouveau mode « Personnalisée » : toutes les règles du jeu au même endroit, et tout reste modifiable pendant la partie (bouton « Règles de la partie » en haut de l'écran).

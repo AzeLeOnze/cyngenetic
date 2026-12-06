@@ -2394,6 +2394,56 @@ body[data-era="3"] .treebox::before{content:"";position:absolute;inset:0;z-index
 .premap .pre-camp:not(.on) circle{opacity:.45}
 .premap .pre-steam{animation:presteam 2.4s ease-in-out infinite}
 @keyframes presteam{0%,100%{transform:translateY(0);opacity:.8}50%{transform:translateY(-4px);opacity:.3}}
+/* 0.3.6a : statistiques et biographie de la lignée */
+.stm{--st-surface:#fff;--st-ink:var(--ink);--st-ink2:var(--ink-soft);--st-grid:color-mix(in srgb,var(--ink) 11%,transparent)}
+:root:is([data-skin="dark"],[data-skin="goth"],[data-skin="moon"],[data-skin="galaxy"],[data-skin="hacker"],[data-skin="cyber"],[data-skin="vwave"],[data-skin="coral"],[data-skin="arcade"],[data-skin="bain"],[data-skin="minidark"]) .stm{--st-surface:#191919}
+.sttabs button{--rc:#257de0;min-width:96px;font-size:19px}.sttabs button small{font-size:11px}
+.st-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin:6px 0 12px}
+.st-tile{display:flex;flex-direction:column;gap:1px;padding:10px 12px;border-radius:16px;background:color-mix(in srgb,var(--ink) 5%,transparent);border:1px solid color-mix(in srgb,var(--ink) 9%,transparent);min-width:0}
+.st-tile span{font-size:20px;line-height:1.1}.st-tile b{font:900 22px/1.1 var(--font-display);color:var(--st-ink);font-variant-numeric:tabular-nums}.st-tile small{font-size:11.5px;color:var(--st-ink2)}
+.st-tile em{font-style:normal;font-size:11px;font-weight:700;color:var(--st-ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-card{margin:0 0 12px;padding:12px 14px 8px;border-radius:18px;background:color-mix(in srgb,var(--ink) 4%,transparent);border:1px solid color-mix(in srgb,var(--ink) 9%,transparent)}
+.st-card figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}.st-card figcaption b{font:800 14px var(--font-display);color:var(--st-ink)}
+.st-leg{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--st-ink2)}.st-leg i{width:12px;height:12px;border-radius:4px;margin-left:6px}
+.st-svg{display:block;width:100%;height:auto;overflow:visible}
+.st-svg .st-grid{stroke:var(--st-grid);stroke-width:1}.st-svg .st-ax{font:600 10.5px var(--font-body,system-ui);fill:var(--st-ink2)}.st-svg .st-lab{font:800 12px var(--font-display);fill:var(--st-ink)}
+.st-svg .st-hit{fill:transparent;cursor:crosshair}.st-svg .st-cross{stroke:var(--st-ink2);stroke-width:1;stroke-dasharray:3 3}
+.st-card details{margin-top:4px;font-size:12px;color:var(--st-ink2)}.st-card summary{cursor:pointer;font-weight:700}
+.st-tab{border-collapse:collapse;margin:6px 0;font-size:12px;font-variant-numeric:tabular-nums}.st-tab th,.st-tab td{padding:2px 10px;text-align:right;border-bottom:1px solid var(--st-grid)}.st-tab th:first-child,.st-tab td:first-child{text-align:left}
+.st-tip{position:fixed;z-index:320;pointer-events:none;padding:5px 10px;border-radius:10px;font:700 12px var(--font-display);color:#fff;background:rgba(20,20,30,.92);box-shadow:0 4px 12px rgba(0,0,0,.25);white-space:nowrap}
+.st-pyr{display:flex;flex-direction:column;gap:3px}
+.st-prow{display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;gap:6px;font-size:11.5px}
+.st-prow em{font-style:normal;text-align:center;font-weight:700;color:var(--st-ink2)}
+.st-pm,.st-pf{display:flex;align-items:center;gap:5px;height:14px}.st-pm{justify-content:flex-end}
+.st-pm i,.st-pf i{display:block;height:12px;border-radius:4px;min-width:0}.st-pm i{background:#257de0}.st-pf i{background:#ee7fac}
+.st-pm b,.st-pf b{font:800 11px var(--font-display);color:var(--st-ink);min-width:12px}
+.st-grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}.st-grid2 .st-card{margin:0}
+.st-list{display:flex;flex-direction:column;gap:5px}
+.st-li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 34px;align-items:center;gap:8px;font-size:12.5px}
+.st-li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--st-ink)}.st-li b{text-align:right;font:800 12px var(--font-display);color:var(--st-ink)}
+.st-li>i{display:block;height:10px;border-radius:5px;background:var(--st-grid);overflow:hidden}.st-li>i>i{display:block;height:100%;border-radius:5px}
+.bio{max-height:min(62vh,640px);overflow:auto;padding:24px 26px;border-radius:18px;color:#3b2611;background:radial-gradient(circle at 50% 0,rgba(255,255,255,.7),transparent 60%),linear-gradient(180deg,#fffaf0,#f6e8c8);border:1px solid #e0c48a;box-shadow:inset 0 0 40px rgba(150,100,30,.18);font:15.5px/1.7 Georgia,'Times New Roman',serif}
+.bio-head{text-align:center;border-bottom:2px solid #d9b877;padding-bottom:12px;margin-bottom:6px}.bio-head span{font-size:40px}.bio-head h3{font:700 26px Georgia,serif;margin:4px 0 8px;color:#4a2c0c}.bio-head p{margin:0;font-style:italic}
+.bio-ch h3{margin:24px 0 10px;font:700 20px Georgia,serif;color:#4a2c0c;border-bottom:1px solid #e6d3a4;padding-bottom:5px}.bio-ch h3 span{display:block;font:800 11px var(--font-display);letter-spacing:.14em;text-transform:uppercase;color:#9a6a2a}.bio-ch h3 small{display:block;font:13px Georgia,serif;color:#8a6a40}
+.bio-p{margin:0 0 12px;text-align:justify}.bio-p b{color:#6a3a08}.bio-end{text-align:center;font-style:italic;margin:24px 0 0}
+@media (max-width:520px){ .bio{padding:16px;font-size:14.5px} .st-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px} .st-tile{padding:7px 8px;border-radius:12px} .st-tile span{font-size:15px} .st-tile b{font-size:16px} .st-tile small{font-size:10.5px;line-height:1.2} .st-tile em{font-size:10px} .st-card{padding:10px 10px 6px} }
+/* 0.3.6a : la barre du héros du mode Fictif, compacte sur téléphone */
+@media (max-width:640px){
+  .ficmode:not(.premode) .fhud{gap:6px;padding:6px 8px;margin:0 6px 6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .ficmode:not(.premode) .fhud::-webkit-scrollbar{display:none}
+  .ficmode:not(.premode) .fhud .fh-me{flex:0 1 auto;gap:6px;min-width:0}
+  .ficmode:not(.premode) .fhud .fh-av .orb,.ficmode:not(.premode) .fhud .fh-me>.orb{width:36px;height:36px}
+  .ficmode:not(.premode) .fhud .fh-cl{font-size:14px;left:-4px;bottom:-3px}.ficmode:not(.premode) .fhud .fh-lv{min-width:18px;height:18px;font-size:10px;top:-5px;right:-5px}
+  .ficmode:not(.premode) .fhud .fh-id{width:86px;flex:none}.ficmode:not(.premode) .fhud .fh-id b{font-size:12px}.ficmode:not(.premode) .fhud .fh-id b small,.ficmode:not(.premode) .fhud .fh-id>small{display:none}
+  .ficmode:not(.premode) .fhud .fh-id .fbar{height:7px;margin:1px 0}.ficmode:not(.premode) .fhud .fh-id .fbar span{display:none}
+  .ficmode:not(.premode) .fhud .fh-res{flex:none;flex-direction:column;gap:0;font-size:11px}.ficmode:not(.premode) .fhud .fh-res b{font-size:12px}
+  .ficmode:not(.premode) .fhud .fh-acts{width:auto;flex:none;flex-wrap:nowrap;gap:4px;margin-left:auto}
+  .ficmode:not(.premode) .fhud .fh-btn{flex:none;width:38px;min-width:0;height:38px;min-height:0;padding:0;border-radius:12px}
+  .ficmode:not(.premode) .fhud .fh-btn b,.ficmode:not(.premode) .fhud .fh-btn small{display:none}.ficmode:not(.premode) .fhud .fh-btn .ic{font-size:18px;line-height:1}
+  .ficmode:not(.premode) .fhud .fh-wait{font-size:12px;padding:4px}
+  .ficmode:not(.premode) .fhud .fh-btn[data-act="ficclpick"]{width:auto;padding:0 12px;flex-direction:row;gap:6px}.ficmode:not(.premode) .fhud .fh-btn[data-act="ficclpick"] b{display:block;font-size:12px}
+}
+.tree-head .statsb svg{fill:currentColor}
 /* 0.3.5a : le menu des modes, rangé par familles */
 .modecard .modegrid{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;align-self:start;gap:12px}
 .mgroup{display:grid;gap:6px;align-content:start}
@@ -3400,6 +3450,7 @@ html:root[data-skin="minidark"] .ln-wire-under{stroke:rgba(255,255,255,.06)}
         <h2 id="treeTitle"></h2>
         <span class="stats" id="treeStats"></span><span class="lifex" id="treeLife" hidden></span>
         <div class="thbtns">
+        <button class="gel ghost exportb statsb" id="btnStats" data-act="stats" data-ta="st_btn" data-tt="st_btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10h3v10H4zm6 0V4h3v16h-3zm6 0v-7h3v7h-3z"/></svg><span data-t="st_btn"></span></button>
         <button class="gel ghost exportb" id="btnExport" data-act="export" data-ta="ex_btn" data-tt="ex_btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v8.6l2.8-2.8 1.4 1.4L12 16.4l-5.2-5.2 1.4-1.4 2.8 2.8V4a1 1 0 0 1 1-1zM5 15h2v3h10v-3h2v3a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/></svg><span data-t="ex_btn"></span></button>
         <div class="pills" id="viewSw" role="group" hidden>
           <button data-act="view" data-v="tree" data-t="view_tree" aria-pressed="true"></button>
@@ -3464,9 +3515,28 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const BAIN_COLS = ['#3af4ff','#ff4fe0','#ffe84a','#ffffff','#b48cff'];   // 0.2.3d : les couleurs du thème Bain d'étoile
 const isBain = () => document.documentElement.dataset.skin === 'bain';
 let CTRY = 'fr';                                        // pays de la partie : 'fr' ou 'uk' (voir « Pays de la lignée »)
-const APP_VERSION = '0.3.5a';
+const APP_VERSION = '0.3.6a';
 /* Notes de mise à jour (la plus récente en premier) */
 const PATCHNOTES = [
+  {v:'0.3.6a', date:{fr:'6 décembre 2026', en:'December 6, 2026', de:'6. Dezember 2026', es:'6 de diciembre de 2026'},
+   fr:['Nouveau : les statistiques de la lignée (bouton « Statistiques » au-dessus de l’arbre) : chiffres clés, courbe des vivants au fil du temps, naissances et décès par période, âge au décès selon l’époque, pyramide des âges, prénoms, métiers, causes de décès et villes les plus courants. Survole les graphiques pour voir les valeurs, ou ouvre « Voir les chiffres ».',
+       'Nouveau : la biographie de la famille, un vrai récit écrit génération après génération (naissances, métiers, mariages, enfants, destins). Elle se lit dans le jeu, se copie, ou se télécharge en jolie page.',
+       'Mode Fictif : 16 succès rien qu’à lui (classe, 20 naturel, combats, niveaux 10 et 20, donjons, titres jusqu’au trône, maison rivale, monstres rares, Aze et Rypoint…). Ce sont les premiers succès possibles dans ce mode.',
+       'Mode Préhistoire : 15 succès (découvertes, chasses, ères, Dryas récent, mammouths, taille du clan, écriture, et l’écriture avant 6 000 av. J.-C.).',
+       'Tutoriels pour le mode Fictif et le mode Préhistoire, proposés à la première partie de chacun. On peut les passer.',
+       'Modes Normal, Royal, Zombie, Argent… : après 2090, des membres de la famille partent vivre sur Mars ; après 2150, c’est très courant ; en 2300, toute l’humanité vit sur Mars. La carte compte les habitants de Mars.',
+       'Mode Préhistoire : quand la lignée ne tient plus qu’à une personne, elle peut adopter un enfant orphelin du clan.',
+       'Mode Fictif sur téléphone : la barre du héros est bien plus compacte, l’arbre a plus de place.',
+       'Ménage dans le code : l’ancien écran de personnalisation, remplacé par la partie personnalisée, est supprimé.'],
+   en:['New: line statistics (“Statistics” button above the tree): key figures, the living over time, births and deaths per period, age at death by era, age pyramid, and the most common names, jobs, causes of death and towns. Hover the charts to see values, or open “Show the numbers”.',
+       'New: the family biography, a real story written generation after generation (births, jobs, marriages, children, fates). Read it in the game, copy it, or download it as a nice page.',
+       'Fictional mode: 16 achievements of its own (class, natural 20, fights, levels 10 and 20, dungeons, titles up to the throne, rival house, rare monsters, Aze and Rypoint…). They are the first achievements you can earn in this mode.',
+       'Prehistory mode: 15 achievements (discoveries, hunts, eras, the Younger Dryas, mammoths, clan size, writing, and writing before 6,000 BC).',
+       'Tutorials for Fictional mode and Prehistory mode, offered on the first game of each. You can skip them.',
+       'Normal, Royal, Zombie, Money… modes: after 2090, family members move to Mars; after 2150 it is very common; by 2300, all of humanity lives on Mars. The map counts Mars residents.',
+       'Prehistory mode: when the line comes down to one person, they can adopt an orphan of the clan.',
+       'Fictional mode on phones: the hero bar is much more compact, leaving more room for the tree.',
+       'Code cleanup: the old customisation screen, replaced by the custom game, is removed.']},
   {v:'0.3.5a', date:{fr:'2 décembre 2026', en:'December 2, 2026', de:'2. Dezember 2026', es:'2 de diciembre de 2026'},
    fr:['Nouveau mode « Personnalisée » : toutes les règles du jeu au même endroit, et tout reste modifiable pendant la partie (bouton « Règles de la partie » en haut de l’écran).',
        'Partie personnalisée : 19 mutateurs farfelus qui se cumulent : toujours des jumeaux, fondateur immortel, la Faucheuse, héritage par les femmes, destin aléatoire, ressemblance familiale, prénoms de famille, sans médecine ou médecine du futur, vies éclair ou doyens, coup de foudre ou cœurs solitaires, familles nombreuses, pluie de stars, la pègre, monde en guerre ou paix éternelle, monde fermé.',
@@ -5765,6 +5835,7 @@ fr:{
   para_res_new:(p,q,s)=>`${p.first} a tué ${nm(q)}, ${g(q,'son propre ancêtre','sa propre ancêtre')}. L'histoire s'est réécrite : ${p.first} revient au même instant dans une toute nouvelle lignée, avec de nouveaux parents${s.length ? ` et ${s.length > 1 ? s.length + ' frères et sœurs' : g(s[0],'un frère','une sœur')}` : ', sans frère ni sœur'}.`,
   para_res_cut:(p,q)=>`${p.first} a tué ${nm(q)}, ${g(q,'son propre ancêtre','sa propre ancêtre')}. ${g(p,'Il','Elle')} revient au même instant, mais plus rien ne ${g(p,'le','la')} relie au passé : plus de parents, plus de casier, juste un fil en pointillés jusqu'à ${q.first}. Le paradoxe ${g(p,'le','la')} ronge : il lui reste 8 à 10 ans.`,
   f_egg:'Trait unique', egg_aze:'Le Onze', ach_secret:'Succès secret', leap_age:n=>`« vrai » âge : ${n} an${n > 1 ? 's' : ''}`, cat_aria:'Caresser le chat',
+  log_mars_first:p=>`🚀 ${nm(p)} part vivre sur Mars : c’est ${g(per(p),'le premier','la première')} de la famille à quitter la Terre !`, log_mars_all:()=>'🔴 2300 : la Terre est devenue inhabitable, toute l’humanité vit désormais sur Mars.', st_btn:'Statistiques',
   log_cat_in:()=>"🐈 Un chat s'est installé dans l'arbre généalogique. Il paraît qu'il adore les caresses.", log_cat_out:()=>"🐈 Le chat de l'arbre est reparti vers d'autres branches.",
   egg_c:['Un jeu de','Aze Le Onze','Idée, game design et tests','Aze Le Onze','Code','Claude','Bulles','Frutiger Aero','Chats dans les arbres','1 sur 2 000','Et surtout',"Toi. Merci d'avoir joué !"],
   lab_money:'Mode Argent', money_hint:"Toute la famille met son argent en commun : salaires, enfants qui coûtent, stars qui rapportent gros… Atteins l'objectif sans jamais passer sous zéro.",
@@ -6285,6 +6356,7 @@ en:{
   para_res_new:(p,q,s)=>`${p.first} killed ${nm(q)}, ${g(p,'his','her')} own ancestor. History has rewritten itself: ${p.first} returns to the same moment in a brand-new bloodline, with new parents${s.length ? ` and ${s.length > 1 ? s.length + ' siblings' : g(s[0],'a brother','a sister')}` : ' and no siblings'}.`,
   para_res_cut:(p,q)=>`${p.first} killed ${nm(q)}, ${g(p,'his','her')} own ancestor. ${g(p,'He','She')} returns to the same moment, but nothing ties ${g(p,'him','her')} to the past anymore: no parents, no criminal record, just a dotted thread to ${q.first}. The paradox is eating ${g(p,'him','her')} away: 8 to 10 years left.`,
   f_egg:'Unique trait', egg_aze:'Le Onze', ach_secret:'Secret achievement', leap_age:n=>`“real” age: ${n}`, cat_aria:'Pet the cat',
+  log_mars_first:p=>`🚀 ${nm(p)} moves to Mars: the first of the family to leave Earth!`, log_mars_all:()=>'🔴 2300: Earth has become uninhabitable, all of humanity now lives on Mars.', st_btn:'Statistics',
   log_cat_in:()=>'🐈 A cat has settled in the family tree. Rumour has it, it loves being petted.', log_cat_out:()=>'🐈 The tree cat has left for other branches.',
   egg_c:['A game by','Aze Le Onze','Idea, game design and testing','Aze Le Onze','Code','Claude','Bubbles','Frutiger Aero','Cats in trees','1 in 2,000','And above all','You. Thanks for playing!'],
   lab_money:'Money mode', money_hint:'The whole family pools its money: wages, children who cost, stars who earn big… Reach the goal without ever going below zero.',
@@ -6804,6 +6876,7 @@ TX.de = {
   para_res_new:(p,q,s)=>`${p.first} hat ${nm(q)} getötet, ${g(q,'den eigenen Vorfahren','die eigene Vorfahrin')}. Die Geschichte hat sich neu geschrieben: ${p.first} kehrt im selben Moment in eine ganz neue Linie zurück, mit neuen Eltern${s.length ? ` und ${s.length > 1 ? s.length + ' Geschwistern' : g(s[0],'einem Bruder','einer Schwester')}` : ' und ohne Geschwister'}.`,
   para_res_cut:(p,q)=>`${p.first} hat ${nm(q)} getötet, ${g(q,'den eigenen Vorfahren','die eigene Vorfahrin')}. ${p.first} kehrt im selben Moment zurück, doch nichts verbindet ${g(p,'ihn','sie')} mehr mit der Vergangenheit: keine Eltern, keine Vorstrafen, nur ein gepunkteter Faden zu ${q.first}. Das Paradoxon zehrt an ${g(p,'ihm','ihr')}: noch 8 bis 10 Jahre.`,
   f_egg:'Einzigartiges Merkmal', egg_aze:'Le Onze', ach_secret:'Geheimer Erfolg', leap_age:n=>`„echtes“ Alter: ${n}`, cat_aria:'Die Katze streicheln',
+  log_mars_first:p=>`🚀 ${nm(p)} zieht auf den Mars: ${g(per(p),'als Erster','als Erste')} der Familie verlässt ${g(per(p),'er','sie')} die Erde!`, log_mars_all:()=>'🔴 2300: Die Erde ist unbewohnbar geworden, die ganze Menschheit lebt jetzt auf dem Mars.', st_btn:'Statistiken',
   log_cat_in:()=>'🐈 Eine Katze hat sich im Stammbaum niedergelassen. Angeblich lässt sie sich gern streicheln.', log_cat_out:()=>'🐈 Die Baumkatze ist zu anderen Ästen weitergezogen.',
   egg_c:['Ein Spiel von','Aze Le Onze','Idee, Spieldesign und Tests','Aze Le Onze','Code','Claude','Blasen','Frutiger Aero','Katzen in Bäumen','1 zu 2.000','Und vor allem','Du. Danke fürs Spielen!'],
   lab_money:'Geld-Modus', money_hint:'Die ganze Familie legt ihr Geld zusammen: Löhne, Kinder, die kosten, Stars, die viel verdienen… Erreiche das Ziel, ohne je unter null zu fallen.',
@@ -7326,6 +7399,7 @@ TX.es = {
   para_res_new:(p,q,s)=>`${p.first} ha matado a ${nm(q)}, ${gs(q,'su propio antepasado','su propia antepasada')}. La historia se ha reescrito: ${p.first} vuelve al mismo instante en un linaje totalmente nuevo, con nuevos padres${s.length ? ` y ${s.length > 1 ? s.length + ' hermanos' : gs(s[0],'un hermano','una hermana')}` : ' y sin hermanos'}.`,
   para_res_cut:(p,q)=>`${p.first} ha matado a ${nm(q)}, ${gs(q,'su propio antepasado','su propia antepasada')}. Vuelve al mismo instante, pero ya nada ${gs(p,'lo','la')} une al pasado: ni padres, ni antecedentes, solo un hilo de puntos hasta ${q.first}. La paradoja ${gs(p,'lo','la')} consume: le quedan de 8 a 10 años.`,
   f_egg:'Rasgo único', egg_aze:'Le Onze', ach_secret:'Logro secreto', leap_age:n=>`edad «real»: ${n}`, cat_aria:'Acariciar al gato',
+  log_mars_first:p=>`🚀 ${nm(p)} se va a vivir a Marte: ¡${gs(per(p),'el primero','la primera')} de la familia en dejar la Tierra!`, log_mars_all:()=>'🔴 2300: la Tierra se ha vuelto inhabitable, toda la humanidad vive ahora en Marte.', st_btn:'Estadísticas',
   log_cat_in:()=>'🐈 Un gato se ha instalado en el árbol genealógico. Dicen que le encantan las caricias.', log_cat_out:()=>'🐈 El gato del árbol se ha ido a otras ramas.',
   egg_c:['Un juego de','Aze Le Onze','Idea, diseño y pruebas','Aze Le Onze','Código','Claude','Burbujas','Frutiger Aero','Gatos en los árboles','1 entre 2000','Y sobre todo','Tú. ¡Gracias por jugar!'],
   lab_money:'Modo Dinero', money_hint:'Toda la familia pone su dinero en común: sueldos, hijos que cuestan, estrellas que ganan mucho… Alcanza el objetivo sin bajar nunca de cero.',
@@ -8343,11 +8417,45 @@ const ACHS = [
  ['leg_all','legend','legend','Légende vivante','Débloquer tous les autres succès','Living legend','Unlock every other achievement'],
  ['leg_album','legend','legend','Album complet',"Compléter toutes les catégories de l'album",'Full album','Complete every category of the album']
 ];
+// 0.3.6a : des succès pour le mode Fictif et le mode Préhistoire (les seuls succès possibles dans ces modes)
+ACHS.push(
+ ['fx_class','fic','bronze','Une vocation','Choisir la classe de son héros','A calling','Choose your hero’s class'],
+ ['fx_crit','fic','bronze','Coup du sort','Faire un 20 naturel au d20','Twist of fate','Roll a natural 20 on the d20'],
+ ['fx_win10','fic','bronze','Chasseur de monstres','Gagner 10 combats dans une partie Fictif','Monster hunter','Win 10 fights in one Fictional game'],
+ ['fx_lv10','fic','silver','Héros confirmé','Un héros atteint le niveau 10','Seasoned hero','A hero reaches level 10'],
+ ['fx_dj','fic','silver','Explorateur','Venir à bout d’un donjon','Explorer','Clear a dungeon'],
+ ['fx_title','fic','silver','Anobli','Obtenir un titre de noblesse','Knighted','Earn a noble title'],
+ ['fx_eat','fic','silver','Gloutonnerie','Un dragon avale un ennemi tout rond','Gluttony','A dragon swallows a foe whole'],
+ ['fx_win100','fic','gold','Fléau des monstres','Gagner 100 combats dans une partie Fictif','Bane of monsters','Win 100 fights in one Fictional game'],
+ ['fx_lv20','fic','gold','Mythique','Un héros atteint le niveau 20','Mythic','A hero reaches level 20'],
+ ['fx_djleg','fic','gold','Légende des donjons','Venir à bout d’un donjon légendaire','Dungeon legend','Clear a legendary dungeon'],
+ ['fx_rival','fic','gold','Rivalité réglée','Ruiner la maison rivale','Rivalry settled','Ruin the rival house'],
+ ['fx_1000','fic','gold','Millénaire','Faire durer une lignée du mode Fictif jusqu’à l’an 1 000','Millennial','Keep a Fictional line going until year 1,000'],
+ ['fx_king','fic','platinum','Sur le trône','Devenir roi ou reine de sa race','On the throne','Become monarch of your race'],
+ ['fx_rare','fic','platinum','Brillance','Vaincre un monstre rare','Shiny','Defeat a rare monster'],
+ ['fx_spit','fic','special','Recrachée !','Une fée s’échappe de la gueule d’un monstre','Spat out!','A fairy escapes a monster’s jaws'],
+ ['fx_aze','fic','special','Le créateur en personne','Vaincre Aze ou Rypoint','The creator himself','Defeat Aze or Rypoint'],
+ ['px_first','pre','bronze','Eurêka !','Faire sa première découverte','Eureka!','Make your first discovery'],
+ ['px_hunt','pre','bronze','Chasseur-cueilleur','Réussir 10 chasses dans une partie Préhistoire','Hunter-gatherer','Win 10 hunts in one Prehistory game'],
+ ['px_meso','pre','bronze','Les glaces reculent','Entrer dans le Mésolithique','The ice retreats','Enter the Mesolithic'],
+ ['px_chief','pre','bronze','Le clan avant tout','Le clan se choisit un nouveau chef','Clan first','The clan picks a new chief'],
+ ['px_dryas','pre','silver','Le grand froid','Traverser le Dryas récent (jusqu’en 9 700 av. J.-C.)','The great cold','Make it through the Younger Dryas (until 9,700 BC)'],
+ ['px_neo','pre','silver','La révolution néolithique','Entrer dans le Néolithique','The Neolithic revolution','Enter the Neolithic'],
+ ['px_mammoth','pre','silver','La grande chasse','Abattre un mammouth','The great hunt','Bring down a mammoth'],
+ ['px_pop100','pre','silver','Une vraie tribu','Avoir 100 membres dans le clan','A real tribe','Have 100 clan members'],
+ ['px_bronze','pre','gold','L’âge du bronze','Entrer dans l’âge du bronze','The Bronze Age','Enter the Bronze Age'],
+ ['px_fer','pre','gold','Forgerons','Découvrir le fer','Smiths','Discover iron'],
+ ['px_pop500','pre','gold','Un peuple','Avoir 500 membres dans le clan','A people','Have 500 clan members'],
+ ['px_write','pre','platinum','La fin de la Préhistoire','Inventer l’écriture','The end of Prehistory','Invent writing'],
+ ['px_all','pre','platinum','Toutes les idées','Faire les 29 découvertes','Every idea','Make all 29 discoveries'],
+ ['px_fast','pre','special','Plus vite que l’Histoire','Inventer l’écriture avant 6 000 av. J.-C.','Faster than History','Invent writing before 6,000 BC'],
+ ['px_white','pre','special','Le mammouth blanc','Vaincre le mammouth blanc','The white mammoth','Defeat the white mammoth']);
 const ACHV = byId(ACHS);
 const SECRET_ACH = new Set(['logo11']);                  // 0.2.3c : cachés tant qu'ils ne sont pas débloqués
 const ACH_CYN = {bronze:75, silver:150, gold:300, platinum:500, special:400, legend:1000};   // 0.2.0a : chaque succès rapporte des Cyn
 const ACH_CATS = [['age','sun','Âge','Age'],['kids','heart','Enfants','Children'],['star','disco','Stars','Stars'],['conq','sparkle','Conquêtes','Conquests'],['crim','skull','Criminels','Criminals'],['kill','sword','Crimes','Crimes'],['time','hourglass','Le temps passe','Time flies'],['tt','clock','Voyage dans le temps','Time travel'],['other','trophy','Autres','Others'],['money','coin','Argent','Money'],['album','album','Album','Album'],['royal','castle','Royal','Royal'],['zomb','brain','Zombie','Zombie'],['vsn','robot','Versus Normal','Versus Normal'],['vsr','crown','Versus Royal','Versus Royal'],['vsz','brain','Versus Zombie','Versus Zombie'],['legend','crown','Légende','Legend']];
 // thème Or : débloqué dès qu'une catégorie entière de succès est complète
+ACH_CATS.splice(ACH_CATS.findIndex(c => c[0] === 'legend'), 0, ['fic','sparkle','Mode Fictif','Fictional mode'], ['pre','sun','Préhistoire','Prehistory']);
 const goldUnlocked = () => ACH_CATS.some(c => ACHS.filter(a => a[1]===c[0]).every(a => ACH[a[0]]));
 const ACH_KEY = 'lignee.ach.v1';
 let ACH = {}; try{ ACH = JSON.parse(store.get(ACH_KEY)) || {}; }catch(e){ ACH = {}; }
@@ -8356,7 +8464,8 @@ const achDesc = id => LANG==='fr' ? ACHV[id][4] : XL() && XD.ach[id] ? XD.ach[id
 const medal = (id, cls='') => `<span class="medal t-${ACHV[id][2]} ${cls}">${icon(ACH_CATS.find(c => c[0]===ACHV[id][1])[1])}</span>`;
 function unlock(id){
   const vsA = id.startsWith('vs_');                    // succès Versus : seuls succès possibles pendant un duel, même en 2100
-  if(VSH || !R.ach || rulesTweaked() || (!vsA && S && (S.vs || S.noAch || S.over || S.end2100 >= 1)) || ACH[id] || !ACHV[id]) return;
+  const fxA = /^[fp]x_/.test(id) && !!(S && S.fic);   // 0.3.6a : les succès du mode Fictif et de la Préhistoire
+  if(VSH || !R.ach || rulesTweaked() || (!vsA && !fxA && S && (S.vs || S.noAch || S.over || S.end2100 >= 1)) || ACH[id] || !ACHV[id]) return;
   const hadGold = goldUnlocked();
   ACH[id] = {y: S ? yearOf(S.t) : null, f: S ? familyName(P(S.founderId)) : ''};
   const rw = ACH_CYN[ACHV[id][2]] || 0; if(rw) setTimeout(() => payCyn(-rw), 0);
@@ -9632,6 +9741,9 @@ function checkBirthAch(c){                          // succès liés à une nais
 const checkConq = pid => checkTiers('conq', S.unions.filter(x => x.a===pid).length, [3,6,10,15]);
 const ISLANDS = new Set(['Svolvær','Longyearbyen','Honningsvåg','Vardø','Hammerfest','Harstad','Tromsø','Ajaccio','Bastia','Belfast','Derry','Anchorage','Fairbanks','Juneau','Honolulu','Hilo','Palma','Ibiza','Las Palmas','Santa Cruz de Tenerife']);
 function cityNear(day, from){                          // 0.2.2a : une des 5 villes les plus proches (sauf depuis une île, l'Alaska ou un lieu inconnu)
+  if(marsOn()){ const y = yearOf(day);                   // 0.3.6a : Mars, après 2090
+    if(MARS_SET.has(from)){ if(y >= 2300 || Math.random() < Math.max(.5, marsChance(y))) return pick(MARS_CITIES.filter(c => c !== from)); return marsEarth(day); }
+    else if(Math.random() < (y >= 2300 ? 1 : marsChance(y) * .3)) return pick(MARS_CITIES); }
   const o = CITY_POS[from]; if(!o || ISLANDS.has(from)) return cityPick(day, from);
   const y = yearOf(day), k = Math.cos(o[1] * Math.PI / 180);
   const near = CITIES.filter(c => c !== from && CITY_POS[c] && !ISLANDS.has(c) && !(CITY_FROM[c] > y))
@@ -10996,11 +11108,275 @@ document.addEventListener('change', e => {                 // les interrupteurs 
   else if(k === 'startauto') c.startAuto = !!el.checked;
   sfx.click(); custSave(c); custApply(); custRefresh();
 });
+/* ================= 0.3.6a : SUCCÈS DES MONDES, TUTORIELS, STATISTIQUES, BIOGRAPHIE, MARS ================= */
+const achF = id => { if(S && S.fic) unlock(id); };
+function achPreCheck(){                                    // les paliers du mode Préhistoire (population, ères, découvertes, climat)
+  const F = S && S.fic; if(!F || !F.pre) return;
+  const pop = (F.pop || 0) + preTribe().length, y = yearOf(S.t), era = preEra(), n = Object.keys(F.tech || {}).length;
+  if(pop >= 100) achF('px_pop100'); if(pop >= 500) achF('px_pop500');
+  if(era >= 1) achF('px_meso'); if(era >= 2) achF('px_neo'); if(era >= 4) achF('px_bronze');
+  if(n > 4) achF('px_first'); if(F.tech.fer) achF('px_fer'); if(n >= PRE_TECH.length) achF('px_all');
+  if(y >= -9700 && S.startYear <= -10900) achF('px_dryas');
+}
+
+/* ---------- les tutoriels des modes Fictif et Préhistoire (une fois, à la première partie, et passables) ---------- */
+let tutoKey = null;
+const TUTO_FIC = [
+  [[], ['Bienvenue dans le mode Fictif', 'Welcome to Fictional mode'], ['Ta lignée est une famille de créatures fantastiques. Les années passent au rythme de ta race : très vite pour un gobelin, très lentement pour un dragon. Les aventures arrivent toutes seules, et se jouent au d20.', 'Your line is a family of fantasy creatures. Years pass at your race’s pace: very fast for a goblin, very slowly for a dragon. Adventures come on their own and are played with a d20.']],
+  [['#ficHud'], ['La barre du héros', 'The hero bar'], ['Ton personnage : ses PV, sa mana, son expérience et son niveau. Chaque niveau donne un point de caractéristique à placer.', 'Your character: HP, mana, experience and level. Each level gives an ability point to spend.']],
+  [['#ficHud [data-act="ficexp"]', '#ficHud'], ['Les expéditions', 'Expeditions'], ['Pars en donjon : des salles à traverser, des monstres, des pièges, des coffres et un boss. Tu peux rentrer quand tu veux avec ton butin.', 'Head into a dungeon: rooms to cross, monsters, traps, chests and a boss. You can come home whenever you like with your loot.']],
+  [['#ficHud [data-act="ficshop"]', '#ficHud'], ['Le marché', 'The market'], ['Avec l’or de la famille : de meilleures armes et armures, des potions, des bâtiments qui rapportent, et des titres de noblesse jusqu’au trône.', 'With the family gold: better weapons and armour, potions, buildings that earn money, and noble titles all the way to the throne.']],
+  [['#treeCanvas .node.active', '#treeScroll'], ['Ta lignée', 'Your line'], ['Touche une bulle pour voir la fiche d’un membre de la famille. Dans ce mode, tu peux incarner n’importe quel vivant de l’arbre.', 'Tap a bubble to see a family member’s sheet. In this mode, you can play as anyone alive in the tree.']],
+  [['.side [data-act="ficsm"]', '#mnav [data-v="me"]'], ['L’âme sœur, aux dés', 'True love, with dice'], ['Trouve l’âme sœur avec un jet de Charisme, puis tente d’avoir des enfants avec un jet de Constitution.', 'Find true love with a Charisma roll, then try for children with a Constitution roll.']],
+  [['#decade'], ['Ta race', 'Your race'], ['Touche cette pastille pour revoir ta race : son espérance de vie, ses bonus et sa particularité.', 'Tap this pill to see your race again: life span, bonuses and special trait.']],
+  [['.topbar .albb', '#mnav [data-act="album"]'], ['L’album et le bestiaire', 'Album and bestiary'], ['Chaque race a ses métiers et ses centres d’intérêt à découvrir, et chaque monstre vaincu rejoint le bestiaire. Des succès t’attendent aussi.', 'Each race has jobs and interests to discover, and every monster you defeat joins the bestiary. Achievements await you too.']],
+  [[], ['À toi de jouer !', 'Your turn!'], ['Les combats et les aventures arriveront d’eux-mêmes. Bonne chance… et méfie-toi des dragons affamés.', 'Fights and adventures will come on their own. Good luck… and beware of hungry dragons.']]];
+const TUTO_PRE = [
+  [[], ['Bienvenue dans la Préhistoire', 'Welcome to Prehistory'], ['12 000 ans avant notre ère, ton clan vit de chasse et de cueillette. Ton but : le faire survivre, et le guider jusqu’à l’invention de l’écriture.', '12,000 years before our era, your clan lives by hunting and gathering. Your goal: keep it alive and guide it to the invention of writing.']],
+  [['#ficHud .pre-era'], ['L’ère et le climat', 'Era and climate'], ['L’époque de ton clan, du Paléolithique à l’âge du fer, et le climat du moment. Les glaciations rendent les hivers mortels.', 'Your clan’s age, from the Palaeolithic to the Iron Age, and the current climate. Ice ages make winters deadly.']],
+  [['#ficHud .pre-res'], ['Le clan en chiffres', 'The clan in numbers'], ['Le nombre de membres, la nourriture en réserve (et ce qu’il en reste chaque année), et la découverte en cours. Si la nourriture manque, c’est la famine.', 'Members, food in store (and what is left each year), and the discovery in progress. If food runs out, famine strikes.']],
+  [['#ficHud .fh-btn[data-act="pretree"]', '#ficHud [data-act="pretree"]'], ['Les découvertes', 'Discoveries'], ['Choisis l’idée que le clan creuse : propulseur, aiguille en os, arc, agriculture, poterie, bronze… Chacune débloque des métiers et des bonus.', 'Pick the idea the clan pursues: spear-thrower, bone needle, bow, farming, pottery, bronze… Each one unlocks jobs and bonuses.']],
+  [['#ficHud [data-act="prehunt"]'], ['La chasse', 'Hunting'], ['Pars chasser avec le clan dans l’arène : la viande rapportée remplit les réserves. La grande chasse au mammouth peut être mortelle.', 'Go hunting with the clan in the arena: the meat you bring back fills the stores. The great mammoth hunt can be deadly.']],
+  [['#ficHud [data-act="pretribe"]'], ['Le clan', 'The clan'], ['Les métiers, la nourriture, la chaleur et la santé du clan. C’est aussi là que tu choisis le rôle de ton personnage.', 'The clan’s jobs, food, warmth and health. This is also where you pick your character’s role.']],
+  [['#speeds'], ['Le temps', 'Time'], ['Deux ans passent chaque seconde à la vitesse ×1. Accélère quand tout va bien, ralentis quand le clan a besoin de toi.', 'Two years pass every second at ×1 speed. Speed up when all is well, slow down when the clan needs you.']],
+  [[], ['Ta lignée', 'Your line'], ['Seule ta lignée est dessinée dans l’arbre ; le reste du clan vit autour d’elle. Si elle s’éteint, le clan se choisit un nouveau chef. Bonne chance !', 'Only your line is drawn in the tree; the rest of the clan lives around it. If it dies out, the clan picks a new chief. Good luck!']]];
+function tutoModeCheck(){                                  // proposé une seule fois, à la première partie de chaque mode
+  if(!S || !S.fic || $('#game').hidden || tutoI >= 0) return;
+  const k = S.fic.pre ? 'lignee.tuto.pre.v1' : 'lignee.tuto.fic.v1'; if(store.get(k)) return;
+  if(modalOpen || blocked() || S.fic.ev || FB || ACCLV){ setTimeout(tutoModeCheck, 1200); return; }
+  openModal(`<div class="tuto-offer"><span class="tuto-ic">${S.fic.pre ? '🦴' : '🐉'}</span><div class="eyebrow">${FL('Première partie', 'First game')}</div><h2>${S.fic.pre ? FL('Découvrir la Préhistoire ?', 'Discover Prehistory?') : FL('Découvrir le mode Fictif ?', 'Discover Fictional mode?')}</h2>
+    <p>${esc(FL('Une petite visite guidée en quelques étapes. Tu peux la passer, et la quitter à tout moment.', 'A short guided tour in a few steps. You can skip it, and leave it at any time.'))}</p>
+    <div class="tuto-choice"><button class="gel lime big" data-act="tutom" data-v="yes"><span>${t('tuto_yes')}</span></button><button class="gel ghost" data-act="tutom" data-v="no"><span>${FL('Passer', 'Skip')}</span></button></div></div>`, {locked: true});
+}
+function startTutoMode(){
+  if(!S || !S.fic) return; const k = S.fic.pre ? 'lignee.tuto.pre.v1' : 'lignee.tuto.fic.v1';
+  if(modalOpen) closeModal(true); setMobileTab('tree'); if(curView !== 'tree') setView('tree');
+  tutoWasPaused = S.paused; S.paused = true; renderControls(); tutoKey = k;
+  let box = $('#tuto'); if(box) box.remove();
+  document.body.insertAdjacentHTML('beforeend', '<div id="tuto" role="dialog" aria-modal="true"><div class="tuto-hole center" id="tutoHole"></div><div class="tuto-card glass" id="tutoCard"></div></div>');
+  centerOn(S.activeId, false);
+  tutoList = (S.fic.pre ? TUTO_PRE : TUTO_FIC).map(([sel, tt, x]) => ({t: FL(tt[0], tt[1]), x: FL(x[0], x[1]), sel}));
+  tutoShow(0);
+}
+
+/* ---------- Mars : après 2090, on peut y habiter ; après 2150, beaucoup y partent ; en 2300, tout le monde y vit ---------- */
+const MARS_CITIES = ['Nouvelle Lutèce (Mars)', 'Olympus (Mars)', 'Port-Jezero (Mars)', 'Cité d’Hellas (Mars)', 'Valles Marineris (Mars)', 'Ares Prime (Mars)', 'Gale (Mars)', 'Elysium (Mars)', 'Tharsis (Mars)', 'Utopia Planitia (Mars)', 'Arcadia (Mars)', 'Phobos Station (Mars)'];
+const MARS_SET = new Set(MARS_CITIES);
+const marsChance = y => y < 2090 ? 0 : y < 2150 ? .04 + (y - 2090) / 60 * .26 : y < 2300 ? .6 + (y - 2150) / 150 * .35 : 1;
+const marsOn = () => !!(S && !S.fic && !S.creative);
+const onMars = p => !!(p && MARS_SET.has(p.city));
+const marsEarth = day => { const y = yearOf(day), l = CITIES.filter(c => !(CITY_FROM[c] > y)); return pick(l.length ? l : CITIES); };   // un retour sur Terre
+function marsYear(day){                                    // chaque année : des départs vers Mars (et en 2300, tout le monde)
+  if(!marsOn()) return; const y = yearOf(day), ch = marsChance(y); if(!ch) return;
+  if(y >= 2300){ if(!S.marsAll){ S.marsAll = 1; for(const p of living()) if(!onMars(p)){ p.city = pick(MARS_CITIES); } log('world', 'mars_all', [], day, true); dirty = true; } return; }
+  if(R.move <= 0) return;
+  for(const p of living()){                                // départs et retours : la part de la famille sur Mars tend vers marsChance(année)
+    if(!inFamily(p) || p.zombie || p.lost || jailed(p)) continue;
+    if(onMars(p)){ if(Math.random() < (1 - ch) * .03) move(p, day, marsEarth(day)); continue; }
+    if(Math.random() >= ch * .03) continue;
+    move(p, day, pick(MARS_CITIES));
+    if(!S.marsFirst && onMars(p)){ S.marsFirst = 1; log('world', 'mars_first', [p.id], day, true); }
+  }
+}
+
+/* ---------- Préhistoire : une lignée réduite à une seule personne adopte un enfant du clan ---------- */
+function preAdopt(){
+  const F = S.fic, me = active(); if(!F || !F.pre || !me || me.death != null || me.adoptDone || (F.pop || 0) < 3) return;
+  const blood = preTribe().filter(p => p.blood); if(blood.length > 1 || ageAt(me, S.t) < 24 || Math.random() > .2) return;
+  const sex = Math.random() < .5 ? 'F' : 'M', n = ficName(sex), A = rnd(2, 9);
+  const c = addPerson({first: n.first, last: me.last, sex, birth: Math.floor(S.t) - Math.round(A * 365.25) - rnd(0, 300), blood: true, parents: [me.id], adopted: true, city: me.city, birthCity: me.city});
+  ficInit(c); c.lifeEnd = Math.max(c.lifeEnd, 30) + preLifeBonus(); F.pop--; me.adoptDone = 1;
+  log('love', 'fic_msg', [FL(`🤲 ${me.first} adopte ${c.first}, un enfant orphelin du clan : la lignée continue.`, `🤲 ${me.first} adopts ${c.first}, an orphan of the clan: the line goes on.`)], Math.floor(S.t), true);
+}
+
+/* ---------- les statistiques de la lignée ---------- */
+let ST_TAB = 'stats';
+const stY = d => yearOf(d), stFmtY = y => S && S.fic ? (S.fic.pre ? (y < 0 ? cynFmt(-y) + FL(' av.', ' BC') : cynFmt(y)) : cynFmt(y)) : String(y);
+function stStep(span, maxN){ const steps = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000]; return steps.find(s => span / s <= maxN) || steps[steps.length - 1]; }
+function stData(){
+  const all = Object.values(S.people).filter(p => !p.lost), now = S.t, y1 = stY(now);
+  const born = all.map(p => stY(bornD(p)));
+  const y0 = Math.max(Math.min(...born, y1), S.startYear - 120);
+  const step = stStep(Math.max(1, y1 - y0), 36), b0 = Math.floor(y0 / step) * step, nB = Math.max(1, Math.ceil((y1 + 1 - b0) / step));
+  const buckets = Array.from({length: nB}, (_, i) => ({y: b0 + i * step, births: 0, deaths: 0, pop: 0, lifeSum: 0, lifeN: 0, aliveB: 0}));
+  for(const p of all){ const by = stY(bornD(p)), bi = Math.floor((by - b0) / step); if(buckets[bi]) buckets[bi].births++;
+    if(p.death != null){ const di = Math.floor((stY(p.death) - b0) / step); if(buckets[di]) buckets[di].deaths++; const A = ageAt(p, p.death); if(buckets[bi] && A >= 0){ buckets[bi].lifeSum += A; buckets[bi].lifeN++; } } else if(buckets[bi]) buckets[bi].aliveB++; }
+  for(const b of buckets){ const ty = Math.min(y1, b.y + step - 1), td = fromYMD(ty, 6, 1); b.pop = all.filter(p => bornD(p) <= td && (p.death == null || p.death > td)).length; }
+  const alive = all.filter(p => p.death == null), dead = all.filter(p => p.death != null);
+  const cnt = (arr, f) => { const m = new Map(); for(const x of arr){ const k = f(x); if(k) m.set(k, (m.get(k) || 0) + 1); } return [...m.entries()].sort((a, b) => b[1] - a[1]); };
+  const jobOf = p => { const w = p.work; if(S.fic){ return w && w.s === 'fjob' ? ficJobName(w.j, p) : ''; } if(p.star && p.star.famous) return FL('Star', 'Star'); if(w && (w.s === 'job' || w.s === 'star') && w.job) return jobName(w.job, p); if(w && w.s === 'mil') return FL('Militaire', 'Soldier'); if(w && w.s === 'retired' && p.jobs && p.jobs.length){ const j = p.jobs[p.jobs.length - 1]; return j && j.job ? jobName(j.job, p) : ''; } return ''; };
+  const causeOf = p => { const c = p.cause || {}; if(c.old) return FL('Vieillesse', 'Old age'); if(c.custom) return cap(c.custom.replace(/^(d’|de |du |des )/, '')); if(c.dz){ try{ return dzName(c.dz, p); }catch(e){ return c.dz; } } if(c.war) return FL('Guerre', 'War'); if(c.murder != null) return FL('Meurtre', 'Murder'); if(c.suicide) return FL('Suicide', 'Suicide'); if(c.vanished) return FL('Disparition', 'Vanished'); return FL('Autre', 'Other'); };
+  const gens = all.filter(p => p.blood).reduce((m, p) => Math.max(m, genOf(p)), 1);
+  const ages = dead.map(p => ageAt(p, p.death)).filter(a => a >= 0), avgLife = ages.length ? ages.reduce((a, b) => a + b, 0) / ages.length : 0;
+  const oldest = all.reduce((best, p) => { const a = ageAt(p, p.death != null ? p.death : now); return !best || a > best[1] ? [p, a] : best; }, null);
+  const kidsOf0 = id => all.filter(c => c.parents && c.parents.includes(id)).length;
+  const most = all.filter(p => p.blood).reduce((best, p) => { const k = kidsOf0(p.id); return !best || k > best[1] ? [p, k] : best; }, null);
+  const pyr = []; const maxA = Math.max(10, ...alive.map(p => ageAt(p, now))); const band = S.fic && !S.fic.pre ? Math.max(10, Math.ceil(maxA / 10 / 10) * 10) : 10;
+  for(let a = 0; a <= maxA; a += band){ pyr.push({a, m: alive.filter(p => p.sex === 'M' && ageAt(p, now) >= a && ageAt(p, now) < a + band).length, f: alive.filter(p => p.sex === 'F' && ageAt(p, now) >= a && ageAt(p, now) < a + band).length}); }
+  const lifeCut = y1 - avgLife * .8;   // l'âge au décès n'a de sens que pour les époques qui ont eu le temps de vieillir
+  return {all, alive, dead, step, buckets, gens, avgLife, lifeCut, oldest, most, pyr, band,
+    names: cnt(all.filter(p => p.blood), p => p.first).slice(0, 8), jobs: cnt(all, jobOf).slice(0, 8), causes: cnt(dead, causeOf).slice(0, 8),
+    cities: cnt(alive, p => p.city ? cityName(p.city) : '').slice(0, 8), stars: all.filter(p => p.star && p.star.famous).length, crims: all.filter(p => p.crim && p.crim.declared).length,
+    mars: alive.filter(onMars).length, males: all.filter(p => p.sex === 'M').length};
+}
+const stW = () => innerWidth < 560 ? 380 : 640;   // sur téléphone, des graphiques moins larges : le texte reste lisible
+const stTip = (txt) => ` data-tip="${esc(txt)}"`;
+function stLine(D, key, title, color, fmtV){                // une courbe (aire) avec repère au survol
+  const B = D.buckets, W = stW(), H = 200, L = 40, Rr = 10, T = 14, Bt = 26, vals = B.map(b => key === 'life' ? (b.lifeN && b.lifeN > b.aliveB && b.y + D.step <= D.lifeCut ? b.lifeSum / b.lifeN : null) : b[key]);   // l'âge au décès : seulement les époques dont la plupart sont déjà partis
+  const pts = vals.map((v, i) => v == null ? null : [i, v]).filter(Boolean); if(pts.length < 2) return `<p class="hint">${esc(FL('Pas encore assez de données.', 'Not enough data yet.'))}</p>`;
+  const max = Math.max(1, ...pts.map(p => p[1])) * 1.1, xs = i => L + i / Math.max(1, B.length - 1) * (W - L - Rr), ys = v => T + (1 - v / max) * (H - T - Bt);
+  const line = pts.map(([i, v], k) => `${k ? 'L' : 'M'}${xs(i).toFixed(1)} ${ys(v).toFixed(1)}`).join(''), area = line + `L${xs(pts[pts.length - 1][0]).toFixed(1)} ${H - Bt}L${xs(pts[0][0]).toFixed(1)} ${H - Bt}Z`;
+  const grid = [0, .25, .5, .75, 1].map(f => { const v = max / 1.1 * f; return `<line x1="${L}" x2="${W - Rr}" y1="${ys(v).toFixed(1)}" y2="${ys(v).toFixed(1)}" class="st-grid"/><text x="${L - 6}" y="${(ys(v) + 4).toFixed(1)}" class="st-ax" text-anchor="end">${fmtV(v)}</text>`; }).join('');
+  const nT = Math.min(W < 500 ? 4 : 6, B.length), ticks = Array.from({length: nT}, (_, k) => Math.round(k / Math.max(1, nT - 1) * (B.length - 1))).map(i => `<text x="${xs(i).toFixed(1)}" y="${H - 8}" class="st-ax" text-anchor="middle">${stFmtY(B[i].y)}</text>`).join('');
+  const hits = B.map((b, i) => vals[i] == null ? '' : `<rect class="st-hit" x="${(xs(i) - (W - L - Rr) / Math.max(1, B.length - 1) / 2).toFixed(1)}" y="${T}" width="${((W - L - Rr) / Math.max(1, B.length - 1)).toFixed(1)}" height="${H - T - Bt}"${stTip(`${stFmtY(b.y)}${D.step > 1 ? '–' + stFmtY(b.y + D.step - 1) : ''} : ${fmtV(vals[i])}`)} data-x="${xs(i).toFixed(1)}" data-y="${ys(vals[i]).toFixed(1)}"/>`).join('');
+  const last = pts[pts.length - 1];
+  return `<figure class="st-card"><figcaption><b>${esc(title)}</b></figcaption><svg viewBox="0 0 ${W} ${H}" class="st-svg" role="img" aria-label="${esc(title)}">${grid}
+    <path d="${area}" fill="${color}" opacity=".16"/><path d="${line}" fill="none" stroke="${color}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${xs(last[0]).toFixed(1)}" cy="${ys(last[1]).toFixed(1)}" r="4.5" fill="${color}" stroke="var(--st-surface)" stroke-width="2"/><text x="${(xs(last[0]) - 8).toFixed(1)}" y="${(ys(last[1]) - 10).toFixed(1)}" class="st-lab" text-anchor="end">${fmtV(last[1])}</text>
+    <line class="st-cross" x1="0" x2="0" y1="${T}" y2="${H - Bt}" visibility="hidden"/><circle class="st-dot" r="5" fill="${color}" stroke="var(--st-surface)" stroke-width="2" visibility="hidden"/>${ticks}${hits}</svg>
+    <details><summary>${FL('Voir les chiffres', 'Show the numbers')}</summary><table class="st-tab"><tr><th>${FL('Période', 'Period')}</th><th>${esc(title)}</th></tr>${B.map((b, i) => vals[i] == null ? '' : `<tr><td>${stFmtY(b.y)}</td><td>${fmtV(vals[i])}</td></tr>`).join('')}</table></details></figure>`;
+}
+function stBars(D){                                        // naissances et décès par période (deux séries, légende)
+  const B = D.buckets, W = stW(), H = 210, L = 40, Rr = 10, T = 14, Bt = 26, max = Math.max(1, ...B.map(b => Math.max(b.births, b.deaths))) * 1.1;
+  const slot = (W - L - Rr) / B.length, bw = Math.max(2, Math.min(14, slot / 2 - 2)), ys = v => T + (1 - v / max) * (H - T - Bt);
+  const grid = [0, .5, 1].map(f => { const v = Math.round(max / 1.1 * f); return `<line x1="${L}" x2="${W - Rr}" y1="${ys(v).toFixed(1)}" y2="${ys(v).toFixed(1)}" class="st-grid"/><text x="${L - 6}" y="${(ys(v) + 4).toFixed(1)}" class="st-ax" text-anchor="end">${cynFmt(v)}</text>`; }).join('');
+  const bar = (x, v, c) => v ? `<path d="M${x.toFixed(1)} ${H - Bt}V${(ys(v) + 4).toFixed(1)}q0 -4 4 -4h${(bw - 8).toFixed(1)}q4 0 4 4V${H - Bt}Z" fill="${c}"/>` : '';
+  const bars = B.map((b, i) => { const x0 = L + i * slot + slot / 2; return bar(x0 - bw - 1, b.births, '#257de0') + bar(x0 + 1, b.deaths, '#f47230')
+    + `<rect class="st-hit" x="${(L + i * slot).toFixed(1)}" y="${T}" width="${slot.toFixed(1)}" height="${H - T - Bt}"${stTip(`${stFmtY(b.y)}${D.step > 1 ? '–' + stFmtY(b.y + D.step - 1) : ''} · ${FL('naissances', 'births')} ${b.births} · ${FL('décès', 'deaths')} ${b.deaths}`)}/>`; }).join('');
+  const nT = Math.min(W < 500 ? 4 : 6, B.length), ticks = Array.from({length: nT}, (_, k) => Math.round(k / Math.max(1, nT - 1) * (B.length - 1))).map(i => `<text x="${(L + i * slot + slot / 2).toFixed(1)}" y="${H - 8}" class="st-ax" text-anchor="middle">${stFmtY(B[i].y)}</text>`).join('');
+  return `<figure class="st-card"><figcaption><b>${FL('Naissances et décès', 'Births and deaths')}</b><span class="st-leg"><i style="background:#257de0"></i>${FL('Naissances', 'Births')}<i style="background:#f47230"></i>${FL('Décès', 'Deaths')}</span></figcaption>
+    <svg viewBox="0 0 ${W} ${H}" class="st-svg" role="img" aria-label="${esc(FL('Naissances et décès', 'Births and deaths'))}">${grid}${bars}${ticks}</svg>
+    <details><summary>${FL('Voir les chiffres', 'Show the numbers')}</summary><table class="st-tab"><tr><th>${FL('Période', 'Period')}</th><th>${FL('Naissances', 'Births')}</th><th>${FL('Décès', 'Deaths')}</th></tr>${B.map(b => `<tr><td>${stFmtY(b.y)}</td><td>${b.births}</td><td>${b.deaths}</td></tr>`).join('')}</table></details></figure>`;
+}
+function stPyramid(D){
+  const P0 = D.pyr.filter(r => r.m || r.f); if(!P0.length) return '';
+  const max = Math.max(1, ...P0.map(r => Math.max(r.m, r.f))), unit = FL(' ans', ' y');
+  return `<figure class="st-card"><figcaption><b>${FL('Les vivants par âge', 'The living by age')}</b><span class="st-leg"><i style="background:#257de0"></i>${FL('Hommes', 'Men')}<i style="background:#ee7fac"></i>${FL('Femmes', 'Women')}</span></figcaption>
+    <div class="st-pyr">${P0.slice().reverse().map(r => `<div class="st-prow"${stTip(`${r.a}–${r.a + D.band - 1}${unit} · ${FL('hommes', 'men')} ${r.m} · ${FL('femmes', 'women')} ${r.f}`)}><span class="st-pm"><b>${r.m || ''}</b><i style="width:${r.m / max * 100}%"></i></span><em>${r.a}–${r.a + D.band - 1}</em><span class="st-pf"><i style="width:${r.f / max * 100}%"></i><b>${r.f || ''}</b></span></div>`).join('')}</div></figure>`;
+}
+function stList(title, rows, color){
+  if(!rows.length) return ''; const max = rows[0][1];
+  return `<figure class="st-card st-half"><figcaption><b>${esc(title)}</b></figcaption><div class="st-list">${rows.map(([k, v]) => `<div class="st-li"${stTip(`${k} : ${v}`)}><span>${esc(k)}</span><i><i style="width:${v / max * 100}%;background:${color}"></i></i><b>${cynFmt(v)}</b></div>`).join('')}</div></figure>`;
+}
+function stTiles(D){
+  const tile = (e, v, l, sub) => `<div class="st-tile"><span>${e}</span><b>${v}</b><small>${esc(l)}</small>${sub ? `<em>${esc(sub)}</em>` : ''}</div>`;
+  const ageU = a => S.fic && !S.fic.pre ? cynFmt(Math.round(a)) : Math.round(a);
+  return `<div class="st-tiles">${tile('👪', cynFmt(D.all.length), FL('personnes dans l’arbre', 'people in the tree'))}${tile('🌱', cynFmt(D.alive.length), FL('vivants', 'alive'))}${tile('🌳', D.gens, FL('générations', 'generations'))}
+    ${tile('⏳', D.avgLife ? ageU(D.avgLife) + FL(' ans', ' y') : '—', FL('âge moyen au décès', 'average age at death'))}
+    ${D.oldest ? tile('🎂', ageU(D.oldest[1]) + FL(' ans', ' y'), FL('le plus long destin', 'the longest life'), D.oldest[0].first + ' ' + D.oldest[0].last) : ''}
+    ${D.most && D.most[1] ? tile('🍼', D.most[1], FL('enfants, le record', 'children, the record'), D.most[0].first + ' ' + D.most[0].last) : ''}
+    ${!S.fic ? tile('⭐', D.stars, FL('stars', 'stars')) + tile('🔪', D.crims, FL('criminels', 'criminals')) : ''}${D.mars ? tile('🔴', D.mars, FL('vivants sur Mars', 'living on Mars')) : ''}
+    ${tile('⚖️', D.all.length ? Math.round(D.males / D.all.length * 100) + ' %' : '—', FL('d’hommes', 'men'))}</div>`;
+}
+function openStats(tab, re){
+  if(!S) return; if(tab) ST_TAB = tab; const keep = re ? ($('#modal') || {}).scrollTop : 0; let body = ''; const tp0 = $('#stTip'); if(tp0) tp0.hidden = true;
+  if(ST_TAB === 'stats'){
+    const D = stData(), ageU = v => (S.fic && !S.fic.pre ? cynFmt(Math.round(v)) : Math.round(v)) + FL(' ans', ' y');
+    body = stTiles(D) + stLine(D, 'pop', FL('Les vivants au fil du temps', 'The living over time'), '#257de0', v => cynFmt(Math.round(v))) + stBars(D)
+      + stLine(D, 'life', FL('Âge au décès selon l’époque de naissance', 'Age at death by birth period'), '#00b894', ageU) + stPyramid(D)
+      + `<div class="st-grid2">${stList(FL('Les prénoms de la lignée', 'Names of the line'), D.names, '#6a4ce2')}${stList(FL('Les métiers', 'Jobs'), D.jobs, '#257de0')}${stList(FL('Les causes de décès', 'Causes of death'), D.causes, '#f47230')}${stList(FL('Où vivent-ils ?', 'Where do they live?'), D.cities, '#00b894')}</div>`;
+  } else body = bioHTML();
+  openModal(`<div class="m-head"><div class="eyebrow">${esc(t('family', familyName(P(S.founderId))))} · ${esc(fmt(S.t))}</div><h2>${ST_TAB === 'stats' ? FL('Statistiques de la lignée', 'Line statistics') : FL('La biographie de la famille', 'The family biography')}</h2></div>
+    <div class="ficalbtabs sttabs"><button type="button" data-act="sttab" data-v="stats" aria-pressed="${ST_TAB === 'stats'}">📊<small>${FL('Statistiques', 'Statistics')}</small></button><button type="button" data-act="sttab" data-v="bio" aria-pressed="${ST_TAB === 'bio'}">📖<small>${FL('Biographie', 'Biography')}</small></button></div>
+    ${body}<div class="m-actions">${ST_TAB === 'bio' ? `<button class="gel" data-act="biodl"><span>💾 ${FL('Télécharger', 'Download')}</span></button><button class="gel ghost" data-act="biocopy"><span>📋 ${FL('Copier le texte', 'Copy text')}</span></button>` : ''}<button class="gel lime" data-act="close"><span>${FL('Fermer', 'Close')}</span></button></div>`, {sound: !re});
+  $('#modal').classList.add('wide', 'stm'); if(re) $('#modal').scrollTop = keep;
+}
+// le survol des graphiques : une bulle d'info, et le repère qui suit la courbe
+document.addEventListener('pointermove', e => {
+  const tipEl = $('#stTip'), h = e.target.closest && e.target.closest('.stm [data-tip]');
+  if(!h){ if(tipEl) tipEl.hidden = true; $$('.stm .st-cross,.stm .st-dot').forEach(x => x.setAttribute('visibility', 'hidden')); return; }
+  let tp = tipEl; if(!tp){ tp = document.createElement('div'); tp.id = 'stTip'; tp.className = 'st-tip'; document.body.appendChild(tp); }
+  tp.textContent = h.dataset.tip; tp.hidden = false; tp.style.left = Math.min(innerWidth - tp.offsetWidth - 8, e.clientX + 14) + 'px'; tp.style.top = Math.max(8, e.clientY - 38) + 'px';
+  const svg = h.closest('svg'); if(svg && h.dataset.x){ const cr = svg.querySelector('.st-cross'), dt = svg.querySelector('.st-dot');
+    if(cr){ cr.setAttribute('x1', h.dataset.x); cr.setAttribute('x2', h.dataset.x); cr.setAttribute('visibility', 'visible'); } if(dt){ dt.setAttribute('cx', h.dataset.x); dt.setAttribute('cy', h.dataset.y); dt.setAttribute('visibility', 'visible'); } }
+});
+
+/* ---------- la biographie de la famille : un récit, génération après génération ---------- */
+function bioDate(d){ const f = fmt(d); if(S.fic) return S.fic.pre ? FL('en ', 'in ') + f : FL('en l’', 'in ') + (LANG === 'fr' ? lc(f) : f); return FL('le ', 'on ') + f; }
+function bioYear(d){ const y = yearOf(d); return S.fic ? (S.fic.pre ? (y < 0 ? cynFmt(-y) + FL(' av. J.-C.', ' BC') : cynFmt(y)) : FL('l’an ', 'year ') + cynFmt(y)) : String(y); }
+const bioDe = n => (/^[aeiouyéèêëàâîïôûœæ]/i.test(n) ? 'd’' : 'de ') + n;   // « fille d’Aliénor », « fils de Paul »
+function bioPerson(p){
+  const he = p.sex === 'F', rng = (k, arr) => arr[(p.id * 7 + k) % arr.length], city = c => c ? cityName(c) : '';
+  const par = (p.parents || []).map(P).filter(Boolean), kids = Object.values(S.people).filter(c => c.parents && c.parents.includes(p.id)).sort((a, b) => a.birth - b.birth);
+  const s = [];
+  s.push(FL(`${p.first} ${rng(2, ['voit le jour', 'naît', 'arrive au monde'])} ${bioDate(bornD(p))}${p.birthCity ? ' à ' + city(p.birthCity) : ''}${par.length ? `, ${he ? 'fille' : 'fils'} ${par.map(x => bioDe(x.first + ' ' + x.last)).join(' et ')}` : ''}.`,
+    `${p.first} ${p.last} ${rng(2, ['is born', 'comes into the world', 'arrives'])} ${bioDate(bornD(p))}${p.birthCity ? ' in ' + city(p.birthCity) : ''}${par.length ? `, ${he ? 'daughter' : 'son'} of ${par.map(x => x.first + ' ' + x.last).join(' and ')}` : ''}.`));
+  if(p.adopted) s.push(FL(`${he ? 'Elle' : 'Il'} a été ${he ? 'adoptée' : 'adopté'}.`, `${he ? 'She' : 'He'} was adopted.`));
+  let job = '';
+  if(S.fic){ if(p.work && p.work.s === 'fjob') job = ficJobName(p.work.j, p); }
+  else if(p.work && (p.work.s === 'job' || p.work.s === 'star') && p.work.job) job = jobName(p.work.job, p);
+  if(job) s.push(FL(`${rng(3, ['Plus tard, ' + (he ? 'elle' : 'il') + ' devient', (he ? 'Elle' : 'Il') + ' gagne sa vie comme', (he ? 'Elle' : 'Il') + ' travaille comme'])} ${lc(job)}.`, `${rng(3, ['Later, ' + (he ? 'she' : 'he') + ' becomes', (he ? 'She' : 'He') + ' earns a living as', (he ? 'She' : 'He') + ' is best known as'])} ${/^[aeiou]/i.test(job) ? 'an' : 'a'} ${lc(job)}.`));
+  if(S.fic && p.cl && FIC_CL[p.cl] && !S.fic.pre) s.push(FL(`${he ? 'Aventurière' : 'Aventurier'} dans l’âme, ${he ? 'elle' : 'il'} devient ${lc(ficClName(p))} et atteint le niveau ${p.lv || 1}.`, `An adventurer at heart, ${he ? 'she' : 'he'} becomes a ${lc(ficClName(p))} and reaches level ${p.lv || 1}.`));
+  if(!S.fic){ try{ const ii = interestsOf(p)[0]; if(ii){ const n = lc(intName(ii, p)); s.push(FL(`${he ? 'Elle' : 'Il'} est aussi ${n} à ses heures.`, `${he ? 'She' : 'He'} is also ${/^[aeiou]/i.test(n) ? 'an' : 'a'} ${n} in ${he ? 'her' : 'his'} spare time.`)); } }catch(e){} }
+  if(p.star && p.star.famous) s.push(FL(`${rng(4, ['La gloire l’attend', 'Le public l’adore', 'Son nom fait la une'])} : ${he ? 'elle' : 'il'} devient une star.`, `${rng(4, ['Fame awaits', 'The public adores ' + (he ? 'her' : 'him'), 'Their name makes headlines'])}: ${he ? 'she' : 'he'} becomes a star.`));
+  if(p.crim && p.crim.declared) s.push(FL(`Mais ${p.first} bascule dans le crime${p.crim.fate === 'prison' ? ', et finit derrière les barreaux' : ''}.`, `But ${p.first} turns to crime${p.crim.fate === 'prison' ? ' and ends up behind bars' : ''}.`));
+  if(onMars(p)) s.push(FL(`${he ? 'Elle' : 'Il'} part vivre sur Mars, à ${city(p.city)}.`, `${he ? 'She' : 'He'} moves to Mars, to ${city(p.city)}.`));
+  const us = S.unions.filter(u => u.a === p.id || u.b === p.id).sort((a, b) => a.start - b.start);
+  us.forEach((u, k) => { const q = P(u.a === p.id ? u.b : u.a); if(!q) return;
+    const pre = k ? rng(5 + k, [['Plus tard, ', 'Later, '], ['Puis, ', 'Then, '], ['Des années après, ', 'Years later, ']]) : null;
+    const brk = u.end != null && u.endReason !== 'décès', wid = u.end != null && u.endReason === 'décès' && q.death != null && q.death <= u.end;
+    const endFr = brk ? (u.married ? ', avant de divorcer' : ', avant de se séparer') : wid ? `, jusqu’au décès ${bioDe(q.first)} en ${bioYear(q.death)}` : '';
+    const endEn = brk ? (u.married ? ', before they divorce' : ', before they split') : wid ? `, until ${q.first}’s death in ${bioYear(q.death)}` : '';
+    const y = bioYear(u.marriedAt != null ? u.marriedAt : u.start);
+    s.push(u.married ? FL(`${pre ? pre[0] + 'en' : 'En'} ${y}, ${he ? 'elle' : 'il'} épouse ${q.first} ${q.last}${endFr}.`, `${pre ? pre[1] + 'in' : 'In'} ${y}, ${he ? 'she' : 'he'} marries ${q.first} ${q.last}${endEn}.`)
+      : FL(`${pre ? pre[0] + (he ? 'elle' : 'il') : (he ? 'Elle' : 'Il')} partage sa vie avec ${q.first} ${q.last}${endFr}.`, `${pre ? pre[1] + (he ? 'she' : 'he') : (he ? 'She' : 'He')} shares life with ${q.first} ${q.last}${endEn}.`)); });
+  if(kids.length){ const names = kids.slice(0, 6).map(c => c.first), more = kids.length - names.length, list = names.join(', ') + (more > 0 ? FL(` et ${more} autre${more > 1 ? 's' : ''}`, ` and ${more} more`) : '');
+    s.push(kids.length === 1 ? FL(`${he ? 'Elle' : 'Il'} a un enfant, ${list}.`, `${he ? 'She' : 'He'} has one child, ${list}.`) : FL(`${he ? 'Elle' : 'Il'} a ${kids.length} enfants : ${list}.`, `${he ? 'She' : 'He'} has ${kids.length} children: ${list}.`)); }
+  if(p.death != null){ let dt = ''; try{ dt = S.fic ? ficDeathTxt(p) : t('death_sentence', p, ageAt(p, p.death)); }catch(e){} s.push(dt || FL(`${p.first} meurt ${bioDate(p.death)}, à ${ageAt(p, p.death)} ans.`, `${p.first} dies ${bioDate(p.death)}, aged ${ageAt(p, p.death)}.`)); }
+  else s.push(FL(`Aujourd’hui, à ${tA(ageAt(p, S.t))}, ${p.first} vit ${p.city ? 'à ' + city(p.city) : 'toujours'}${p.id === S.activeId ? ' : c’est ton personnage' : ''}.`, `Today, aged ${ageAt(p, S.t)}, ${p.first} lives ${p.city ? 'in ' + city(p.city) : 'on'}${p.id === S.activeId ? ': this is your character' : ''}.`));
+  return s.join(' ');
+}
+function bioData(){
+  const fam = Object.values(S.people).filter(p => p.blood && !p.lost).sort((a, b) => a.birth - b.birth), byG = new Map();
+  for(const p of fam){ const g = genOf(p); if(!byG.has(g)) byG.set(g, []); byG.get(g).push(p); }
+  return {fam, gens: [...byG.entries()].sort((a, b) => a[0] - b[0])};
+}
+function bioHTML(){
+  const {fam, gens} = bioData(), f = P(S.founderId), name = familyName(f), cap0 = 1500;
+  let n = 0;
+  const chapters = gens.map(([g, ps]) => { const ys = ps.map(p => yearOf(bornD(p))), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const rows = ps.filter(() => ++n <= cap0).map(p => `<p class="bio-p"><b>${esc(p.first)} ${esc(p.last)}.</b> ${esc(bioPerson(p))}</p>`).join('');
+    return rows ? `<section class="bio-ch"><h3><span>${FL('Chapitre', 'Chapter')} ${g}</span>${FL(`La génération ${g}`, `Generation ${g}`)}<small>${stFmtY(y0)}${y1 !== y0 ? ' – ' + stFmtY(y1) : ''}</small></h3>${rows}</section>` : ''; }).join('');
+  const D = {gens: gens.length, alive: fam.filter(p => p.death == null).length};
+  const pro = FL(`Voici l’histoire de la famille ${name}. Tout commence avec ${f.first} ${f.last}${f.birthCity ? ', ' + (f.sex === 'F' ? 'née' : 'né') + ' à ' + cityName(f.birthCity) : ''}. ${fam.length > 1 ? `Au fil de ${D.gens > 1 ? D.gens + ' générations' : 'cette première génération'}, ${fam.length} personnes ont porté son sang. ${D.alive ? `Aujourd’hui, ${D.alive > 1 ? D.alive + ' sont toujours en vie' : 'une seule est toujours en vie'}.` : 'Aujourd’hui, la lignée s’est éteinte.'}` : `Pour l’instant, la famille tient en une seule personne : tout reste à écrire.`}`,
+    `This is the story of the ${name} family. It all begins with ${f.first} ${f.last}${f.birthCity ? ', born in ' + cityName(f.birthCity) : ''}. ${fam.length > 1 ? `Over ${D.gens > 1 ? D.gens + ' generations' : 'this first generation'}, ${fam.length} people have carried its blood. ${D.alive ? `Today, ${D.alive > 1 ? D.alive + ' are' : 'only one is'} still alive.` : 'Today, the line has died out.'}` : `For now, the family is just one person: everything is still to be written.`}`);
+  return `<article class="bio" id="bioText"><header class="bio-head"><span>📖</span><h3>${esc(FL(`La saga des ${name}`, `The ${name} saga`))}</h3><p>${esc(pro)}</p></header>${chapters}${n > cap0 ? `<p class="hint">${esc(FL(`… et ${n - cap0} autres membres de la famille.`, `… and ${n - cap0} more family members.`))}</p>` : ''}<p class="bio-end">— ${esc(FL('Fin provisoire. L’histoire continue…', 'To be continued…'))}</p></article>`;
+}
+function bioText(){ const el = document.createElement('div'); el.innerHTML = bioHTML(); return [...el.querySelectorAll('h3,p')].map(x => x.textContent.trim()).join('\n\n'); }
+async function bioDownload(){
+  const f = P(S.founderId), name = familyName(f), body = bioHTML();
+  const html = `<!doctype html><html lang="${LANG}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(FL('La saga des ', 'The saga of the ') + name)}</title><style>
+    body{margin:0;background:#f3ead6;color:#3b2611;font:17px/1.7 Georgia,'Times New Roman',serif}.bio{max-width:760px;margin:0 auto;padding:48px 28px 80px;background:#fffaf0;box-shadow:0 0 40px rgba(80,50,10,.2);min-height:100vh}
+    .bio-head{text-align:center;border-bottom:2px solid #d9b877;padding-bottom:18px;margin-bottom:10px}.bio-head span{font-size:48px}.bio-head h3{font-size:34px;margin:6px 0 10px}
+    .bio-ch h3{margin:34px 0 12px;font-size:24px;border-bottom:1px solid #e6d3a4;padding-bottom:6px}.bio-ch h3 span{display:block;font:700 12px sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9a6a2a}.bio-ch h3 small{display:block;font-size:14px;color:#8a6a40;font-weight:normal}
+    .bio-p{margin:0 0 14px;text-align:justify}.bio-p b{color:#6a3a08}.bio-end{text-align:center;font-style:italic;margin-top:40px}.hint{font-style:italic}</style></head><body>${body}<p style="text-align:center;font:12px sans-serif;color:#9a8a6a">Cyngenetic · ${esc(fmt(S.t))}</p></body></html>`;
+  try{ await exSave(new Blob([html], {type: 'text/html'}), `biographie-${exSlug(name)}.html`); sfx.sparkle(); }catch(e){ sfx.refuse(); }
+}
+
+/* ---------- les succès des mondes, branchés sur les évènements de la partie ---------- */
+function achEv(type, v){
+  if(!S || !S.fic) return; const F = S.fic;
+  try{ switch(type){
+    case 'crit': if(!F.pre) achF('fx_crit'); break;
+    case 'lv10': case 'lv20': if(!F.pre) achF('fx_' + type); break;
+    case 'dj': achF('fx_dj'); if(v === 3) achF('fx_djleg'); break;
+    case 'title': achF('fx_title'); if(F.title >= FIC_TIT.length - 1) achF('fx_king'); break;
+    case 'fight': if(!v) break;
+      if(F.pre){ if(String(v.id).startsWith('mammouth')) achF('px_mammoth'); if(v.id === 'mammouthblanc') achF('px_white'); }
+      else { F.wins = (F.wins || 0) + 1; if(F.wins >= 10) achF('fx_win10'); if(F.wins >= 100) achF('fx_win100'); if(v.shiny) achF('fx_rare'); if(v.id === 'aze' || v.id === 'rypoint') achF('fx_aze'); }
+      break;
+    case 'eureka': case 'era': achPreCheck(); break;
+    case 'prewin': achF('px_write'); if(yearOf(S.t) < -6000) achF('px_fast'); achPreCheck(); break;
+    case 'hunt': F.hunts = (F.hunts || 0) + 1; if(F.hunts >= 10) achF('px_hunt'); break;
+  } }catch(e){}
+}
+
 function processDay(day){
   if(S.creative || (S.cust && S.cust.tools.freeze)){ freeDay(day); return; }   // 0.2.6b : mode libre (0.3.5a : ou monde figé)
   if(S.cust) custDay(day);
   if(S.money) moneyDay(day);                             // 0.2.4a
   if(!VSH && !S.vs) catDay(day);                         // 0.2.3c : le chat de l'arbre
+  if(!VSH && day % 365 === 0) marsYear(day);             // 0.3.6a : les départs vers Mars
   if(!VSH && !UNL.cyber && !S.ttPastUsed && day % 365 === 0 && yearOf(day) >= 2300) unlockSkin('cyber');   // 0.2.0b : thème Cyberpunk
   if(S.ttLost && S.ttLost.length) for(const id of S.ttLost.slice()){ const q = P(id); if(q && q.lost && day >= q.lost.back) ttBack(q, day); }
   if(S.zombie && !S.zombie.began && day >= S.zombie.firstAt){                // 60 ans après le départ : le premier zombie
@@ -11882,6 +12258,7 @@ let curView = 'tree', dotEls = new Map();
 const UNK = {x:14, y:420, w:128, h:96};
 const CITY_FROM = {};                                  // 0.2.1a : année d'apparition d'une ville dans le pays (États-Unis)
 function cityPick(day, not){                           // une ville au hasard qui existe déjà à cette date
+  if(marsOn()){ const y = yearOf(day); if(Math.random() < (y >= 2300 ? 1 : marsChance(y) * .6)) return pick(MARS_CITIES.filter(c => c !== not)); }   // 0.3.6a : Mars
   const y = yearOf(day); let l = CITIES.filter(c => c !== not && !(CITY_FROM[c] > y));
   if(!l.length) l = CITIES.filter(c => c !== not).sort((a, b) => (CITY_FROM[a] || 0) - (CITY_FROM[b] || 0)).slice(0, 3);
   return pick(l);
@@ -13396,7 +13773,8 @@ function renderMap(){
     el.dataset.sig = n + '|' + mine + '|' + names;
   }
   const total = [...counts.values()].reduce((s,a) => s + a.length, 0);
-  const lg = $('#mapLegend'); if(!lg.classList.contains('hl')) lg.textContent = t('map_legend', counts.size, total);
+  const lg = $('#mapLegend'), nMars = [...counts.entries()].filter(([c]) => MARS_SET.has(c)).reduce((s, [, a]) => s + a.length, 0);
+  if(!lg.classList.contains('hl')) lg.textContent = t('map_legend', counts.size, total) + (nMars ? FL(` · 🔴 ${nMars} sur Mars`, ` · 🔴 ${nMars} on Mars`) : '');
 }
 
 /* Meurtre : un couteau frappe la bulle de la victime */
@@ -14525,29 +14903,6 @@ function openCal(){                                     // 0.2.6e : l'éditeur d
   prev();
 }
 function calApplied(){ syncAchRule(); lastDecade = null; dirty = true; if(S && !$('#game').hidden){ renderControls(); render(); } }
-function openCustom(re){
-  const sc = document.querySelector('#modal .custlist'), keep = sc ? $('#modal').scrollTop : 0;
-  openModal(`<div class="m-head"><div class="eyebrow">${t('cust_eyebrow')}</div><h2>${t('custom')}</h2><p>${t('cust_intro')}</p></div>
-  <div class="custlist">
-    <div class="eyebrow sect">${t('cal_title')}</div>
-    <div class="setrow calrow"><span><b>${t('cal_title')}</b><small>${esc(calOn() ? t('cal_on', calFmt(S ? S.t : fromYMD(2000, 0, 1))) : t('cal_off'))}</small></span><button class="gel${calOn() ? ' lime' : ''}" data-act="calopen"><span>${t(calOn() ? 'cal_edit' : 'cal_create')}</span></button></div>
-    <div class="eyebrow sect">${t('cust_rules')}</div>
-    ${sw('data-rule','evoNames',R.evoNames,t('r_evoNames'),t('r_evoNames_hint'))}
-    ${sw('data-rule','ach',R.ach,t('r_ach'),t(rulesTweaked() ? 'r_ach_locked' : 'r_ach_hint'),rulesTweaked())}
-    ${sw('data-rule','sameSex',R.sameSex,t('r_sameSex'),t('r_sameSex_hint'))}
-    ${sw('data-rule','oldAge',R.oldAge,t('r_oldAge'),t('r_oldAge_hint'))}
-    ${sw('data-rule','diseases',R.diseases,t('r_diseases'),t('r_diseases_hint'))}
-    <div class="setrow"><span><b>${t('r_legal')}</b><small>${t('r_legal_hint')}</small></span><div class="pills" role="group">${[16,18,21].map(a => `<button data-act="legal" data-v="${a}" aria-pressed="${R.legal===a}">${a}</button>`).join('')}</div></div>
-    <div class="eyebrow sect">${t('cust_probs')}</div>
-    <div class="sldlist">${SLIDERS.map(([k,min,max,step,u,ic]) => { const chg = Math.abs(R[k] - RULES_DEF[k]) > 1e-9, p = ((R[k] - min) / (max - min) * 100).toFixed(1);
-      return `<div class="sld ${chg ? 'chg' : ''}" data-k="${k}"><div class="sld-head"><i class="sld-ic">${icon(ic)}</i><span><b>${t('r_'+k)}</b><small>${t('r_'+k+'_hint')}</small></span>
-        <div class="sld-val"><button class="sld-b" data-act="rstep" data-k="${k}" data-v="-1" aria-label="−">−</button><input class="sld-num" type="number" min="${min}" max="${max}" step="${step}" value="${+R[k].toFixed(2)}" data-rule="${k}" data-unit="${u}" aria-label="${esc(t('r_'+k))}"><span class="u">${u}</span><button class="sld-b" data-act="rstep" data-k="${k}" data-v="1" aria-label="+">+</button></div></div>
-        <input class="sld-r" type="range" min="${min}" max="${max}" step="${step}" value="${R[k]}" data-rule="${k}" data-unit="${u}" style="--p:${p}%" aria-label="${esc(t('r_'+k))}">
-        <div class="sld-foot"><span>${t('r_def', numTxt(RULES_DEF[k], u))}</span>${chg ? `<button class="sld-reset" data-act="rreset" data-k="${k}">↺ ${t('r_def_btn')}</button>` : ''}</div></div>`; }).join('')}</div>
-    <div class="m-actions"><button class="gel gold" data-act="resetrules"><span>${t('r_reset')}</span></button></div>
-  </div>`, {sound: !re});
-  if(re) $('#modal').scrollTop = keep;
-}
 document.addEventListener('input', e => {
   if(e.target.id === 'seekAge'){ $('#seekAgeOut').textContent = t('around', tA(+e.target.value)); return; }
   const el = e.target, k = el.dataset.set || el.dataset.rule; if(!k) return;
@@ -16407,6 +16762,7 @@ function ficYear(y){
     const pool = FIC_EV.filter(e => !e.only && (!e.race || e.race === F.race) && (!e.nr || e.nr !== F.race)).flatMap(e => Array(e.w || 1).fill(e));
     F.ev = me.cl && Math.random() < .32 ? {id: 'mob', c: (me.lv || 1) + rnd(-1, 1)} : {id: pick(pool).id, r: pick(FIC_IDS.filter(x => x !== F.race && x !== 'dragon'))}; F.nextEv = y + Math.max(1, Math.round(rnd(6, 14) * k));
   }
+  if(y >= 1000) achF('fx_1000');   // 0.3.6a
   ficAlbSave(); dirty = true;
 }
 
@@ -16828,7 +17184,7 @@ function ficSetClass(c){
   me.cl = c; me.hp = ficHpMax(me); me.mp = ficMpMax(me); if(F.ev && F.ev.id === 'class') F.ev = null;
   if(F.rvNext == null) F.rvNext = yearOf(S.t) + Math.max(1, Math.round(rnd(3, 6) * ficK()));
   ficMsg(FL(`🧭 ${me.first} devient ${lc(ficClName(me))}.`, `🧭 ${me.first} becomes a ${lc(ficClName(me))}.`));
-  sfx.fame(); closeModal(true); dirty = true; render(); save();
+  achF('fx_class'); sfx.fame(); closeModal(true); dirty = true; render(); save();
 }
 const FIC_UNL = {3: ['Un nouveau pouvoir de classe', 'A new class power'], 5: ['Le pouvoir de ta race devient plus fort', 'Your race power grows stronger'], 6: ['Une attaque en plus (combattants) ou un grand sort', 'An extra attack (fighters) or a great spell'],
   10: ['Coups critiques sur 19 et 20', 'Critical hits on 19 and 20'], 15: ['Héros légendaire : +2 CA et +10 % de PV', 'Legendary hero: +2 AC and +10% HP'], 20: ['Mythique : +10 % d’espérance de vie', 'Mythic: +10% life expectancy']};
@@ -17272,7 +17628,7 @@ function ficSwallowQTE(){
       let t0 = performance.now(), chomp = 0;
       const finish = async won => {
         FQ.lock = true; document.removeEventListener('keydown', key);
-        if(won){
+        if(won){ achF('fx_spit');
           const dmg = Math.max(1, rollD('1d4') + Math.floor(f.lv / 3)); me.hp = Math.max(1, me.hp - dmg);
           ficFbLog(FL(`✨ ${me.first} se dégage de la gueule ${fDe(f.name)} ! Quelques égratignures seulement : ${dmg} dégâts.`, `✨ ${me.first} wriggles out of ${f.name}’s mouth! Only a few scratches: ${dmg} damage.`));
           say(FL('Libre !', 'Free!'), 'perf'); sfx.flee(); faBurst('foe', ['#7ddc3a', '#c8ff6a', '#ffffff', '#ffd6ff'], 18, 70);
@@ -17390,7 +17746,7 @@ function ficDragonQTE(e){                                   // la proie se déba
     let t0 = performance.now(), chomp = 0;
     const finish = async won => {
       if(FQ.lock) return; FQ.lock = true; document.removeEventListener('keydown', key);
-      if(won){
+      if(won){ achF('fx_eat');
         const inner = Math.max(1, Math.min(me.hp - 1, Math.round((rollD(f.dmg) + f.dmgB) * 1.5))); me.hp -= inner; f.hp = 0;
         ficFbLog(FL(`🔥 ${f.name} glisse au fond de la gorge de ${me.first} ! Avant de fondre dans l’acide, il se débat : ${inner} dégâts de l’intérieur.`, `🔥 ${f.name} slides down ${me.first}’s throat! Before melting in the acid, it thrashes about: ${inner} damage from the inside.`));
         say(FL('Avalé !', 'Swallowed!'), 'perf'); sfx.gulp();
@@ -17856,7 +18212,7 @@ function preNewChief(d){                                   // la lignée s'est �
   const F = S.fic; if(!F || !F.pre || (F.pop || 0) < 1) return false;
   const sex = pick(['M', 'F']), n = ficName(sex), A = rnd(18, 28), city = (d && d.city) || 'Grotte du Lion';
   const p = addPerson({first: n.first, last: F.clan, sex, birth: Math.floor(S.t) - Math.round(A * 365.25) - rnd(0, 300), blood: true, city, birthCity: city});
-  ficInit(p); p.lifeEnd = Math.max(p.lifeEnd, A + 12) + preLifeBonus(); p.cl = 'pre'; preJob(p, S.t); ficEnsure(p); F.pop--;
+  ficInit(p); p.lifeEnd = Math.max(p.lifeEnd, A + 12) + preLifeBonus(); p.cl = 'pre'; preJob(p, S.t); ficEnsure(p); F.pop--; achF('px_chief');
   S.activeId = p.id; followActive = true; lastFocusKey = '';
   log('star', 'fic_msg', [FL(`🔥 Ta lignée s’est éteinte… mais le clan ${F.clan} se choisit un nouveau chef : ${p.first}.`, `🔥 Your lineage has died out… but the ${F.clan} clan chooses a new chief: ${p.first}.`)], Math.floor(S.t), true);
   dirty = true; save(); return true;
@@ -17974,6 +18330,7 @@ function preYear(y){
   if(!F.ev && Math.random() < 1 / 90) ficWorldHap(dIn(), PRE_WHAP);
   const pop = F.pop + alive.length; if(pop > (F.popMax || 0)){ F.popMax = pop; [50, 100, 200, 400].forEach(m => { if(pop >= m && (F.popMile || 0) < m){ F.popMile = m; log('star', 'fic_msg', [FL(`👥 Le clan ${F.clan} compte désormais ${m} membres !`, `👥 The ${F.clan} clan now has ${m} members!`)], d0, true); } }); }
   if(F.pop + alive.length === 0) F.pop = 0;
+  achPreCheck(); preAdopt();   // 0.3.6a : succès, et adoption quand la lignée ne tient plus qu'à un fil
   preGear(); ficAlbSave(); dirty = true;
 }
 
@@ -18380,6 +18737,7 @@ function accGain(x, silent){
   if(L1 > L0 || s1 > s0){ ACC_LQ.push({from: L0, to: L1, rws, stars: s1 > s0 ? s1 : 0, welcome: !!ACC.welcome}); delete ACC.welcome; accSave(); }
 }
 function accEv(type, v){                                    // un évènement du jeu : de l'XP et/ou la progression d'un défi
+  achEv(type, v);                                           // 0.3.6a : les succès des mondes
   if(!ACC_READY || !accOK()) return; accGameInit();
   const A = S && S.acc; let x = 0;
   switch(type){
@@ -18739,7 +19097,7 @@ function ficRvCheck(out){                                  // la maison rivale t
   const g = Math.round(rv.gold), f = 50 + 10 * rv.gen; F.gold += g; ficFame(f);
   out.push(FL(`🏆 La maison ${rv.house} est ruinée ! Sa fortune (${cynFmt(g)} pièces d’or) revient à ta famille, ⭐ +${f}.`, `🏆 House ${rv.house} is ruined! Its fortune (${cynFmt(g)} gold) goes to your family, ⭐ +${f}.`));
   ficMsg(FL(`🏆 La maison ${rv.house} est tombée. Une nouvelle rivale finira bien par se lever…`, `🏆 House ${rv.house} has fallen. A new rival will rise sooner or later…`));
-  F.rv = null; F.rvNext = yearOf(S.t) + Math.max(2, Math.round(rnd(15, 30) * ficK())); burst(['#ffd000', '#ffffff', '#b07bff', '#ffb300'], 60);
+  F.rv = null; achF('fx_rival'); F.rvNext = yearOf(S.t) + Math.max(2, Math.round(rnd(15, 30) * ficK())); burst(['#ffd000', '#ffffff', '#b07bff', '#ffb300'], 60);
 }
 function ficRvEvent(){                                     // un coup de la maison rivale
   const F = S.fic, rv = F.rv, me = active(); if(!rv || !me || me.death != null){ F.ev = null; return; }
@@ -18916,6 +19274,9 @@ const ACT = {
   zpick(d){ zDiff = d.v; zSetup(); },
   rulepick(d){ const s2 = $('#fRule'); s2.value = d.v; s2.dispatchEvent(new Event('change')); },
   tuto(d){ if(d.v === 'yes') startTuto(); else { store.set(TUTO_KEY, 'skip'); closeModal(true); } },
+  tutom(d){ if(d.v === 'yes') startTutoMode(); else { if(S && S.fic) store.set(S.fic.pre ? 'lignee.tuto.pre.v1' : 'lignee.tuto.fic.v1', 'skip'); closeModal(true); } },   // 0.3.6a
+  stats(){ openStats('stats'); }, sttab(d){ openStats(d.v, true); }, biodl(){ bioDownload(); },
+  biocopy(){ const tx = bioText(); (navigator.clipboard ? navigator.clipboard.writeText(tx) : Promise.reject()).then(() => { sfx.sparkle(); const b = document.querySelector('[data-act="biocopy"] span'); if(b) b.textContent = '✅ ' + FL('Copié !', 'Copied!'); }, () => sfx.refuse()); },
   tnext(){ const n = tutoList.length; if(tutoI >= n - 1) endTuto(); else tutoShow(tutoI + 1); },
   tprev(){ if(tutoI > 0) tutoShow(tutoI - 1); },
   tskip(){ endTuto(); },
@@ -19535,6 +19896,7 @@ function enterGame(){
   requestAnimationFrame(() => centerOn(S.activeId, false));
   if(S.over){ gameOver(active()); }
   else if(!S.creative && !S.fic) setTimeout(tutoCheck, 1500);
+  else if(S.fic) setTimeout(tutoModeCheck, 1500);   // 0.3.6a
 }
 /* ================= Tutoriel (nouveaux joueurs, ou après une remise à zéro) ================= */
 const TUTO_KEY = 'lignee.tuto.v1';
@@ -19577,7 +19939,7 @@ function startTuto(){
   let box = $('#tuto'); if(box) box.remove();
   document.body.insertAdjacentHTML('beforeend', '<div id="tuto" role="dialog" aria-modal="true"><div class="tuto-hole center" id="tutoHole"></div><div class="tuto-card glass" id="tutoCard"></div></div>');
   centerOn(S.activeId, false);
-  tutoList = tutoBuild();
+  tutoKey = null; tutoList = tutoBuild();
   tutoShow(0);
 }
 function tutoShow(i){
@@ -19622,7 +19984,7 @@ function tutoPlace(){                                 // met en lumière l'élé
 function endTuto(){
   clearInterval(tutoTimer);
   const box = $('#tuto'); if(box) box.remove();
-  tutoI = -1; store.set(TUTO_KEY, 'done');
+  tutoI = -1; store.set(tutoKey || TUTO_KEY, 'done'); tutoKey = null;   // 0.3.6a : un tutoriel par mode
   const ctr = $('.topbar .ctrls'); if(ctr) ctr.scrollLeft = 0;          // la barre du haut revient au début
   if(S){ S.paused = tutoWasPaused; renderControls(); }
 }

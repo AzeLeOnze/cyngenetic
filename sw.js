@@ -1,5 +1,5 @@
-// Cyngenetic : cache hors ligne. Version 20261202-030108 (change à chaque fabrication, pour que les mises à jour arrivent).
-const VERSION = 'cyngenetic-20261202-030108';
+// Cyngenetic : cache hors ligne. Version 20261206-051115 (change à chaque fabrication, pour que les mises à jour arrivent).
+const VERSION = 'cyngenetic-20261206-051115';
 const FONTS = 'cyngenetic-fonts';
 const MEDIA = 'cyngenetic-media';   // vidéos des thèmes (0.2.3d), gardées d'une mise à jour à l'autre
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png?v=2', './icons/icon-512.png?v=2',
