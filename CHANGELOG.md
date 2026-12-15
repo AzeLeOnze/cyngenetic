@@ -2,6 +2,11 @@
 
 Jouer : https://azeleonze.github.io/cyngenetic/
 
+## v0.3.7b — 15 décembre 2026
+
+- Sécurité : un code de partage de partie personnalisée ne peut plus rien glisser dans la page. Son calendrier inventé est reconstruit proprement (noms en texte simple, 60 mois au plus, 1 à 999 jours par mois), comme dans l'éditeur.
+- Sauvegarde : si la mémoire du navigateur est pleine, le jeu te prévient au lieu de cesser d'enregistrer sans rien dire.
+
 ## v0.3.7a — 6 décembre 2026
 
 - Nouveau : les métiers sur mesure. Invente le métier de ton choix (au masculin et au féminin), pendant une partie depuis la fiche de ton personnage, ou dans les Paramètres. Ils restent pour toutes tes parties suivantes, et se modifient ou se suppriment quand tu veux.

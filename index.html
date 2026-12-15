@@ -3528,9 +3528,14 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const BAIN_COLS = ['#3af4ff','#ff4fe0','#ffe84a','#ffffff','#b48cff'];   // 0.2.3d : les couleurs du thème Bain d'étoile
 const isBain = () => document.documentElement.dataset.skin === 'bain';
 let CTRY = 'fr';                                        // pays de la partie : 'fr' ou 'uk' (voir « Pays de la lignée »)
-const APP_VERSION = '0.3.7a';
+const APP_VERSION = '0.3.7b';
 /* Notes de mise à jour (la plus récente en premier) */
 const PATCHNOTES = [
+  {v:'0.3.7b', date:{fr:'15 décembre 2026', en:'December 15, 2026', de:'15. Dezember 2026', es:'15 de diciembre de 2026'},
+   fr:['Sécurité : un code de partage de partie personnalisée ne peut plus rien glisser dans la page. Son calendrier inventé est reconstruit proprement (noms en texte simple, 60 mois au plus, 1 à 999 jours par mois), comme dans l’éditeur.',
+       'Sauvegarde : si la mémoire du navigateur est pleine, le jeu te prévient au lieu de cesser d’enregistrer sans rien dire.'],
+   en:['Security: a custom-game share code can no longer slip anything into the page. Its invented calendar is rebuilt cleanly (plain-text names, at most 60 months, 1 to 999 days per month), just like in the editor.',
+       'Saving: if your browser storage is full, the game now warns you instead of silently no longer saving.']},
   {v:'0.3.7a', date:{fr:'6 décembre 2026', en:'December 6, 2026', de:'6. Dezember 2026', es:'6 de diciembre de 2026'},
    fr:['Nouveau : les métiers sur mesure. Invente le métier de ton choix (au masculin et au féminin), pendant une partie depuis la fiche de ton personnage, ou dans les Paramètres. Ils restent pour toutes tes parties suivantes, et se modifient ou se suppriment quand tu veux.',
        'Les métiers sur mesure se débloquent au niveau 15 du compte (jusqu’à 10 métiers), puis au niveau 30 (jusqu’à 20). Ton personnage peut l’exercer tout de suite.',
@@ -4555,7 +4560,7 @@ const PATCHNOTES = [
 ];
 const SAVE_KEY = 'lignee.save.v2', FREE_KEY = 'lignee.free.v1', LANG_KEY = 'lignee.lang', MUTE_KEY = 'lignee.muted';
 const CAL_KEY = 'lignee.cal.v1';
-const store = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }, del(k){ try{ localStorage.removeItem(k); }catch(e){} } };
+const store = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k,v); return true; }catch(e){ return false; } }, del(k){ try{ localStorage.removeItem(k); }catch(e){} } };
 const loadJSON = k => { try{ return JSON.parse(store.get(k)) || {}; }catch(e){ return {}; } };
 /* Paramètres (confort) et règles de jeu (personnalisation), gardés dans le navigateur */
 const SET_KEY = 'lignee.settings.v1', RULES_KEY = 'lignee.rules.v1';
@@ -9283,7 +9288,10 @@ function addPerson(o){
   S.people[p.id] = p; return p;
 }
 let lastSave = 0;
-function save(){ if(S && !S.headless){ store.set(S.fic ? (S.fic.pre ? PRE_KEY : FIC_KEY) : S.creative ? FREE_KEY : SAVE_KEY, JSON.stringify(S)); lastSave = performance.now(); } }   // 0.2.6c : le mode libre a sa propre sauvegarde
+let saveWarned = false;
+function save(){ if(S && !S.headless){ const ok = store.set(S.fic ? (S.fic.pre ? PRE_KEY : FIC_KEY) : S.creative ? FREE_KEY : SAVE_KEY, JSON.stringify(S)); lastSave = performance.now();
+  if(!ok && !saveWarned){ saveWarned = true; setTimeout(() => openModal(`<div class="m-head"><div class="eyebrow">⚠️ ${FL('Sauvegarde', 'Saving')}</div><h2>${FL('Sauvegarde impossible', 'Cannot save')}</h2><p>${esc(FL('La mémoire du navigateur est pleine : ta partie ne s’enregistre plus. Pour ne rien perdre, libère de la place (une autre partie, un autre mode, ou les données d’un autre jeu de ce site), puis continue.', 'Your browser storage is full: your game is no longer being saved. To lose nothing, free some space (another game, another mode, or another game’s data on this site), then carry on.'))}</p></div><div class="m-actions"><button class="gel lime" data-act="close"><span>${FL('Compris', 'Got it')}</span></button></div>`), 0); }
+  if(ok) saveWarned = false; } }   // 0.3.7b : plus d'échec silencieux   // 0.2.6c : le mode libre a sa propre sauvegarde
 const saveSoon = () => { if(performance.now() - lastSave > 4000) save(); };
 document.addEventListener('visibilitychange', () => { if(document.hidden) save(); });
 addEventListener('pagehide', () => save());
@@ -11114,12 +11122,20 @@ function custLoad(cfg, keepModes){                         // remplace les règl
   if(inG){ c.won = 0; S.custWin = 0; }
   custSave(c); custApply();
 }
+const calTxt = (v, n) => String(v ?? '').replace(/[<>&"]/g, '').trim().slice(0, n);   // 0.3.7b : texte venu d'un code de partage, jamais de HTML
+const calInt = v => Number.isFinite(+v) ? Math.round(+v) : 0;
+function calClean(c){                                       // même forme que l'éditeur de calendrier (read)
+  const months = (Array.isArray(c.months) ? c.months : []).slice(0, 60).map((m, i) => ({n: calTxt(m && m.n, 24) || t('cal_mdef', i + 1), d: Math.max(1, Math.min(999, calInt(m && m.d) || 30))}));
+  return months.length ? {on: true, months, r0: calInt(c.r0) || 1, c0: calInt(c.c0), pre: calTxt(c.pre, 16),
+    eras: (Array.isArray(c.eras) ? c.eras : []).slice(0, 60).map(e => ({n: calTxt(e && e.n, 32), from: calInt(e && e.from)})).filter(e => e.n)} : null;
+}
 function custImport(code){
   const m = /^CYNG1-([A-Za-z0-9+/=]+)-([a-z0-9]+)$/.exec((code || '').trim()); if(!m || custHash(m[1]) !== m[2]) return false;
   let d; try{ d = JSON.parse(decodeURIComponent(escape(atob(m[1])))); }catch(e){ return false; }
   if(!d || typeof d !== 'object') return false;
-  const clean = {r: {}, mut: {}, goal: {k: 'none', n: 0}, tools: d.tools || {}, cal: d.cal && d.cal.on ? d.cal : null, modes: d.modes || {}, sa: d.sa};
-  for(const k in d.r || {}) if(k in RULES_DEF && typeof d.r[k] === typeof RULES_DEF[k]) clean.r[k] = d.r[k];
+  const T = d.tools || {}, M = d.modes || {};
+  const clean = {r: {}, mut: {}, goal: {k: 'none', n: 0}, tools: {edit: !!T.edit, freeze: !!T.freeze}, cal: d.cal && d.cal.on ? calClean(d.cal) : null, modes: {royal: !!M.royal, zombie: !!M.zombie, money: !!M.money}, sa: !!d.sa};
+  for(const k in d.r || {}) if(k in RULES_DEF && typeof d.r[k] === typeof RULES_DEF[k] && (typeof d.r[k] !== 'number' || Number.isFinite(d.r[k])) && (typeof d.r[k] !== 'string' || /^[a-z]{1,12}$/.test(d.r[k]))) clean.r[k] = d.r[k];
   for(const k in d.mut || {}) if(CUST_MUT.some(x => x[0] === k) && d.mut[k]) clean.mut[k] = 1;
   if(d.goal && CUST_GOALS.some(x => x[0] === d.goal.k)) clean.goal = {k: d.goal.k, n: +d.goal.n || 0};
   custLoad(clean); return true;
