@@ -2,6 +2,10 @@
 
 Jouer : https://azeleonze.github.io/cyngenetic/
 
+## v0.3.7c — 15 décembre 2026
+
+- Thèmes : les 11 thèmes sombres partagent maintenant un seul réglage interne. Le jeu est plus léger (40 Ko de moins) et un futur thème sombre s'ajoutera en une ligne. Rien ne change à l'écran.
+
 ## v0.3.7b — 15 décembre 2026
 
 - Sécurité : un code de partage de partie personnalisée ne peut plus rien glisser dans la page. Son calendrier inventé est reconstruit proprement (noms en texte simple, 60 mois au plus, 1 à 999 jours par mois), comme dans l'éditeur.
