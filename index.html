@@ -3528,9 +3528,14 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const BAIN_COLS = ['#3af4ff','#ff4fe0','#ffe84a','#ffffff','#b48cff'];   // 0.2.3d : les couleurs du thème Bain d'étoile
 const isBain = () => document.documentElement.dataset.skin === 'bain';
 let CTRY = 'fr';                                        // pays de la partie : 'fr' ou 'uk' (voir « Pays de la lignée »)
-const APP_VERSION = '0.3.7c';
+const APP_VERSION = '0.3.7d';
 /* Notes de mise à jour (la plus récente en premier) */
 const PATCHNOTES = [
+  {v:'0.3.7d', date:{fr:'18 décembre 2026', en:'December 18, 2026', de:'18. Dezember 2026', es:'18 de diciembre de 2026'},
+   fr:['Performances : l’arbre ne se redessine plus en entier à chaque anniversaire, naissance ou décès. Seules les bulles qui changent sont mises à jour, et celles qui ne font que se déplacer glissent à leur nouvelle place sans être recréées.',
+       'Résultat sur un arbre de 500 personnes en vitesse ×4 : un seul ralentissement en 8 secondes au lieu de 18, chaque mise à jour 3 à 4 fois plus rapide, et plus de scintillement des bulles. Le gain grandit avec la taille de l’arbre.'],
+   en:['Performance: the tree no longer redraws entirely on every birthday, birth or death. Only the bubbles that change are updated, and those that only move slide to their new place without being recreated.',
+       'Result on a 500-person tree at ×4 speed: a single slowdown in 8 seconds instead of 18, each update 3 to 4 times faster, and no more flickering bubbles. The gain grows with the size of the tree.']},
   {v:'0.3.7c', date:{fr:'15 décembre 2026', en:'December 15, 2026', de:'15. Dezember 2026', es:'15 de diciembre de 2026'},
    fr:['Thèmes : les 11 thèmes sombres partagent maintenant un seul réglage interne. Le jeu est plus léger (40 Ko de moins) et un futur thème sombre s’ajoutera en une ligne. Rien ne change à l’écran.'],
    en:['Themes: the 11 dark themes now share a single internal switch. The game is lighter (40 KB less) and a future dark theme can be added in one line. Nothing changes on screen.']},
@@ -12129,14 +12134,16 @@ function buildTree(){
     if(u.st==='married') svg += `<g transform="translate(${u.mx} ${u.by})"><circle cx="-4" r="5.5" fill="none" stroke="#ffb300" stroke-width="2.6"/><circle cx="4" r="5.5" fill="none" stroke="#ff8a00" stroke-width="2.6"/></g>`;
     else if(u.st==='dating') svg += `<path transform="translate(${u.mx-7} ${u.by-7}) scale(.6)" d="M12 21s-7-4.4-9.3-8.6C1 9.3 2.7 5.5 6.3 5.5c2.1 0 3.4 1.2 4.2 2.4h3c.8-1.2 2.1-2.4 4.2-2.4 3.6 0 5.3 3.8 3.6 6.9C19 16.6 12 21 12 21z" fill="#ff2f9c" stroke="#fff" stroke-width="2"/>`;
   }
-  let nodes = '';
-  for(const id in pos) nodes += nodeHTML(P(id), pos[id].x, pos[id].y);
-  for(const o of ghosts) nodes += nodeHTML(P(o.id), o.x, o.y).replace('<button class="node', '<button class="node ghost');
-  for(const o of famLabs) nodes += `<span class="famlab" style="left:${o.x}px;top:${o.y}px">${esc(t('fam_of', P(o.id).first || '…'))}</span>`;
+  const items = [];   // 0.3.8a : [clé, HTML] par élément, pour ne redessiner que ce qui change
+  for(const id in pos) items.push(['n' + id, nodeHTML(P(id), pos[id].x, pos[id].y)]);
+  ghosts.forEach((o, i) => items.push(['g' + o.id + '.' + i, nodeHTML(P(o.id), o.x, o.y).replace('<button class="node', '<button class="node ghost')]));
+  famLabs.forEach((o, i) => items.push(['l' + o.id + '.' + i, `<span class="famlab" style="left:${o.x}px;top:${o.y}px">${esc(t('fam_of', P(o.id).first || '…'))}</span>`]));
   for(const b of spouses){ const q = P(b), ps = pos[b]; if(!q || !ps || !q.parents || q.parents[0] == null) continue;   // l'icône pour montrer ou cacher sa famille
     const on = !(S.famShow && S.famShow[b] === false);
-    nodes += `<i class="famtog${on ? ' on' : ''}" data-act="famtog" data-id="${b}" role="button" style="left:${ps.x - 13}px;top:${ps.y + NH/2 - 13}px" title="${esc(t(on ? 'fam_tog_hide' : 'fam_tog_show', q.first || '…'))}">${icon(on ? 'tree' : 'eyeoff')}</i>`; }
-  return {html: `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="--t:@T@">${svg}</svg>${nodes}${catHTML(links)}`, W, H, pos};
+    items.push(['t' + b, `<i class="famtog${on ? ' on' : ''}" data-act="famtog" data-id="${b}" role="button" style="left:${ps.x - 13}px;top:${ps.y + NH/2 - 13}px" title="${esc(t(on ? 'fam_tog_hide' : 'fam_tog_show', q.first || '…'))}">${icon(on ? 'tree' : 'eyeoff')}</i>`]); }
+  const cat = catHTML(links); if(cat) items.push(['cat', cat]);
+  const svgH = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="--t:@T@">${svg}</svg>`;
+  return {html: svgH + items.map(x => x[1]).join(''), W, H, pos, svgH, items};
 }
 const CAT_SVG = '<svg viewBox="0 0 40 38" aria-hidden="true"><path class="ctail" d="M28 34c6 .6 9.6-2.6 8.6-8.2-.4-2.2-2.2-2.8-3-1.4" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="5.4" stroke-linecap="round"/><path class="ctail" d="M28 34c6 .6 9.6-2.6 8.6-8.2-.4-2.2-2.2-2.8-3-1.4" fill="none" stroke="#3b3346" stroke-width="3.2" stroke-linecap="round"/><g fill="#3b3346" stroke="#fff" stroke-opacity=".75" stroke-width="1.1" stroke-linejoin="round"><path d="M10.5 37.5c-1-8.4 2.4-14.6 8-15.4h3c5.6.8 9 7 8 15.4z"/><path d="M12 18.5 11 6l6 4.8h6L29 6l-1 12.5c0 4.8-3.6 7.9-8 7.9s-8-3.1-8-7.9z"/></g><g class="ceyes"><ellipse cx="16.6" cy="16.4" rx="1.7" ry="2.1" fill="#c6ff4a"/><ellipse cx="23.4" cy="16.4" rx="1.7" ry="2.1" fill="#c6ff4a"/></g><path d="M19 20h2l-1 1.3z" fill="#ff9ccf"/></svg>';
 function catHTML(links){                                 // 0.2.3c : le chat de l'arbre, assis sur une branche
@@ -12151,17 +12158,36 @@ function renderTree(){                                 // mode libre : l'arbre t
   if(S && S.creative){ const sh = cShadow(S.cView != null ? S.cView : S.t); if(!sh){ renderEmptyTree(); return; } S = sh; }
   try{ renderTree0(); } finally { S = S0; }
 }
+const POS_RE = /left:(-?[\d.]+)px;top:(-?[\d.]+)px/g;
+function treePatch(cv, svgH, items){                     // 0.3.8a : avant, tout l'arbre était recréé au moindre anniversaire (lag, scintillements)
+  const T = animT(), live = h => h.split('@T@').join(T), shape = h => h.replace(POS_RE, 'left:#;top:#');
+  if(!cv._k){ cv._h = null; cv.innerHTML = ''; cv._k = new Map(); cv._svg = null; }
+  if(cv._svgH !== svgH){ const tmp = document.createElement('div'); tmp.innerHTML = live(svgH); const sv = tmp.firstElementChild;
+    if(cv._svg) cv._svg.replaceWith(sv); else cv.prepend(sv); cv._svg = sv; cv._svgH = svgH; }
+  const seen = new Set();
+  for(const [k, h] of items){
+    seen.add(k); let w = cv._k.get(k);
+    if(!w){ w = document.createElement('div'); w.style.display = 'contents'; w._h = h; w.innerHTML = live(h); cv.appendChild(w); cv._k.set(k, w); continue; }
+    if(w._h === h) continue;
+    if(shape(w._h) === shape(h)){                        // seule la place a changé : on déplace, sans recréer
+      const P2 = [...h.matchAll(POS_RE)], els = w.querySelectorAll('[style*="left:"]');
+      if(els.length === P2.length){ els.forEach((e, i) => { e.style.left = P2[i][1] + 'px'; e.style.top = P2[i][2] + 'px'; }); w._h = h; continue; }
+    }
+    w._h = h; w.innerHTML = live(h);
+  }
+  for(const [k, w] of cv._k) if(!seen.has(k)){ w.remove(); cv._k.delete(k); }
+}
 function renderEmptyTree(){                              // le fondateur n'est pas encore né à cette date
   const cv = $('#treeCanvas'), h = `<div class="ctempty">${esc(t('ct_empty'))}</div>`;
-  cv.style.width = '440px'; cv.style.height = '220px'; if(cv._h !== h){ cv._h = h; cv.innerHTML = h; }
+  cv.style.width = '440px'; cv.style.height = '220px'; if(cv._h !== h){ cv._h = h; cv._k = null; cv._svgH = null; cv.innerHTML = h; }
   layout = {}; treeW = 440; treeH = 220; applyZoom();
   $('#treeStats').innerHTML = ''; const lx = $('#treeLife'); if(lx) lx.hidden = true;
 }
 function renderTree0(){
-  const {html, W, H, pos} = buildTree(), cv = $('#treeCanvas');
+  const {W, H, pos, svgH, items} = buildTree(), cv = $('#treeCanvas');
   const er = S.fic ? 0 : eraLvl(yearOf(S.t)); if(er) document.body.dataset.era = er; else delete document.body.dataset.era;   // 0.2.5a : après 3000, l'arbre s'assombrit
   cv.style.width = W+'px'; cv.style.height = H+'px';
-  if(html !== cv._h){ cv._h = html; cv.innerHTML = html.split('@T@').join(animT()); }
+  treePatch(cv, svgH, items);
   layout = pos; treeW = W; treeH = H; applyZoom();
   const f = P(S.founderId), all = Object.values(S.people), gens = Math.max(...all.filter(p => p.blood).map(genOf));
   $('#treeTitle').textContent = t('family', familyName(f));

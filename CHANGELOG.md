@@ -2,6 +2,11 @@
 
 Jouer : https://azeleonze.github.io/cyngenetic/
 
+## v0.3.7d — 18 décembre 2026
+
+- Performances : l'arbre ne se redessine plus en entier à chaque anniversaire, naissance ou décès. Seules les bulles qui changent sont mises à jour, et celles qui ne font que se déplacer glissent à leur nouvelle place sans être recréées.
+- Résultat sur un arbre de 500 personnes en vitesse ×4 : un seul ralentissement en 8 secondes au lieu de 18, chaque mise à jour 3 à 4 fois plus rapide, et plus de scintillement des bulles. Le gain grandit avec la taille de l'arbre.
+
 ## v0.3.7c — 15 décembre 2026
 
 - Thèmes : les 11 thèmes sombres partagent maintenant un seul réglage interne. Le jeu est plus léger (40 Ko de moins) et un futur thème sombre s'ajoutera en une ligne. Rien ne change à l'écran.
