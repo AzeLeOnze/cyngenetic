@@ -2395,6 +2395,14 @@ body[data-era="3"] .treebox::before{content:"";position:absolute;inset:0;z-index
 .premap .pre-steam{animation:presteam 2.4s ease-in-out infinite}
 @keyframes presteam{0%,100%{transform:translateY(0);opacity:.8}50%{transform:translateY(-4px);opacity:.3}}
 /* 0.3.6a : statistiques et biographie de la lignée */
+/* 0.3.8a : récap de fin de partie */
+.rcm .rc-ban{display:flex;flex-direction:column;align-items:center;gap:2px;margin:6px 0 12px;padding:14px;border-radius:20px;text-align:center;background:linear-gradient(180deg,color-mix(in srgb,var(--rcc) 26%,transparent),color-mix(in srgb,var(--rcc) 8%,transparent));border:2px solid color-mix(in srgb,var(--rcc) 55%,transparent)}
+.rcm .rc-ban span{font-size:40px;line-height:1.1}.rcm .rc-ban b{font:900 26px var(--font-display);color:var(--st-ink)}.rcm .rc-ban small{font-size:12.5px;color:var(--st-ink2)}
+.rc-heroes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:6px;margin:0 0 12px}
+.rc-heroes div{display:flex;flex-direction:column;padding:8px 12px;border-radius:14px;background:color-mix(in srgb,var(--ink) 5%,transparent);min-width:0}.rc-heroes span{font-size:11.5px;color:var(--st-ink2)}.rc-heroes b{font:800 13.5px var(--font-display);color:var(--st-ink);overflow-wrap:anywhere}
+.rc-achs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.rc-achs span{display:inline-flex;align-items:center;gap:5px;padding:4px 10px 4px 4px;border-radius:99px;font:700 12px var(--font-display);background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--st-ink)}
+.rc-bio{display:flex;justify-content:center;margin:4px 0 0}
+.topbar .abandb{flex:none}
 /* 0.3.7a : métiers sur mesure */
 .cjm .gel.sm{padding:7px 11px;min-height:0;font-size:13px;border-radius:12px}
 .cj-count{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:2px 10px;margin:4px 0 12px}.cj-count b{font:900 24px var(--font-display);font-variant-numeric:tabular-nums}.cj-count span{font-size:13px;opacity:.8}
@@ -3454,6 +3462,7 @@ html:root[data-skin="minidark"] .ln-wire-under{stroke:rgba(255,255,255,.06)}
       <button class="gel round gold reignb" id="btnReigns" data-act="reigns" data-ta="rg_title" data-tt="rg_title" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v2H3zm0-2 1.5-9 4.5 4 3-6 3 6 4.5-4L21 16z"/></svg></button>
       <button class="gel round ghost albb" data-act="album" data-ta="album" data-tt="album"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h11a3 3 0 0 1 3 3v17H8a3 3 0 0 1-3-3V3zm2 15.5a1 1 0 0 0 0 2h10v-2zM9 5v7l2.5-1.6L14 12V5z"/></svg></button>
       <button class="gel ghost restartb" data-act="restart"><span data-t="restart"></span></button>
+      <button class="gel ghost abandb" data-act="abandon" hidden><span>🏳️ <span data-t="abandon"></span></span></button>
     </div>
   </header>
   <main class="board">
@@ -3528,9 +3537,18 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const BAIN_COLS = ['#3af4ff','#ff4fe0','#ffe84a','#ffffff','#b48cff'];   // 0.2.3d : les couleurs du thème Bain d'étoile
 const isBain = () => document.documentElement.dataset.skin === 'bain';
 let CTRY = 'fr';                                        // pays de la partie : 'fr' ou 'uk' (voir « Pays de la lignée »)
-const APP_VERSION = '0.3.7d';
+const APP_VERSION = '0.3.8a';
 /* Notes de mise à jour (la plus récente en premier) */
 const PATCHNOTES = [
+  {v:'0.3.8a', date:{fr:'18 décembre 2026', en:'December 18, 2026', de:'18. Dezember 2026', es:'18 de diciembre de 2026'},
+   fr:['Nouveau : un récap à la fin de chaque partie, gagnée, perdue ou abandonnée. Années de jeu, temps réel joué, personnes, générations, pic de vivants, Cyn et XP gagnés, succès débloqués, les héros de la partie, et les graphiques de la lignée.',
+       'Le récap s’adapte au mode : clan et découvertes en Préhistoire, combats et niveau en Fictif, fortune en mode Argent, règnes en Royal, zombies, habitants de Mars. Un bouton ouvre la biographie de la famille, puis ramène au récap.',
+       'Nouveau bouton « Abandonner » à côté de « Retour au menu » : après une confirmation, la partie se termine pour de bon et son récap s’affiche (sans XP de victoire).',
+       'Le temps réel joué, les Cyn, l’XP et les succès sont comptés à partir des parties commencées dans cette version (« — » pour les plus anciennes).'],
+   en:['New: a recap at the end of every game, won, lost or abandoned. Years played, real time played, people, generations, peak of living members, Cyn and XP earned, achievements unlocked, the heroes of the game, and the line’s charts.',
+       'The recap fits the mode: clan and discoveries in Prehistory, fights and level in Fictional, fortune in Money mode, reigns in Royal, zombies, Mars residents. A button opens the family biography, then brings you back to the recap.',
+       'New “Give up” button next to “Back to menu”: after a confirmation, the game ends for good and its recap is shown (no victory XP).',
+       'Real time played, Cyn, XP and achievements are counted for games started in this version (“—” for older ones).']},
   {v:'0.3.7d', date:{fr:'18 décembre 2026', en:'December 18, 2026', de:'18. Dezember 2026', es:'18 de diciembre de 2026'},
    fr:['Performances : l’arbre ne se redessine plus en entier à chaque anniversaire, naissance ou décès. Seules les bulles qui changent sont mises à jour, et celles qui ne font que se déplacer glissent à leur nouvelle place sans être recréées.',
        'Résultat sur un arbre de 500 personnes en vitesse ×4 : un seul ralentissement en 8 secondes au lieu de 18, chaque mise à jour 3 à 4 fois plus rapide, et plus de scintillement des bulles. Le gain grandit avec la taille de l’arbre.'],
@@ -4591,7 +4609,7 @@ function cyn(n, pid){
   if(S && (S.over || S.end2100 >= 1 || S.creative)) return;          // partie terminée (ou mode Créatif) : plus de Cyn
   if(S && S.headless){ S.cynAI = (S.cynAI || 0) + Math.max(1, Math.round(n * VS_DIFF[S.aiDiff].gain)); return; }   // Versus : les Cyn de l'IA
   if(S && S.auto) n = Math.max(1, Math.round(n * .25)); // mode auto : 25 % des gains
-  CYN += n; cynPend += n; store.set(CYN_KEY, String(CYN)); if(n > 0) accEv('cyn', n);
+  CYN += n; cynPend += n; store.set(CYN_KEY, String(CYN)); if(n > 0){ accEv('cyn', n); if(S && S.rc) S.rc.cyn += n; }
   if(pid != null){ const e = cynFx.get(pid) || {n:0, tries:0}; e.n += n; cynFx.set(pid, e); }
 }
 function cynFxTick(){                                 // « +10 [ADN] » qui monte au-dessus de la bulle puis disparaît en fondu
@@ -5763,7 +5781,7 @@ fr:{
   err_year:(a,b)=>`L'année de naissance doit être comprise entre ${a} et ${b}.`, err_days:(m,y,n)=>`Le mois de ${m} ${y} n'a que ${n} jours.`,
   err_after:d=>`La partie commence le ${d} : la naissance doit avoir lieu ce jour-là au plus tard.`,
   resume_txt:(f,d,w)=>`Partie en cours : <b>famille ${f}</b>, ${d}<br><span class="hint">Vous incarnez ${w}.</span>`, resume:'Reprendre',
-  pause:'Pause', play:'Reprendre', mute:'Couper le son', unmute:'Activer le son', restart:'Retour au menu', confirm:'Confirmer ?', speed:'Vitesse',
+  pause:'Pause', play:'Reprendre', mute:'Couper le son', unmute:'Activer le son', restart:'Retour au menu', abandon:'Abandonner', confirm:'Confirmer ?', speed:'Vitesse',
   rate:s=>`1 an = ${String(s).replace('.',',')} s`, paused:'En pause', decade:y=>`Années ${y}`,
   family:l=>`Famille ${l}`, lab_creative:'Mode libre', creative_hint:"Aucune règle : crée et modifie ta famille comme tu veux (dates, proches, métiers, photos…). Le temps est arrêté au départ et rien n'arrive tout seul. Ni Cyn ni succès.",
   mode_title:'Mode de jeu', md_normal:'Normal', md_vs:'Versus', md_royal:'Royal', md_zombie:'Zombie', md_money:'Argent', md_free:'Libre', vs_rules:'Règles du duel',
@@ -6285,7 +6303,7 @@ en:{
   err_year:(a,b)=>`The birth year must be between ${a} and ${b}.`, err_days:(m,y,n)=>`${m} ${y} only has ${n} days.`,
   err_after:d=>`The game starts on ${d}: the birth must be on or before that day.`,
   resume_txt:(f,d,w)=>`Game in progress: <b>the ${f} family</b>, ${d}<br><span class="hint">You are playing ${w}.</span>`, resume:'Resume',
-  pause:'Pause', play:'Resume', mute:'Mute', unmute:'Unmute', restart:'Back to menu', confirm:'Confirm?', speed:'Speed',
+  pause:'Pause', play:'Resume', mute:'Mute', unmute:'Unmute', restart:'Back to menu', abandon:'Give up', confirm:'Confirm?', speed:'Speed',
   rate:s=>`1 year = ${s}s`, paused:'Paused', decade:y=>`The ${y}s`,
   family:l=>`The ${l} family`, lab_creative:'Free mode', creative_hint:"No rules: build and edit your family however you like (dates, relatives, jobs, photos…). Time starts paused and nothing happens on its own. No Cyn, no achievements.",
   mode_title:'Game mode', md_normal:'Normal', md_vs:'Versus', md_royal:'Royal', md_zombie:'Zombie', md_money:'Money', md_free:'Free', vs_rules:'Duel rules',
@@ -6806,7 +6824,7 @@ TX.de = {
   err_year:(a,b)=>`Das Geburtsjahr muss zwischen ${a} und ${b} liegen.`, err_days:(m,y,n)=>`Der ${m} ${y} hat nur ${n} Tage.`,
   err_after:d=>`Das Spiel beginnt am ${d}: Die Geburt muss an oder vor diesem Tag liegen.`,
   resume_txt:(f,d,w)=>`Laufendes Spiel: <b>Familie ${f}</b>, ${d}<br><span class="hint">Du spielst ${w}.</span>`, resume:'Fortsetzen',
-  pause:'Pause', play:'Weiter', mute:'Ton aus', unmute:'Ton an', restart:'Zurück zum Menü', confirm:'Bestätigen?', speed:'Tempo',
+  pause:'Pause', play:'Weiter', mute:'Ton aus', unmute:'Ton an', restart:'Zurück zum Menü', abandon:'Aufgeben', confirm:'Bestätigen?', speed:'Tempo',
   rate:s=>`1 Jahr = ${s} s`, paused:'Pausiert', decade:y=>`${y}er-Jahre`,
   family:l=>`Familie ${l}`, lab_creative:'Freier Modus', creative_hint:'Keine Regeln: Erstelle und bearbeite deine Familie, wie du willst (Daten, Verwandte, Berufe, Fotos…). Die Zeit steht zu Beginn still, und nichts passiert von allein. Keine Cyn, keine Erfolge.',
   mode_title:'Spielmodus', md_normal:'Normal', md_vs:'Versus', md_royal:'Königlich', md_zombie:'Zombie', md_money:'Geld', md_free:'Frei', vs_rules:'Duell-Regeln',
@@ -7329,7 +7347,7 @@ TX.es = {
   err_year:(a,b)=>`El año de nacimiento debe estar entre ${a} y ${b}.`, err_days:(m,y,n)=>`${m} de ${y} solo tiene ${n} días.`,
   err_after:d=>`La partida empieza el ${d}: el nacimiento debe ser ese día o antes.`,
   resume_txt:(f,d,w)=>`Partida en curso: <b>familia ${f}</b>, ${d}<br><span class="hint">Juegas con ${w}.</span>`, resume:'Continuar',
-  pause:'Pausa', play:'Reanudar', mute:'Silenciar', unmute:'Activar sonido', restart:'Volver al menú', confirm:'¿Seguro?', speed:'Velocidad',
+  pause:'Pausa', play:'Reanudar', mute:'Silenciar', unmute:'Activar sonido', restart:'Volver al menú', abandon:'Abandonar', confirm:'¿Seguro?', speed:'Velocidad',
   rate:s=>`1 año = ${s} s`, paused:'En pausa', decade:y=>`Años ${y}`,
   family:l=>`Familia ${l}`, lab_creative:'Modo libre', creative_hint:'Sin reglas: crea y edita tu familia como quieras (fechas, parientes, oficios, fotos…). El tiempo empieza detenido y nada ocurre solo. Sin Cyn ni logros.',
   mode_title:'Modo de juego', md_normal:'Normal', md_vs:'Versus', md_royal:'Real', md_zombie:'Zombi', md_money:'Dinero', md_free:'Libre', vs_rules:'Reglas del duelo',
@@ -8506,7 +8524,7 @@ function unlock(id){
   const fxA = /^[fp]x_/.test(id) && !!(S && S.fic);   // 0.3.6a : les succès du mode Fictif et de la Préhistoire
   if(VSH || !R.ach || rulesTweaked() || (!vsA && !fxA && S && (S.vs || S.noAch || S.over || S.end2100 >= 1)) || ACH[id] || !ACHV[id]) return;
   const hadGold = goldUnlocked();
-  ACH[id] = {y: S ? yearOf(S.t) : null, f: S ? familyName(P(S.founderId)) : ''};
+  ACH[id] = {y: S ? yearOf(S.t) : null, f: S ? familyName(P(S.founderId)) : ''}; if(S && S.rc) S.rc.ach.push(id);
   const rw = ACH_CYN[ACHV[id][2]] || 0; if(rw) setTimeout(() => payCyn(-rw), 0);
   if(!hadGold && goldUnlocked()) setTimeout(() => { toast({d: S ? today() : 0, kind:'star', k:'gold', a:[]}); sfx.fame(); }, 3600);
   store.set(ACH_KEY, JSON.stringify(ACH)); accEv('ach', ACHV[id][2]);   // 0.3.4a : XP de compte
@@ -9265,7 +9283,7 @@ let cands = [], modalOpen = false, modalLocked = false, layout = {}, namingId = 
 
 const newState = start => ({v:2,t:fromYMD(start,0,1),startYear:start,people:{},unions:[],nextId:1,activeId:null,founderId:null,log:[],
   speed:1,paused:false,over:false,worldIdx:WORLD.findIndex(w => w.day >= fromYMD(start,0,1)),seek:null,nameQueue:[],end2100:start>=2100?2:0,
-  auto:false,warIdx:-1});
+  auto:false,warIdx:-1,rc:{t:0,cyn:0,xp:0,ach:[]}});
 const active = () => P(S.activeId);
 const living = () => Object.values(S.people).filter(p => p.death==null && !p.lost);   // 0.2.0a : un voyageur perdu dans le temps n'est plus là
 const alive = () => Object.values(S.people).filter(p => p.death==null);                // … mais il n'est pas mort
@@ -10817,8 +10835,8 @@ function openDevise(){                                 // 0.2.6i : nom, signe et
 function openMoneyWin(){
   accEv('moneywin');
   const f = P(S.founderId); sfx.fame(); burst(['#ffd000','#ffffff','#3fd46b','#ffb300'], 60);
-  openModal(`<div class="m-head"><div class="eyebrow">${fmt(S.t)}</div><h2>${t('mw_title')}</h2><p>${esc(t('mw_txt', familyName(f), mEuro(S.money.goal), yearOf(S.t)))}</p></div>
-    <div class="m-actions"><button class="gel lime big" data-act="mkeep"><span>${t('keep_playing')}</span></button><button class="gel ghost big" data-act="newgame"><span>${t('new_line')}</span></button></div>`, {locked:true, sound:false});
+  endModal(`<div class="m-head"><div class="eyebrow">${fmt(S.t)}</div><h2>${t('mw_title')}</h2><p>${esc(t('mw_txt', familyName(f), mEuro(S.money.goal), yearOf(S.t)))}</p></div>
+    ${recapHTML('win')}<div class="m-actions"><button class="gel lime big" data-act="mkeep"><span>${t('keep_playing')}</span></button><button class="gel ghost big" data-act="newgame"><span>${t('new_line')}</span></button></div>`, {locked:true, sound:false});
 }
 let mDiff = 'std';
 function mSetup(){
@@ -10984,12 +11002,12 @@ function openCustWin(){
   log('star', 'cust_goal', [custGoalTxt(c.goal)], Math.floor(S.t), true);
   if(typeof accGain === 'function') accGain(250);
   sfx.fame(); setTimeout(() => sfx.multi(), 500); burst(['#ffd000', '#ffffff', '#7dff3a', '#3fd0ff', '#ff8fd0'], 90);
-  openModal(`<div class="pre-eu" style="--ec:#ffc400"><div class="pre-rays"></div><div class="pre-big">🏆</div></div>
+  endModal(`<div class="pre-eu" style="--ec:#ffc400"><div class="pre-rays"></div><div class="pre-big">🏆</div></div>
     <div class="m-head" style="text-align:center"><div class="eyebrow">🎯 ${FL('Objectif atteint', 'Goal reached')} · ${esc(fmt(S.t))}</div><h2>${esc(custGoalTxt(c.goal))}</h2>
       <p class="hint">${esc(FL('Ta partie personnalisée continue : tu peux te fixer un nouvel objectif.', 'Your custom game goes on: you can set yourself a new goal.'))}</p></div>
     <dl class="facts"><div><dt>⏱️ ${FL('Chrono', 'Time')}</dt><dd>${custClock(pl)}</dd></div><div><dt>📅 ${FL('Années de jeu', 'Years played')}</dt><dd>${cynFmt(yearOf(S.t) - S.startYear)}</dd></div>
       <div><dt>🌳 ${FL('Générations', 'Generations')}</dt><dd>${gens}</dd></div><div><dt>👪 ${FL('Personnes', 'People')}</dt><dd>${cynFmt(n)}</dd></div></dl>
-    <div class="m-actions"><button class="gel lime big" data-act="close"><span>${FL('Continuer la partie', 'Keep playing')}</span></button><button class="gel ghost" data-act="custopts" data-v="goal"><span>🎯 ${FL('Nouvel objectif', 'New goal')}</span></button></div>`);
+    ${recapHTML('win')}<div class="m-actions"><button class="gel lime big" data-act="close"><span>${FL('Continuer la partie', 'Keep playing')}</span></button><button class="gel ghost" data-act="custopts" data-v="goal"><span>🎯 ${FL('Nouvel objectif', 'New goal')}</span></button></div>`);
 }
 function custBirth(id){                                    // mutateur « Destin aléatoire »
   if(!S || !S.cust || !S.cust.mut.destiny) return; const c = P(id); if(!c || !c.blood || c.destiny) return;
@@ -11328,7 +11346,7 @@ function openStats(tab, re){
   } else body = bioHTML();
   openModal(`<div class="m-head"><div class="eyebrow">${esc(t('family', familyName(P(S.founderId))))} · ${esc(fmt(S.t))}</div><h2>${ST_TAB === 'stats' ? FL('Statistiques de la lignée', 'Line statistics') : FL('La biographie de la famille', 'The family biography')}</h2></div>
     <div class="ficalbtabs sttabs"><button type="button" data-act="sttab" data-v="stats" aria-pressed="${ST_TAB === 'stats'}">📊<small>${FL('Statistiques', 'Statistics')}</small></button><button type="button" data-act="sttab" data-v="bio" aria-pressed="${ST_TAB === 'bio'}">📖<small>${FL('Biographie', 'Biography')}</small></button></div>
-    ${body}<div class="m-actions">${ST_TAB === 'bio' ? `<button class="gel" data-act="biodl"><span>💾 ${FL('Télécharger', 'Download')}</span></button><button class="gel ghost" data-act="biocopy"><span>📋 ${FL('Copier le texte', 'Copy text')}</span></button>` : ''}<button class="gel lime" data-act="close"><span>${FL('Fermer', 'Close')}</span></button></div>`, {sound: !re});
+    ${body}<div class="m-actions">${ST_TAB === 'bio' ? `<button class="gel" data-act="biodl"><span>💾 ${FL('Télécharger', 'Download')}</span></button><button class="gel ghost" data-act="biocopy"><span>📋 ${FL('Copier le texte', 'Copy text')}</span></button>` : ''}<button class="gel lime" data-act="${RC_BACK ? 'rcback' : 'close'}"><span>${RC_BACK ? '↩ ' + FL('Retour au récap', 'Back to the recap') : FL('Fermer', 'Close')}</span></button></div>`, {sound: !re});
   $('#modal').classList.add('wide', 'stm'); if(re) $('#modal').scrollTop = keep;
 }
 // le survol des graphiques : une bulle d'info, et le repère qui suit la courbe
@@ -11483,6 +11501,51 @@ document.addEventListener('submit', e => {                  // créer un métier
   const mc = $('#cjMe'); if(mc && mc.checked) cjTake(id);
   CJ_EDIT = CJ_DEL = null; openCJ(true);
 });
+
+/* ================= 0.3.8a : LE RÉCAP DE FIN DE PARTIE (victoire, défaite, abandon) ================= */
+// S.rc : compteurs réels de la partie (temps joué en secondes, Cyn, XP de compte, succès). Absent des parties commencées avant la 0.3.8a : « — ».
+let RC_LAST = null, RC_BACK = false;
+function endModal(html, opts){ RC_LAST = [html, opts]; openModal(html, opts); $('#modal').classList.add('wide', 'stm', 'rcm'); const qb = $('.abandb'); if(qb && S && S.over) qb.hidden = true; }   // les victoires où l'on continue gardent le bouton
+const rcDur = s => s >= 3600 ? `${Math.floor(s / 3600)} h ${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}` : `${Math.max(1, Math.round(s / 60))} min`;
+function recapHTML(res){
+  const D = stData(), rc = S.rc, F = S.fic, y = yearOf(S.t), yrs = y - S.startYear, peak = Math.max(D.alive.length, ...D.buckets.map(b => b.pop));
+  const B = {win: ['🏆', FL('Victoire', 'Victory'), '#ffb300'], lose: ['💀', FL('Défaite', 'Defeat'), '#ef4a63'], quit: ['🏳️', FL('Abandon', 'Abandoned'), '#8a94a6'], tie: ['🤝', FL('Égalité', 'Draw'), '#3fd0ff']}[res] || ['🏁', FL('Fin de partie', 'Game over'), '#3fd0ff'];
+  const tile = (e, v, l) => `<div class="st-tile"><span>${e}</span><b>${v}</b><small>${esc(l)}</small></div>`;
+  let tiles = tile('📅', cynFmt(yrs), FL('années de jeu', 'years played')) + tile('⏱️', rc ? rcDur(rc.t) : '—', FL('temps réel joué', 'real time played'))
+    + tile('👶', cynFmt(D.all.length), FL('personnes dans l’arbre', 'people in the tree')) + tile('🌳', D.gens, FL('générations', 'generations'))
+    + tile('📈', cynFmt(peak), FL('vivants au plus fort', 'alive at the peak')) + tile('🧬', rc ? cynFmt(rc.cyn) : '—', FL('Cyn gagnés', 'Cyn earned'))
+    + tile('✨', rc ? cynFmt(rc.xp) : '—', FL('XP du compte', 'account XP')) + tile('🏆', rc ? rc.ach.length : '—', FL('succès débloqués', 'achievements unlocked'));
+  if(F && F.pre) tiles += tile('👥', cynFmt(F.popMax || 0), FL('membres du clan au plus fort', 'clan members at the peak')) + tile('💡', `${Object.keys(F.tech || {}).length}/${PRE_TECH.length}`, FL('découvertes', 'discoveries'))
+    + (F.won != null ? tile('📜', F.won < 0 ? cynFmt(-F.won) + FL(' av. J.-C.', ' BC') : cynFmt(F.won), FL('invention de l’écriture', 'writing invented')) : '');
+  else if(F) tiles += tile('⚔️', cynFmt(F.wins || 0), FL('combats gagnés', 'fights won')) + tile('⬆️', Math.max(1, ...D.all.map(p => p.lv || 1)), FL('meilleur niveau', 'best level'));
+  if(S.money) tiles += tile('💰', mEuro(S.money.bal), FL('fortune finale', 'final fortune'));
+  if(S.royal) tiles += tile('👑', D.all.filter(p => p.reignStart != null).length, FL('règnes', 'reigns'));
+  if(S.zombie) tiles += tile('🧟', D.all.filter(p => p.zombie).length, FL('zombies', 'zombies'));
+  if(D.mars) tiles += tile('🔴', D.mars, FL('vivants sur Mars', 'living on Mars'));
+  const full = p => esc(p.first + ' ' + p.last), heroes = [
+    D.oldest && [`🎂 ${FL('Le plus long destin', 'The longest life')}`, `${full(D.oldest[0])} · ${esc(tA(D.oldest[1]))}`],
+    D.most && D.most[1] > 1 && [`🍼 ${FL('Le plus d’enfants', 'The most children')}`, `${full(D.most[0])} · ${D.most[1]}`],
+    D.stars && [`⭐ ${FL('Stars', 'Stars')}`, D.stars], D.crims && [`🔪 ${FL('Criminels', 'Criminals')}`, D.crims],
+    D.causes[0] && [`🕯️ ${FL('Première cause de décès', 'Top cause of death')}`, `${esc(D.causes[0][0])} · ${D.causes[0][1]}`]].filter(Boolean);
+  const achs = rc ? rc.ach.filter(id => ACHV[id]) : [];
+  return `<div class="rc-ban" style="--rcc:${B[2]}"><span>${B[0]}</span><b>${B[1]}</b><small>${esc(t('family', familyName(P(S.founderId))))} · ${esc(fmt(S.t))}</small></div>
+    <div class="st-tiles">${tiles}</div>
+    ${heroes.length ? `<div class="rc-heroes">${heroes.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>` : ''}
+    ${achs.length ? `<div class="rc-achs">${achs.slice(0, 12).map(id => `<span title="${esc(achDesc(id))}">${medal(id, 'mini')}${esc(achTitle(id))}</span>`).join('')}${achs.length > 12 ? `<span>+${achs.length - 12}</span>` : ''}</div>` : ''}
+    ${stLine(D, 'pop', FL('Les vivants au fil du temps', 'The living over time'), '#257de0', v => cynFmt(Math.round(v)))}${stBars(D)}
+    <div class="st-grid2">${stList(FL('Les causes de décès', 'Causes of death'), D.causes, '#f47230')}${stList(FL('Les prénoms de la lignée', 'Names of the line'), D.names, '#6a4ce2')}</div>
+    <div class="rc-bio"><button class="gel ghost" data-act="rcbio"><span>📖 ${FL('Lire la biographie de la famille', 'Read the family biography')}</span></button></div>`;
+}
+function openQuit(){                                         // l'écran d'une partie abandonnée (aussi en reprenant la sauvegarde)
+  endModal(`<div class="m-head"><div class="eyebrow">${esc(fmt(S.t))}</div><h2>${FL('Partie abandonnée', 'Game abandoned')}</h2>
+    <p>${esc(FL(`L’histoire de la famille ${familyName(P(S.founderId))} s’arrête ici. Voici ce qu’elle a été.`, `The story of the ${familyName(P(S.founderId))} family ends here. Here is what it was.`))}</p></div>
+    ${recapHTML('quit')}<div class="m-actions"><button class="gel lime big" data-act="newgame"><span>${t('new_line')}</span></button></div>`, {locked: true, sound: false});
+}
+function gameQuit(){
+  if(!S || S.over) return;
+  S.over = true; S.quit = 1; if(S.vs && !S.vs.done){ S.vs.done = true; S.vs.result = 'lose'; }
+  save(); sfx.pop(); render(); openQuit();
+}
 
 function processDay(day){
   if(S.creative || (S.cust && S.cust.tools.freeze)){ freeDay(day); return; }   // 0.2.6b : mode libre (0.3.5a : ou monde figé)
@@ -11730,13 +11793,13 @@ function openVsEnd(kind){                              // 2100 (ou l'IA élimin�
   else ({res, note} = vsCompare(a, b, V.goal));
   V.done = true; V.result = res; accEv(res === 'win' ? 'vswin' : 'vsplay');
   const reward = res === 'win' ? (V.mode === 'zombie' ? VS_REWARD_Z : VS_REWARD[V.diff]) : 0;   // victoire : des Cyn selon la difficulté (900 en Zombie)
-  if(reward){ CYN += reward; store.set(CYN_KEY, String(CYN)); cynPend += reward; cynShow(); V.reward = reward; a.cyn = CYN; }
+  if(reward){ CYN += reward; store.set(CYN_KEY, String(CYN)); cynPend += reward; cynShow(); V.reward = reward; a.cyn = CYN; if(S.rc) S.rc.cyn += reward; }
   if(res === 'win') unlock('vs_' + {normal:'n', royal:'r', zombie:'z'}[V.mode] + '_' + V.diff);   // succès Versus
   if(res === 'win' && !UNL.mini) unlockSkin('mini');   // 0.3.1a : thèmes Minimaliste (clair et sombre)
   if(res === 'win'){ sfx.fame(); burst(['#ffd000','#ffffff','#74e600','#3fd0ff'], 60); } else if(res === 'lose') sfx.sad(); else sfx.pop();
-  openModal(`<div class="m-head"><div class="eyebrow">${t('lab_vs')} · ${t('vs_g_' + V.goal)} · ${fmt(S.t)}</div><h2>${t('vs_res_' + res)}</h2><p>${esc(note)}</p>${reward ? `<span class="vsreward">${icon('dna')}${esc(t('vs_reward', cynFmt(reward)))}</span>` : ''}</div>
+  endModal(`<div class="m-head"><div class="eyebrow">${t('lab_vs')} · ${t('vs_g_' + V.goal)} · ${fmt(S.t)}</div><h2>${t('vs_res_' + res)}</h2><p>${esc(note)}</p>${reward ? `<span class="vsreward">${icon('dna')}${esc(t('vs_reward', cynFmt(reward)))}</span>` : ''}</div>
     ${vsTable(a, b, V)}
-    <div class="m-actions"><button class="gel lime big" data-act="${kind === '2100' ? 'keep' : 'vskeep'}"><span>${t(kind === '2100' ? 'keep_playing' : 'vs_keep')}</span></button><button class="gel ghost big" data-act="newgame"><span>${t('new_line')}</span></button></div>`, {locked:true, sound:false});
+    ${recapHTML(res)}<div class="m-actions"><button class="gel lime big" data-act="${kind === '2100' ? 'keep' : 'vskeep'}"><span>${t(kind === '2100' ? 'keep_playing' : 'vs_keep')}</span></button><button class="gel ghost big" data-act="newgame"><span>${t('new_line')}</span></button></div>`, {locked:true, sound:false});
   save();
 }
 let aiZoom = null, aiW = 0, aiH = 0, aiPadX = 0, aiPadY = 0, aiLayout = {}, aiNW = {}, aiFollow = true, aiFocusKey = '';
@@ -12312,6 +12375,7 @@ function renderControls(){
   $('#speeds').setAttribute('aria-label', t('speed'));
   $$('#speeds button')[0].textContent = LANG!=='en' ? '×0,25' : '×0.25';
   $$('#speeds button')[1].textContent = LANG!=='en' ? '×0,5' : '×0.5';
+  { const qb = $('.abandb'); if(qb) qb.hidden = !!(S.over || S.creative); }   // 0.3.8a
   const ab = $('#btnAuto');
   ab.innerHTML = `${icon('robot')}<span>${t('auto')}</span>`;
   ab.classList.toggle('on', !!S.auto); ab.hidden = !!S.creative || !!S.fic; ab.setAttribute('aria-pressed', String(!!S.auto)); ab.title = t('auto_title');
@@ -14184,23 +14248,19 @@ function openHeir(){
     <p style="margin:0"><b>${t('who_next')}</b></p><p class="hint">${esc(t('heir_tree_hint', heirs.length))}</p>
     <div class="m-actions heirtree"><button class="gel lime big" data-act="heirtree"><span>${t('heir_pick')}</span></button></div>`, {locked:true, sound:false});
 }
-function statsBlock(){
-  const all = Object.values(S.people), gens = Math.max(...all.filter(p => p.blood).map(genOf));
-  return `<div class="bigstats"><div><b>${yearOf(S.t)-S.startYear}</b><span>${t('years')}</span></div><div><b>${all.length}</b><span>${t('members')}</span></div><div><b>${gens}</b><span>${t('gens', gens)}</span></div></div>`;
-}
 function gameOver(d, royal){
   try{ accEv('end', Object.values(S.people).filter(p => p.blood).reduce((m, p) => Math.max(m, genOf(p)), 1)); }catch(e){}
   S.over = true; const vsLost = S.vs && !S.vs.done; if(vsLost){ S.vs.done = true; S.vs.result = 'lose'; } save();
   const f = P(S.founderId);
-  openModal(`<div class="m-head"><div class="eyebrow">${fmt(S.t)}</div><h2>${esc(royal === 'money' ? t('over_money_title') : royal === 'zombie' ? t('over_zombie_title') : royal ? t('over_royal_title', familyName(f)) : t('over_title', familyName(f)))}</h2>
-      <p>${esc(royal === 'money' ? t('over_money_txt', familyName(f), yearOf(S.t)) : royal === 'zombie' ? t('over_zombie_txt', familyName(f), yearOf(S.t)) : royal ? t('over_royal_txt', d) : t('over_txt', d, f, S.startYear))}</p>${vsLost ? `<p class="vsres lose">${t('vs_over_lose')}</p>` : ''}<p class="endnote">${t('end_note_over')}</p></div>${statsBlock()}
+  endModal(`<div class="m-head"><div class="eyebrow">${fmt(S.t)}</div><h2>${esc(royal === 'money' ? t('over_money_title') : royal === 'zombie' ? t('over_zombie_title') : royal ? t('over_royal_title', familyName(f)) : t('over_title', familyName(f)))}</h2>
+      <p>${esc(royal === 'money' ? t('over_money_txt', familyName(f), yearOf(S.t)) : royal === 'zombie' ? t('over_zombie_txt', familyName(f), yearOf(S.t)) : royal ? t('over_royal_txt', d) : t('over_txt', d, f, S.startYear))}</p>${vsLost ? `<p class="vsres lose">${t('vs_over_lose')}</p>` : ''}<p class="endnote">${t('end_note_over')}</p></div>${recapHTML('lose')}
     <div class="m-actions"><button class="gel lime big" data-act="newgame"><span>${t('new_line')}</span></button></div>`, {locked:true, sound:false});
 }
 function open2100(){
   if(S.vs && !S.vs.done){ openVsEnd('2100'); return; }      // Versus : le résultat du duel
   const f = P(S.founderId);
   sfx.fame(); burst(['#ffd000','#ffffff','#3fd0ff','#ff2f9c'], 40);
-  openModal(`<div class="m-head"><div class="eyebrow">${fmt(S.t)}</div><h2>${S.zombie ? t('z_win_title') : t('end_title')}</h2><p>${esc(S.zombie ? t('z_win_txt', familyName(f), living().filter(p => !p.zombie && inFamily(p)).length) : t('end_txt', familyName(f), yearOf(S.t)-S.startYear))}</p><p class="endnote">${t('end_note_2100')}</p></div>${statsBlock()}
+  endModal(`<div class="m-head"><div class="eyebrow">${fmt(S.t)}</div><h2>${S.zombie ? t('z_win_title') : t('end_title')}</h2><p>${esc(S.zombie ? t('z_win_txt', familyName(f), living().filter(p => !p.zombie && inFamily(p)).length) : t('end_txt', familyName(f), yearOf(S.t)-S.startYear))}</p><p class="endnote">${t('end_note_2100')}</p></div>${recapHTML('win')}
     <div class="m-actions"><button class="gel lime big" data-act="keep"><span>${t('keep_playing')}</span></button><button class="gel ghost big" data-act="newgame"><span>${t('new_line')}</span></button></div>`, {locked:true, sound:false});
 }
 
@@ -18526,12 +18586,12 @@ function preVictory(){
   const a = FICALB.pre || (FICALB.pre = {t: {}, b: {}, j: {}}), best = a.best;
   if(F.won == null){ F.won = y; accEv('prewin', !!best && took < best); if(!best || took < best){ a.best = took; ficAlbDirty = true; ficAlbSave(); }
     log('star', 'fic_msg', [FL(`📜 Le clan ${F.clan} invente l’écriture : la Préhistoire est finie, l’Histoire commence !`, `📜 The ${F.clan} clan invents writing: Prehistory is over, History begins!`)], Math.floor(S.t), true); }
-  openModal(`<div class="pre-eu" style="--ec:#ffd000"><div class="pre-rays"></div><div class="pre-big">📜</div></div>
+  endModal(`<div class="pre-eu" style="--ec:#ffd000"><div class="pre-rays"></div><div class="pre-big">📜</div></div>
     <div class="m-head" style="text-align:center"><div class="eyebrow">🏆 ${FL('Victoire', 'Victory')}</div><h2>${FL('La fin de la Préhistoire', 'The end of Prehistory')}</h2>
       <p>${esc(FL(`En ${y < 0 ? cynFmt(-y) + ' av. J.-C.' : 'l’an ' + cynFmt(y)}, le clan ${F.clan} trace les premiers signes de l’écriture. Ce qui suit, ce sera de l’Histoire.`, `In ${y < 0 ? cynFmt(-y) + ' BC' : 'year ' + cynFmt(y)}, the ${F.clan} clan draws the first written signs. What follows is History.`))}</p></div>
     <dl class="facts"><div><dt>${FL('Durée', 'Time taken')}</dt><dd>${cynFmt(took)} ${FL('ans', 'years')}</dd></div><div><dt>${FL('Générations', 'Generations')}</dt><dd>${gens}</dd></div>
       <div><dt>${FL('Découvertes', 'Discoveries')}</dt><dd>${Object.keys(F.tech).length}/${PRE_TECH.length}</dd></div><div><dt>${FL('Record', 'Best')}</dt><dd>${cynFmt(Math.min(took, best || took))} ${FL('ans', 'years')}</dd></div></dl>
-    <div class="m-actions"><button class="gel lime big" data-act="preok"><span>${FL('Continuer la lignée', 'Keep the lineage going')}</span></button></div>`, {locked: true});
+    ${recapHTML('win')}<div class="m-actions"><button class="gel lime big" data-act="preok"><span>${FL('Continuer la lignée', 'Keep the lineage going')}</span></button></div>`, {locked: true});
   sfx.fame(); setTimeout(() => sfx.multi(), 600); burst(['#ffd000', '#ffffff', '#ff9a3d', '#3fd0ff'], 90);
 }
 function preOk(){
@@ -18868,7 +18928,7 @@ function accGain(x, silent){
   if(!x || x <= 0) return;
   if(S && S.auto) x = Math.max(1, Math.round(x * .25));
   if(S && S.cust){ x = Math.round(x * custXpMul(S.cust)); if(x < 1) return; }   // 0.3.5a : l'XP suit la difficulté
-  const L0 = accLv(), s0 = accStars(); ACC.xp = (ACC.xp || 0) + Math.round(x); const L1 = accLv(), s1 = accStars();
+  const L0 = accLv(), s0 = accStars(); ACC.xp = (ACC.xp || 0) + Math.round(x); if(S && S.rc && !S.headless) S.rc.xp += Math.round(x); const L1 = accLv(), s1 = accStars();
   const rws = []; for(let L = L0 + 1; L <= L1; L++){ const r = accGrant(L); rws.push(...r.map(z => Object.assign({L}, z))); }
   accSave(); accBadges();
   if(!silent) accFloat(Math.round(x));
@@ -18943,7 +19003,7 @@ function toastAcc(a, b){
 /* ---------- le temps de jeu ---------- */
 setInterval(() => {
   if(!S || $('#game').hidden || S.paused || modalOpen || S.over || document.hidden || ACCLV || !accOK()) return;
-  ACC.play = (ACC.play || 0) + 10; accEv('time'); accDay('tm_' + accMode(), 10); accSave();
+  ACC.play = (ACC.play || 0) + 10; if(S.rc) S.rc.t += 10; accEv('time'); accDay('tm_' + accMode(), 10); accSave();
 }, 10000);
 
 /* ---------- les récompenses de chaque niveau ---------- */
@@ -19420,7 +19480,12 @@ const ACT = {
   cjsave(d){ const j = CJ.find(x => x.id === d.v); if(!j) return; const n = cjName($('#cjEm').value, $('#cjEf').value, j.id); if(n.err){ sfx.refuse(); const el = $('#cjEm'); if(el){ el.setCustomValidity(n.err); el.reportValidity(); } return; } j.m = n.m; j.f = n.f; cjSave(); CJ_EDIT = null; sfx.sparkle(); if(S && !$('#game').hidden){ dirty = true; render(); } openCJ(true); },
   cjdel(d){ if(d.step === '1'){ const j = CJ.find(x => x.id === d.v); if(j){ j.del = 1; cjSave(); sfx.pop(); } CJ_DEL = null; } else { CJ_DEL = d.v || null; sfx.click(); } CJ_EDIT = null; openCJ(true); },
   cjtake(d){ if(cjTake(d.v)) openCJ(true); },
-  stats(){ openStats('stats'); }, sttab(d){ openStats(d.v, true); }, biodl(){ bioDownload(); },
+  stats(){ RC_BACK = false; openStats('stats'); },
+  rcbio(){ RC_BACK = true; openStats('bio'); }, rcback(){ RC_BACK = false; if(RC_LAST) endModal(...RC_LAST); },   // 0.3.8a
+  abandon(d){ if(!S || S.over) return; if(d.step === '1'){ closeModal(true); gameQuit(); return; }
+    openModal(`<div class="m-head"><div class="eyebrow">🏳️ ${FL('Abandon', 'Give up')}</div><h2>${FL('Abandonner la partie ?', 'Give up this game?')}</h2><p>${esc(FL('Elle sera terminée pour de bon : tu verras le récap de ta lignée, sans XP de victoire. Pour la reprendre plus tard, choisis plutôt « Retour au menu ».', 'It will be over for good: you will see the recap of your line, with no victory XP. To pick it up later, choose “Back to menu” instead.'))}</p></div>
+      <div class="m-actions"><button class="gel danger big" data-act="abandon" data-step="1"><span>🏳️ ${FL('Abandonner', 'Give up')}</span></button><button class="gel ghost" data-act="close"><span>${FL('Continuer à jouer', 'Keep playing')}</span></button></div>`); },
+ sttab(d){ openStats(d.v, true); }, biodl(){ bioDownload(); },
   biocopy(){ const tx = bioText(); (navigator.clipboard ? navigator.clipboard.writeText(tx) : Promise.reject()).then(() => { sfx.sparkle(); const b = document.querySelector('[data-act="biocopy"] span'); if(b) b.textContent = '✅ ' + FL('Copié !', 'Copied!'); }, () => sfx.refuse()); },
   tnext(){ const n = tutoList.length; if(tutoI >= n - 1) endTuto(); else tutoShow(tutoI + 1); },
   tprev(){ if(tutoI > 0) tutoShow(tutoI - 1); },
@@ -20039,7 +20104,7 @@ function enterGame(){
   seenLog = S.log.length; setMobileTab(mtab === 'map' && !SET.map ? 'tree' : mtab);
   renderControls(); setView(curView); render();
   requestAnimationFrame(() => centerOn(S.activeId, false));
-  if(S.over){ gameOver(active()); }
+  if(S.over){ if(S.quit) openQuit(); else gameOver(active()); }
   else if(!S.creative && !S.fic) setTimeout(tutoCheck, 1500);
   else if(S.fic) setTimeout(tutoModeCheck, 1500);   // 0.3.6a
   setTimeout(cjAch, 3000);   // 0.3.7a

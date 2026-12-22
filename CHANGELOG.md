@@ -2,6 +2,13 @@
 
 Jouer : https://azeleonze.github.io/cyngenetic/
 
+## v0.3.8a — 18 décembre 2026
+
+- Nouveau : un récap à la fin de chaque partie, gagnée, perdue ou abandonnée. Années de jeu, temps réel joué, personnes, générations, pic de vivants, Cyn et XP gagnés, succès débloqués, les héros de la partie, et les graphiques de la lignée.
+- Le récap s'adapte au mode : clan et découvertes en Préhistoire, combats et niveau en Fictif, fortune en mode Argent, règnes en Royal, zombies, habitants de Mars. Un bouton ouvre la biographie de la famille, puis ramène au récap.
+- Nouveau bouton « Abandonner » à côté de « Retour au menu » : après une confirmation, la partie se termine pour de bon et son récap s'affiche (sans XP de victoire).
+- Le temps réel joué, les Cyn, l'XP et les succès sont comptés à partir des parties commencées dans cette version (« — » pour les plus anciennes).
+
 ## v0.3.7d — 18 décembre 2026
 
 - Performances : l'arbre ne se redessine plus en entier à chaque anniversaire, naissance ou décès. Seules les bulles qui changent sont mises à jour, et celles qui ne font que se déplacer glissent à leur nouvelle place sans être recréées.
