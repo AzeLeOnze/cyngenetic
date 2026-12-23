@@ -2,6 +2,12 @@
 
 Jouer : https://azeleonze.github.io/cyngenetic/
 
+## v0.3.8b — 23 décembre 2026
+
+- Nouveau thème « Dungeon synth » : le jeu devient une vieille cassette photocopiée, noir et os. Un château, une lune, une forêt de sapins et un pèlerin dans la brume, dessinés pour la taille de ton écran, avec la neige qui tombe.
+- Il a ses lettres gothiques, ses cadres à double filet, ses boutons façon étiquette imprimée, et sa propre musique : orgue, clavecin, voix lointaine et tambour de procession.
+- Pour le débloquer : 10 personnes de la famille mortes en 5 ans, dans la même partie. Le menu Thèmes affiche ton record.
+
 ## v0.3.8a — 18 décembre 2026
 
 - Nouveau : un récap à la fin de chaque partie, gagnée, perdue ou abandonnée. Années de jeu, temps réel joué, personnes, générations, pic de vivants, Cyn et XP gagnés, succès débloqués, les héros de la partie, et les graphiques de la lignée.

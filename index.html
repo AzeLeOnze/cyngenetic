@@ -17,7 +17,7 @@
 <title>Cyngenetic</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cinzel:wght@600;700;800&family=UnifrakturMaguntia&family=Fredoka:wght@500;600;700&family=Istok+Web:wght@400;700&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cinzel:wght@600;700;800&family=UnifrakturMaguntia&family=Texturina:wght@500;700;800&family=Pirata+One&family=Fredoka:wght@500;600;700&family=Istok+Web:wght@400;700&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
 <style>
 /* Layout : ciel saturé + collines vertes en fond ; barre de verre en haut avec l'horloge « LCD » et la décennie ;
    arbre à gauche, panneau latéral de verre à droite (empilés sur téléphone). Un seul look lumineux, assumé. */
@@ -3292,6 +3292,77 @@ html:root[data-skin="minidark"] .ln-wire-under{stroke:rgba(255,255,255,.06)}
 .ficlab{font:800 12px var(--font-display);fill:#fff;stroke:rgba(0,0,0,.4);stroke-width:2.6px;paint-order:stroke;text-anchor:middle;letter-spacing:.06em;text-transform:uppercase;opacity:.82;pointer-events:none}
 .mtile{position:relative}
 .mtile .mbeta{position:absolute;top:4px;right:5px;padding:1px 5px;border-radius:6px;background:#ff8a00;color:#fff;font:800 9px/1.35 var(--font-display);letter-spacing:.05em;text-transform:uppercase;font-style:normal;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+/* ===== 0.3.8b : thème Dungeon synth — cassette photocopiée, noir et os (gagné avec 10 morts en 5 ans) ===== */
+:root[data-skin="donjon"]{--sky-top:#050505;--sky-mid:#0a0a09;--sky-low:#12110f;--sky-haze:#1a1815;
+  --ink:#e6e1d3;--ink-soft:#b8b2a0;--ink-faint:#8b8574;--aqua:#cfc8b4;--aqua-deep:#e6e1d3;--magenta:#8e2a24;--magenta-deep:#d9776c;--red:#b5392f;--red-deep:#e08b80;
+  --glass-hi:rgba(20,19,17,.94);--glass-lo:rgba(8,8,7,.93);--glass-edge:rgba(230,225,211,.3);--male-1:#b9c4cc;--male-2:#54626d;--female-1:#d9b0a6;--female-2:#7a3f38;
+  --g1:#e6e1d3;--g2:#c6bfab;--g3:#aaa38f;--gedge:#0b0b0a;--lcd-a:#23211d;--lcd-b:#100f0d;--lcd-c:#060605;--lcd-d:#191815;--lcd-edge:#e6e1d3;--lcd-glow:rgba(230,225,211,.55);
+  --hill-a1:#0b0b0a;--hill-a2:#070706;--hill-a3:#000;--hill-b1:#0b0b0a;--hill-b2:#000;--shadow:0 10px 0 -4px rgba(0,0,0,.7);
+  --sun-deep:#a99866;--gold-ink:#d8c79a;--font-display:"Texturina","Cinzel",Georgia,serif;--font-body:"Texturina",Georgia,serif}
+.donfx{position:absolute;inset:0;display:none;overflow:hidden;background:#090908}
+:root[data-skin="donjon"] .donfx{display:block}
+.donfx canvas{position:absolute;left:0;bottom:0;width:100%;image-rendering:pixelated}
+.donfx .dfog{position:absolute;left:-30%;right:-30%;bottom:4%;height:38vh;opacity:.5;will-change:transform;animation:donfog 46s ease-in-out infinite alternate;
+  background:radial-gradient(ellipse 34% 46% at 28% 60%,rgba(200,193,174,.3),transparent 72%),radial-gradient(ellipse 40% 38% at 72% 70%,rgba(200,193,174,.24),transparent 72%)}
+.donfx .dsnow{position:absolute;left:0;right:0;top:-360px;bottom:0;will-change:transform;animation:donsnow 22s linear infinite;
+  background:radial-gradient(circle at 40px 60px,#d8d2c0 0 1.4px,transparent 1.8px),radial-gradient(circle at 210px 150px,#d8d2c0 0 1px,transparent 1.4px),radial-gradient(circle at 120px 270px,#d8d2c0 0 1.8px,transparent 2.2px),radial-gradient(circle at 300px 320px,#d8d2c0 0 1px,transparent 1.4px);background-size:360px 360px;opacity:.55}
+.donfx .dsnow.s2{animation-duration:37s;opacity:.3;background-position:130px 90px}
+@keyframes donfog{to{transform:translateX(16%)}}@keyframes donsnow{to{transform:translate3d(-60px,360px,0)}}
+body.no-deco .donfx :is(.dfog,.dsnow){display:none}
+:root[data-skin="donjon"] :is(.sky-sun,.flare,.swoosh,.hills,.bubble){display:none}
+/* le titre en gothique ; les grands intertitres en gothique plus lisible */
+:root[data-skin="donjon"] .logo{font-family:"UnifrakturMaguntia","Pirata One",serif;font-weight:400;letter-spacing:0;background:none;color:#e6e1d3;-webkit-text-fill-color:#e6e1d3;filter:none;text-shadow:0 0 1px #e6e1d3,3px 3px 0 #000,-2px 2px 0 #000}
+:root[data-skin="donjon"] .logo span{background:none;color:inherit;-webkit-text-fill-color:inherit}
+:root[data-skin="donjon"] :is(.m-head h2,#treeTitle,.card h2,.setup h2){font-family:"Pirata One","UnifrakturMaguntia",serif;font-weight:400;letter-spacing:.015em}
+:root[data-skin="donjon"] .m-head h2{font-size:clamp(28px,5vw,38px);line-height:1.08}
+/* panneaux : double filet d'une jaquette, coins droits, grain du papier */
+:root[data-skin="donjon"] .glass{border-radius:3px;border:1px solid rgba(230,225,211,.55);background:var(--dgrain,none),linear-gradient(180deg,rgba(20,19,17,.95),rgba(9,9,8,.94));
+  box-shadow:var(--shadow),inset 0 0 0 3px #0a0a09,inset 0 0 0 4px rgba(230,225,211,.24)}
+:root[data-skin="donjon"].noblur .modal.glass,:root[data-skin="donjon"] .modal.glass{background:var(--dgrain,none),linear-gradient(180deg,#171613,#0b0b0a)}
+:root[data-skin="donjon"] .treebox.glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(180deg,rgba(11,11,10,.93) 0 90px,rgba(11,11,10,.66) 190px,rgba(9,9,8,.6))}
+:root[data-skin="donjon"] .tree-scroll{background:none}
+/* boutons : des étiquettes imprimées, sans reflet */
+:root[data-skin="donjon"] .gel{border-radius:2px;font-weight:700;text-shadow:none;box-shadow:inset 0 0 0 2px var(--c3),0 3px 0 #000}
+:root[data-skin="donjon"] .gel::before{display:none}
+:root[data-skin="donjon"] .gel{--txt:#0f0e0c;--ts:transparent}
+:root[data-skin="donjon"] .gel.ghost{--c1:#1d1b18;--c2:#161512;--c3:#0f0e0c;--edge:#a39c88;--txt:#e6e1d3}
+:root[data-skin="donjon"] .gel.lime{--c1:#ece7da;--c2:#d9d3c2;--c3:#c3bca8;--edge:#0b0b0a;--txt:#0f0e0c}
+:root[data-skin="donjon"] .gel.gold{--c1:#c9b98a;--c2:#a99866;--c3:#8a7a4c;--edge:#0b0b0a;--txt:#14110a}
+:root[data-skin="donjon"] .gel:is(.pink,.danger){--c1:#7c211b;--c2:#5f1611;--c3:#430d09;--edge:#c98a80;--txt:#f4ddd6}
+:root[data-skin="donjon"] .gel:is(.shopb,.invb,.accset){--c1:#2b2823;--c2:#211f1b;--c3:#171512;--edge:#a39c88;--txt:#e6e1d3}
+:root[data-skin="donjon"] :is(.pills,.pills button,.inp,.seg,.lcd,.decade,.skin,.ctry,.mtile,.ach,.albc,.shc,.st-tile,.st-card,.pcard,.cand,.heir,.chip,.facts div,.n-band,.toast,.setrow .switch){border-radius:2px}
+:root[data-skin="donjon"] .pills button[aria-pressed="true"]{background:#d9d3c2;color:#0f0e0c;box-shadow:none;text-shadow:none}
+:root[data-skin="donjon"] .inp{background:#0c0b0a;border-color:#6d6757}
+:root[data-skin="donjon"] :is(.ctry,.segs .seg,.skin,.decade,.pcard,.cand,.heir,.chip,.shc,.shtabs button,.albc,.achchip,.achtier,.achlist .ach.got,.vsopt,.vsopt.dif,.switch.optrow,.pickrow,.bigstats div,.cyn,.shopit,.shopbal,.tree-head .cyn,.zbox,.reigns li){background:linear-gradient(180deg,#1f1d19,#13120f);border-color:rgba(230,225,211,.28)}
+:root[data-skin="donjon"] .ctry[aria-pressed="true"]{background:linear-gradient(180deg,#3a362d,#25221c);border-color:#e6e1d3;box-shadow:none}
+:root[data-skin="donjon"] :is(.achnav,.shtop){background:#12110f}
+:root[data-skin="donjon"] .segs input:checked+.seg{background:#d9d3c2;border-color:#0b0b0a;color:#0f0e0c;text-shadow:none;box-shadow:none}
+:root[data-skin="donjon"] :is(.switch input:checked+.sw,.yearbar i){background:#cfc8b4;border-color:#0b0b0a}
+:root[data-skin="donjon"] .lcd{box-shadow:inset 0 0 0 3px #0a0a09,inset 0 0 0 4px rgba(230,225,211,.35)}
+:root[data-skin="donjon"] .lcd::before{display:none}
+:root[data-skin="donjon"] .emblem{filter:grayscale(1) contrast(1.15)}
+/* fiche : les encadrés de couleur gardent leur sens par une teinte sourde et un liseré */
+:root[data-skin="donjon"] .facts :is(.condf,.intf,.skf,.goldf,.atf,.red){background:linear-gradient(180deg,#1f1d19,#13120f);border-color:rgba(230,225,211,.28);border-left:4px solid var(--fl);color:var(--ink)}
+:root[data-skin="donjon"] .facts :is(.condf,.intf,.skf,.goldf,.atf,.red) dd{color:var(--fc)}
+:root[data-skin="donjon"] .facts .condf{--fl:#6d5f86;--fc:#cfc3e2}:root[data-skin="donjon"] .facts .intf{--fl:#55705f;--fc:#bfd3c5}:root[data-skin="donjon"] .facts .skf{--fl:#8a5a66;--fc:#e2bcc6}
+:root[data-skin="donjon"] .facts :is(.goldf,.atf){--fl:#a99866;--fc:#e2d3a6}:root[data-skin="donjon"] .facts .red{--fl:#8e2a24;--fc:#e6a097}
+:root[data-skin="donjon"] :is(.ccond,.condnote){background:#1f1d19;border-color:rgba(230,225,211,.28);color:var(--ink)}
+:root[data-skin="donjon"] :is(.pcard em,.decade b){color:#d9776c}
+/* l'arbre : gravures sur papier noir, fils d'os */
+:root[data-skin="donjon"] .node{border-radius:3px}
+:root[data-skin="donjon"] .node:not(.star):not(.ill):not(.crim):not(.pol){background:var(--dgrain,none),linear-gradient(180deg,#1b1a17,#0e0d0c);border-color:rgba(230,225,211,.5);box-shadow:inset 0 0 0 2px #0a0a09,inset 0 0 0 3px rgba(230,225,211,.16),0 4px 0 rgba(0,0,0,.6)}
+:root[data-skin="donjon"] .n-band{background:rgba(230,225,211,.13);color:#d9d3c2}
+:root[data-skin="donjon"] .node.active{box-shadow:0 0 0 2px #0a0a09,0 0 0 5px #e6e1d3,0 0 30px 6px rgba(230,225,211,.4);animation:donglow 3.2s ease-in-out var(--t,0s) infinite}
+@keyframes donglow{50%{box-shadow:0 0 0 2px #0a0a09,0 0 0 5px #e6e1d3,0 0 14px 2px rgba(230,225,211,.18)}}
+:root[data-skin="donjon"] .rib.you{background:#e6e1d3;border-color:#0b0b0a;color:#0f0e0c;text-shadow:none;border-radius:2px}
+:root[data-skin="donjon"] .ln-wire{stroke:#cfc8b4}:root[data-skin="donjon"] .ln-wire-under{stroke:rgba(0,0,0,.75)}:root[data-skin="donjon"] .lnf{filter:none!important}
+:root[data-skin="donjon"] *{font-variant-numeric:lining-nums}   /* Texturina a des chiffres « à l'ancienne » : illisibles pour des dates */
+:root[data-skin="donjon"] .setup .brand{width:max-content;max-width:100%;margin-inline:auto;padding:6px 20px;background:#0a0a09;box-shadow:0 0 0 1px rgba(230,225,211,.55),inset 0 0 0 3px #0a0a09,inset 0 0 0 4px rgba(230,225,211,.24)}
+:root[data-skin="donjon"] .setup .tag{width:max-content;max-width:100%;margin-inline:auto;padding:2px 14px;background:#0a0a09;color:var(--ink);text-shadow:none}
+:root[data-skin="donjon"] .ctrynav{background:#1f1d19;border-color:#a39c88;color:var(--ink);border-radius:2px;box-shadow:none}
+:root[data-skin="donjon"] .skin.thc.on{border-color:#e6e1d3;box-shadow:0 0 0 2px #0a0a09,0 0 0 4px rgba(230,225,211,.5)}
+:root[data-skin="donjon"] .skin.thc em{border-radius:2px;background:#3a362d;color:#e6e1d3}:root[data-skin="donjon"] .skin.thc.on em{background:#e6e1d3;color:#0f0e0c}
+.skin.sk-donjon i{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 48' preserveAspectRatio='xMidYMax slice'%3E%3Crect width='80' height='48' fill='%230b0b0a'/%3E%3Ccircle cx='62' cy='12' r='6' fill='%23e6e1d3'/%3E%3Cpath d='M0 36 14 20l9 9 12-15 13 17 10-8 22 15v12H0z' fill='%23575246'/%3E%3Cpath d='M12 48V30h4v-9l3-7 3 7v5h5V16l3-8 3 8v12h5v-6h7v26zM56 48l5-20 5 20zM64 48l6-26 6 26z' fill='%23000'/%3E%3Cpath d='M29 21h2v3h-2zM18 27h2v3h-2zM41 28h2v3h-2z' fill='%23e6e1d3'/%3E%3C/svg%3E") center/cover}
 </style>
 
 <div class="zfx" aria-hidden="true"><i class="ztint"></i><i class="zvig"></i></div>
@@ -3332,6 +3403,7 @@ html:root[data-skin="minidark"] .ln-wire-under{stroke:rgba(255,255,255,.06)}
   <div class="cyberfx" id="cyberfx" aria-hidden="true"><i class="glow"></i><div class="city b"></div><div class="city f"></div><i class="grid"></i><i class="rain"></i></div>
   <div class="galfx" aria-hidden="true"><i class="neb n1"></i><i class="neb n2"></i><i class="neb n3"></i><i class="spiral"></i><i class="spiral s2"></i></div>
   <div class="zcracks deco" id="zSkyCracks"></div>
+  <div class="donfx" id="donfx" aria-hidden="true"><canvas></canvas><i class="dfog"></i><i class="dsnow"></i><i class="dsnow s2"></i></div>
   <div class="gothfx" id="gothfx"><i class="fog"></i><i class="fog f2"></i></div>
 </div>
 
@@ -3537,9 +3609,16 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const BAIN_COLS = ['#3af4ff','#ff4fe0','#ffe84a','#ffffff','#b48cff'];   // 0.2.3d : les couleurs du thème Bain d'étoile
 const isBain = () => document.documentElement.dataset.skin === 'bain';
 let CTRY = 'fr';                                        // pays de la partie : 'fr' ou 'uk' (voir « Pays de la lignée »)
-const APP_VERSION = '0.3.8a';
+const APP_VERSION = '0.3.8b';
 /* Notes de mise à jour (la plus récente en premier) */
 const PATCHNOTES = [
+  {v:'0.3.8b', date:{fr:'23 décembre 2026', en:'December 23, 2026', de:'23. Dezember 2026', es:'23 de diciembre de 2026'},
+   fr:['Nouveau thème « Dungeon synth » : le jeu devient une vieille cassette photocopiée, noir et os. Un château, une lune, une forêt de sapins et un pèlerin dans la brume, dessinés pour la taille de ton écran, avec la neige qui tombe.',
+       'Il a ses lettres gothiques, ses cadres à double filet, ses boutons façon étiquette imprimée, et sa propre musique : orgue, clavecin, voix lointaine et tambour de procession.',
+       'Pour le débloquer : 10 personnes de la famille mortes en 5 ans, dans la même partie. Le menu Thèmes affiche ton record.'],
+   en:['New “Dungeon synth” theme: the game becomes an old photocopied tape, black and bone. A castle, a moon, a pine forest and a pilgrim in the mist, drawn to fit your screen, with falling snow.',
+       'It has its own blackletter type, double-ruled frames, printed-label buttons, and its own music: organ, harpsichord, a distant voice and a processional drum.',
+       'To unlock it: 10 family members dead within 5 years, in the same game. The Themes menu shows your record.']},
   {v:'0.3.8a', date:{fr:'18 décembre 2026', en:'December 18, 2026', de:'18. Dezember 2026', es:'18 de diciembre de 2026'},
    fr:['Nouveau : un récap à la fin de chaque partie, gagnée, perdue ou abandonnée. Années de jeu, temps réel joué, personnes, générations, pic de vivants, Cyn et XP gagnés, succès débloqués, les héros de la partie, et les graphiques de la lignée.',
        'Le récap s’adapte au mode : clan et découvertes en Préhistoire, combats et niveau en Fictif, fortune en mode Argent, règnes en Royal, zombies, habitants de Mars. Un bouton ouvre la biographie de la famille, puis ramène au récap.',
@@ -5958,6 +6037,7 @@ fr:{
   skin_vwave:'Vaporwave', skin_coral:'Corail', shop_coral:'Thème Corail', shop_coral_d:"Plonge dans les abysses : une eau profonde et sombre, illuminée de bioluminescence.",
   skin_locked_vwave:'Se débloque quand un membre de la famille est fan de vaporwave.', skin_locked_coral:"S'achète dans la boutique pour 3 400 Cyn.",
   skin_parch:'Parchemin ancestral', skin_celeste:'Or céleste', skin_locked_parch:'Se débloque au niveau 30 du compte.', skin_locked_celeste:'Se débloque au niveau 99 du compte.', skin_how_parch:'Récompense du niveau 30 du compte.', skin_how_celeste:'Récompense du niveau 99 du compte : la légende.', skin_mini:'Minimaliste', skin_minidark:'Minimaliste sombre', skin_locked_mini:'Se débloque en gagnant une partie en Versus.', skin_how_mini:'A été débloqué en gagnant une partie en Versus.', skin_how_minidark:'A été débloqué en gagnant une partie en Versus.',
+  skin_donjon:'Dungeon synth', skin_locked_donjon:()=>`Se débloque quand 10 personnes de la famille meurent en 5 ans. Ton record : ${Math.min(10, UNL.donDead || 0)}/10.`, skin_how_donjon:'A été débloqué quand la famille a perdu 10 personnes en 5 ans.', log_donjon_skin:()=>'10 morts en 5 ans… Le thème Dungeon synth est débloqué dans le menu Thèmes.',
   log_mini_skin:()=>'Victoire en Versus ! Les thèmes Minimaliste et Minimaliste sombre sont débloqués dans le menu Thèmes.', skin_bain:"Bain d'étoile", skin_locked_bain:"S'achète dans la boutique pour 10 000 Cyn.", skin_how_bain:"A été débloqué en l'achetant dans la boutique (10 000 Cyn).",
   shop_bain:"Thème Bain d'étoile", shop_bain_d:"Plonge dans une pluie d'étoiles vivante : un vrai ciel animé, des étoiles filantes, de la poussière d'étoiles au bout des doigts et une musique céleste.",
   skin_how_vwave:"A été débloqué quand quelqu'un est devenu fan de vaporwave.", skin_how_coral:"A été débloqué en l'achetant dans la boutique (3 400 Cyn).",
@@ -6480,6 +6560,7 @@ en:{
   skin_vwave:'Vaporwave', skin_coral:'Coral', shop_coral:'Coral theme', shop_coral_d:'Dive into the abyss: deep, dark water lit by bioluminescence.',
   skin_locked_vwave:'Unlocks when a family member is a vaporwave fan.', skin_locked_coral:'Buy it in the shop for 3,400 Cyn.',
   skin_parch:'Ancestral parchment', skin_celeste:'Celestial gold', skin_locked_parch:'Unlocks at account level 30.', skin_locked_celeste:'Unlocks at account level 99.', skin_how_parch:'Account level 30 reward.', skin_how_celeste:'Account level 99 reward: the legend.', skin_mini:'Minimalist', skin_minidark:'Minimalist dark', skin_locked_mini:'Unlock it by winning a Versus game.', skin_how_mini:'Unlocked by winning a Versus game.', skin_how_minidark:'Unlocked by winning a Versus game.',
+  skin_donjon:'Dungeon synth', skin_locked_donjon:()=>`Unlocks when 10 family members die within 5 years. Your record: ${Math.min(10, UNL.donDead || 0)}/10.`, skin_how_donjon:'Unlocked when the family lost 10 people within 5 years.', log_donjon_skin:()=>'10 deaths in 5 years… The Dungeon synth theme is now available in the Themes menu.',
   log_mini_skin:()=>'Versus victory! The Minimalist and Minimalist dark themes are now available in the Themes menu.', skin_bain:'Starbath', skin_locked_bain:'Buy it in the shop for 10,000 Cyn.', skin_how_bain:'Unlocked by buying it in the shop (10,000 Cyn).',
   shop_bain:'Starbath theme', shop_bain_d:'Dive into a living rain of stars: a real animated sky, shooting stars, stardust at your fingertips and celestial music.',
   skin_how_vwave:'Unlocked when someone became a vaporwave fan.', skin_how_coral:'Unlocked by buying it in the shop (3,400 Cyn).',
@@ -7000,6 +7081,7 @@ TX.de = {
   skin_vwave:'Vaporwave', skin_coral:'Koralle', shop_coral:'Design Koralle', shop_coral_d:'Tauche in die Tiefsee: dunkles, tiefes Wasser voller Biolumineszenz.',
   skin_locked_vwave:'Wird freigeschaltet, wenn ein Familienmitglied Vaporwave-Fan ist.', skin_locked_coral:'Im Shop für 3.400 Cyn erhältlich.',
   skin_mini:'Minimalistisch', skin_minidark:'Minimalistisch dunkel', skin_locked_mini:'Wird durch einen Sieg im Versus-Modus freigeschaltet.', skin_how_mini:'Freigeschaltet durch einen Sieg im Versus-Modus.', skin_how_minidark:'Freigeschaltet durch einen Sieg im Versus-Modus.',
+  skin_donjon:'Dungeon synth', skin_locked_donjon:()=>`Wird freigeschaltet, wenn 10 Familienmitglieder in 5 Jahren sterben. Dein Rekord: ${Math.min(10, UNL.donDead || 0)}/10.`, skin_how_donjon:'Freigeschaltet, als die Familie in 5 Jahren 10 Menschen verlor.', log_donjon_skin:()=>'10 Tote in 5 Jahren… Das Design Dungeon synth ist jetzt im Design-Menü verfügbar.',
   log_mini_skin:()=>'Versus-Sieg! Die Designs Minimalistisch und Minimalistisch dunkel sind jetzt im Design-Menü verfügbar.', skin_bain:'Sternenbad', skin_locked_bain:'Im Shop für 10.000 Cyn erhältlich.', skin_how_bain:'Freigeschaltet durch Kauf im Shop (10.000 Cyn).',
   shop_bain:'Design Sternenbad', shop_bain_d:'Tauche ein in einen lebendigen Sternenregen: ein echter animierter Himmel, Sternschnuppen, Sternenstaub an den Fingerspitzen und himmlische Musik.',
   skin_how_vwave:'Freigeschaltet, als jemand Vaporwave-Fan wurde.', skin_how_coral:'Freigeschaltet durch Kauf im Shop (3.400 Cyn).',
@@ -7523,6 +7605,7 @@ TX.es = {
   skin_vwave:'Vaporwave', skin_coral:'Coral', shop_coral:'Tema Coral', shop_coral_d:'Sumérgete en el abismo: aguas profundas y oscuras iluminadas por la bioluminiscencia.',
   skin_locked_vwave:'Se desbloquea cuando alguien de la familia es fan del vaporwave.', skin_locked_coral:'Cómpralo en la tienda por 3400 Cyn.',
   skin_mini:'Minimalista', skin_minidark:'Minimalista oscuro', skin_locked_mini:'Se desbloquea ganando una partida en Versus.', skin_how_mini:'Desbloqueado al ganar una partida en Versus.', skin_how_minidark:'Desbloqueado al ganar una partida en Versus.',
+  skin_donjon:'Dungeon synth', skin_locked_donjon:()=>`Se desbloquea cuando 10 personas de la familia mueren en 5 años. Tu récord: ${Math.min(10, UNL.donDead || 0)}/10.`, skin_how_donjon:'Desbloqueado cuando la familia perdió a 10 personas en 5 años.', log_donjon_skin:()=>'10 muertes en 5 años… El tema Dungeon synth ya está disponible en el menú Temas.',
   log_mini_skin:()=>'¡Victoria en Versus! Los temas Minimalista y Minimalista oscuro ya están disponibles en el menú Temas.', skin_bain:'Baño de estrellas', skin_locked_bain:'Cómpralo en la tienda por 10 000 Cyn.', skin_how_bain:'Desbloqueado al comprarlo en la tienda (10 000 Cyn).',
   shop_bain:'Tema Baño de estrellas', shop_bain_d:'Sumérgete en una lluvia de estrellas viva: un cielo animado de verdad, estrellas fugaces, polvo de estrellas en la punta de los dedos y música celestial.',
   skin_how_vwave:'Desbloqueado cuando alguien se hizo fan del vaporwave.', skin_how_coral:'Desbloqueado al comprarlo en la tienda (3400 Cyn).',
@@ -8810,7 +8893,7 @@ const music = (() => {
   const ARCC = {bpm:150, chords:[[60,64,67]], mel:[72]}, GALC = {bpm:60, chords:[[55,59,62]], mel:[76]}, GOLDC = {bpm:92, chords:[[62,66,69]], mel:[74]};   // 0.2.5a : Arcade 90, Galaxie, Or
   const skinMus = () => mode === 'calm' ? document.documentElement.dataset.skin : '';
   const FICC = {bpm:150, chords:[[50,57,62,65]], mel:[74]}, PREC = {bpm:96, chords:[[38,45,50]], mel:[74]};   // 0.3.3a : PREC, le mode Préhistoire   // 0.3.0a : mode Fictif (un pas = une croche, en 6/8)
-  const cfgOf = m => m === 'fic' ? FICC : m === 'pre' ? PREC : m === 'zombie' ? ZOMB : m === 'tense' ? TENSE : m === 'fest' ? FEST : ({goth:DARKC, bain:STAR, arcade:ARCC, galaxy:GALC, gold:GOLDC})[skinMus()] || CALM;
+  const cfgOf = m => m === 'fic' ? FICC : m === 'pre' ? PREC : m === 'zombie' ? ZOMB : m === 'tense' ? TENSE : m === 'fest' ? FEST : ({goth:DARKC, donjon:DONC, bain:STAR, arcade:ARCC, galaxy:GALC, gold:GOLDC})[skinMus()] || CALM;
   const volOf = m => m === 'calm' ? 1 : m === 'fest' ? 1.25 : m === 'fic' || m === 'pre' ? 1.15 : TENSE_VOL;
   const TENSE = {bpm:92, chords:[[45,52,60,64],[41,48,57,60],[38,45,53,57],[40,47,56,59]], mel:[69,71,72,75,76,80,81]};  // La m · Fa · Ré m · Mi
   const mtof = m => 440 * Math.pow(2, (m-69)/12), TENSE_VOL = 1.7;   // la musique du criminel est plus forte
@@ -9015,6 +9098,21 @@ const music = (() => {
     if(k % 32 === 16) dChoir(C.r + 24, t, beat * 16, .028);
     if(ph === 56) dRiser(t, beat * 8, .06);
   }
+  /* 0.3.8b : Dungeon synth — orgue bon marché, clavecin fatigué, voix lointaine et tambour de procession ; en ré mineur, très lent */
+  const DONC = {bpm:76, chords:[[38,45,50]], mel:[74]}; let donFrom = -1;
+  const DON_CH = [[50,57,62,65],[46,53,58,65],[43,50,58,62],[45,52,57,64],[50,57,62,65],[48,55,60,64],[46,53,58,62],[45,52,57,61]];   // ré m · si♭ · sol m · la m · ré m · do · si♭ · la
+  const DON_MEL = [74,0,0,77,76,0,74,0, 70,0,0,74,77,0,0,0, 79,0,77,0,74,0,70,0, 72,0,0,76,69,0,0,0, 74,0,0,77,81,0,79,0, 76,0,0,79,72,0,0,0, 74,0,77,0,74,0,70,0, 69,0,0,73,76,0,0,0];
+  function playDon(s, t){
+    if(donFrom < 0) donFrom = s;
+    const k = s - donFrom, beat = 60 / DONC.bpm / 2, b = k % 8, bar = Math.floor(k / 8), C = DON_CH[bar % 8], tour = Math.floor(bar / 8);
+    if(b === 0){ C.forEach((m, i) => dOrgan(m, t, beat * 8, .024, (i - 1.5) * .3)); dLead(C[0] - 12, t, beat * 8, .05); }
+    if(k % 64 === 0) dBell(50, t, .13);
+    if(bar < 4) return;                                 // l'orgue seul, dans la brume
+    dHarp(C[[0, 2, 1, 3, 2, 1, 3, 2][b]] + 12, t, .026, b % 2 ? .4 : -.4);
+    const m = DON_MEL[k % 64]; if(m && tour % 3 !== 2) dLead(m, t, beat * (DON_MEL[(k + 1) % 64] ? 1.1 : DON_MEL[(k + 2) % 64] ? 2.1 : 3.2), .06);
+    if(tour % 3 !== 0 && b === 0 && bar % 2 === 0) dChoir(C[0] + 12, t, beat * 16, .024);
+    if(b === 0 || (b === 5 && bar % 2) || (b === 6 && bar % 4 === 3)) dTom(t, b === 0 ? 88 : 112, b === 0 ? .5 : .3);
+  }
   /* ===== 0.2.5a : trois musiques de thèmes ===== */
   const BUS = {}, BIR = {};
   function themeBus(key, sec, pw, wetv, trimv){            // une salle par thème : réverbération, compresseur, volume
@@ -9217,8 +9315,9 @@ const music = (() => {
     if(mode === 'pre'){ playPre(s, t); return; }
     if(mode === 'fic'){ playFic(s, t); return; }
     const sk = skinMus();                                 // 0.2.5a : chaque grand thème a sa musique
-    if(sk !== 'goth') darkFrom = -1; if(sk !== 'bain') starFrom = -1; if(sk !== 'arcade') arcFrom = -1; if(sk !== 'galaxy') galFrom = -1; if(sk !== 'gold') goldFrom = -1;
+    if(sk !== 'goth') darkFrom = -1; if(sk !== 'donjon') donFrom = -1; if(sk !== 'bain') starFrom = -1; if(sk !== 'arcade') arcFrom = -1; if(sk !== 'galaxy') galFrom = -1; if(sk !== 'gold') goldFrom = -1;
     if(sk === 'goth'){ playDark(s, t); return; }
+    if(sk === 'donjon'){ playDon(s, t); return; }
     if(sk === 'bain'){ playStar(s, t); return; }
     if(sk === 'arcade'){ playArc(s, t); return; }
     if(sk === 'galaxy'){ playGal(s, t); return; }
@@ -9505,6 +9604,12 @@ function contract(p, day){
   p.ill = {dz:d[0], start:day, end: day + rnd(d[6], d[7]), cure: Math.random() < d[8]};
   log('ill','ill',[p.id, d[0]], day); sfx.ill();
 }
+function donDeaths(day){                                 // 0.3.8b : thème Dungeon synth, 10 morts de la famille en 5 ans (le record est gardé pour l'indice)
+  if(UNL.donjon || VSH || S.creative || S.headless) return;
+  const n = Object.values(S.people).filter(p => p.death != null && p.death <= day && p.death > day - 5 * 365.25 && inFamily(p)).length;
+  if(n > (UNL.donDead || 0)){ UNL.donDead = n; store.set(UNL_KEY, JSON.stringify(UNL)); }
+  if(n >= 10) unlockSkin('donjon');
+}
 function die(p, day, cause){
   if(p.death != null) return;
   if(p.immortal){ Object.assign(p, {deathAt:null, onset:null, ill:null, murderAt:null, murderBy:null, triDeath:null, doomAt:null}); return; }   // 0.2.2a : ticket doré
@@ -9519,7 +9624,7 @@ function die(p, day, cause){
   RH = undefined; if(royalOn() && p.id === S.royal.king){ p.reignEnd = day; log('star','reign_end',[p.id], day, false); crownNext(day); }
   p.cause = Object.assign({}, cause);
   if(p.crowned && !royalOn()) crownPass(p, day);       // 0.2.2a : couronne hors mode Royal
-  if(inFamily(p)){ if(A >= 121) unlock('maxage'); if(A < 10) unlock('young'); }
+  if(inFamily(p)){ donDeaths(day); if(A >= 121) unlock('maxage'); if(A < 10) unlock('young'); }
   if(cause.murder){
     if(wasHeir) unlock('r_heirkill');                   // succès : un héritier assassiné
     const k = P(cause.murder); k.kills = (k.kills || 0) + 1; cyn(50 * (hasAtout(k,'richesse') ? 2 : 1), p.id);
@@ -14519,8 +14624,8 @@ function openAlbum(k, re){
 }
 
 /* ================= Paramètres & personnalisation ================= */
-const SKINS = ['aqua','orange','xp','vapor','vwave','arcade','kid','pastel','night','moon','galaxy','coral','hacker','cyber','dark','goth','gold','bain','mini','minidark','parch','celeste'];
-const SKIN_LOCK = {parch:'skin_locked_parch', celeste:'skin_locked_celeste', mini:'skin_locked_mini', minidark:'skin_locked_mini', bain:'skin_locked_bain', vwave:'skin_locked_vwave', arcade:'skin_locked_arcade', coral:'skin_locked_coral', hacker:'skin_locked_hacker', cyber:'skin_locked_cyber', pastel:'skin_locked_pastel', moon:'skin_locked_moon', galaxy:'skin_locked_galaxy', goth:'skin_locked_goth', gold:'skin_locked', night:'skin_locked_night', vapor:'skin_locked_neon', kid:'skin_locked_kid', orange:'skin_locked_orange', dark:'skin_locked_dark', xp:'skin_locked_xp'};
+const SKINS = ['aqua','orange','xp','vapor','vwave','arcade','kid','pastel','night','moon','galaxy','coral','hacker','cyber','dark','goth','donjon','gold','bain','mini','minidark','parch','celeste'];
+const SKIN_LOCK = {donjon:'skin_locked_donjon', parch:'skin_locked_parch', celeste:'skin_locked_celeste', mini:'skin_locked_mini', minidark:'skin_locked_mini', bain:'skin_locked_bain', vwave:'skin_locked_vwave', arcade:'skin_locked_arcade', coral:'skin_locked_coral', hacker:'skin_locked_hacker', cyber:'skin_locked_cyber', pastel:'skin_locked_pastel', moon:'skin_locked_moon', galaxy:'skin_locked_galaxy', goth:'skin_locked_goth', gold:'skin_locked', night:'skin_locked_night', vapor:'skin_locked_neon', kid:'skin_locked_kid', orange:'skin_locked_orange', dark:'skin_locked_dark', xp:'skin_locked_xp'};
 function skinHint(v){                                 // thème bloqué : on explique comment le débloquer
   const h = $('#skinHint'); if(!h) return;
   h.innerHTML = `${icon('lock')}<span><b>${esc(t('skin_' + v))}</b> · ${esc(t(SKIN_LOCK[v]))}</span>`; h.hidden = false;
@@ -14531,13 +14636,13 @@ function skinGot(v){                                  // thème débloqué chois
   h.innerHTML = `${icon('trophy')}<span><b>${esc(t('skin_' + v))}</b> · ${esc(t('skin_how_' + v))}</span>`; h.hidden = false;
   h.classList.remove('pop'); void h.offsetWidth; h.classList.add('pop');
 }
-const skinLocked = s => (s === 'parch' && accLv() < 30) || (s === 'celeste' && accLv() < 99) || ((s === 'mini' || s === 'minidark') && !UNL.mini) || (s === 'bain' && !UNL.bain) || (s === 'vwave' && !UNL.vwave) || (s === 'arcade' && !UNL.arcade) || (s === 'coral' && !UNL.coral) || (s === 'hacker' && !UNL.hacker) || (s === 'cyber' && !UNL.cyber) || (s === 'pastel' && !UNL.pastel) || (s === 'moon' && !UNL.moon) || (s === 'galaxy' && !UNL.galaxy) || (s === 'xp' && !UNL.xp) || (s === 'goth' && !UNL.goth) || (s === 'dark' && !UNL.dark) || (s === 'orange' && !UNL.orange) || (s === 'gold' && !goldUnlocked()) || (s === 'night' && !UNL.night) || (s === 'vapor' && !UNL.neon) || (s === 'kid' && !UNL.kid);
+const skinLocked = s => (s === 'parch' && accLv() < 30) || (s === 'celeste' && accLv() < 99) || ((s === 'mini' || s === 'minidark') && !UNL.mini) || (s === 'bain' && !UNL.bain) || (s === 'vwave' && !UNL.vwave) || (s === 'arcade' && !UNL.arcade) || (s === 'coral' && !UNL.coral) || (s === 'hacker' && !UNL.hacker) || (s === 'cyber' && !UNL.cyber) || (s === 'pastel' && !UNL.pastel) || (s === 'moon' && !UNL.moon) || (s === 'galaxy' && !UNL.galaxy) || (s === 'xp' && !UNL.xp) || (s === 'goth' && !UNL.goth) || (s === 'donjon' && !UNL.donjon) || (s === 'dark' && !UNL.dark) || (s === 'orange' && !UNL.orange) || (s === 'gold' && !goldUnlocked()) || (s === 'night' && !UNL.night) || (s === 'vapor' && !UNL.neon) || (s === 'kid' && !UNL.kid);
 function unlockSkin(key){                            // Néon (16 générations), Enfantin (quadruplés)
   if(UNL[key] || VSH || (S && S.creative)) return; UNL[key] = true; store.set(UNL_KEY, JSON.stringify(UNL));
   setTimeout(() => { toast({d: S ? today() : 0, kind:'star', k: key + '_skin', a:[]}); sfx.ach(); }, 1500);
 }
 if(ACH.quads && !UNL.kid){ UNL.kid = true; store.set(UNL_KEY, JSON.stringify(UNL)); }   // déjà eu des quadruplés avant la 0.1.3a
-const DARK_SKINS = new Set(['dark', 'goth', 'moon', 'galaxy', 'hacker', 'cyber', 'vwave', 'coral', 'arcade', 'bain', 'minidark']);   // 0.3.7c : thèmes sombres → :root[data-dark] dans le CSS
+const DARK_SKINS = new Set(['dark', 'goth', 'donjon', 'moon', 'galaxy', 'hacker', 'cyber', 'vwave', 'coral', 'arcade', 'bain', 'minidark']);   // 0.3.7c : thèmes sombres → :root[data-dark] dans le CSS
 const setSkin = (el, sk) => { el.dataset.skin = sk; el.toggleAttribute('data-dark', DARK_SKINS.has(sk)); };
 function applySettings(){
   setSkin(document.documentElement, skinLocked(SET.skin) ? 'aqua' : SET.skin);
@@ -14546,7 +14651,7 @@ function applySettings(){
   $('#mnavMap').hidden = !SET.map;
   if(S && !$('#game').hidden){ if(!SET.map && mtab === 'map') setMobileTab('tree'); setView(curView); renderSide(); }
   document.body.classList.toggle('no-deco', !SET.deco);
-  setTimeout(() => { if(window.bainSync) window.bainSync(); }, 0);   // 0.2.3d : vidéos du thème Bain d'étoile
+  setTimeout(() => { if(window.bainSync) window.bainSync(); if(window.donSync) window.donSync(); }, 0);   // 0.2.3d : vidéos du thème Bain d'étoile
   document.documentElement.classList.toggle('noanim', !SET.anim);     // Vidéo et graphismes : animations coupées
   document.documentElement.classList.toggle('noblur', !SET.blur);     // … et verre dépoli coupé (plus léger pour la carte graphique)
   const D = window.cyngeneticDesktop; if(D && D.setZoom) D.setZoom(1);   // 0.1.9d : plus de « taille de l'interface » (remplacée par la résolution)
@@ -15214,7 +15319,7 @@ function devDo(v){
     case 'cyn10k': return give(10000);
     case 'cyn100k': return give(100000);
     case 'cyn0': payCyn(CYN); return 'Cyn remis à 0';
-    case 'themes': ['mini','bain','vwave','arcade','coral','hacker','cyber','pastel','moon','galaxy','orange','xp','dark','neon','kid','night','goth'].forEach(k => { UNL[k] = true; }); UNL.kills = Math.max(UNL.kills || 0, 50); store.set(UNL_KEY, JSON.stringify(UNL)); return 'Thèmes débloqués';
+    case 'themes': ['mini','bain','vwave','arcade','coral','hacker','cyber','pastel','moon','galaxy','orange','xp','dark','neon','kid','night','goth','donjon'].forEach(k => { UNL[k] = true; }); UNL.kills = Math.max(UNL.kills || 0, 50); store.set(UNL_KEY, JSON.stringify(UNL)); return 'Thèmes débloqués';
     case 'achall': ACHS.forEach(a => { if(!ACH[a[0]]) ACH[a[0]] = {y: S ? yearOf(S.t) : null, f:'dev'}; }); store.set(ACH_KEY, JSON.stringify(ACH)); return 'Tous les succès débloqués (sans Cyn)';
     case 'achreset': Object.keys(ACH).forEach(k => delete ACH[k]); store.set(ACH_KEY, JSON.stringify(ACH)); return 'Succès effacés';
     case 'albfull': ALB_CATS.forEach(([k]) => albItems(k).forEach(x => { if(!ALB[k][x.id]){ ALB.n = (ALB.n || 1) + 1; ALB[k][x.id] = ALB.n; } })); store.set(ALB_KEY, JSON.stringify(ALB)); return 'Album complet';
@@ -15337,6 +15442,98 @@ document.addEventListener('keydown', e => {
   const cb = $('#coralfx .cbub');
   if(cb) for(let i = 0; i < 18; i++){ const b = document.createElement('i'); b.style.cssText = `left:${rnd(0,98)}%;--s:${rnd(4,14)}px;--d:${rnd(8,18)}s;--dl:-${rnd(0,18)}s`; cb.appendChild(b); }
 })();
+/* ================= 0.3.8b : thème Dungeon synth ================= */
+// Le paysage vient du Studio Donjon (Paillettes/donjon.js) : une scène en gris, puis des photocopies de photocopies, en noir et os.
+// Dessiné une seule fois par taille de fenêtre ; ensuite seules la brume et la neige bougent (transform, donc sans recalcul).
+(() => {
+  const box = $('#donfx'), cv = box.querySelector('canvas'); let key = '', timer = 0;
+  const mk = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, w | 0); c.height = Math.max(1, h | 0); return c; };
+  const rng = s => () => { s = s + 0x6D2B79F5 | 0; let q = Math.imul(s ^ s >>> 15, 1 | s); q = q + Math.imul(q ^ q >>> 7, 61 | q) ^ q; return ((q ^ q >>> 14) >>> 0) / 4294967296; };
+  const G = (v, a = 1) => `rgba(${v | 0},${v | 0},${v | 0},${a})`;
+  function noise(w, h, r, cell, oct, stretch = 1){
+    const c = mk(w, h), x = c.getContext('2d'); x.fillStyle = '#808080'; x.fillRect(0, 0, w, h); let a = .6, s = cell;
+    for(let o = 0; o < oct; o++){
+      const n = mk(Math.ceil(w / s / stretch) + 1, Math.ceil(h / s) + 1), nx = n.getContext('2d'), id = nx.createImageData(n.width, n.height);
+      for(let i = 0; i < id.data.length; i += 4){ id.data[i] = id.data[i + 1] = id.data[i + 2] = r() * 255; id.data[i + 3] = 255; }
+      nx.putImageData(id, 0, 0); x.globalAlpha = a; x.drawImage(n, 0, 0, w, h); a *= .55; s = Math.max(1, s / 2);
+    }
+    return c;
+  }
+  function scene(w, h, r){
+    const c = mk(w, h), x = c.getContext('2d'), u = Math.min(h / 640, w / 460), H = h * .7, wide = w > h, cx = wide ? w * .15 : w * .5;
+    const sky = x.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, G(6)); sky.addColorStop(.35, G(52)); sky.addColorStop(.72, G(128)); sky.addColorStop(1, G(205));   // nuit en haut, lueur blafarde derrière le château
+    x.fillStyle = sky; x.fillRect(0, 0, w, h);
+    for(let i = w * h / 2400; i-- > 0;){ x.fillStyle = G(200 + r() * 55, .3 + r() * .7); const s = r() < .94 ? 1 : 2; x.fillRect(r() * w, r() * H, s, s); }
+    const cl = noise(w, H, r, 230 * u, 6, 2.6); x.globalCompositeOperation = 'overlay'; x.globalAlpha = .7; x.drawImage(cl, 0, 0); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
+    const R = 84 * u, mx = cx + 66 * u, my = h * .37, gl = x.createRadialGradient(mx, my, R * .8, mx, my, R * 4.2);   // la lune, juste derrière le château : tout se lit en silhouette
+    gl.addColorStop(0, G(255, .72)); gl.addColorStop(.45, G(255, .34)); gl.addColorStop(1, G(255, 0)); x.fillStyle = gl; x.fillRect(0, 0, w, h);
+    x.save(); x.beginPath(); x.arc(mx, my, R, 0, 7); x.clip(); x.fillStyle = G(250); x.fillRect(mx - R, my - R, R * 2, R * 2); x.globalCompositeOperation = 'multiply'; x.globalAlpha = .85; x.drawImage(noise(R * 2, R * 2, r, R * .5, 4), mx - R, my - R); x.restore();
+    const fog = (y, hh, a) => { const f = noise(w, hh, r, 150 * u, 5, 3), fx = f.getContext('2d'), gm = fx.createLinearGradient(0, 0, 0, hh);
+      gm.addColorStop(0, 'rgba(0,0,0,0)'); gm.addColorStop(.5, '#000'); gm.addColorStop(1, 'rgba(0,0,0,0)'); fx.globalCompositeOperation = 'destination-in'; fx.globalAlpha = 1; fx.fillStyle = gm; fx.fillRect(0, 0, w, hh);
+      x.globalCompositeOperation = 'screen'; x.globalAlpha = a; x.drawImage(f, 0, y); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; };
+    const ridge = (y0, amp, tone) => {                    // une chaîne de montagnes, et la neige sur le versant éclairé
+      const n = 129, p = new Float32Array(n); p[0] = r(); p[n - 1] = r();
+      (function md(a, b, d){ if(b - a < 2) return; const m = (a + b) >> 1; p[m] = (p[a] + p[b]) / 2 + (r() - .5) * d; md(a, m, d * .58); md(m, b, d * .58); })(0, n - 1, 1.2);
+      const X = i => i / (n - 1) * w, Y = i => y0 - p[i] * amp * Math.min(1, .3 + Math.abs(X(i) - cx) / (520 * u));   // plus basses autour du château
+      x.save(); x.beginPath(); x.moveTo(0, h); for(let i = 0; i < n; i++) x.lineTo(X(i), Y(i)); x.lineTo(w, h); x.closePath(); x.fillStyle = G(tone); x.fill(); x.clip(); x.strokeStyle = G(235, .5); x.lineWidth = Math.max(1, 1.4 * u);
+      for(let i = 1; i < n; i++) if(Y(i) > Y(i - 1)) for(let k = 0; k < 3; k++){ const q = r(), sx = X(i - 1) + (X(i) - X(i - 1)) * q, sy = Y(i - 1) + (Y(i) - Y(i - 1)) * q; x.beginPath(); x.moveTo(sx, sy); x.lineTo(sx + (6 + r() * 26) * u, sy + (18 + r() * 70) * u); x.stroke(); }
+      x.restore(); };
+    ridge(H, h * .33, 70); fog(H - h * .22, h * .3, .75); ridge(H + h * .04, h * .15, 34); fog(H - h * .06, h * .16, .5);
+    const pine = (px, py, hh, tone) => { const ww = hh * .32, lv = 8; x.fillStyle = G(tone); x.beginPath(); x.moveTo(px, py - hh);
+      for(const sd of [1, -1]){ x.moveTo(px, py - hh); for(let i = 1; i <= lv; i++){ const yy = py - hh + hh * i / lv * .92, d = ww * i / lv * (.8 + r() * .4) * sd; x.lineTo(px + d * .4, yy - hh * .06); x.lineTo(px + d, yy); } x.lineTo(px + hh * .02 * sd, py - hh * .07); x.lineTo(px + hh * .02 * sd, py); x.lineTo(px, py); }
+      x.fill(); };
+    for(let i = w / 9; i-- > 0;) pine(r() * w, H + h * (.02 + r() * .06), (24 + r() * 48) * u, 14);
+    const sc = u * .74, base = H + h * .01, tn = 9;         // le château, sur sa butte
+    x.fillStyle = G(tn + 5); x.beginPath(); x.moveTo(cx - 330 * sc, h);
+    for(let i = 0; i <= 24; i++){ const q = i / 24, k = Math.abs(q - .5) * 2; x.lineTo(cx - 330 * sc + q * 660 * sc, base + (k < .45 ? 0 : (k - .45) ** 1.3 * 420 * sc) + (r() - .5) * 16 * sc); } x.lineTo(cx + 330 * sc, h); x.fill();
+    const cren = (a, b, y, s) => { for(let X = a; X < b; X += s * 1.7) x.fillRect(X, y - s, s, s * 1.2); }, TW = [[-150, 38, 190, 1], [-104, 54, 285, 0], [-44, 44, 380, 1], [8, 74, 250, 0], [62, 40, 330, 1], [112, 56, 215, 0], [156, 34, 165, 1]];
+    x.fillStyle = G(tn); x.fillRect(cx - 160 * sc, base - 105 * sc, 325 * sc, 130 * sc); cren(cx - 160 * sc, cx + 165 * sc, base - 105 * sc, 8 * sc);
+    for(const [ox, tw0, th0, cone] of TW){
+      const tw = tw0 * sc, th = th0 * sc, X = cx + ox * sc, L = X - tw / 2, top = base - th; x.fillStyle = G(tn); x.fillRect(L, top, tw, th);
+      if(cone){ x.beginPath(); x.moveTo(L - tw * .14, top); x.lineTo(X, top - tw * 2.1); x.lineTo(L + tw * 1.14, top); x.fill(); x.fillRect(X - sc, top - tw * 2.7, 2 * sc, tw); }
+      else { x.fillRect(L - tw * .08, top - 5 * sc, tw * 1.16, 9 * sc); cren(L - tw * .08, L + tw * 1.06, top - 4 * sc, 9 * sc); }
+      for(let k = 0; k < 3; k++) if(r() < .72){ x.fillStyle = G(255); x.fillRect(X - 2.5 * sc + (k - 1) * tw * .16, top + th * (.12 + k * .16), Math.max(2, 5 * sc), Math.max(3, 11 * sc)); }
+    }
+    fog(base - 50 * sc, 150 * sc, .5);
+    for(const [sx, ww] of [[0, w * (wide ? .13 : .3)], [w, w * .42]]){ x.fillStyle = G(5); x.beginPath(); x.moveTo(sx - ww, h); x.quadraticCurveTo(sx, h * .76, sx + ww, h); x.fill(); }
+    const px0 = wide ? w * .24 : w * .62; x.fillStyle = G(140); x.beginPath();   // le chemin qui monte
+    for(const sd of [-1, 1]) for(let j = 0; j <= 40; j++){ const i = sd < 0 ? j : 40 - j, q = i / 40, hw = (Math.min(w * .1, 80 * u) * (1 - q) ** 1.6 + 3 * u) * sd; x.lineTo(px0 + (cx - px0) * q + Math.sin(q * 6.2) * 46 * u * (1 - q) + hw, h - q * (h - base - 8 * u)); }
+    x.fill();
+    for(let i = 0; i < 22; i++){ const q = r(), sd = i % 2; pine(sd ? w - q * w * .24 : q * w * (wide ? .045 : .16), h + 12 * u, (130 + r() * 230) * u * (1 - q * .4), 3); }
+    const fx = px0 - 6 * u, fy = h * .975, hh = 104 * u; x.fillStyle = x.strokeStyle = G(2);   // le pèlerin encapuchonné
+    x.beginPath(); x.moveTo(fx - hh * .05, fy - hh); x.quadraticCurveTo(fx + hh * .13, fy - hh * 1.02, fx + hh * .13, fy - hh * .82); x.quadraticCurveTo(fx + hh * .3, fy - hh * .5, fx + hh * .36, fy); x.lineTo(fx - hh * .3, fy); x.quadraticCurveTo(fx - hh * .26, fy - hh * .5, fx - hh * .13, fy - hh * .86); x.quadraticCurveTo(fx - hh * .12, fy - hh, fx - hh * .05, fy - hh); x.fill();
+    x.lineWidth = Math.max(2, 4 * u); x.beginPath(); x.moveTo(fx + hh * .3, fy); x.lineTo(fx + hh * .42, fy - hh * 1.25); x.stroke();
+    x.lineWidth = Math.max(1, 1.8 * u); for(let i = 9; i--;){ const bx = cx + (r() - .2) * 420 * u, by = h * (.08 + r() * .26), s = (5 + r() * 8) * u; x.beginPath(); x.moveTo(bx - s, by - s * .4); x.quadraticCurveTo(bx - s * .4, by - s * .5, bx, by); x.quadraticCurveTo(bx + s * .4, by - s * .5, bx + s, by - s * .4); x.stroke(); }
+    return c;
+  }
+  function copy(src, w, h, r, out){                         // trois passages à la photocopieuse, puis l'encre et le papier
+    let c = src; const n = w * h, ink = [9, 9, 8], pap = [196, 189, 170];
+    for(let k = 0; k < 2; k++){ const b = mk(w, h), x = b.getContext('2d'); x.filter = 'blur(.7px) contrast(1.35)'; x.drawImage(c, 0, 0); c = b; }
+    const x = c.getContext('2d'), id = x.getImageData(0, 0, w, h), d = id.data;
+    for(let i = 0, p = 0; i < n; i++, p += 4){
+      const l = d[p] / 255 + (r() - .5) * .34, q = Math.max(0, Math.min(1, (l - .4) / .2)), dx = (i % w) / w - .5, dy = i / n - .5;
+      const v = Math.max(0, q * q * (3 - 2 * q) * (1 - (dx * dx + dy * dy) * .7) + (r() - .5) * .1) + .03;
+      for(let j = 0; j < 3; j++) d[p + j] = ink[j] + (pap[j] - ink[j]) * v;
+    }
+    const o = out.getContext('2d'); o.putImageData(id, 0, 0); o.fillStyle = `rgba(${pap},.5)`;
+    for(let i = n / 9000; i-- > 0;) o.fillRect(r() * w, r() * h, r() < .9 ? 1 : 2, 1);                       // poussières sur la vitre
+    o.globalAlpha = .1; for(let i = 0; i < 3; i++) o.fillRect(r() * w, 0, 1, h); o.globalAlpha = 1;       // traînées du tambour
+  }
+  function grain(r){                                        // le grain du papier, posé sur les panneaux et les bulles
+    const c = mk(140, 140), x = c.getContext('2d'), id = x.createImageData(140, 140);
+    for(let i = 0; i < id.data.length; i += 4){ const v = r(); id.data[i] = 230; id.data[i + 1] = 225; id.data[i + 2] = 211; id.data[i + 3] = v > .985 ? 60 : v * 16; }
+    x.putImageData(id, 0, 0); document.documentElement.style.setProperty('--dgrain', `url(${c.toDataURL()})`);
+  }
+  function sync(){
+    if(document.documentElement.dataset.skin !== 'donjon') return;
+    const k = innerWidth > 700 ? 2 : 1, w = Math.ceil(innerWidth / k), h = Math.ceil(innerHeight / k / 90) * 90;   // hauteur arrondie : la barre d'adresse du téléphone ne fait pas tout redessiner
+    if(key === w + 'x' + h) return; key = w + 'x' + h;
+    const r = rng(1994); cv.width = w; cv.height = h; cv.style.height = h * k + 'px'; copy(scene(w, h, r), w, h, r, cv); grain(r);
+  }
+  window.donSync = sync;
+  addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(sync, 250); });
+})();
+
 /* ================= 0.2.3d : thème Bain d'étoile ================= */
 (() => {
   const box = $('#bainfx'); if(!box) return;
@@ -16873,6 +17070,7 @@ function ficDie(p, d, cause){
   p.death = Math.max(p.birth, Math.min(d, Math.floor(S.t))); p.cause = {custom: ficFem(p, cause)}; p.deathCity = p.city;
   S.unions.forEach(u => { if(u.end == null && (u.a === p.id || u.b === p.id)){ u.end = p.death; u.endReason = 'décès'; } });
   log('death', 'fic_death', [p.id, ficFem(p, cause)], p.death, ficClose(p) ? undefined : false);
+  donDeaths(p.death);
 }
 function ficSpouseDraft(p){                                // un(e) prétendant(e) de la même race, d'un âge proche
   const r = S.fic.race, R0 = FIC_R[r], k = ficK(), mat = ficMat(), A = ageAt(p, S.t), sex = p.sex === 'F' ? 'M' : 'F';
