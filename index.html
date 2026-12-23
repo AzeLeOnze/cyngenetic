@@ -3363,6 +3363,29 @@ body.no-deco .donfx :is(.dfog,.dsnow){display:none}
 :root[data-skin="donjon"] .skin.thc.on{border-color:#e6e1d3;box-shadow:0 0 0 2px #0a0a09,0 0 0 4px rgba(230,225,211,.5)}
 :root[data-skin="donjon"] .skin.thc em{border-radius:2px;background:#3a362d;color:#e6e1d3}:root[data-skin="donjon"] .skin.thc.on em{background:#e6e1d3;color:#0f0e0c}
 .skin.sk-donjon i{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 48' preserveAspectRatio='xMidYMax slice'%3E%3Crect width='80' height='48' fill='%230b0b0a'/%3E%3Ccircle cx='62' cy='12' r='6' fill='%23e6e1d3'/%3E%3Cpath d='M0 36 14 20l9 9 12-15 13 17 10-8 22 15v12H0z' fill='%23575246'/%3E%3Cpath d='M12 48V30h4v-9l3-7 3 7v5h5V16l3-8 3 8v12h5v-6h7v26zM56 48l5-20 5 20zM64 48l6-26 6 26z' fill='%23000'/%3E%3Cpath d='M29 21h2v3h-2zM18 27h2v3h-2zM41 28h2v3h-2z' fill='%23e6e1d3'/%3E%3C/svg%3E") center/cover}
+/* ===== 0.3.9a : records, mode Saga et blason ===== */
+.gel.accset{overflow:visible}   /* la pastille des défis du jour dépasse du bouton : elle ne doit pas être coupée */
+.recs div{gap:1px}.recs small{font-size:11.5px;color:var(--st-ink2,var(--ink-soft))}.recs em{font:800 11.5px var(--font-display);font-style:normal;color:#b87900}.recs .mine{outline:2px solid #f2c14e}
+:root[data-dark] .recs em{color:#ffd76a}
+.mtile[data-v="saga"]{--mc:#b03a5e;--mbg:#ffe9ef;--mgl:rgba(176,58,94,.26);grid-column:1/-1}
+.opt-ic.saga{background:linear-gradient(160deg,#ffd9a8,#c8405f 55%,#5a1a3a)}.opt-ic.saga svg{width:22px;height:22px;fill:#fff}
+.lnf.feud{filter:none!important}
+.ln-feud{fill:none;stroke:#ff4d5e;stroke-width:3;stroke-dasharray:11 7;stroke-linecap:round;stroke-linejoin:round}
+.ln-crack{fill:none;stroke:#fff;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}.ln-crack.in{stroke:#d3122c;stroke-width:3}
+.feudb{position:absolute;right:-9px;top:38%;z-index:6;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-size:15px;font-style:normal;background:#fff;box-shadow:0 0 0 2px #ff4d5e,0 3px 8px rgba(160,0,30,.35)}
+#btnSaga .crest{width:20px;height:22px;fill:none}
+.sgacts .note{margin:-4px 0 6px}
+.cr-top{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;align-items:start;margin-bottom:12px}
+.cr-pv{display:grid;place-items:center;padding:12px;border-radius:18px;background:color-mix(in srgb,var(--ink) 6%,transparent);border:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}.cr-pv svg{width:100%;height:auto;max-width:180px}
+.cr-ed{display:grid;gap:9px;min-width:0}.cr-row{display:grid;gap:4px}.cr-opts{display:flex;flex-wrap:wrap;gap:5px}
+.cr-c,.cr-o{width:34px;height:34px;padding:0;border-radius:10px;border:2px solid color-mix(in srgb,var(--ink) 18%,transparent);cursor:pointer;color:var(--ink)}
+.cr-c{background:var(--cc)}.cr-o{display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 5%,transparent)}.cr-o svg{width:20px;height:22px;fill:currentColor}.cr-o svg .b{fill:none;stroke:currentColor;stroke-width:7}
+.cr-c[aria-pressed="true"],.cr-o[aria-pressed="true"]{border-color:#f2a900;box-shadow:0 0 0 2px #f2a900}
+.cr-orn{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:6px;margin-bottom:8px}
+.cr-orn span{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;padding:7px 10px;border-radius:14px;background:color-mix(in srgb,var(--ink) 5%,transparent)}.cr-orn i{grid-row:1/3;font-size:19px;font-style:normal}
+.cr-orn b{font:800 12.5px var(--font-display)}.cr-orn small{font-size:11px;color:var(--ink-soft)}.cr-orn span:not(.on) i{filter:grayscale(1);opacity:.45}.cr-orn .on{outline:2px solid #f2c14e}
+.rc-ban .crest,.bio-head .crest{width:120px;height:auto}
+@media (max-width:640px){ .cr-top{grid-template-columns:minmax(0,1fr)} .cr-pv svg{max-width:150px} .cr-c,.cr-o{width:38px;height:38px} }
 </style>
 
 <div class="zfx" aria-hidden="true"><i class="ztint"></i><i class="zvig"></i></div>
@@ -3414,6 +3437,7 @@ body.no-deco .donfx :is(.dfog,.dsnow){display:none}
       <button class="gel accset" data-act="acc" id="accSet"></button>
       <button class="gel ghost quitb" data-act="quit" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 2h2v10h-2zM5.6 5.6 7 7a7 7 0 1 0 10 0l1.4-1.4A9 9 0 1 1 5.6 5.6z"/></svg><span data-t="quit"></span></button>
       <button class="gel gold" data-act="achs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 7.4 12H7a4 4 0 0 1-4-4V5h4zM5 7v1a2 2 0 0 0 2 2V7zm12 0v3a2 2 0 0 0 2-2V7z"/></svg><span data-t="ach_title"></span></button>
+      <button class="gel ghost" data-act="records"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v18H9zM2 11h6v10H2zm14-3h6v13h-6z"/></svg><span data-t="rec_btn"></span></button>
       <button class="gel shopb" data-act="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7V6a4 4 0 0 1 8 0v1h-2V6a2 2 0 0 0-4 0v1zM4.2 8h15.6l-1.1 12.2A2 2 0 0 1 16.7 22H7.3a2 2 0 0 1-2-1.8z"/></svg><span data-t="shop"></span></button>
       <button class="gel invb" data-act="inv"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2.5 10V8.6A4.6 4.6 0 0 1 7.1 4h9.8a4.6 4.6 0 0 1 4.6 4.6V10zM6.4 5.5v4.5h1.7V5.3zm9.5-.2v4.7h1.7V5.5zM2.5 11.6h7.6v2.2a1.9 1.9 0 0 0 3.8 0v-2.2h7.6V19a3 3 0 0 1-3 3h-13a3 3 0 0 1-3-3zm3.9 1.6V20.4h1.7v-7.2zm9.5 0v7.2h1.7v-7.2zM10.6 10h2.8v3.5a1.4 1.4 0 0 1-2.8 0z"/></svg><span data-t="inv_title"></span><i class="invdot" hidden></i></button>
       <button class="gel ghost" data-act="themes"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A5.6 5.6 0 0 0 22 9.8C22 5.5 17.5 2 12 2zM6.5 13a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg><span data-t="themes"></span></button>
@@ -3468,6 +3492,7 @@ body.no-deco .donfx :is(.dfog,.dsnow){display:none}
             <button type="button" class="mtile" data-act="modepick" data-v="royal" role="radio" aria-checked="false"><span class="opt-ic royal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v2H3zm0-2 1.5-9 4.5 4 3-6 3 6 4.5-4L21 16z"/></svg></span><span class="mt-txt"><b data-t="md_royal"></b><small data-t="mt_royal"></small></span></button>
             <button type="button" class="mtile" data-act="modepick" data-v="zombie" role="radio" aria-checked="false"><span class="opt-ic zomb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3.2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zM7 14.8a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm10 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm-5 4.2c-1.4 0-2.6-.6-3.4-1.6l1.5-1.2c.5.6 1.2.9 1.9.9s1.4-.3 1.9-.9l1.5 1.2c-.8 1-2 1.6-3.4 1.6z"/></svg></span><span class="mt-txt"><b data-t="md_zombie"></b><small data-t="mt_zombie"></small></span></button>
             <button type="button" class="mtile" data-act="modepick" data-v="money" role="radio" aria-checked="false"><span class="opt-ic mny"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2.2a7.8 7.8 0 1 1 0 15.6 7.8 7.8 0 0 1 0-15.6zM11.1 6v1.3c-1.7.3-2.8 1.5-2.8 3 0 1.7 1.3 2.5 3 2.9 1.3.3 1.8.6 1.8 1.2s-.6 1-1.6 1c-1.1 0-2-.4-2.6-1L7.7 15.8c.8.8 2 1.3 3.4 1.4V18.5h1.8v-1.3c1.8-.3 2.9-1.5 2.9-3.1 0-1.7-1.2-2.5-3-2.9-1.3-.3-1.8-.6-1.8-1.1s.5-.9 1.4-.9c.9 0 1.7.3 2.3.8l1.1-1.4c-.7-.6-1.7-1-2.9-1.1V6z"/></svg></span><span class="mt-txt"><b data-t="md_money"></b><small data-t="mt_money"></small></span></button>
+            <button type="button" class="mtile" data-act="modepick" data-v="saga" role="radio" aria-checked="false"><span class="opt-ic saga"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 3h18v9c0 5-4 8-9 10-5-2-9-5-9-10zm9 14.6c3.4-1.9 5-3.4 5-5.600 0-1.500-1.100-2.500-2.500-2.500-1 0-1.900.5-2.500 1.400-.6-.9-1.500-1.400-2.500-1.400C8.100 9.500 7 10.500 7 12c0 2.200 1.600 3.700 5 5.600z"/></svg></span><span class="mt-txt"><b data-t="md_saga"></b><small data-t="mt_saga"></small></span><em class="mbeta new" data-t="new_tag"></em></button>
           </div></div>
           <div class="mgroup"><div class="mgh"><span>🌌</span><b data-t="mg_worlds"></b></div><div class="mgrid g3">
             <button type="button" class="mtile" data-act="modepick" data-v="vs" role="radio" aria-checked="false"><span class="opt-ic vs"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4.5 4.5l10 10M11.5 17.5l6-6M15 15l4.5 4.5M19.5 4.5l-10 10M6.5 11.5l6 6M9 15l-4.5 4.5"/></g></svg></span><span class="mt-txt"><b data-t="md_vs"></b><small data-t="mt_vs"></small></span></button>
@@ -3482,6 +3507,7 @@ body.no-deco .donfx :is(.dfog,.dsnow){display:none}
         <div class="modepanel" id="fModePanel">
           <p class="modedesc" id="fModeDesc"></p>
           <div class="msub" id="fCustBox" hidden></div>
+          <div class="msub" id="fLegBox" hidden><span class="lab" data-t="r_legal"></span><div class="pills rulepills" role="group"><button type="button" data-act="legpick" data-v="16">16</button><button type="button" data-act="legpick" data-v="18">18</button><button type="button" data-act="legpick" data-v="21">21</button></div><small class="fieldhint" data-t="r_legal_hint"></small></div>
           <div class="msub" id="fVsBox" hidden></div>
           <div class="msub" id="fRuleBox" hidden><span class="lab" data-t="lab_rule"></span>
             <div class="pills rulepills" role="group"><button type="button" data-act="rulepick" data-v="patri" data-t="rule_patri" aria-pressed="true"></button><button type="button" data-act="rulepick" data-v="matri" data-t="rule_matri" aria-pressed="false"></button><button type="button" data-act="rulepick" data-v="both" data-t="rule_both" aria-pressed="false"></button></div>
@@ -3544,6 +3570,7 @@ body.no-deco .donfx :is(.dfog,.dsnow){display:none}
         <h2 id="treeTitle"></h2>
         <span class="stats" id="treeStats"></span><span class="lifex" id="treeLife" hidden></span>
         <div class="thbtns">
+        <button class="gel ghost exportb" id="btnSaga" data-act="saga" hidden></button>
         <button class="gel ghost exportb statsb" id="btnStats" data-act="stats" data-ta="st_btn" data-tt="st_btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10h3v10H4zm6 0V4h3v16h-3zm6 0v-7h3v7h-3z"/></svg><span data-t="st_btn"></span></button>
         <button class="gel ghost exportb" id="btnExport" data-act="export" data-ta="ex_btn" data-tt="ex_btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v8.6l2.8-2.8 1.4 1.4L12 16.4l-5.2-5.2 1.4-1.4 2.8 2.8V4a1 1 0 0 1 1-1zM5 15h2v3h10v-3h2v3a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/></svg><span data-t="ex_btn"></span></button>
         <div class="pills" id="viewSw" role="group" hidden>
@@ -3609,9 +3636,24 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const BAIN_COLS = ['#3af4ff','#ff4fe0','#ffe84a','#ffffff','#b48cff'];   // 0.2.3d : les couleurs du thème Bain d'étoile
 const isBain = () => document.documentElement.dataset.skin === 'bain';
 let CTRY = 'fr';                                        // pays de la partie : 'fr' ou 'uk' (voir « Pays de la lignée »)
-const APP_VERSION = '0.3.8b';
+const APP_VERSION = '0.3.9a';
 /* Notes de mise à jour (la plus récente en premier) */
 const PATCHNOTES = [
+  {v:'0.3.9a', date:{fr:'23 décembre 2026', en:'December 23, 2026', de:'23. Dezember 2026', es:'23 de diciembre de 2026'},
+   fr:['Nouveau mode « Saga » : le jeu classique, avec des histoires. Les succès comptent comme en mode Normal, et tous les événements du mode Normal (couples, études, adoption, sports extrêmes, alpaga, grand voyage) y ont déménagé : le mode Normal n’a plus de fenêtres d’événement.',
+       'Mode Saga, les secrets de famille : un enfant caché, un jumeau séparé à la naissance, une fausse identité ou une fortune volée naissent en silence, et ressortent parfois une génération plus tard. À toi de révéler (l’arbre gagne une branche, ou un nouveau nom) ou d’étouffer, au risque que tout éclate.',
+       'Mode Saga, les brouilles : des frères et sœurs se fâchent, leur fil se fissure dans l’arbre. Un mariage ou un enterrement peut les réconcilier, et la rancune passe parfois aux enfants.',
+       'Mode Saga, le blason : compose l’écu de ta famille (forme, découpe, couleurs, emblème, devise). Il gagne des ornements avec la lignée : couronne, étoiles, épées, lauriers, cœur, colombes. Il s’affiche dans le récap, la biographie et les images de l’arbre.',
+       'Nouveau : les records, communs à toutes tes parties : le plus d’enfants, le plus de membres vivants en même temps, l’âge le plus avancé (nom, naissance et mort) et le plus de conjoints. À voir dans le récap, les Statistiques et sur l’écran de départ.',
+       'Le choix de la majorité (16, 18 ou 21 ans) est de retour dans les modes Normal, Saga, Royal, Zombie et Argent.',
+       'Correction : la pastille rouge des défis du jour, sur le bouton du niveau, n’est plus coupée.'],
+   en:['New “Saga” mode: the classic game, with stories. Achievements count as in Normal mode, and every event from Normal mode (couples, studies, adoption, extreme sports, alpaca, the big trip) has moved there: Normal mode has no event windows any more.',
+       'Saga mode, family secrets: a hidden child, a twin separated at birth, a false identity or a stolen fortune begin in silence and sometimes come out a generation later. Reveal them (the tree gains a branch, or a new name) or hush them up, at the risk of it all coming out.',
+       'Saga mode, feuds: siblings fall out and their line cracks in the tree. A wedding or a funeral can bring them back together, and a grudge sometimes passes on to the children.',
+       'Saga mode, the coat of arms: design your family’s shield (shape, pattern, colours, emblem, motto). It gains ornaments with the line: crown, stars, swords, laurels, heart, doves. It shows in the recap, the biography and tree images.',
+       'New: records shared by all your games: most children, most members alive at once, oldest age (name, birth and death) and most partners. See them in the recap, in Statistics and on the start screen.',
+       'The legal age choice (16, 18 or 21) is back in Normal, Saga, Royal, Zombie and Money modes.',
+       'Fixed: the red daily-challenge badge on the level button is no longer cut off.']},
   {v:'0.3.8b', date:{fr:'23 décembre 2026', en:'December 23, 2026', de:'23. Dezember 2026', es:'23 de diciembre de 2026'},
    fr:['Nouveau thème « Dungeon synth » : le jeu devient une vieille cassette photocopiée, noir et os. Un château, une lune, une forêt de sapins et un pèlerin dans la brume, dessinés pour la taille de ton écran, avec la neige qui tombe.',
        'Il a ses lettres gothiques, ses cadres à double filet, ses boutons façon étiquette imprimée, et sa propre musique : orgue, clavecin, voix lointaine et tambour de procession.',
@@ -6032,7 +6074,7 @@ fr:{
   ev_a_2:p=>`Doit-${g(p,'il','elle')} passer par l'adoption ?`,
   log_ev_a_log:(p,c)=>`${nm(p)} adopte ${fn(c)}, ${g(per(c),'un garçon','une fille')} de ${TX.fr.ans(ageAt(per(c), S.t))}.`, log_ev_a_no_log:p=>`${nm(p)} renonce à adopter… et sombre dans la déprime.`,
   shop_all:'Tout', shop_buy:'Acheter', shop_unavail:'Indisponible', shop_avail:'Disponible', shop_n_avail:n=>`${n} achat${n>1?'s':''} possible${n>1?'s':''}`,
-  set_events:"Événements", set_events_hint:'Les fenêtres qui mettent le jeu en pause pour te faire choisir (couples, études…).', name_reroll:"D'autres idées",
+  set_events:"Événements", set_events_hint:'Les fenêtres qui mettent le jeu en pause pour te faire choisir (modes Saga, Argent, Versus et Personnalisée).', name_reroll:"D'autres idées",
   log_zrepel:p=>`🛡️ ${nm(p)} repousse l'attaque d'un zombie ! ${g(per(p),'Il','Elle')} ne pourra pas le refaire.`,
   skin_vwave:'Vaporwave', skin_coral:'Corail', shop_coral:'Thème Corail', shop_coral_d:"Plonge dans les abysses : une eau profonde et sombre, illuminée de bioluminescence.",
   skin_locked_vwave:'Se débloque quand un membre de la famille est fan de vaporwave.', skin_locked_coral:"S'achète dans la boutique pour 3 400 Cyn.",
@@ -6226,7 +6268,7 @@ fr:{
   r_oldAge:'Mort de vieillesse', r_oldAge_hint:"Désactivé : personne ne meurt de vieillesse, la vie s'arrête au plus tard à 150 ans.",
   r_diseases:'Maladies et accidents', r_diseases_hint:"Désactivé : plus de maladies ni d'accidents (les addictions restent actives).",
   r_legend:'Mode Légende', r_legend_hint:"Seul « Faire un enfant » est possible : ni mariage ni séparation, et chacun s'en va à 33 ans.",
-  r_legal:'Âge légal', r_legal_hint:'Pour les rencontres, mariages, naissances et addictions.',
+  r_legal:'Majorité (âge légal)', r_legal_hint:'Pour les rencontres, mariages, naissances et addictions.',
   r_boys:'Naissances de garçons', r_twins:'Jumeaux', r_triplets:'Triplés', r_quads:'Quadruplés', r_illness:'Fréquence des maladies',
   r_conds:'Particularités à la naissance', r_inherit:'Hérédité des particularités', r_addict:'Addictions', r_star:'Stars', r_crim:'Criminels',
   r_reset:'Rétablir les valeurs par défaut', legend_note:'Mode Légende : ni mariage ni séparation.', legend_badge:'Mode Légende',
@@ -6555,7 +6597,7 @@ en:{
   ev_a_2:p=>`Should ${g(p,'he','she')} adopt?`,
   log_ev_a_log:(p,c)=>`${nm(p)} adopts ${fn(c)}, a ${ageAt(per(c), S.t)}-year-old ${g(per(c),'boy','girl')}.`, log_ev_a_no_log:p=>`${nm(p)} gives up on adopting… and sinks into depression.`,
   shop_all:'All', shop_buy:'Buy', shop_unavail:'Unavailable', shop_avail:'Available', shop_n_avail:n=>`${n} available`,
-  set_events:'Events', set_events_hint:'Windows that pause the game to let you choose (couples, studies…).', name_reroll:'Other ideas',
+  set_events:'Events', set_events_hint:'Windows that pause the game to let you choose (Saga, Money, Versus and Custom modes).', name_reroll:'Other ideas',
   log_zrepel:p=>`🛡️ ${nm(p)} fights off a zombie attack! It won't work twice.`,
   skin_vwave:'Vaporwave', skin_coral:'Coral', shop_coral:'Coral theme', shop_coral_d:'Dive into the abyss: deep, dark water lit by bioluminescence.',
   skin_locked_vwave:'Unlocks when a family member is a vaporwave fan.', skin_locked_coral:'Buy it in the shop for 3,400 Cyn.',
@@ -7076,7 +7118,7 @@ TX.de = {
   ev_a_2:p=>`Soll ${g(p,'er','sie')} adoptieren?`,
   log_ev_a_log:(p,c)=>`${nm(p)} adoptiert ${fn(c)}, ${g(per(c),'einen Jungen','ein Mädchen')} von ${ageAt(per(c), S.t)} Jahren.`, log_ev_a_no_log:p=>`${nm(p)} verzichtet auf eine Adoption… und versinkt in einer Depression.`,
   shop_all:'Alles', shop_buy:'Kaufen', shop_unavail:'Nicht verfügbar', shop_avail:'Verfügbar', shop_n_avail:n=>`${n} verfügbar`,
-  set_events:'Ereignisse', set_events_hint:'Fenster, die das Spiel anhalten, damit du wählst (Paare, Studium…).', name_reroll:'Andere Ideen',
+  set_events:'Ereignisse', set_events_hint:'Fenster, die das Spiel anhalten, damit du wählst (Modi Saga, Geld, Versus und Benutzerdefiniert).', name_reroll:'Andere Ideen',
   log_zrepel:p=>`🛡️ ${nm(p)} wehrt einen Zombieangriff ab! Ein zweites Mal klappt das nicht.`,
   skin_vwave:'Vaporwave', skin_coral:'Koralle', shop_coral:'Design Koralle', shop_coral_d:'Tauche in die Tiefsee: dunkles, tiefes Wasser voller Biolumineszenz.',
   skin_locked_vwave:'Wird freigeschaltet, wenn ein Familienmitglied Vaporwave-Fan ist.', skin_locked_coral:'Im Shop für 3.400 Cyn erhältlich.',
@@ -7600,7 +7642,7 @@ TX.es = {
   ev_a_2:p=>`¿Debería adoptar?`,
   log_ev_a_log:(p,c)=>`${nm(p)} adopta a ${fn(c)}, ${gs(per(c),'un niño','una niña')} de ${ageAt(per(c), S.t)} años.`, log_ev_a_no_log:p=>`${nm(p)} renuncia a adoptar… y cae en una depresión.`,
   shop_all:'Todo', shop_buy:'Comprar', shop_unavail:'No disponible', shop_avail:'Disponible', shop_n_avail:n=>`${n} disponible${n>1?'s':''}`,
-  set_events:'Acontecimientos', set_events_hint:'Ventanas que pausan el juego para que elijas (parejas, estudios…).', name_reroll:'Otras ideas',
+  set_events:'Acontecimientos', set_events_hint:'Ventanas que pausan el juego para que elijas (modos Saga, Dinero, Versus y Personalizado).', name_reroll:'Otras ideas',
   log_zrepel:p=>`🛡️ ¡${nm(p)} rechaza el ataque de un zombi! No funcionará dos veces.`,
   skin_vwave:'Vaporwave', skin_coral:'Coral', shop_coral:'Tema Coral', shop_coral_d:'Sumérgete en el abismo: aguas profundas y oscuras iluminadas por la bioluminiscencia.',
   skin_locked_vwave:'Se desbloquea cuando alguien de la familia es fan del vaporwave.', skin_locked_coral:'Cómpralo en la tienda por 3400 Cyn.',
@@ -9432,6 +9474,7 @@ function log(kind, k, a, d, forceToast){
   if((S.auto || S.familyAuto) && (kind === 'work' || kind === 'move' || kind === 'interest') && a && a[0] !== S.activeId) return;   // mode auto : journal centré sur l'essentiel
   const e = {d: d ?? today(), kind, k, a: a || []};
   if(kind === 'birth' && k !== 'multi' && !VSH && !S.headless) { const cid = k === 'ev_a_log' || k === 'it_clone' ? e.a[1] : e.a[0]; accBirth(cid); custBirth(cid); }   // 0.3.4a : XP de compte
+  if(S.saga && !VSH && !S.headless && (kind === 'death' || kind === 'wed')) sagaOcc(kind, e.a, e.d);   // 0.3.9a : les brouillés se retrouvent
   S.log.push(e); if(S.log.length > 500) S.log.splice(0, S.log.length-500);
   if(!VSH && !S.ttFF && ((TOAST_KINDS.has(kind) && forceToast !== false) || forceToast === true)) toast(e);
   dirty = true;
@@ -10022,7 +10065,7 @@ function openEvent(){
       <div class="evpair">${orb(p, 'xl')}<i class="evbig">${ITEMS[e.item]}</i></div>
       <p class="evtxt">${esc(t('ev_tf_1', p, placeTxt(e.c)))}</p>
       <div class="acts tt-acts"><button class="gel gold wide" data-act="evdo" data-v="take"><span>${esc(t('ev_tf_take', t('it_' + e.item)))}</span></button></div>`, {locked:true});
-  } else S.evQ.shift();
+  } else if(!(S.saga && ['secret','feud','truce'].includes(e.k) && sagaOpen(e, p, day))) S.evQ.shift();   // 0.3.9a
 }
 function tripFam(p, day){                               // 0.2.3a : la personne, son conjoint, ses enfants mineurs (vivants, à la maison)
   const u = currentUnion(p.id), mate = u ? P(u.a === p.id ? u.b : u.a) : null;
@@ -10040,7 +10083,8 @@ function tripEnd(p, day){                                // retour du long voyag
 const ALPACAS = ['Gérard','Bernadette','Pistache','Caramel','Alpacino','Biscotte','Pompon','Lama Del Rey','Gaston','Noisette'];
 function evResolve(v, extra){                          // le choix du joueur (ou du mode auto)
   const e = S.evQ.shift(), p = P(e.id), day = today(); if(!p) return;
-  if(e.k === 'couple'){
+  if(S.saga && ['secret','feud','truce'].includes(e.k)) sagaResolve(e, p, v, day);   // 0.3.9a
+  else if(e.k === 'couple'){
     const q = P(e.pid), u = currentUnion(e.a);
     if(v === 'stay'){                                  // 1 à 5 ans plus tard : il ou elle devient criminel et vise d'abord son conjoint
       p.crim = {day: day + rnd(1, 5) * 365 + rnd(0, 364), declared:false, fate:null, target: q ? q.id : null};
@@ -10101,6 +10145,7 @@ function studyJob(st, day, p){
   return ok(j) ? j : pickJob(yearOf(day), p, true);
 }
 function evYear(p, A, day){                            // à chaque anniversaire : peut-être un événement
+  if(!S.saga && !S.cust && !S.money && !S.vs) return;   // 0.3.9a : plus d'événements en mode Normal, ils sont dans le mode Saga
   if(S.headless || !SET.events || S.auto || S.zombie || royalOn() || p.death != null || p.lost || p.zombie || !inFamily(p)) return;   // 0.2.1a : ni Zombie, ni Royal, ni si les pop-ups sont coupés
   // une relation de plus de 20 ans à bout de souffle : 0,9 % par an et par couple
   const u = currentUnion(p.id);
@@ -11051,7 +11096,7 @@ function custRules(c){                                     // les règles effect
 }
 function custApply(){                                      // à chaque entrée en partie (et à chaque réglage) : les règles de la partie, ou les règles par défaut
   const c = S && S.cust ? S.cust : null;
-  R = c ? custRules(c) : Object.assign({}, RULES_DEF);
+  R = c ? custRules(c) : Object.assign({}, RULES_DEF, S && S.legal ? {legal: S.legal, pairMin: S.legal} : null);   // 0.3.9a : majorité choisie au départ
   CAL = c && c.cal && c.cal.on ? c.cal : null;
   if(c && S.people){
     S.noAch = true;
@@ -11374,7 +11419,9 @@ function stData(){
   const buckets = Array.from({length: nB}, (_, i) => ({y: b0 + i * step, births: 0, deaths: 0, pop: 0, lifeSum: 0, lifeN: 0, aliveB: 0}));
   for(const p of all){ const by = stY(bornD(p)), bi = Math.floor((by - b0) / step); if(buckets[bi]) buckets[bi].births++;
     if(p.death != null){ const di = Math.floor((stY(p.death) - b0) / step); if(buckets[di]) buckets[di].deaths++; const A = ageAt(p, p.death); if(buckets[bi] && A >= 0){ buckets[bi].lifeSum += A; buckets[bi].lifeN++; } } else if(buckets[bi]) buckets[bi].aliveB++; }
-  for(const b of buckets){ const ty = Math.min(y1, b.y + step - 1), td = fromYMD(ty, 6, 1); b.pop = all.filter(p => bornD(p) <= td && (p.death == null || p.death > td)).length; }
+  const came = new Map(); for(const u of S.unions) came.set(u.b, Math.min(came.get(u.b) ?? Infinity, u.start));   // 0.3.9a : un conjoint compte à partir de son couple, comme dans les records
+  const since = p => p.blood ? bornD(p) : came.get(p.id) ?? bornD(p);
+  for(const b of buckets){ const ty = Math.min(y1, b.y + step - 1), td = fromYMD(ty, 6, 1); b.pop = all.filter(p => since(p) <= td && (p.death == null || p.death > td)).length; }
   const alive = all.filter(p => p.death == null), dead = all.filter(p => p.death != null);
   const cnt = (arr, f) => { const m = new Map(); for(const x of arr){ const k = f(x); if(k) m.set(k, (m.get(k) || 0) + 1); } return [...m.entries()].sort((a, b) => b[1] - a[1]); };
   const jobOf = p => { const w = p.work; if(S.fic){ return w && w.s === 'fjob' ? ficJobName(w.j, p) : ''; } if(p.star && p.star.famous) return FL('Star', 'Star'); if(w && (w.s === 'job' || w.s === 'star') && w.job) return jobName(w.job, p); if(w && w.s === 'mil') return FL('Militaire', 'Soldier'); if(w && w.s === 'retired' && p.jobs && p.jobs.length){ const j = p.jobs[p.jobs.length - 1]; return j && j.job ? jobName(j.job, p) : ''; } return ''; };
@@ -11448,9 +11495,10 @@ function openStats(tab, re){
     body = stTiles(D) + stLine(D, 'pop', FL('Les vivants au fil du temps', 'The living over time'), '#257de0', v => cynFmt(Math.round(v))) + stBars(D)
       + stLine(D, 'life', FL('Âge au décès selon l’époque de naissance', 'Age at death by birth period'), '#00b894', ageU) + stPyramid(D)
       + `<div class="st-grid2">${stList(FL('Les prénoms de la lignée', 'Names of the line'), D.names, '#6a4ce2')}${stList(FL('Les métiers', 'Jobs'), D.jobs, '#257de0')}${stList(FL('Les causes de décès', 'Causes of death'), D.causes, '#f47230')}${stList(FL('Où vivent-ils ?', 'Where do they live?'), D.cities, '#00b894')}</div>`;
-  } else body = bioHTML();
-  openModal(`<div class="m-head"><div class="eyebrow">${esc(t('family', familyName(P(S.founderId))))} · ${esc(fmt(S.t))}</div><h2>${ST_TAB === 'stats' ? FL('Statistiques de la lignée', 'Line statistics') : FL('La biographie de la famille', 'The family biography')}</h2></div>
-    <div class="ficalbtabs sttabs"><button type="button" data-act="sttab" data-v="stats" aria-pressed="${ST_TAB === 'stats'}">📊<small>${FL('Statistiques', 'Statistics')}</small></button><button type="button" data-act="sttab" data-v="bio" aria-pressed="${ST_TAB === 'bio'}">📖<small>${FL('Biographie', 'Biography')}</small></button></div>
+  } else if(ST_TAB === 'rec'){ recUpdate(); body = recAll(); }
+  else body = bioHTML();
+  openModal(`<div class="m-head"><div class="eyebrow">${esc(t('family', familyName(P(S.founderId))))} · ${esc(fmt(S.t))}</div><h2>${ST_TAB === 'stats' ? FL('Statistiques de la lignée', 'Line statistics') : ST_TAB === 'rec' ? FL('Les records', 'Records') : FL('La biographie de la famille', 'The family biography')}</h2></div>
+    <div class="ficalbtabs sttabs"><button type="button" data-act="sttab" data-v="stats" aria-pressed="${ST_TAB === 'stats'}">📊<small>${FL('Statistiques', 'Statistics')}</small></button><button type="button" data-act="sttab" data-v="bio" aria-pressed="${ST_TAB === 'bio'}">📖<small>${FL('Biographie', 'Biography')}</small></button><button type="button" data-act="sttab" data-v="rec" aria-pressed="${ST_TAB === 'rec'}">🏅<small>${FL('Records', 'Records')}</small></button></div>
     ${body}<div class="m-actions">${ST_TAB === 'bio' ? `<button class="gel" data-act="biodl"><span>💾 ${FL('Télécharger', 'Download')}</span></button><button class="gel ghost" data-act="biocopy"><span>📋 ${FL('Copier le texte', 'Copy text')}</span></button>` : ''}<button class="gel lime" data-act="${RC_BACK ? 'rcback' : 'close'}"><span>${RC_BACK ? '↩ ' + FL('Retour au récap', 'Back to the recap') : FL('Fermer', 'Close')}</span></button></div>`, {sound: !re});
   $('#modal').classList.add('wide', 'stm'); if(re) $('#modal').scrollTop = keep;
 }
@@ -11493,6 +11541,7 @@ function bioPerson(p){
     const y = bioYear(u.marriedAt != null ? u.marriedAt : u.start);
     s.push(u.married ? FL(`${pre ? pre[0] + 'en' : 'En'} ${y}, ${he ? 'elle' : 'il'} épouse ${q.first} ${q.last}${endFr}.`, `${pre ? pre[1] + 'in' : 'In'} ${y}, ${he ? 'she' : 'he'} marries ${q.first} ${q.last}${endEn}.`)
       : FL(`${pre ? pre[0] + (he ? 'elle' : 'il') : (he ? 'Elle' : 'Il')} partage sa vie avec ${q.first} ${q.last}${endFr}.`, `${pre ? pre[1] + (he ? 'she' : 'he') : (he ? 'She' : 'He')} shares life with ${q.first} ${q.last}${endEn}.`)); });
+  s.push(...sagaBio(p));   // 0.3.9a
   if(kids.length){ const names = kids.slice(0, 6).map(c => c.first), more = kids.length - names.length, list = names.join(', ') + (more > 0 ? FL(` et ${more} autre${more > 1 ? 's' : ''}`, ` and ${more} more`) : '');
     s.push(kids.length === 1 ? FL(`${he ? 'Elle' : 'Il'} a un enfant, ${list}.`, `${he ? 'She' : 'He'} has one child, ${list}.`) : FL(`${he ? 'Elle' : 'Il'} a ${kids.length} enfants : ${list}.`, `${he ? 'She' : 'He'} has ${kids.length} children: ${list}.`)); }
   if(p.death != null){ let dt = ''; try{ dt = S.fic ? ficDeathTxt(p) : t('death_sentence', p, ageAt(p, p.death)); }catch(e){} s.push(dt || FL(`${p.first} meurt ${bioDate(p.death)}, à ${ageAt(p, p.death)} ans.`, `${p.first} dies ${bioDate(p.death)}, aged ${ageAt(p, p.death)}.`)); }
@@ -11513,7 +11562,7 @@ function bioHTML(){
   const D = {gens: gens.length, alive: fam.filter(p => p.death == null).length};
   const pro = FL(`Voici l’histoire de la famille ${name}. Tout commence avec ${f.first} ${f.last}${f.birthCity ? ', ' + (f.sex === 'F' ? 'née' : 'né') + ' à ' + cityName(f.birthCity) : ''}. ${fam.length > 1 ? `Au fil de ${D.gens > 1 ? D.gens + ' générations' : 'cette première génération'}, ${fam.length} personnes ont porté son sang. ${D.alive ? `Aujourd’hui, ${D.alive > 1 ? D.alive + ' sont toujours en vie' : 'une seule est toujours en vie'}.` : 'Aujourd’hui, la lignée s’est éteinte.'}` : `Pour l’instant, la famille tient en une seule personne : tout reste à écrire.`}`,
     `This is the story of the ${name} family. It all begins with ${f.first} ${f.last}${f.birthCity ? ', born in ' + cityName(f.birthCity) : ''}. ${fam.length > 1 ? `Over ${D.gens > 1 ? D.gens + ' generations' : 'this first generation'}, ${fam.length} people have carried its blood. ${D.alive ? `Today, ${D.alive > 1 ? D.alive + ' are' : 'only one is'} still alive.` : 'Today, the line has died out.'}` : `For now, the family is just one person: everything is still to be written.`}`);
-  return `<article class="bio" id="bioText"><header class="bio-head"><span>📖</span><h3>${esc(FL(`La saga des ${name}`, `The ${name} saga`))}</h3><p>${esc(pro)}</p></header>${chapters}${n > cap0 ? `<p class="hint">${esc(FL(`… et ${n - cap0} autres membres de la famille.`, `… and ${n - cap0} more family members.`))}</p>` : ''}<p class="bio-end">— ${esc(FL('Fin provisoire. L’histoire continue…', 'To be continued…'))}</p></article>`;
+  return `<article class="bio" id="bioText"><header class="bio-head">${S.saga ? crestSVG(S.saga.crest, S.saga.orn) : '<span>📖</span>'}<h3>${esc(FL(`La saga des ${name}`, `The ${name} saga`))}</h3><p>${esc(pro)}</p></header>${chapters}${n > cap0 ? `<p class="hint">${esc(FL(`… et ${n - cap0} autres membres de la famille.`, `… and ${n - cap0} more family members.`))}</p>` : ''}<p class="bio-end">— ${esc(FL('Fin provisoire. L’histoire continue…', 'To be continued…'))}</p></article>`;
 }
 function bioText(){ const el = document.createElement('div'); el.innerHTML = bioHTML(); return [...el.querySelectorAll('h3,p')].map(x => x.textContent.trim()).join('\n\n'); }
 async function bioDownload(){
@@ -11613,7 +11662,8 @@ let RC_LAST = null, RC_BACK = false;
 function endModal(html, opts){ RC_LAST = [html, opts]; openModal(html, opts); $('#modal').classList.add('wide', 'stm', 'rcm'); const qb = $('.abandb'); if(qb && S && S.over) qb.hidden = true; }   // les victoires où l'on continue gardent le bouton
 const rcDur = s => s >= 3600 ? `${Math.floor(s / 3600)} h ${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}` : `${Math.max(1, Math.round(s / 60))} min`;
 function recapHTML(res){
-  const D = stData(), rc = S.rc, F = S.fic, y = yearOf(S.t), yrs = y - S.startYear, peak = Math.max(D.alive.length, ...D.buckets.map(b => b.pop));
+  const rNow = recUpdate();   // 0.3.9a : les records communs
+  const D = stData(), rc = S.rc, F = S.fic, y = yearOf(S.t), yrs = y - S.startYear, peak = rNow && rNow.alive ? rNow.alive.v : Math.max(D.alive.length, ...D.buckets.map(b => b.pop));
   const B = {win: ['🏆', FL('Victoire', 'Victory'), '#ffb300'], lose: ['💀', FL('Défaite', 'Defeat'), '#ef4a63'], quit: ['🏳️', FL('Abandon', 'Abandoned'), '#8a94a6'], tie: ['🤝', FL('Égalité', 'Draw'), '#3fd0ff']}[res] || ['🏁', FL('Fin de partie', 'Game over'), '#3fd0ff'];
   const tile = (e, v, l) => `<div class="st-tile"><span>${e}</span><b>${v}</b><small>${esc(l)}</small></div>`;
   let tiles = tile('📅', cynFmt(yrs), FL('années de jeu', 'years played')) + tile('⏱️', rc ? rcDur(rc.t) : '—', FL('temps réel joué', 'real time played'))
@@ -11633,9 +11683,10 @@ function recapHTML(res){
     D.stars && [`⭐ ${FL('Stars', 'Stars')}`, D.stars], D.crims && [`🔪 ${FL('Criminels', 'Criminals')}`, D.crims],
     D.causes[0] && [`🕯️ ${FL('Première cause de décès', 'Top cause of death')}`, `${esc(D.causes[0][0])} · ${D.causes[0][1]}`]].filter(Boolean);
   const achs = rc ? rc.ach.filter(id => ACHV[id]) : [];
-  return `<div class="rc-ban" style="--rcc:${B[2]}"><span>${B[0]}</span><b>${B[1]}</b><small>${esc(t('family', familyName(P(S.founderId))))} · ${esc(fmt(S.t))}</small></div>
+  return `<div class="rc-ban" style="--rcc:${B[2]}">${S.saga ? crestSVG(S.saga.crest, S.saga.orn) : ''}<span>${B[0]}</span><b>${B[1]}</b><small>${esc(t('family', familyName(P(S.founderId))))} · ${esc(fmt(S.t))}</small></div>
     <div class="st-tiles">${tiles}</div>
     ${heroes.length ? `<div class="rc-heroes">${heroes.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>` : ''}
+    ${rNow ? `<div class="eyebrow sect">🏅 ${FL('Les records', 'Records')}</div>${recRows(recCat(), rNow)}` : ''}
     ${achs.length ? `<div class="rc-achs">${achs.slice(0, 12).map(id => `<span title="${esc(achDesc(id))}">${medal(id, 'mini')}${esc(achTitle(id))}</span>`).join('')}${achs.length > 12 ? `<span>+${achs.length - 12}</span>` : ''}</div>` : ''}
     ${stLine(D, 'pop', FL('Les vivants au fil du temps', 'The living over time'), '#257de0', v => cynFmt(Math.round(v)))}${stBars(D)}
     <div class="st-grid2">${stList(FL('Les causes de décès', 'Causes of death'), D.causes, '#f47230')}${stList(FL('Les prénoms de la lignée', 'Names of the line'), D.names, '#6a4ce2')}</div>
@@ -11652,9 +11703,278 @@ function gameQuit(){
   save(); sfx.pop(); render(); openQuit();
 }
 
+/* ================= 0.3.9a : LES RECORDS, communs à toutes les parties ================= */
+// Rangés par monde : un dragon de 3 000 ans ou une partie aux règles changées ne doit pas écraser un record humain.
+const REC_KEY = 'lignee.records.v1'; let REC = loadJSON(REC_KEY);
+const recCat = () => !S || S.creative || S.headless ? null : S.fic ? (S.fic.pre ? 'pre' : 'fic') : S.cust ? 'cust' : 'hum';
+const REC_CATS = [['hum', '🌳', 'Toutes les parties', 'All games'], ['fic', '🐉', 'Mode Fictif', 'Fictional mode'], ['pre', '🦣', 'Mode Préhistoire', 'Prehistory mode'], ['cust', '🛠️', 'Partie personnalisée', 'Custom game']];
+const REC_ROWS = [['kids', '🍼', 'Le plus d’enfants', 'Most children'], ['alive', '🌳', 'Le plus de membres vivants en même temps', 'Most members alive at once'], ['old', '🎂', 'L’âge le plus avancé', 'Oldest age'], ['mates', '💞', 'Le plus de conjoints', 'Most partners']];
+function recNow(){                                         // les quatre valeurs de la partie en cours
+  const all = Object.values(S.people).filter(p => !p.lost), yr = d => S.fic ? ficRecY(d) : yearOf(d), out = {}, kids = new Map(), mates = new Map(), came = new Map();
+  for(const c of all) for(const i of c.parents || []) kids.set(i, (kids.get(i) || 0) + 1);
+  for(const u of S.unions){ if(!mates.has(u.a)) mates.set(u.a, new Set()); mates.get(u.a).add(u.b); came.set(u.b, Math.min(came.get(u.b) ?? Infinity, u.start)); }
+  const who = (p, v) => ({v, n: `${p.first || '…'} ${p.last || ''}`.trim(), b: yr(bornD(p)), d: p.death != null ? yr(p.death) : null});
+  const best = f => all.filter(p => p.blood).reduce((m, p) => { const v = f(p); return v > 0 && (!m || v > m[1]) ? [p, v] : m; }, null);
+  const k = best(p => kids.get(p.id) || 0), m = best(p => (mates.get(p.id) || new Set()).size), o = all.filter(p => inFamily(p)).reduce((b, p) => { const a = age(p); return a > 0 && (!b || a > b[1]) ? [p, a] : b; }, null);
+  if(k) out.kids = who(...k); if(m) out.mates = who(...m); if(o) out.old = who(...o);
+  const ev = [];                                           // le plus de vivants au même moment : on rejoue arrivées et départs (un conjoint arrive avec son couple)
+  for(const p of all){ const a = p.blood ? bornD(p) : came.get(p.id); if(a == null) continue; ev.push([a, 1]); if(p.death != null) ev.push([Math.max(a, p.death), -1]); }
+  ev.sort((a, b) => a[0] - b[0] || a[1] - b[1]); let n = 0, top = 0, at = 0; for(const [d, s] of ev){ n += s; if(n > top){ top = n; at = d; } }
+  if(top) out.alive = {v: top, y: yr(at)};
+  return out;
+}
+const ficRecY = d => S.fic.pre ? bioYear(d) : yearOf(d);
+function recUpdate(){                                      // appelé toutes les 10 s de jeu et par le récap
+  const cat = recCat(); if(!cat) return null; if(!S.gid) S.gid = Date.now().toString(36) + rnd(0, 999);
+  const now = recNow(), R0 = REC[cat] = REC[cat] || {}; let ch = false;
+  for(const k in now){ const o = R0[k], e = Object.assign({f: familyName(P(S.founderId)), g: S.gid}, now[k]);
+    if(!o || e.v > o.v || (o.g === S.gid && o.v === e.v && JSON.stringify(o) !== JSON.stringify(e))){ R0[k] = e; ch = true; } }
+  if(ch) store.set(REC_KEY, JSON.stringify(REC)); return now;
+}
+function recRows(cat, now){                                // now : montre aussi le score de la partie en cours
+  const R0 = REC[cat] || {};
+  return `<div class="rc-heroes recs">${REC_ROWS.map(([k, ic, fr, en]) => { const r = R0[k]; if(!r) return `<div><span>${ic} ${esc(FL(fr, en))}</span><b>—</b></div>`;
+    const val = k === 'old' ? FL(`${cynFmt(r.v)} ans`, `${cynFmt(r.v)} years`) : cynFmt(r.v), mine = now && r.g === S.gid;
+    const life = r.n ? `${r.b} – ${r.d != null ? r.d : FL('toujours en vie', 'still alive')}` : FL(`en ${r.y}`, `in ${r.y}`);
+    return `<div class="${mine ? 'mine' : ''}"><span>${ic} ${esc(FL(fr, en))}</span><b>${val}${r.n ? ` · ${esc(r.n)}` : ''}</b><small>${esc(String(life))} · ${esc(t('family', r.f))}</small>${mine ? `<em>🏅 ${FL('Record de cette partie !', 'Set in this game!')}</em>` : now && now[k] ? `<small>${FL('Cette partie', 'This game')} : ${cynFmt(now[k].v)}</small>` : ''}</div>`; }).join('')}</div>`;
+}
+const recAll = () => REC_CATS.filter(c => c[0] === 'hum' || REC[c[0]]).map(([k, ic, fr, en]) => `<div class="eyebrow sect">${ic} ${esc(FL(fr, en))}</div>${recRows(k)}`).join('')
+  + `<p class="hint">${esc(FL('Les records restent d’une partie à l’autre. Les modes Normal, Saga, Royal, Zombie, Argent et Versus partagent le même tableau. Le mode libre ne compte pas.', 'Records are kept from game to game. Normal, Saga, Royal, Zombie, Money and Versus share the same board. Free mode does not count.'))}</p>`;
+function openRecords(){
+  openModal(`<div class="m-head"><div class="eyebrow">🏅</div><h2>${FL('Les records', 'Records')}</h2></div>${recAll()}<div class="m-actions"><button class="gel lime" data-act="close"><span>${FL('Fermer', 'Close')}</span></button></div>`);
+  $('#modal').classList.add('wide', 'stm');
+}
+
+/* ================= 0.3.9a : LE MODE SAGA (secrets, brouilles et blason) ================= */
+// S.saga = {sec: secrets enfouis, done: histoires connues, feud: brouilles, crest: blason, orn: ornements gagnés, nextSec, nextFeud}
+// Le mode Normal n'a plus d'événements : ils vivent ici (evYear), avec les secrets et les brouilles (sagaYear).
+const SG_Y = 365.25, sgN = p => `${p.first || '…'} ${p.last || ''}`.trim(), sgE = (p, m, f) => p.sex === 'F' ? f : m;
+const sgOk = p => !!(p && p.death == null && !p.lost && !p.zombie && !jailed(p));
+const sgKids = id => Object.values(S.people).filter(c => c.parents && c.parents.includes(id));
+const sgSib = (a, b) => a.id !== b.id && !!(a.parents && b.parents && a.parents.some(i => i != null && b.parents.includes(i)));
+const sgClose = (a, b) => !!(a && b) && (a.id === b.id || sgSib(a, b) || (a.parents || []).includes(b.id) || (b.parents || []).includes(a.id) || S.unions.some(u => (u.a === a.id && u.b === b.id) || (u.a === b.id && u.b === a.id)));
+const sgNear = (x, a) => sgClose(x, a) || (x.parents || []).some(i => sgClose(P(i), a));   // jusqu'aux neveux et nièces
+function sagaNew(day, name){
+  let h = 7; for(const c of name || 'x') h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const T = Object.keys(CR_T), at = (o, k) => o[Math.floor(h / k) % o.length], c1 = at(T, 1), c2 = at(T.filter(x => x !== c1), 11), c3 = at(T.filter(x => x !== c1 && x !== c2), 97);
+  return {sec: [], done: [], feud: [], orn: {}, hush: 0, n: 1, nextSec: day + Math.round(rnd(4, 12) * SG_Y), nextFeud: day + Math.round(rnd(12, 22) * SG_Y),
+    crest: {sh: at(Object.keys(CR_S), 5), pa: at(Object.keys(CR_P), 23), em: at(CR_E, 41)[0], c1, c2, c3, mo: ''}};
+}
+const sagaLog = (kind, fr, en, day, tst) => log(kind, 'saga', [fr, en], day, tst);
+const sagaFeuds = () => S.saga ? S.saga.feud.filter(f => f.at <= S.t && (f.end == null || f.end > S.t) && P(f.a) && P(f.b)) : [];   // à la date affichée (vidéo comprise)
+let FEUD_IDS = new Set();                                   // les brouillés, recalculés à chaque dessin de l'arbre
+function sagaFeud(a, b, day, why){
+  if(!a || !b || S.saga.feud.some(f => f.end == null && [f.a, f.b].includes(a.id) && [f.a, f.b].includes(b.id))) return;
+  S.saga.feud.push({a: a.id, b: b.id, at: day, why, end: null}); dirty = true;
+  sagaLog('sad', `💢 ${sgN(a)} et ${sgN(b)} sont brouillés : ${SG_WHY[why][0]}.`, `💢 ${sgN(a)} and ${sgN(b)} have fallen out: ${SG_WHY[why][1]}.`, day, true);
+}
+const SG_WHY = [
+  ['une remarque de trop au repas de famille', 'one remark too many at the family dinner'], ['un prêt jamais remboursé', 'a loan never paid back'], ['une vieille histoire d’amour', 'an old love story'],
+  ['la politique', 'politics'], ['une promesse oubliée', 'a forgotten promise'], ['le choix d’un prénom', 'the choice of a baby name'], ['une lettre lue sans permission', 'a letter read without permission'], ['une jalousie d’enfance', 'a childhood jealousy'],
+  ['un héritage de rancune', 'an inherited grudge'], ['un enfant caché', 'a hidden child'], ['une fortune volée', 'a stolen fortune']];   // les trois derniers : jamais tirés au hasard
+
+/* ---------- la vie des secrets ---------- */
+function sagaSecret(day){                                   // un nouveau secret naît, sans rien dire à personne
+  const used = new Set(S.saga.sec.map(s => s.id)), fam = living().filter(p => sgOk(p) && inFamily(p) && !used.has(p.id)), A = p => ageAt(p, day), y = n => day + Math.round(n * SG_Y);
+  const c = {child: fam.filter(p => p.blood && A(p) >= 18 && A(p) <= (p.sex === 'F' ? 42 : 58)),
+    twin: fam.filter(p => p.blood && !p.adopted && !p.multi && !p.paraLink && p.parents && p.parents.length === 2 && P(p.parents[0]) && P(p.parents[1]) && A(p) <= 45),
+    ident: fam.filter(p => !p.blood && !p.egg && A(p) >= 18 && S.unions.some(u => u.b === p.id && u.end == null)), loot: fam.filter(p => p.blood && A(p) >= 25)};
+  const ks = Object.keys(c).filter(k => c[k].length && k !== S.saga.last); if(!ks.length) return false;   // jamais deux fois de suite la même histoire
+  const k = pick(ks), p = pick(c[k]), due = {child: [18, 45], twin: [10, 35], ident: [6, 28], loot: [22, 50]}[k];
+  S.saga.sec.push({sid: S.saga.n++, k, id: p.id, at: day, due: y(rnd(...due)), sx: Math.random() < .5 ? 'F' : 'M', n: 0}); S.saga.last = k;
+  sagaLog('info', '🤫 Quelque chose s’est passé dans la famille. Personne n’en parle.', '🤫 Something happened in the family. Nobody talks about it.', day, false);
+  return true;
+}
+function sagaFinder(s, day){                                // qui découvre la vérité ?
+  const p = P(s.id), ad = x => sgOk(x) && ageAt(x, day) >= R.legal; if(s.k !== 'loot' && ad(p)) return p;
+  const near = sgKids(s.id).filter(ad), fam = living().filter(x => x.blood && x.id !== s.id && ad(x));
+  return near.length ? pick(near) : fam.length ? pick(fam) : null;
+}
+function sagaYear(day){                                     // une fois par an
+  const G = S.saga;
+  for(const f of G.feud) if(f.end == null){ const x = [P(f.a), P(f.b)].find(p => p && p.death != null); if(x){ f.end = Math.max(f.at, x.death); f.how = 'dead'; dirty = true; } }   // mort sans passer par le journal (voyage dans le temps)
+  if(!SET.events) return;
+  G.sec = G.sec.filter(s => P(s.id));                       // un voyage dans le temps a pu effacer quelqu'un
+  if(day >= G.nextSec && G.sec.length < 3 && sagaSecret(day)) G.nextSec = day + Math.round(rnd(14, 32) * SG_Y);
+  sagaOrn(day);
+  if(S.auto) return;                                        // en mode auto, les secrets attendent
+  const busy = id => (S.evQ || []).some(e => e.id === id);
+  const s = G.sec.find(x => day >= x.due);
+  if(s && !(S.evQ || []).some(e => e.k === 'secret')){
+    const born = s.k === 'twin' ? bornD(P(s.id)) : s.at;
+    if((s.k === 'child' || s.k === 'twin') && day - born > 85 * SG_Y){ G.sec = G.sec.filter(x => x !== s); G.hush++; }   // trop tard, tout le monde est parti avec
+    else { const w = sagaFinder(s, day); if(w && !busy(w.id)) evPush({k: 'secret', id: w.id, sid: s.sid}); }
+  }
+  if(day >= G.nextFeud && sagaFeuds().length < 3){
+    const ad = living().filter(p => p.blood && sgOk(p) && ageAt(p, day) >= R.legal && ageAt(p, day) <= 85 && !FEUD_IDS.has(p.id)), prs = [];
+    for(let i = 0; i < ad.length; i++) for(let j = i + 1; j < ad.length; j++) if(sgSib(ad[i], ad[j])) prs.push([ad[i], ad[j]]);
+    if(prs.length){ const [a, b] = pick(prs); if(!busy(a.id)){ evPush({k: 'feud', id: a.id, pid: b.id, why: rnd(0, 7)}); G.nextFeud = day + Math.round(rnd(9, 24) * SG_Y); } }
+  }
+}
+function sagaOcc(kind, a, day){                             // un mariage ou un enterrement : les brouillés se retrouvent face à face
+  const x = P(a[0]); if(!x) return;
+  for(const f of S.saga.feud.filter(q => q.end == null)){
+    const A = P(f.a), B = P(f.b); if(!A || !B) continue;
+    if(kind === 'death' && (x === A || x === B)){           // parti sans s'être réconcilié : la rancune passe parfois aux enfants
+      const o = x === A ? B : A; f.end = day; f.how = 'dead';
+      sagaLog('sad', `🕯️ ${sgN(x)} s’en va sans s’être ${sgE(x, 'réconcilié', 'réconciliée')} avec ${sgN(o)}.`, `🕯️ ${sgN(x)} passes away without making up with ${sgN(o)}.`, day, true);
+      if(sgOk(o)){ catchMild(o, 'deprbenigne', day); const h = sgKids(x.id).filter(c => sgOk(c) && c.id !== o.id && ageAt(c, day) >= R.legal).sort((p, q) => p.birth - q.birth)[0]; if(h && Math.random() < .35) sagaFeud(h, o, day, 8); }
+      continue;
+    }
+    if(!sgOk(A) || !sgOk(B) || (f.occ != null && day - f.occ < 2 * SG_Y) || !(sgNear(x, A) || sgNear(x, B)) || Math.random() > .85) continue;
+    f.occ = day;
+    if(S.auto || !SET.events){ if(Math.random() < .35) sagaPeace(f, day); continue; }
+    if(!(S.evQ || []).some(e => e.k === 'truce')) evPush({k: 'truce', id: A.id, pid: B.id, o: kind, w: x.id});
+  }
+}
+function sagaPeace(f, day){
+  const A = P(f.a), B = P(f.b); f.end = day; f.how = 'ok'; dirty = true;
+  sagaLog('love', `🤝 ${sgN(A)} et ${sgN(B)} se réconcilient enfin.`, `🤝 ${sgN(A)} and ${sgN(B)} finally make up.`, day, true); sagaOrn(day);
+}
+
+/* ---------- les fenêtres ---------- */
+const sgClue = y => y < 1900 ? ['Une lettre jaunie, glissée derrière un cadre', 'A yellowed letter, tucked behind a frame'] : y < 1960 ? ['Un télégramme oublié au fond d’un tiroir', 'A telegram forgotten at the back of a drawer']
+  : y < 2005 ? ['Un coup de téléphone, tard le soir', 'A phone call, late at night'] : ['Un test ADN fait pour s’amuser', 'A DNA test taken for fun'];
+function sagaOpen(e, p, day){                               // renvoie faux si l'histoire n'a plus lieu d'être
+  const head = (ti, en) => `<div class="m-head"><div class="eyebrow">${t('ev_eye')} · ${fmt(day)}</div><h2>${FL(ti, en)}</h2></div>`;
+  const btn = (v, c, fr, en, nf, ne) => `<button class="gel ${c} wide" data-act="evdo" data-v="${v}"><span>${esc(FL(fr, en))}</span></button>${nf ? `<p class="note">${esc(FL(nf, ne))}</p>` : ''}`;
+  const out = (h, pic, txt, acts) => { openModal(`${h}<div class="evpair">${pic}</div>${txt.map(x => `<p class="evtxt">${esc(FL(...x))}</p>`).join('')}<div class="acts tt-acts sgacts">${acts}</div>`, {locked: true}); return true; };
+  if(e.k === 'secret'){
+    const s = S.saga.sec.find(x => x.sid === e.sid), q = s && P(s.id); if(!s || !q) return false;
+    const y = yearOf(day), yrs = Math.max(1, Math.floor((day - (s.k === 'twin' ? bornD(q) : s.at)) / SG_Y)), cl = sgClue(y), self = q.id === p.id, F = s.sx === 'F', burst2 = s.n > 0;
+    const h = burst2 ? head('Le secret éclate', 'The secret is out') : head('Un secret de famille', 'A family secret'), pic = `${orb(p, 'xl')}<i class="evbig">${s.k === 'loot' ? '💰' : s.k === 'ident' ? '🎭' : '🤫'}</i>${self ? '' : orb(q, 'xl')}`;
+    const lead = self ? [`${cl[0]}, et ${p.first} ne peut plus se taire.`, `${cl[1]}, and ${p.first} can no longer stay silent.`] : [`${cl[0]}, et ${p.first} apprend la vérité sur ${sgN(q)}.`, `${cl[1]}, and ${p.first} learns the truth about ${sgN(q)}.`];
+    if(s.k === 'loot') return out(h, pic, [[`En vidant le grenier, ${p.first} trouve un coffret et des aveux signés : en ${yearOf(s.at)}, ${sgN(q)} a volé la fortune d’une autre famille.`, `While clearing the attic, ${p.first} finds a box and a signed confession: in ${yearOf(s.at)}, ${sgN(q)} stole another family’s fortune.`],
+      ['Il en reste une belle somme.', 'A good part of it is still there.']], btn('back', 'lime', 'Rendre l’argent', 'Give the money back', 'L’honneur est sauf : le blason s’en souviendra.', 'Honour is saved: the coat of arms will remember it.') + btn('keep', 'gold', 'Garder l’argent (+80 Cyn)', 'Keep the money (+80 Cyn)', 'Tout le monde ne sera pas d’accord…', 'Not everyone will agree…'));
+    const tx = s.k === 'child' ? [`${q.first} a eu ${F ? 'une fille cachée' : 'un fils caché'}, il y a ${yrs} ans. ${F ? 'Elle' : 'Il'} porte un autre nom et veut connaître sa famille.`, `${q.first} had a hidden ${F ? 'daughter' : 'son'}, ${yrs} years ago. ${F ? 'She' : 'He'} bears another name and wants to meet the family.`]
+      : s.k === 'twin' ? [`${q.first} n’est pas ${sgE(q, 'né seul', 'née seule')} : ${F ? 'une jumelle confiée' : 'un jumeau confié'} à une autre famille a grandi sans rien savoir, pendant ${yrs} ans.`, `${q.first} was not born alone: a twin ${F ? 'sister' : 'brother'}, given to another family, grew up without knowing for ${yrs} years.`]
+      : [`${sgN(q)} n’est pas son vrai nom. ${sgE(q, 'Il', 'Elle')} vit sous une fausse identité depuis toujours.`, `${sgN(q)} is not ${sgE(q, 'his', 'her')} real name. ${sgE(q, 'He', 'She')} has lived under a false identity all along.`];
+    return out(h, pic, [lead, tx], burst2 ? btn('tell', 'gold', 'Faire face', 'Face it', 'On ne peut plus rien cacher.', 'Nothing can be hidden any more.')
+      : btn('tell', 'lime', 'Révéler la vérité', 'Reveal the truth', s.k === 'ident' ? 'Son vrai nom entrera dans l’arbre.' : 'Une nouvelle branche entrera dans l’arbre.', s.k === 'ident' ? 'The real name will enter the tree.' : 'A new branch will join the tree.') + btn('hush', '', 'Étouffer l’affaire', 'Hush it up', 'Mais un secret finit souvent par ressortir.', 'But a secret often comes back.'));
+  }
+  const q = P(e.pid); if(!sgOk(q)) return false;
+  if(e.k === 'feud') return out(head('Le ton monte', 'Tempers flare'), `${orb(p, 'xl')}<i>💢</i>${orb(q, 'xl')}`, [[`${sgN(p)} et ${sgN(q)} ne se parlent plus que pour se disputer. La cause : ${SG_WHY[e.why][0]}.`, `${sgN(p)} and ${sgN(q)} only talk to argue. The cause: ${SG_WHY[e.why][1]}.`]],
+    btn('calm', 'lime', 'Tenter de les raisonner', 'Try to reason with them', 'Une chance sur deux, environ.', 'Roughly one chance in two.') + btn('let', '', 'Les laisser régler ça', 'Let them sort it out', 'Ils vont sans doute se brouiller.', 'They will probably fall out.'));
+  const f = S.saga.feud.find(x => x.end == null && x.a === e.id && x.b === e.pid), x = P(e.w); if(!f || !x) return false;
+  return out(head('Face à face', 'Face to face'), `${orb(p, 'xl')}<i>${e.o === 'wed' ? '💒' : '🕯️'}</i>${orb(q, 'xl')}`, [[`${e.o === 'wed' ? `Au mariage de ${x.first}` : `À l’enterrement de ${x.first}`}, ${sgN(p)} et ${sgN(q)} se retrouvent côte à côte. Ils ne se parlaient plus depuis ${yearOf(f.at)}.`, `At ${x.first}’s ${e.o === 'wed' ? 'wedding' : 'funeral'}, ${sgN(p)} and ${sgN(q)} end up side by side. They had not spoken since ${yearOf(f.at)}.`]],
+    btn('hand', 'lime', 'Se tendre la main', 'Reach out', 'Trois chances sur quatre.', 'Three chances in four.') + btn('cold', '', 'Garder ses distances', 'Keep their distance'));
+}
+function sagaAdd(o, day){                                   // quelqu'un entre dans l'arbre avec un passé
+  const c = addPerson(Object.assign({first: null, blood: true, sgh: true}, o)), y = yearOf(c.birth);
+  c.first = nameFor(c); regnalize(c); c.conds = rollConds([], y); planInterests(c, day); c.lastAge = ageAt(c, day);
+  if(c.lastAge >= R.legal) rollAddictions(c, day); setupWork(c, day); scheduleYear(c, c.lastAge, day); accBirth(c.id); RH = undefined; return c;
+}
+function sagaResolve(e, p, v, day){
+  const G = S.saga, note = (k, ids, fr, en) => G.done.push({at: day, k, ids, fr, en}), gay = ['#ffd000', '#ffffff', '#c9a8ff', '#3fd0ff'];
+  if(e.k === 'feud'){ const q = P(e.pid); if(!q) return;
+    if(Math.random() < (v === 'calm' ? .55 : .2)) sagaLog('love', `🕊️ ${sgN(p)} et ${sgN(q)} se calment. La famille respire.`, `🕊️ ${sgN(p)} and ${sgN(q)} calm down. The family can breathe.`, day, true);
+    else { sagaFeud(p, q, day, e.why); sfx.breakup(); } return; }
+  if(e.k === 'truce'){ const q = P(e.pid), f = G.feud.find(x => x.end == null && x.a === e.id && x.b === e.pid); if(!q || !f) return;
+    if(v === 'hand' && Math.random() < .75){ sagaPeace(f, day); payCyn(-25); sfx.sparkle(); burst(['#ffffff', '#8cff1a', '#ff9cc8', '#3fd0ff'], 40); }
+    else { sagaLog('sad', v === 'hand' ? `💢 ${q.first} refuse la main tendue de ${p.first}.` : `💢 ${p.first} et ${q.first} s’évitent toute la journée.`, v === 'hand' ? `💢 ${q.first} turns down ${p.first}’s hand.` : `💢 ${p.first} and ${q.first} avoid each other all day.`, day, true); sfx.sad(); } return; }
+  const s = G.sec.find(x => x.sid === e.sid), q = s && P(s.id); if(!s || !q) return;
+  if(v === 'hush'){                                         // 6 fois sur 10, il ressortira, et plus personne n'aura le choix
+    catchMild(p, 'deprbenigne', day); sagaLog('info', `🤐 ${p.first} emporte le secret avec ${sgE(p, 'lui', 'elle')}.`, `🤐 ${p.first} keeps the secret.`, day, true);
+    if(Math.random() < .6){ s.n = 1; s.due = day + Math.round(rnd(12, 30) * SG_Y); } else { G.sec = G.sec.filter(x => x !== s); G.hush++; } return; }
+  G.sec = G.sec.filter(x => x !== s);
+  if(s.k === 'loot'){
+    const y0 = yearOf(s.at), sib = living().find(x => sgOk(x) && sgSib(x, p) && ageAt(x, day) >= R.legal);
+    if(v === 'back'){ G.orn.dove = G.orn.dove || day; note('loot', [q.id, p.id], `En ${y0}, ${sgN(q)} avait volé une fortune ; ${sgN(p)} la rend en ${yearOf(day)}.`, `In ${y0}, ${sgN(q)} stole a fortune; ${sgN(p)} gives it back in ${yearOf(day)}.`); payCyn(-20); sfx.sparkle(); burst(gay, 36); }
+    else { note('loot', [q.id, p.id], `En ${y0}, ${sgN(q)} avait volé une fortune ; ${sgN(p)} la garde en ${yearOf(day)}.`, `In ${y0}, ${sgN(q)} stole a fortune; ${sgN(p)} keeps it in ${yearOf(day)}.`); payCyn(-80); sfx.pop(); if(sib && Math.random() < .7) sagaFeud(p, sib, day, 10); }
+  } else if(s.k === 'ident'){
+    const old = sgN(q), y = yearOf(bornD(q)), nl = pickSurname(y); q.first = wpick(namePool(y, q.sex)); q.base = null; if(q.maiden) q.maiden = nl; else q.last = nl; q.sgo = old;
+    const fr = `${old} s’appelle en réalité ${q.first} ${nl}.`, en = `${old} is really called ${q.first} ${nl}.`; note('ident', [q.id], fr, en); sagaLog('star', '🎭 ' + fr, '🎭 ' + en, day, true); sfx.sparkle();
+    const u = S.unions.find(x => x.b === q.id && x.end == null); if(u && sgOk(q) && Math.random() < (s.n ? .55 : .3)){ endUnion(u, day, true); sfx.breakup(); }
+  } else {
+    let birth = s.k === 'twin' ? bornD(q) : s.at; const own = sgKids(q.id).map(k => k.birth);
+    if(s.k === 'child' && q.sex === 'F') for(let i = 0; i < 12 && own.some(b => Math.abs(b - birth) < 300); i++) birth -= 100;   // jamais en même temps qu'une autre grossesse
+    const city = cityPick(day), c = sagaAdd({last: pickSurname(yearOf(birth)), sex: s.sx, birth, parents: s.k === 'twin' ? q.parents.slice() : [q.id], city, birthCity: q.birthCity || city}, day);
+    if(c.lastAge >= 25) for(let i = rnd(0, 2), a = rnd(1, 4); i > 0; i--, a += rnd(2, 5)) if(a < c.lastAge - 19 && a < 18) sagaAdd({last: c.last, sex: Math.random() < .5 ? 'M' : 'F', birth: day - Math.round(a * SG_Y) - rnd(0, 300), parents: [c.id], city, birthCity: city}, day);   // une branche entière, parfois
+    const F = c.sex === 'F', fr = s.k === 'twin' ? `${sgN(q)} retrouve ${F ? 'sa jumelle' : 'son jumeau'}, ${sgN(c)}, ${F ? 'séparée' : 'séparé'} à la naissance.` : `${sgN(c)}, ${F ? 'fille cachée' : 'fils caché'} de ${sgN(q)}, entre dans la famille à ${c.lastAge} ans.`,
+      en = s.k === 'twin' ? `${sgN(q)} is reunited with a twin ${F ? 'sister' : 'brother'}, ${sgN(c)}, separated at birth.` : `${sgN(c)}, hidden ${F ? 'daughter' : 'son'} of ${sgN(q)}, joins the family aged ${c.lastAge}.`;
+    note(s.k, [q.id, c.id], fr, en); sagaLog('star', '🌿 ' + fr, '🌿 ' + en, day, true); sfx.birth(); burst(gay, 44); checkParentAch(s.k === 'twin' ? P(q.parents[0]) : q);
+    if(s.k === 'child'){ const u = currentUnion(q.id), sib = sgKids(q.id).find(x => x.id !== c.id && sgOk(x) && ageAt(x, day) >= R.legal);
+      if(u && sgOk(q) && u.start <= s.at && Math.random() < .35){ endUnion(u, day, true); sfx.breakup(); }
+      if(sib && ageAt(c, day) >= R.legal && Math.random() < (s.n ? 1 : .35)) sagaFeud(sib, c, day, 9); }
+  }
+  sagaOrn(day); dirty = true;
+}
+
+/* ---------- le blason ---------- */
+const CR_T = {or: ['#efb93a', 'Or', 'Gold'], argent: ['#f2f0e8', 'Argent', 'Silver'], gueules: ['#c0263a', 'Rouge', 'Red'], azur: ['#2353b0', 'Bleu', 'Blue'], sinople: ['#23864a', 'Vert', 'Green'], sable: ['#26252d', 'Noir', 'Black'], pourpre: ['#7b3aa6', 'Violet', 'Purple'], tenne: ['#cc6a22', 'Orange', 'Orange']};
+const CR_S = {fr: 'M6 4H94V82Q94 95 81 95H64Q53 95 50 106Q47 95 36 95H19Q6 95 6 82Z', heater: 'M6 4H94V46C94 78 72 98 50 109C28 98 6 78 6 46Z', es: 'M6 4H94V62A44 46 0 0 1 6 62Z', oval: 'M50 2C78 2 95 24 95 55S78 108 50 108 5 86 5 55 22 2 50 2Z'};
+const CR_P = {uni: '', parti: 'M50 0h60v120H50z', coupe: 'M0 55h100v60H0z', tranche: 'M0 0H100V112z', ecartele: 'M50 0h50v55H50zM0 55h50v60H0z', bande: 'M-6 14 14-8 106 94 86 116z', chevron: 'M50 34 104 88v26L50 60-4 114V88z', pal: 'M34 0h32v120H34z', fasce: 'M0 38h100v34H0z', croix: 'M41 0h18v46h41v18H59v56H41V64H0V46h41z'};
+const CR_E = [['tree', 'Arbre', 'Tree'], ['leaf', 'Feuille', 'Leaf'], ['paw', 'Patte', 'Paw'], ['dove', 'Colombe', 'Dove'], ['sun', 'Soleil', 'Sun'], ['moon', 'Lune', 'Moon'], ['disco', 'Étoile', 'Star'], ['sword', 'Épée', 'Sword'], ['castle', 'Château', 'Castle'],
+  ['book', 'Livre', 'Book'], ['heart', 'Cœur', 'Heart'], ['music', 'Note', 'Note'], ['bolt', 'Éclair', 'Lightning'], ['wave', 'Vague', 'Wave'], ['skull', 'Crâne', 'Skull'], ['rocket', 'Fusée', 'Rocket']];
+const CR_O = [['crown', '👑', 'Couronne', 'Crown', '10 générations', '10 generations'], ['stars', '⭐', 'Étoiles', 'Stars', 'une star dans la famille', 'a star in the family'], ['swords', '⚔️', 'Épées croisées', 'Crossed swords', 'un officier dans l’armée', 'an army officer'],
+  ['laurel', '🌿', 'Lauriers', 'Laurels', 'une personne centenaire', 'someone reaching 100'], ['heart', '🤝', 'Cœur', 'Heart', 'une réconciliation', 'a reconciliation'], ['dove', '🕊️', 'Colombes', 'Doves', 'une fortune volée rendue', 'a stolen fortune given back']];
+function crestSVG(c, orn, mini){                            // mini : l'écu seul (bouton, titre des images)
+  const o = orn || {}, id = 'cr' + (mini ? 'm' : 'b'), col = k => (CR_T[k] || CR_T.or)[0], ic = (k, x, y, s, f, ex) => `<g transform="translate(${x} ${y}) ${ex || ''}scale(${s})" fill="${f}" color="${f}" stroke="rgba(20,14,8,.55)" stroke-width="${(1.6 / s).toFixed(2)}" stroke-linejoin="round" style="paint-order:stroke">${ICONS[k] || ICONS.tree}</g>`;
+  const sh = CR_S[c.sh] || CR_S.fr, gold = '#f2c14e';
+  const shield = `<clipPath id="${id}"><path d="${sh}"/></clipPath><g clip-path="url(#${id})"><rect width="100" height="114" fill="${col(c.c1)}"/>${CR_P[c.pa] ? `<path d="${CR_P[c.pa]}" fill="${col(c.c2)}"/>` : ''}<path d="M0 0H100V50Q50 62 0 50Z" fill="#fff" opacity=".12"/></g>${ic(c.em, 25, 27, 50 / 24, col(c.c3))}<path d="${sh}" fill="none" stroke="#2a2016" stroke-width="5" stroke-linejoin="round"/><path d="${sh}" fill="none" stroke="${gold}" stroke-width="2" stroke-linejoin="round"/>`;
+  if(mini) return `<svg class="crest mini" viewBox="0 0 100 112" width="34" height="38" aria-hidden="true">${shield}</svg>`;
+  const leaves = [-1, 1].map(s => Array.from({length: 8}, (_, i) => { const a = (12 + i * 14.5) * Math.PI / 180, x = 80 + s * Math.sin(a) * 66, y = 92 + Math.cos(a) * 62; return [-1, 1].map(k => `<ellipse rx="8.5" ry="3.6" transform="translate(${(x + s * k * 3).toFixed(1)} ${(y - 3).toFixed(1)}) rotate(${(-s * (a * 180 / Math.PI) + (s > 0 ? 0 : 180) + k * 34).toFixed(0)}) translate(6 0)"/>`).join(''); }).join('')).join('');
+  const mo = (c.mo || '').trim(), H = mo ? 186 : 160;
+  return `<svg class="crest" viewBox="0 0 160 ${H}" width="160" height="${H}" role="img" aria-label="${esc(FL('Blason de la famille', 'Family coat of arms'))}">
+    ${o.swords ? [-45, 45].map(r => `<g transform="translate(80 86) rotate(${r})" stroke="#2a2016" stroke-width="1.2" stroke-linejoin="round"><path d="M-3.6-66 0-78 3.6-66V46h-7.2z" fill="#e6ebf2"/><path d="M0-72V44" stroke="#9aa6b8" fill="none"/><path d="M-13 46h26v5h-26z" fill="${gold}"/><path d="M-2.6 51h5.200v12h-5.200z" fill="#6b3a1e"/><circle cy="66" r="4.400" fill="${gold}"/></g>`).join('') : ''}${o.laurel ? `<g fill="#4fa04a" stroke="#1f4a22" stroke-width=".8">${leaves}</g>` : ''}
+    <g transform="translate(30 34)">${shield}</g>${o.crown ? ic('crown', 53, -8, 2.25, gold) : ''}
+    ${o.stars ? [36, 124].map(x => `<polygon points="${starPts(x, 15, 11, 4.8)}" fill="${gold}" stroke="#2a2016" stroke-width="1.4" stroke-linejoin="round"/>`).join('') : ''}
+    ${o.dove ? ic('dove', 2, 122, 1.25, '#fff') + ic('dove', 158, 122, 1.25, '#fff', 'scale(-1 1) ') : ''}${o.heart ? ic('heart', 68, 134, 1, '#e8405f') : ''}
+    ${mo ? `<path d="M2 166l14-4v18l-14 4 6-9zM158 166l-14-4v18l14 4-6-9z" fill="#c9a24a" stroke="#2a2016"/><path d="M12 160Q80 172 148 160V178Q80 190 12 178Z" fill="#f6e9c8" stroke="#2a2016" stroke-width="1.2"/><text x="80" y="179" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="${Math.min(11, 228 / Math.max(1, mo.length)).toFixed(1)}" fill="#3a2811">${esc(mo)}</text>` : ''}</svg>`;
+}
+function sagaOrn(day){                                      // les ornements gagnés par la famille (gardés pour toujours)
+  const o = S.saga.orn, fam = Object.values(S.people).filter(p => inFamily(p) && !p.lost), add = (k, ok) => { if(o[k] || !ok) return; o[k] = day; const r = CR_O.find(x => x[0] === k); dirty = true;
+    sagaLog('star', `🛡️ Le blason gagne un ornement : ${r[2].toLowerCase()} (${r[4]}).`, `🛡️ The coat of arms gains an ornament: ${r[3].toLowerCase()} (${r[5]}).`, day, true); };
+  if(!o.crown) add('crown', fam.some(p => p.crowned || (p.blood && genOf(p) >= 10)));
+  add('stars', fam.some(p => p.star && p.star.famous)); add('swords', fam.some(p => (p.work && p.work.s === 'mil' && p.work.rank >= 7) || (p.milPast && p.milPast.rank >= 7)));
+  add('laurel', fam.some(p => !p.zombie && age(p) >= 100)); add('heart', S.saga.feud.some(f => f.how === 'ok'));
+}
+function sagaBtn(){                                         // le bouton « Blason » au-dessus de l'arbre
+  const b = $('#btnSaga'); if(!b) return; b.hidden = !S.saga; if(!S.saga) return;
+  const h = crestSVG(S.saga.crest, null, true) + `<span>${FL('Blason', 'Crest')}</span>`; if(b._h !== h){ b._h = h; b.innerHTML = h; b.title = FL('Blason, secrets et brouilles', 'Crest, secrets and feuds'); }
+}
+function openSaga(re){
+  if(!S || !S.saga) return; const G = S.saga, c = G.crest, keep = re ? ($('#modal') || {}).scrollTop : 0, day = today();
+  const sw = (k, lab) => `<div class="cr-row"><span class="lab">${lab}</span><div class="cr-opts" role="group">${Object.entries(CR_T).map(([v, x]) => `<button type="button" class="cr-c" data-act="crset" data-k="${k}" data-v="${v}" aria-pressed="${c[k] === v}" style="--cc:${x[0]}" title="${esc(FL(x[1], x[2]))}" aria-label="${esc(FL(x[1], x[2]))}"></button>`).join('')}</div></div>`;
+  const pic = (k, list, lab, draw) => `<div class="cr-row"><span class="lab">${lab}</span><div class="cr-opts" role="group">${list.map(([v, n]) => `<button type="button" class="cr-o" data-act="crset" data-k="${k}" data-v="${v}" aria-pressed="${c[k] === v}" ${n ? `title="${esc(n)}"` : ''} aria-label="${esc(n || v)}">${draw(v)}</button>`).join('')}</div></div>`;
+  const live = S.saga.feud.filter(f => f.end == null && P(f.a) && P(f.b)), old = S.saga.feud.filter(f => f.end != null && P(f.a) && P(f.b)).slice(-8).reverse(), li = x => `<li>${x}</li>`;
+  openModal(`<div class="m-head"><div class="eyebrow">${esc(fmt(day))}</div><h2>${esc(FL(`La saga des ${familyName(P(S.founderId))}`, `The ${familyName(P(S.founderId))} saga`))}</h2></div>
+    <div class="cr-top"><div class="cr-pv" id="crPv">${crestSVG(c, G.orn)}</div><div class="cr-ed">
+      ${pic('sh', Object.keys(CR_S).map(v => [v]), FL('Forme', 'Shape'), v => `<svg viewBox="0 0 100 112"><path d="${CR_S[v]}"/></svg>`)}${pic('pa', Object.keys(CR_P).map(v => [v]), FL('Découpe', 'Pattern'), v => `<svg viewBox="0 0 100 112"><path d="M4 4H96V108H4Z" class="b"/><path d="${CR_P[v] || 'M0 0'}"/></svg>`)}
+      ${sw('c1', FL('Fond', 'Field'))}${CR_P[c.pa] ? sw('c2', FL('Découpe : couleur', 'Pattern colour')) : ''}${pic('em', CR_E.map(e => [e[0], FL(e[1], e[2])]), FL('Emblème', 'Emblem'), icon)}${sw('c3', FL('Emblème : couleur', 'Emblem colour'))}
+      <label class="cr-row"><span class="lab">${FL('Devise', 'Motto')}</span><input class="inp" id="crMo" maxlength="36" autocomplete="off" value="${esc(c.mo)}" placeholder="${esc(FL('Ex. : Rien ne se perd', 'E.g.: Nothing is lost'))}"></label></div></div>
+    <div class="cr-orn">${CR_O.map(([k, e, fr, en, wf, we]) => `<span class="${G.orn[k] ? 'on' : ''}"><i>${e}</i><b>${esc(FL(fr, en))}</b><small>${G.orn[k] ? '✓ ' + yearOf(G.orn[k]) : esc(FL(wf, we))}</small></span>`).join('')}</div>
+    ${SET.events ? '' : `<p class="hint">⚠️ ${esc(FL('Les événements sont coupés dans les Paramètres : ni secrets, ni brouilles.', 'Events are turned off in Settings: no secrets, no feuds.'))}</p>`}
+    <div class="eyebrow sect">💢 ${FL('Les brouilles', 'Feuds')}</div>${live.length || old.length ? `<ul class="ulist">${live.map(f => li(`<b>${esc(sgN(P(f.a)))} ${FL('et', 'and')} ${esc(sgN(P(f.b)))}</b> · ${FL('depuis', 'since')} ${yearOf(f.at)} · ${esc(FL(...SG_WHY[f.why]))}`)).join('')}${old.map(f => li(`${esc(sgN(P(f.a)))} ${FL('et', 'and')} ${esc(sgN(P(f.b)))} · ${yearOf(f.at)} – ${yearOf(f.end)} · ${f.how === 'ok' ? '🤝 ' + FL('réconciliés', 'made up') : '🕯️ ' + FL('jamais réconciliés', 'never made up')}`)).join('')}</ul>` : `<p class="hint">${FL('Tout le monde s’entend bien. Pour l’instant.', 'Everyone gets along. For now.')}</p>`}
+    <div class="eyebrow sect">🤫 ${FL('Les secrets', 'Secrets')}</div>${G.done.length ? `<ul class="ulist">${G.done.slice(-12).reverse().map(d => li(`<b>${yearOf(d.at)}</b> · ${esc(FL(d.fr, d.en))}`)).join('')}</ul>` : ''}
+    <p class="hint">${G.sec.length ? esc(FL(`${G.sec.length} secret${G.sec.length > 1 ? 's dorment' : ' dort'} encore quelque part dans la famille.`, `${G.sec.length} secret${G.sec.length > 1 ? 's are' : ' is'} still sleeping somewhere in the family.`)) : FL('Aucun secret enfoui… à ta connaissance.', 'No buried secret… that you know of.')}${G.hush ? ' ' + esc(FL(`${G.hush} emporté${G.hush > 1 ? 's' : ''} dans la tombe.`, `${G.hush} taken to the grave.`)) : ''}</p>
+    <div class="m-actions"><button class="gel ghost" data-act="crrand"><span>🎲 ${FL('Blason au hasard', 'Random crest')}</span></button><button class="gel lime" data-act="close"><span>${FL('Fermer', 'Close')}</span></button></div>`, {sound: !re});
+  $('#modal').classList.add('wide', 'sgm'); if(re) $('#modal').scrollTop = keep;
+}
+document.addEventListener('input', e => { if(e.target.id !== 'crMo' || !S || !S.saga) return; S.saga.crest.mo = e.target.value.slice(0, 36); $('#crPv').innerHTML = crestSVG(S.saga.crest, S.saga.orn); saveSoon(); });
+function sagaTile(p){                                       // dans la fiche : ses brouilles et son secret
+  if(!S.saga) return ''; const f = S.saga.feud.filter(x => (x.a === p.id || x.b === p.id) && x.end == null && P(x.a) && P(x.b)), d = S.saga.done.filter(x => x.ids.includes(p.id));
+  return (f.length ? `<div class="span2 crf"><dt>💢 ${FL('Brouille', 'Feud')}</dt><dd>${f.map(x => esc(FL(`avec ${sgN(P(x.a === p.id ? x.b : x.a))}, depuis ${yearOf(x.at)} : ${SG_WHY[x.why][0]}`, `with ${sgN(P(x.a === p.id ? x.b : x.a))}, since ${yearOf(x.at)}: ${SG_WHY[x.why][1]}`))).join('<br>')}</dd></div>` : '')
+    + (d.length ? `<div class="span2"><dt>🤫 ${FL('Secret de famille', 'Family secret')}</dt><dd>${d.map(x => esc(FL(x.fr, x.en))).join('<br>')}</dd></div>` : '');
+}
+function sagaBio(p){                                        // dans la biographie
+  if(!S.saga) return []; const he = p.sex === 'F';
+  return S.saga.done.filter(d => d.ids[0] === p.id).map(d => FL(d.fr, d.en)).concat(S.saga.feud.filter(f => (f.a === p.id || f.b === p.id) && P(f.a) && P(f.b)).map(f => { const o = P(f.a === p.id ? f.b : f.a);
+    return FL(`En ${yearOf(f.at)}, ${he ? 'elle' : 'il'} se brouille avec ${sgN(o)} : ${SG_WHY[f.why][0]}${f.how === 'ok' ? `. La paix revient en ${yearOf(f.end)}` : f.how === 'dead' ? '. Ils ne se réconcilieront jamais' : ''}.`, `In ${yearOf(f.at)}, ${he ? 'she' : 'he'} falls out with ${sgN(o)}: ${SG_WHY[f.why][1]}${f.how === 'ok' ? `. Peace returns in ${yearOf(f.end)}` : f.how === 'dead' ? '. They never make up' : ''}.`); }));
+}
+Object.assign(TX.fr, {rec_btn: 'Records', log_saga: (f, e) => FL(f, e), md_saga: 'Saga', mt_saga: 'Secrets, brouilles et blason de famille',
+  saga_hint: 'Le jeu classique, avec des histoires : enfants cachés, fausses identités, brouilles et réconciliations, un blason à composer, et tous les événements où tu choisis (couples, adoption, grand voyage, alpaga…). Les succès comptent comme en mode Normal.'});
+Object.assign(TX.en, {rec_btn: 'Records', log_saga: (f, e) => FL(f, e), md_saga: 'Saga', mt_saga: 'Secrets, feuds and a family crest',
+  saga_hint: 'The classic game, with stories: hidden children, false identities, feuds and reconciliations, a coat of arms to design, and every event where you choose (couples, adoption, the big trip, the alpaca…). Achievements count as in Normal mode.'});
+Object.assign(TX.de, {rec_btn: 'Rekorde', md_saga: 'Saga', mt_saga: 'Geheimnisse, Streit und Familienwappen',
+  saga_hint: 'Das klassische Spiel mit Geschichten: verborgene Kinder, falsche Identitäten, Streit und Versöhnung, ein eigenes Wappen und alle Ereignisse, bei denen du entscheidest. Erfolge zählen wie im normalen Modus.'});
+Object.assign(TX.es, {rec_btn: 'Récords', md_saga: 'Saga', mt_saga: 'Secretos, peleas y escudo familiar',
+  saga_hint: 'El juego clásico, con historias: hijos ocultos, identidades falsas, peleas y reconciliaciones, un escudo que diseñar y todos los acontecimientos en los que eliges. Los logros cuentan como en el modo Normal.'});
+
 function processDay(day){
   if(S.creative || (S.cust && S.cust.tools.freeze)){ freeDay(day); return; }   // 0.2.6b : mode libre (0.3.5a : ou monde figé)
   if(S.cust) custDay(day);
+  if(S.saga && !VSH && day % 365 === 0) sagaYear(day);   // 0.3.9a
   if(S.money) moneyDay(day);                             // 0.2.4a
   if(!VSH && !S.vs) catDay(day);                         // 0.2.3c : le chat de l'arbre
   if(!VSH && day % 365 === 0) marsYear(day);             // 0.3.6a : les départs vers Mars
@@ -12209,7 +12529,7 @@ function nodeHTML(p, x, y){
   const flames = p.crim && p.crim.declared && p.death == null && !jail ? `<span class="flames" style="left:${x-12}px;top:${y-50}px"></span>` : '';
   return `${flames}<button class="${cls.join(' ')}" style="left:${x}px;top:${y}px;width:${nodeWidths[p.id] || NW}px;--t:@T@${CL ? corVars(p, CL) : ''}" data-act="fiche" data-id="${p.id}" aria-label="${esc(nm(p))}">${S.fic ? `<i class="frace"></i><i class="frb">${FIC_R[S.fic.race].e}</i>` : ''}
     ${p.id===S.activeId && !S.creative?`<em class="rib you">${t('you')}</em>`:''}${p.id === S.activeId && !VSH ? accFxHTML() : ''}${rib}${sparkles}${!p.ill && p.death==null && mildOn(p).length ? `<em class="rib sick">${t('sick_rib', p)}</em>` : ''}${dazedOn(p) ? `<em class="rib dazed">${t('dazed_rib', p)}</em>` : ''}${p.race ? `<em class="rib race" title="${esc(p.race)}">🐾 ${esc(p.race)}</em>` : ''}
-    ${isKing || isHeir ? `<i class="crownfx ${isHeir ? 'small' : ''}">${CROWN_SVG}</i>` : ''}
+    ${FEUD_IDS.has(p.id) ? `<i class="feudb" title="${esc(FL('Brouille en cours', 'Ongoing feud'))}">💢</i>` : ''}${isKing || isHeir ? `<i class="crownfx ${isHeir ? 'small' : ''}">${CROWN_SVG}</i>` : ''}
     <span class="n-top"><span class="orbw">${orb(p)}${nodeBadges(p)}</span><span class="nt"><b class="${rtt ? 'tt' : ''}"${CL >= 3 ? ` data-g="${esc(p.first||'…')}"` : ''}>${rtt ? `<small class="rtt">${esc(rtt.replace(' consort', ''))}</small>` : ''}${esc(p.first||'…')}</b><span${CL >= 3 ? ` data-g="${esc(p.last)}"` : ''}>${esc(p.last)}</span></span></span>
     <span class="n-life"><span>${years}</span><b>${ageL}</b></span>
     <span class="n-city">${icon('pin')}<span>${esc(cityLine(p))}</span></span>
@@ -12218,6 +12538,7 @@ function nodeHTML(p, x, y){
 }
 function buildTree(){
   const memo = {}, pos = {}, unionsD = [], links = [];
+  FEUD_IDS = new Set(sagaFeuds().flatMap(f => [f.a, f.b]));   // 0.3.9a
   const fd = getComputedStyle(document.documentElement).getPropertyValue('--font-display') || 'sans-serif';
   nodeWidths = {};
   const NWo = id => nodeWidths[id] ?? (nodeWidths[id] = nodeWidthOf(P(id), fd));
@@ -12296,7 +12617,8 @@ function buildTree(){
   let svg = '';
   for(const l of links){ const d = `M${l.mx} ${l.y1}V${l.bus}H${l.kx}V${l.ky}`;   // 0.2.6e : chaque famille a sa nuance (légère) de fil
     const hd = l.fk != null ? (((Math.abs(l.fk) * 37 + (l.fi || 0) * 89) % 11) - 5) * 9 : 0;
-    svg += l.para ? `<path class="ln-para" d="${d}"/>` : `<g class="lnf" style="filter:hue-rotate(${hd}deg)"><path class="ln-wire-under" d="${d}"/><path class="ln-wire" d="${d}"/></g>`; }
+    const my = (l.bus + l.ky) / 2, zz = `M${l.kx - 7} ${my - 13}l11 9-9 7 11 10`;
+    svg += l.para ? `<path class="ln-para" d="${d}"/>` : FEUD_IDS.has(l.kid) ? `<g class="lnf feud"><path class="ln-wire-under" d="${d}"/><path class="ln-feud" d="${d}"/><path class="ln-crack" d="${zz}"/><path class="ln-crack in" d="${zz}"/></g>` : `<g class="lnf" style="filter:hue-rotate(${hd}deg)"><path class="ln-wire-under" d="${d}"/><path class="ln-wire" d="${d}"/></g>`; }
   for(const u of unionsD){
     svg += `<path class="ln-u ${u.st}" d="M${u.x1} ${u.y0}V${u.by}H${u.x2}V${u.y0}"/>`;
     if(u.st==='married') svg += `<g transform="translate(${u.mx} ${u.by})"><circle cx="-4" r="5.5" fill="none" stroke="#ffb300" stroke-width="2.6"/><circle cx="4" r="5.5" fill="none" stroke="#ff8a00" stroke-width="2.6"/></g>`;
@@ -12358,7 +12680,7 @@ function renderTree0(){
   treePatch(cv, svgH, items);
   layout = pos; treeW = W; treeH = H; applyZoom();
   const f = P(S.founderId), all = Object.values(S.people), gens = Math.max(...all.filter(p => p.blood).map(genOf));
-  $('#treeTitle').textContent = t('family', familyName(f));
+  $('#treeTitle').textContent = t('family', familyName(f)); sagaBtn();
   const dead = all.filter(p => p.death != null && !(p.cause && p.cause.vanished)).sort((a, b) => b.death - a.death).slice(0, 15), lx = $('#treeLife');   // 0.2.6f : les 15 derniers décès   // 0.2.5a : l'espérance de vie de la famille
   const avg = dead.length ? Math.round(dead.reduce((a, p) => a + ageAt(p, p.death), 0) / dead.length) : 0;
   $('#treeStats').innerHTML = `<span class="sxm">${esc(t('stats', all.length, living().length, gens))}</span>` + (dead.length ? ` <span class="lxm" title="${esc(t('lifex_tip15', avg, dead.length))}">⌛ ${esc(tA(avg))}</span>` : '');   // sur téléphone : discrètement, dans les statistiques
@@ -14316,7 +14638,7 @@ function openFiche0(id, extra){
       <div><dt>${t('f_age')}</dt><dd>${ageTx(p, a)}${leapTxt(p)}</dd></div>
       ${p.death!=null ? `<div><dt>${t('f_status')}</dt><dd>${p.cause && p.cause.vanished ? t('vanished_short', p) : t('deceased', p)}</dd></div>` : riskTile(p, true) + mildTile(p)}
       <div class="span2 ${p.star?'goldf':''}"><dt>${t('f_activity')}</dt><dd>${esc(activity(p, true))}</dd></div>
-      ${raceTile(p)}${eggTile(p)}${moneyTile(p)}${milTile(p)}${legTile(p)}${dazeTile(p)}${condTile(p)}${intTile(p)}${atoutTile(p)}${atoutTile2(p)}${atoutTile3(p)}${immTile(p)}${reignTile(p)}${S.zombie && !p.zombie && p.death == null && zProtected(p) ? `<div class="span2 imf"><dt>${t('f_vaccin')}</dt><dd>${icon('pill')}<span>${esc(zProtTxt(p))}</span></dd></div>` : ''}
+      ${sagaTile(p)}${raceTile(p)}${eggTile(p)}${moneyTile(p)}${milTile(p)}${legTile(p)}${dazeTile(p)}${condTile(p)}${intTile(p)}${atoutTile(p)}${atoutTile2(p)}${atoutTile3(p)}${immTile(p)}${reignTile(p)}${S.zombie && !p.zombie && p.death == null && zProtected(p) ? `<div class="span2 imf"><dt>${t('f_vaccin')}</dt><dd>${icon('pill')}<span>${esc(zProtTxt(p))}</span></dd></div>` : ''}
       ${fame}${crime}${deadCity}
       ${par ? `<div class="span2"><dt>${p.adopted ? t('f_adopted', p) : t('f_parents')}</dt><dd>${par.filter(Boolean).map(x => esc(nm(x))).join(' &amp; ')}</dd></div>` : ''}
     </dl>
@@ -15263,6 +15585,7 @@ function desktopPresence(){
   else if(S.royal) state = L3('Mode Royal', 'Royal mode', 'Königsmodus', 'Modo Real') + ` · ${gens} ${gn(gens)}`;
   else if(S.money){ const m = S.money, c = curAt(yearOf(S.t)), pct = Math.max(0, Math.floor(m.bal / m.goal * 100));   // 0.2.5a : mode Argent
     state = L3('Mode Argent', 'Money mode', 'Geld-Modus', 'Modo Dinero') + ` (${t('zd_' + (m.diff === 'std' ? 'med' : m.diff))}) · ${mShort(m.bal * c.k)} ${curSym(c.code)} · ` + (m.win ? '🏆 ' + L3('objectif atteint', 'goal reached', 'Ziel erreicht', 'objetivo alcanzado') : `${pct} %`); }
+  else if(S.saga) state = L3('Mode Saga', 'Saga mode', 'Saga-Modus', 'Modo Saga') + ` · ${gens} ${gn(gens)}`;   // 0.3.9a
   else if(S.creative) state = L3('Mode libre', 'Free mode', 'Freier Modus', 'Modo libre') + ` · ${gens} ${gn(gens)}`;   // 0.2.6a
   else state = `${gens} ${gn(gens)} · ${fam.length} ${L3('en vie', 'alive', 'am Leben', 'con vida')}`;
   return {details, state};
@@ -16342,10 +16665,11 @@ async function exStyle(skin){                           // les règles du jeu et
 }
 function exInner(sn, o){                                 // la scène : fond, titre, arbre, petit logo
   const wm = Math.round(Math.max(18, Math.min(56, Math.min(o.w, o.h) * .035))), bigS = Math.round(Math.max(40, Math.min(o.w, o.h) * .085)), box = document.createElement('div');
-  const tr = o.left != null;
+  const tr = o.left != null, cr = o.title && S && S.saga ? 64 : 0;   // 0.3.9a : le blason à gauche du titre
   box.innerHTML = `${tr ? `<div class="tree-scroll" style="position:absolute;left:0;top:0;width:${o.w}px;height:${o.h}px;overflow:visible;border:0;cursor:default"></div>` : ''}
-    ${o.title ? `<div class="xtitle" style="position:absolute;left:${EX_M}px;right:${o.big ? Math.round(EX_M + bigS * 4) : EX_M}px;top:${Math.round(EX_M * .7)}px;font:800 30px/1.25 var(--font-display);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(sn.title)}${o.big ? '' : `<span style="font-weight:600;font-size:18px;opacity:.65"> · ${esc(o.dateTxt)}</span>`}</div>` : ''}
-    ${o.title && o.sub ? `<div class="xsub" style="position:absolute;left:${EX_M}px;top:${Math.round(EX_M * .7 + 44)}px;font:700 20px/1.2 var(--font-display);color:var(--ink);opacity:.72;white-space:nowrap">${esc(o.sub)}</div>` : ''}
+    ${cr ? `<div class="xcrest" style="position:absolute;left:${EX_M}px;top:${Math.round(EX_M * .7 - 8)}px">${crestSVG(S.saga.crest, null, true).replace('width="34" height="38"', 'width="50" height="56"')}</div>` : ''}
+    ${o.title ? `<div class="xtitle" style="position:absolute;left:${EX_M + cr}px;right:${o.big ? Math.round(EX_M + bigS * 4) : EX_M}px;top:${Math.round(EX_M * .7)}px;font:800 30px/1.25 var(--font-display);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(sn.title)}${o.big ? '' : `<span style="font-weight:600;font-size:18px;opacity:.65"> · ${esc(o.dateTxt)}</span>`}</div>` : ''}
+    ${o.title && o.sub ? `<div class="xsub" style="position:absolute;left:${EX_M + cr}px;top:${Math.round(EX_M * .7 + 44)}px;font:700 20px/1.2 var(--font-display);color:var(--ink);opacity:.72;white-space:nowrap">${esc(o.sub)}</div>` : ''}
     ${o.big ? `<div class="xdate" style="position:absolute;right:${EX_M}px;top:${Math.round(EX_M * .55)}px;padding:${Math.round(bigS * .16)}px ${Math.round(bigS * .45)}px;border-radius:${Math.round(bigS * .4)}px;font:800 ${bigS}px/1 var(--font-display);color:#fff;letter-spacing:-.01em;background:rgba(0,22,60,.62);box-shadow:0 ${Math.round(bigS * .1)}px ${Math.round(bigS * .4)}px rgba(0,10,40,.35);text-shadow:0 2px 6px rgba(0,0,0,.35)">${esc(o.dateTxt)}</div>` : ''}
     ${tr ? `<div class="tree-canvas" id="treeCanvas" style="position:absolute;left:${o.left}px;top:${o.top}px;width:${sn.W}px;height:${sn.H}px;transform:none">${sn.html}</div>` : ''}
     <div class="xwm" style="position:absolute;right:${Math.round(EX_M * .5)}px;bottom:${Math.round(EX_M * .4)}px;display:flex;align-items:center;gap:${Math.round(wm * .3)}px;opacity:.2">${emblem('xwm')}<span class="logo" style="margin:0;padding:0;font-size:${wm}px;line-height:1.1;letter-spacing:-.03em;text-align:left"><span>Cyn</span>genetic</span></div>`;
@@ -19201,7 +19525,7 @@ function toastAcc(a, b){
 /* ---------- le temps de jeu ---------- */
 setInterval(() => {
   if(!S || $('#game').hidden || S.paused || modalOpen || S.over || document.hidden || ACCLV || !accOK()) return;
-  ACC.play = (ACC.play || 0) + 10; if(S.rc) S.rc.t += 10; accEv('time'); accDay('tm_' + accMode(), 10); accSave();
+  ACC.play = (ACC.play || 0) + 10; if(S.rc) S.rc.t += 10; accEv('time'); accDay('tm_' + accMode(), 10); accSave(); recUpdate();
 }, 10000);
 
 /* ---------- les récompenses de chaque niveau ---------- */
@@ -19752,6 +20076,10 @@ const ACT = {
     devMsg = r || ''; sfx.click(); dirty = true; if(S && !$('#game').hidden) render(); if(S) save(); cynShow();
     applySettings(); openDev();
   },
+  records(){ openRecords(); }, saga(){ openSaga(); },   // 0.3.9a
+  crset(d){ if(!S || !S.saga || !['sh','pa','em','c1','c2','c3'].includes(d.k)) return; S.saga.crest[d.k] = d.v; sfx.click(); openSaga(true); sagaBtn(); save(); },
+  crrand(){ if(!S || !S.saga) return; const mo = S.saga.crest.mo; S.saga.crest = Object.assign(sagaNew(0, Math.random().toString(36)).crest, {mo}); sfx.sparkle(); openSaga(true); sagaBtn(); save(); },
+  legpick(d){ SET.legal = +d.v; saveSet(); modeUI(); sfx.click(); },
   evdo(d){
     if(!S.evQ || !S.evQ.length) return;
     let extra = null;
@@ -20115,6 +20443,7 @@ function vsInline(){                                   // 0.2.6b : le Versus se 
     <small class="fieldhint vsnote">${t('vs_1780')}</small>`;
 }
 let SMODE = 'normal', freeOk = false;
+const LEG_MODES = ['normal', 'saga', 'royal', 'zombie', 'money'], legalSet = () => [16, 18, 21].includes(SET.legal) ? SET.legal : 18;   // 0.3.9a : la majorité se choisit de nouveau
 function setMode(m){                                   // un seul mode à la fois ; les anciennes cases à cocher restent (cachées) pour tout le reste du code
   if(m === 'vs' && vsNoHere()) m = 'normal';
   SMODE = m; freeOk = false; const fe = $('#fErr'); if(fe) fe.hidden = true;
@@ -20126,7 +20455,8 @@ function setMode(m){                                   // un seul mode à la foi
 function modeUI(){
   const noVs = vsNoHere();
   $$('#fModes .mtile').forEach(b => { b.setAttribute('aria-checked', String(b.dataset.v === SMODE)); if(b.dataset.v === 'vs') b.hidden = noVs; });
-  $('#fModeDesc').textContent = t({normal:'normal_hint', vs:'vs_hint', royal:'royal_hint', zombie:'zombie_hint', money:'money_hint', free:'creative_hint', fic:'fic_hint', pre:'pre_hint', cust:'cust_hint'}[SMODE]);
+  $('#fModeDesc').textContent = t({normal:'normal_hint', vs:'vs_hint', royal:'royal_hint', zombie:'zombie_hint', money:'money_hint', free:'creative_hint', fic:'fic_hint', pre:'pre_hint', cust:'cust_hint', saga:'saga_hint'}[SMODE]);
+  $('#fLegBox').hidden = !LEG_MODES.includes(SMODE); $$('#fLegBox [data-act]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === legalSet())));   // 0.3.9a
   const fic = SMODE === 'fic' || SMODE === 'pre', pre = SMODE === 'pre', sf = $('#setupForm');                 // 0.3.0a : mode Fictif, pas de pays ni de date de naissance
   if(!sf.dataset.ficm){ sf.dataset.ficm = 1; [$('#fStart').closest('.row2'), $('#fDay').closest('fieldset'), $('.agebox'), $('#fAtout').closest('.row2'), $('#fAtoutNote')].forEach(e => e && e.classList.add('fichide')); }
   if(fic && sf.dataset.fm !== SMODE) (pre ? preRandomName : ficRandomName)(); else if(!fic && sf.classList.contains('ficform') && FIC_AUTO){ FIC_AUTO = false; randomFounder(); }
@@ -20223,6 +20553,8 @@ $('#setupForm').addEventListener('submit', e => {
   err.hidden = true;
   S = newState(s); S.country = CTRY;
   if(SMODE === 'cust'){ S.cust = custNorm(JSON.parse(JSON.stringify(custDraft()))); S.cust.won = 0; S.cust.play = 0; custApply(); }   // 0.3.5a
+  if(LEG_MODES.includes(SMODE)){ S.legal = legalSet(); custApply(); }   // 0.3.9a
+  if(SMODE === 'saga') S.saga = sagaNew(today(), last);
   const day = today(), city = fCity.value;
   const p = addPerson({first: cap(first), last: cap(last), sex:fSex(), birth:fromYMD(y,m,d), blood:true, city, birthCity:city});
   eggName(p);                                           // 0.2.3c

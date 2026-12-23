@@ -2,6 +2,16 @@
 
 Jouer : https://azeleonze.github.io/cyngenetic/
 
+## v0.3.9a — 23 décembre 2026
+
+- Nouveau mode « Saga » : le jeu classique, avec des histoires. Les succès comptent comme en mode Normal, et tous les événements du mode Normal (couples, études, adoption, sports extrêmes, alpaga, grand voyage) y ont déménagé : le mode Normal n’a plus de fenêtres d’événement.
+- Mode Saga, les secrets de famille : un enfant caché, un jumeau séparé à la naissance, une fausse identité ou une fortune volée naissent en silence, et ressortent parfois une génération plus tard. À toi de révéler (l’arbre gagne une branche, ou un nouveau nom) ou d’étouffer, au risque que tout éclate.
+- Mode Saga, les brouilles : des frères et sœurs se fâchent, leur fil se fissure dans l’arbre. Un mariage ou un enterrement peut les réconcilier, et la rancune passe parfois aux enfants.
+- Mode Saga, le blason : compose l’écu de ta famille (forme, découpe, couleurs, emblème, devise). Il gagne des ornements avec la lignée : couronne, étoiles, épées, lauriers, cœur, colombes. Il s’affiche dans le récap, la biographie et les images de l’arbre.
+- Nouveau : les records, communs à toutes tes parties : le plus d’enfants, le plus de membres vivants en même temps, l’âge le plus avancé (nom, naissance et mort) et le plus de conjoints. À voir dans le récap, les Statistiques et sur l’écran de départ.
+- Le choix de la majorité (16, 18 ou 21 ans) est de retour dans les modes Normal, Saga, Royal, Zombie et Argent.
+- Correction : la pastille rouge des défis du jour, sur le bouton du niveau, n’est plus coupée.
+
 ## v0.3.8b — 23 décembre 2026
 
 - Nouveau thème « Dungeon synth » : le jeu devient une vieille cassette photocopiée, noir et os. Un château, une lune, une forêt de sapins et un pèlerin dans la brume, dessinés pour la taille de ton écran, avec la neige qui tombe.
