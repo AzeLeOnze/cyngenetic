@@ -2,6 +2,16 @@
 
 Jouer : https://azeleonze.github.io/cyngenetic/
 
+## v0.3.9b — 23 décembre 2026
+
+- Correction : dans les vidéos, une femme mariée porte son nom de naissance jusqu’au jour de son mariage. Avant, elle avait son nom de mariée dès le berceau. La biographie suit la même règle.
+- Nouveau : les souvenirs de la famille. Chaque naissance, mariage, décès ou grand événement devient un document d’époque : faire-part, une de journal, télégramme, lettre, message… Ils changent avec les siècles. À voir dans les Statistiques (onglet Souvenirs) et dans la fiche de chaque personne, à enregistrer en image. Ta propre photo y apparaît si tu en as mis une avec ✏️.
+- Les records sont dans le menu Succès, et il y en a 17 de plus : petits-enfants, couple le plus long, parent le plus âgé, générations, naissances en un an, stars, criminels, brouilles… Une annonce te prévient quand un record tombe.
+- Mode Saga : la famille avance par chapitres, avec leur titre. Une voyante propose trois cartes, et la carte tirée devient une prophétie à accomplir. La cousinade réunit tout le monde, pour le meilleur ou pour le pire.
+- Mode Saga : les brouilles ont une trentaine de raisons de plus, selon l’époque, et touchent aussi les cousins. Les coups bas les font monter jusqu’à l’éruption. Deux nouveaux secrets, dont un héros inconnu.
+- Mode Saga : bien plus d’animations. La une du journal arrive en tournant, les lettres s’ouvrent, les réconciliations et les ornements du blason ont leur annonce.
+- La majorité (16, 18 ou 21 ans) se règle aussi dans Paramètres, onglet Général, même en cours de partie.
+
 ## v0.3.9a — 23 décembre 2026
 
 - Nouveau mode « Saga » : le jeu classique, avec des histoires. Les succès comptent comme en mode Normal, et tous les événements du mode Normal (couples, études, adoption, sports extrêmes, alpaga, grand voyage) y ont déménagé : le mode Normal n’a plus de fenêtres d’événement.

@@ -3386,6 +3386,70 @@ body.no-deco .donfx :is(.dfog,.dsnow){display:none}
 .cr-orn b{font:800 12.5px var(--font-display)}.cr-orn small{font-size:11px;color:var(--ink-soft)}.cr-orn span:not(.on) i{filter:grayscale(1);opacity:.45}.cr-orn .on{outline:2px solid #f2c14e}
 .rc-ban .crest,.bio-head .crest{width:120px;height:auto}
 @media (max-width:640px){ .cr-top{grid-template-columns:minmax(0,1fr)} .cr-pv svg{max-width:150px} .cr-c,.cr-o{width:38px;height:38px} }
+/* ===== 0.3.9b : records */
+.rec-h{margin:12px 0 6px;font:800 15px var(--font-display);color:var(--ink)}
+/* ===== 0.3.9b : souvenirs (documents d'époque) ===== */
+.svnav{top:-22px}.svnav .achchip{cursor:pointer}.svnav .achchip[aria-pressed="true"]{box-shadow:0 0 0 2px #257de0}
+.sv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,152px),1fr));gap:9px;margin-top:10px}.sv-grid.mini{grid-template-columns:repeat(auto-fill,minmax(min(100%,132px),1fr))}
+.sv-th{display:flex;flex-direction:column;gap:5px;min-height:78px;padding:10px 12px;text-align:left;cursor:pointer;color:#2b2117;background:#fbf6ea;border:1px solid #d9ccb0;border-radius:4px;box-shadow:0 2px 6px rgba(40,25,5,.18);transition:transform .15s}
+.sv-th:hover{transform:translateY(-2px) rotate(-.6deg)}.sv-th:focus-visible{outline:3px solid #257de0;outline-offset:2px}
+.sv-th small{font:700 11px var(--font-body);opacity:.75}.sv-th b{font:700 14px/1.2 Georgia,"Times New Roman",serif;overflow-wrap:anywhere}
+.sv-th.e0{background:#ecdcb8}.sv-th.e1{background:#f3e8d0}.sv-th.e3{background:#fff;border-color:#cfd8e6;border-radius:12px}.sv-th.e3 b{font-family:Inter,Arial,sans-serif}.sv-th.e4{background:linear-gradient(160deg,#0b2036,#123a5c);border-color:#39d5ff;color:#d9f6ff}
+.sv-th.k-death{border:3px double #222}.sv-th.k-death.e4{border-color:#9fe9ff}.sv-th.k-news b{font-weight:900}.sv-th.k-wed{border-top:4px solid #d8a93a}.sv-th.k-birth{border-top:4px solid #8fc3e8}
+.sv-doc{padding:26px 4px 10px;display:grid;place-items:center;perspective:1200px}.sv-doc .doc{animation:docIn .5s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes docIn{from{opacity:0;transform:rotateX(35deg) translateY(30px) scale(.9)}}
+.svacts [aria-label]{min-width:46px}
+.doc{position:relative;box-sizing:border-box;width:100%;max-width:560px;padding:26px 28px;color:#2b2117;background:#f6ecd4;font:15px/1.5 Georgia,"Times New Roman",serif;text-align:center;box-shadow:0 10px 30px rgba(30,15,0,.35);overflow:hidden;overflow-wrap:anywhere}
+.doc *{box-sizing:border-box}.doc h1,.doc h2{margin:6px 0;color:inherit;text-shadow:none;letter-spacing:0}.doc p{margin:8px 0;color:inherit}.doc small{font-size:13px}.doc .d-date{font-size:13px;letter-spacing:.04em;opacity:.8}
+.doc .d-crest svg{width:46px;height:52px}.doc .d-crest{margin-bottom:4px}
+.d-ph{width:120px;margin:12px auto;padding:7px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3)}.d-ph img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.d-ph.e0 img,.d-ph.e1 img{filter:sepia(.85) contrast(1.05)}.d-ph.e2{padding-bottom:24px;transform:rotate(-2.5deg)}.d-ph.e2 img{filter:saturate(.8) contrast(.92)}.d-ph.dead img{filter:grayscale(1)}
+.d-mono{display:grid;place-items:center;width:78px;height:78px;margin:12px auto;border-radius:50%;border:3px double currentColor;opacity:.82}.d-mono b{font:700 28px Cinzel,Georgia,serif}
+.d-news{background:#f1e6cc;text-align:left;padding:18px 22px}.d-news.e2{background:#f5f3ec}.d-news.e3{background:#fff;font-family:Inter,Arial,sans-serif;border-top:7px solid #d3122c}
+.d-news>header{display:flex;justify-content:space-between;font-size:12px;opacity:.8}.d-news h1{text-align:center;font:400 42px/1.1 UnifrakturMaguntia,Georgia,serif}.d-news.e2 h1{font:900 36px/1.1 Georgia,serif}.d-news.e3 h1{font:800 27px/1.2 Inter,Arial,sans-serif;text-align:left;color:#d3122c}
+.d-news>.d-date{text-align:center;border-top:1px solid currentColor;border-bottom:3px double currentColor;padding:3px 0;margin:6px 0 12px}.d-news.e3>.d-date{text-align:left;border:0}
+.d-news h2{font:900 29px/1.12 Georgia,"Times New Roman",serif;text-align:center}.d-news.e3 h2{font:800 25px/1.2 Inter,Arial,sans-serif;text-align:left}
+.d-cols{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px}.d-cols>div{flex:2 1 250px;min-width:0}.d-cols>aside{flex:1 1 130px;min-width:0;display:grid;gap:10px;align-content:start;border-top:1px solid rgba(0,0,0,.3);font-size:13px;line-height:1.4}.d-cols aside p{margin:2px 0 0}.d-cols aside>div{padding-top:8px}
+.d-cols .d-ph,.d-cols .d-mono{float:left;margin:4px 14px 6px 0}.d-news .d-lead{font-weight:700}.d-news:not(.e3):not(.e4) .d-lead::first-letter{font-size:2.6em;line-height:.85;float:left;padding:3px 6px 0 0}.d-news .d-ad{padding:8px;border:2px solid currentColor;text-align:center}
+.doc.e4{color:#d9f6ff;background:radial-gradient(circle at 50% 0,#17507c,#081828 75%);border:1px solid #39d5ff;font-family:Inter,Arial,sans-serif}.doc.e4 h1,.doc.e4 h2{font-family:Inter,Arial,sans-serif;font-weight:800}.doc.e4::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(120,220,255,.07) 0 1px,transparent 1px 4px)}
+.d-reg{background:#ead8ae;text-align:left;background-image:repeating-linear-gradient(transparent 0 29px,rgba(90,60,20,.16) 29px 30px);line-height:30px;font-style:italic;font-size:17px}.d-reg h1{font:400 32px/1.3 UnifrakturMaguntia,Georgia,serif;text-align:center}.d-reg footer{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:14px}.d-reg footer i,.d-letter footer{font:italic 24px "Segoe Script","Brush Script MT",cursive;color:#1f2f66}
+.d-card{border:1px solid #cdb98a;outline:1px solid #cdb98a;outline-offset:-10px;padding:34px 30px;background:#fdf9ee}.d-card h1{font:700 30px/1.2 Cinzel,Georgia,serif}.d-card h1 em{display:block;font:italic 24px Georgia,serif;color:#b8892b}
+.d-card.b.e2.m{background:#e4f1fb;border-color:#9cc6e6;outline-color:#9cc6e6}.d-card.b.e2.f{background:#fde9ef;border-color:#ecaec2;outline-color:#ecaec2}.d-card.e3{background:#fff;font-family:Inter,Arial,sans-serif;border-radius:18px;outline:0}.d-card.e4{outline-color:#39d5ff}.d-duo{display:flex;justify-content:center;gap:18px}.d-duo>*{margin:12px 0}
+.d-card.menu ul{list-style:none;margin:10px 0;padding:10px 0;border-block:1px solid currentColor}.d-card.menu li{margin:7px 0;font-style:italic}
+.d-obit{background:#fff;border:9px solid #17151a;padding:28px;color:#1d1a20}.d-obit h1{font:700 29px/1.2 Cinzel,Georgia,serif}.d-obit blockquote{margin:14px 0 0;padding:0;border:0;font-style:italic}.d-cross{font-size:24px}
+.d-letter{text-align:left;background:#f8efd9;font:italic 17px/1.7 "Segoe Script","Bradley Hand",Georgia,cursive;color:#26305c;background-image:linear-gradient(transparent 49.8%,rgba(90,60,20,.13) 50%,transparent 50.2%)}.d-letter.e3{background-color:#fff}.d-letter .d-date{text-align:right}.d-letter footer{text-align:right;margin-top:10px}.d-letter.e4{background-image:radial-gradient(circle at 50% 0,#17507c,#081828 75%);color:#d9f6ff}.d-letter.e4 footer{color:#8be8ff}
+.d-seal{position:absolute;left:26px;bottom:18px;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e0505c,#8c0f1e 70%);color:#5a0610;font-style:normal;font-size:24px;box-shadow:0 2px 6px rgba(60,0,0,.5)}
+.d-tele{text-align:left;background:#e8cf8f;font:700 15px/1.5 "Courier New",monospace}.d-tele header{display:flex;justify-content:space-between;border-bottom:3px solid currentColor;padding-bottom:6px;font-size:18px}.d-tele .strip{display:table;margin:7px 0;padding:3px 10px;background:#fffaf0;color:#1c1712;box-shadow:0 1px 2px rgba(0,0,0,.35)}.d-tele.e4{font-family:"Courier New",monospace}.d-tele .d-stamp{position:absolute;right:22px;bottom:16px;padding:14px 9px;border:3px solid #a3202c;border-radius:50%;color:#a3202c;font-style:normal;transform:rotate(-14deg);opacity:.75}
+.d-msg{max-width:400px;text-align:left;border-radius:26px;background:#e9f0f7;color:#17212c;font:15px/1.4 Inter,Arial,sans-serif;padding:0 14px 20px}.d-msg header{margin:0 -14px 12px;padding:14px 18px;background:#0a7d6c;color:#fff;font-weight:700}.d-msg header small{display:block;font-weight:400}.d-msg .bb{width:fit-content;max-width:86%;margin:8px 0;padding:9px 13px;border-radius:4px 16px 16px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}.d-msg .bb b{display:block;color:#0a7d6c;font-size:13px}.d-msg .bb.me{margin-left:auto;border-radius:16px 4px 16px 16px;background:#d4f7c5}
+/* ----- la Saga s'anime ----- */
+.sgshow{position:fixed;z-index:44;left:50%;top:24%;transform:translateX(-50%);display:grid;justify-items:center;gap:6px;padding:0;border:0;text-align:center;pointer-events:none;font-family:var(--font-display);animation:sgIn .5s both}button.sgshow{pointer-events:auto;cursor:pointer}.sgshow.out{opacity:0;transition:opacity .4s}
+@keyframes sgIn{from{opacity:0}}
+.sgshow.chap{left:0;right:0;top:32%;transform:none;padding:26px 16px;color:#fff;background:linear-gradient(90deg,transparent,rgba(20,6,16,.88) 18% 82%,transparent)}.sgshow.chap::before,.sgshow.chap::after{content:"";width:min(520px,80vw);height:2px;background:linear-gradient(90deg,transparent,#f2c14e,transparent);animation:sgLine 1s .2s both}
+@keyframes sgLine{from{transform:scaleX(0)}}
+.sgshow.chap small{font-size:15px;font-weight:700;color:#f2c14e}.sgshow.chap b{font:700 clamp(27px,5vw,46px)/1.15 Cinzel,Georgia,serif;animation:sgRise .8s .35s both}.sgshow.chap em{font:600 14px var(--font-body);opacity:.85}
+@keyframes sgRise{from{opacity:0;transform:translateY(22px)}}
+.sgshow.paper{width:min(330px,84vw);padding:18px 18px 14px;color:#2b2117;background:#f1e6cc;box-shadow:0 16px 40px rgba(20,8,0,.5);animation:sgSpin 1.05s cubic-bezier(.2,.7,.3,1) both}
+@keyframes sgSpin{from{opacity:0;transform:translateX(-50%) rotate(-1080deg) scale(.05)}to{transform:translateX(-50%) rotate(-3deg)}}
+.sgshow.paper{transform:translateX(-50%) rotate(-3deg)}.sgshow.paper small{font:700 12px Georgia,serif;border-bottom:3px double currentColor;padding-bottom:5px;width:100%}.sgshow.paper b{font:900 24px/1.12 Georgia,serif}.sgshow.paper i{width:100%;height:4px;background:currentColor;opacity:.2}.sgshow.paper i:nth-of-type(3){width:70%}.sgshow.paper em{font:700 13px var(--font-body);color:#a3202c;font-style:normal}.sgshow.paper.e4{background:#0d2a44;color:#d9f6ff}
+.sgshow.big{padding:18px 30px;border-radius:26px;color:#fff;background:linear-gradient(160deg,#5a2ea6,#24104f);box-shadow:0 0 0 2px #c9a8ff,0 14px 40px rgba(30,0,70,.5);max-width:min(460px,90vw)}.sgshow.big.feud{background:linear-gradient(160deg,#c22a1c,#4a0808);box-shadow:0 0 0 2px #ffb04a,0 14px 40px rgba(90,0,0,.5)}.sgshow.big.orn{background:linear-gradient(160deg,#8a6414,#3a2606);box-shadow:0 0 0 2px #f2c14e,0 14px 40px rgba(60,35,0,.5)}
+.sgshow.big span{font-size:46px;line-height:1;animation:sgDrop .8s cubic-bezier(.3,1.6,.5,1) both}.sgshow.big span svg{width:150px;height:auto}.sgshow.big small{font-size:14px;font-weight:700;opacity:.9}.sgshow.big b{font-size:21px;line-height:1.2}
+@keyframes sgDrop{from{opacity:0;transform:translateY(-60px) scale(1.7) rotate(-14deg)}}
+.sgm-secret .evpair,.sgm-feud .evpair,.sgm-prank .evpair,.sgm-truce .evpair,.sgm-seer .evpair,.sgm-reunion .evpair{position:relative}
+.sgm .evtxt{animation:sgRise .55s .35s both}.sgm .evtxt+.evtxt{animation-delay:.75s}.sgm .sgacts{animation:sgRise .5s 1s both}
+.sg-env{position:relative;width:128px;height:78px;margin:46px auto 14px;background:#e9d6a8;box-shadow:0 5px 14px rgba(60,35,0,.35);animation:sgDrop .6s both}.sg-env::before{content:"";position:absolute;inset:0;background:linear-gradient(33deg,#dcc48c 49.5%,transparent 50%),linear-gradient(-33deg,#dcc48c 49.5%,transparent 50%);z-index:2}.sg-env::after{content:"";position:absolute;inset:0 0 auto;height:46px;background:#cfb478;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transform:rotateX(180deg);z-index:0;animation:sgFlap .6s .55s both}
+@keyframes sgFlap{from{transform:none;z-index:3}}
+.sg-env i{position:absolute;left:12px;right:12px;bottom:8px;height:70px;display:grid;place-items:start center;padding-top:8px;background:#fffaf0;font-size:28px;font-style:normal;transform:translateY(-36px);z-index:1;animation:sgLetter .7s 1s both}
+@keyframes sgLetter{from{transform:none}}
+.sgm-feud .orb,.sgm-prank .orb{animation:sgShake .5s .3s 2}@keyframes sgShake{25%{transform:translateX(-7px) rotate(-5deg)}75%{transform:translateX(7px) rotate(5deg)}}
+.sgm-feud .evpair i,.sgm-prank .evpair i{animation:sgDrop .5s .5s both}.sgm-truce .evpair .orb:first-child{animation:sgCome 1.1s .3s both}.sgm-truce .evpair .orb:last-child{animation:sgCome2 1.1s .3s both}@keyframes sgCome{from{transform:translateX(-70px)}}@keyframes sgCome2{from{transform:translateX(70px)}}
+.sg-orb{animation:sgFloat 2.6s ease-in-out infinite alternate}@keyframes sgFloat{to{transform:translateY(-9px)}}
+.sg-cards{display:flex;justify-content:center;gap:14px;margin:6px 0 10px}.sg-card{width:min(96px,27vw);aspect-ratio:5/8;border-radius:13px;border:3px solid #f2c14e;cursor:pointer;background:repeating-linear-gradient(45deg,#4a2391 0 9px,#5a2ea6 9px 18px);box-shadow:0 6px 16px rgba(30,0,70,.4);transition:transform .2s;animation:sgDeal .6s calc(1s + var(--i)*.16s) both}.sg-card span{display:grid;place-items:center;width:48px;height:48px;margin:auto;border-radius:50%;background:#24104f;font-size:25px}.sg-card:hover,.sg-card:focus-visible{transform:translateY(-10px) rotate(-2deg)}
+@keyframes sgDeal{from{opacity:0;transform:translateY(80px) rotate(24deg)}}
+.feudb{animation:sgPulse 1.8s ease-in-out infinite}.feudb.new{right:auto;left:-9px;box-shadow:0 0 0 2px #23a35a,0 3px 8px rgba(0,90,40,.35)}@keyframes sgPulse{50%{transform:scale(1.18)}}
+.tree-head #btnPro{width:auto;padding:0 12px;border-radius:99px}#btnPro b{font:800 13px var(--font-display);white-space:nowrap}
+.sg-ch{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.sg-ch li{padding:6px 12px;border-radius:99px;background:color-mix(in srgb,var(--ink) 6%,transparent);font-size:13px}.sg-ch li:last-child{outline:2px solid #f2c14e}.sg-ch b{font-family:Cinzel,Georgia,serif}
+.sg-prop{padding:10px 14px;border-radius:16px;background:linear-gradient(160deg,#5a2ea6,#24104f);color:#fff}.sg-prop b{color:#fff}.sg-prop i{display:block;height:7px;margin-top:7px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}.sg-prop i u{display:block;height:100%;background:#f2c14e}
+@media (prefers-reduced-motion:reduce){ .sgshow,.sgshow *,.sgm *,.feudb,.sv-doc .doc{animation:none!important} }
 </style>
 
 <div class="zfx" aria-hidden="true"><i class="ztint"></i><i class="zvig"></i></div>
@@ -3571,6 +3635,7 @@ body.no-deco .donfx :is(.dfog,.dsnow){display:none}
         <span class="stats" id="treeStats"></span><span class="lifex" id="treeLife" hidden></span>
         <div class="thbtns">
         <button class="gel ghost exportb" id="btnSaga" data-act="saga" hidden></button>
+        <button class="gel ghost exportb" id="btnPro" data-act="saga" hidden></button>
         <button class="gel ghost exportb statsb" id="btnStats" data-act="stats" data-ta="st_btn" data-tt="st_btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10h3v10H4zm6 0V4h3v16h-3zm6 0v-7h3v7h-3z"/></svg><span data-t="st_btn"></span></button>
         <button class="gel ghost exportb" id="btnExport" data-act="export" data-ta="ex_btn" data-tt="ex_btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v8.6l2.8-2.8 1.4 1.4L12 16.4l-5.2-5.2 1.4-1.4 2.8 2.8V4a1 1 0 0 1 1-1zM5 15h2v3h10v-3h2v3a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/></svg><span data-t="ex_btn"></span></button>
         <div class="pills" id="viewSw" role="group" hidden>
@@ -3636,9 +3701,24 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const BAIN_COLS = ['#3af4ff','#ff4fe0','#ffe84a','#ffffff','#b48cff'];   // 0.2.3d : les couleurs du thème Bain d'étoile
 const isBain = () => document.documentElement.dataset.skin === 'bain';
 let CTRY = 'fr';                                        // pays de la partie : 'fr' ou 'uk' (voir « Pays de la lignée »)
-const APP_VERSION = '0.3.9a';
+const APP_VERSION = '0.3.9b';
 /* Notes de mise à jour (la plus récente en premier) */
 const PATCHNOTES = [
+  {v:'0.3.9b', date:{fr:'23 décembre 2026', en:'December 23, 2026', de:'23. Dezember 2026', es:'23 de diciembre de 2026'},
+   fr:['Correction : dans les vidéos, une femme mariée porte son nom de naissance jusqu’au jour de son mariage. Avant, elle avait son nom de mariée dès le berceau. La biographie suit la même règle.',
+       'Nouveau : les souvenirs de la famille. Chaque naissance, mariage, décès ou grand événement devient un document d’époque : faire-part, une de journal, télégramme, lettre, message… Ils changent avec les siècles. À voir dans les Statistiques (onglet Souvenirs) et dans la fiche de chaque personne, à enregistrer en image. Ta propre photo y apparaît si tu en as mis une avec ✏️.',
+       'Les records sont dans le menu Succès, et il y en a 17 de plus : petits-enfants, couple le plus long, parent le plus âgé, générations, naissances en un an, stars, criminels, brouilles… Une annonce te prévient quand un record tombe.',
+       'Mode Saga : la famille avance par chapitres, avec leur titre. Une voyante propose trois cartes, et la carte tirée devient une prophétie à accomplir. La cousinade réunit tout le monde, pour le meilleur ou pour le pire.',
+       'Mode Saga : les brouilles ont une trentaine de raisons de plus, selon l’époque, et touchent aussi les cousins. Les coups bas les font monter jusqu’à l’éruption. Deux nouveaux secrets, dont un héros inconnu.',
+       'Mode Saga : bien plus d’animations. La une du journal arrive en tournant, les lettres s’ouvrent, les réconciliations et les ornements du blason ont leur annonce.',
+       'La majorité (16, 18 ou 21 ans) se règle aussi dans Paramètres, onglet Général, même en cours de partie.'],
+   en:['Fixed: in videos, a married woman now keeps her birth name until her wedding day. Before, she had her married name from the cradle. The biography follows the same rule.',
+       'New: family keepsakes. Every birth, wedding, death or big event becomes a period document: announcement, front page, telegram, letter, message… They change with the centuries. See them in Statistics (Keepsakes tab) and on each person’s card, and save them as images. Your own picture appears if you set one with ✏️.',
+       'Records are now in the Achievements menu, with 17 more: grandchildren, longest couple, oldest parent, generations, births in one year, stars, criminals, feuds… You are told when a record falls.',
+       'Saga mode: the family moves through titled chapters. A fortune teller offers three cards, and the one you draw becomes a prophecy to fulfil. The family reunion gathers everyone, for better or worse.',
+       'Saga mode: about thirty more reasons to fall out, depending on the period, now between cousins too. Low blows escalate feuds up to an eruption. Two new secrets, including an unknown hero.',
+       'Saga mode: many more animations. Front pages spin in, letters open, reconciliations and crest ornaments get their own announcement.',
+       'The legal age (16, 18 or 21) can also be set in Settings, General tab, even during a game.']},
   {v:'0.3.9a', date:{fr:'23 décembre 2026', en:'December 23, 2026', de:'23. Dezember 2026', es:'23 de diciembre de 2026'},
    fr:['Nouveau mode « Saga » : le jeu classique, avec des histoires. Les succès comptent comme en mode Normal, et tous les événements du mode Normal (couples, études, adoption, sports extrêmes, alpaga, grand voyage) y ont déménagé : le mode Normal n’a plus de fenêtres d’événement.',
        'Mode Saga, les secrets de famille : un enfant caché, un jumeau séparé à la naissance, une fausse identité ou une fortune volée naissent en silence, et ressortent parfois une génération plus tard. À toi de révéler (l’arbre gagne une branche, ou un nouveau nom) ou d’étouffer, au risque que tout éclate.',
@@ -8700,7 +8780,7 @@ function openAchievements(){
       <div class="achlist">${all.map(a => { const g2 = ACH[a[0]], sec = !g2 && SECRET_ACH.has(a[0]);
         return `<div class="ach ${g2 ? 'got' : 'locked'} ${a[2] === 'legend' ? 'leg' : ''}">${medal(a[0])}<div class="achtx"><b>${esc(sec ? '???' : achTitle(a[0]))}</b><small>${esc(sec ? t('ach_secret') : achDesc(a[0]))}</small><span class="achrw">+${ACH_CYN[a[2]] || 0} ${icon('dna')}</span>${g2 ? `<em>${esc(g2.y ? t('ach_got', g2.y, g2.f) : t('ach_done'))}</em>` : ''}</div><span class="achtag t-${a[2]}">${t('tier_' + a[2])}</span></div>`; }).join('')}</div></section>`; }).join('');
   openModal(`<div class="m-head achhead"><div class="eyebrow">${t('ach_count', n, ACHS.length)}</div><h2>${t('ach_title')}</h2>
-    <div class="achprog"><span class="achbar big"><i style="width:${pct}%"></i></span><b>${pct} %</b></div><div class="achtiers">${tiers}</div></div>
+    <div class="achprog"><span class="achbar big"><i style="width:${pct}%"></i></span><b>${pct} %</b></div><div class="achtiers">${tiers}</div></div>${achTabs('ach')}
     <nav class="achnav">${nav}</nav>${cats}`);
   $('#modal').classList.add('wide'); achOpen = true; music.setMode('fest');
 }
@@ -9475,6 +9555,7 @@ function log(kind, k, a, d, forceToast){
   const e = {d: d ?? today(), kind, k, a: a || []};
   if(kind === 'birth' && k !== 'multi' && !VSH && !S.headless) { const cid = k === 'ev_a_log' || k === 'it_clone' ? e.a[1] : e.a[0]; accBirth(cid); custBirth(cid); }   // 0.3.4a : XP de compte
   if(S.saga && !VSH && !S.headless && (kind === 'death' || kind === 'wed')) sagaOcc(kind, e.a, e.d);   // 0.3.9a : les brouillés se retrouvent
+  if(S.saga && !VSH && !S.headless){ if(k === 'star') sagaFlash(e.d, 'star'); else if(k === 'crim_declared') sagaFlash(e.d, 'crim'); else if(k === 'death_murder') sagaFlash(e.d, 'murder'); }   // 0.3.9b
   S.log.push(e); if(S.log.length > 500) S.log.splice(0, S.log.length-500);
   if(!VSH && !S.ttFF && ((TOAST_KINDS.has(kind) && forceToast !== false) || forceToast === true)) toast(e);
   dirty = true;
@@ -10065,7 +10146,7 @@ function openEvent(){
       <div class="evpair">${orb(p, 'xl')}<i class="evbig">${ITEMS[e.item]}</i></div>
       <p class="evtxt">${esc(t('ev_tf_1', p, placeTxt(e.c)))}</p>
       <div class="acts tt-acts"><button class="gel gold wide" data-act="evdo" data-v="take"><span>${esc(t('ev_tf_take', t('it_' + e.item)))}</span></button></div>`, {locked:true});
-  } else if(!(S.saga && ['secret','feud','truce'].includes(e.k) && sagaOpen(e, p, day))) S.evQ.shift();   // 0.3.9a
+  } else if(!(S.saga && SG_EV.includes(e.k) && sagaOpen(e, p, day))) S.evQ.shift();   // 0.3.9a
 }
 function tripFam(p, day){                               // 0.2.3a : la personne, son conjoint, ses enfants mineurs (vivants, à la maison)
   const u = currentUnion(p.id), mate = u ? P(u.a === p.id ? u.b : u.a) : null;
@@ -10083,7 +10164,7 @@ function tripEnd(p, day){                                // retour du long voyag
 const ALPACAS = ['Gérard','Bernadette','Pistache','Caramel','Alpacino','Biscotte','Pompon','Lama Del Rey','Gaston','Noisette'];
 function evResolve(v, extra){                          // le choix du joueur (ou du mode auto)
   const e = S.evQ.shift(), p = P(e.id), day = today(); if(!p) return;
-  if(S.saga && ['secret','feud','truce'].includes(e.k)) sagaResolve(e, p, v, day);   // 0.3.9a
+  if(S.saga && SG_EV.includes(e.k)) sagaResolve(e, p, v, day);   // 0.3.9a
   else if(e.k === 'couple'){
     const q = P(e.pid), u = currentUnion(e.a);
     if(v === 'stay'){                                  // 1 à 5 ans plus tard : il ou elle devient criminel et vise d'abord son conjoint
@@ -11496,9 +11577,10 @@ function openStats(tab, re){
       + stLine(D, 'life', FL('Âge au décès selon l’époque de naissance', 'Age at death by birth period'), '#00b894', ageU) + stPyramid(D)
       + `<div class="st-grid2">${stList(FL('Les prénoms de la lignée', 'Names of the line'), D.names, '#6a4ce2')}${stList(FL('Les métiers', 'Jobs'), D.jobs, '#257de0')}${stList(FL('Les causes de décès', 'Causes of death'), D.causes, '#f47230')}${stList(FL('Où vivent-ils ?', 'Where do they live?'), D.cities, '#00b894')}</div>`;
   } else if(ST_TAB === 'rec'){ recUpdate(); body = recAll(); }
+  else if(ST_TAB === 'mem' && svOn()) body = svGallery();
   else body = bioHTML();
-  openModal(`<div class="m-head"><div class="eyebrow">${esc(t('family', familyName(P(S.founderId))))} · ${esc(fmt(S.t))}</div><h2>${ST_TAB === 'stats' ? FL('Statistiques de la lignée', 'Line statistics') : ST_TAB === 'rec' ? FL('Les records', 'Records') : FL('La biographie de la famille', 'The family biography')}</h2></div>
-    <div class="ficalbtabs sttabs"><button type="button" data-act="sttab" data-v="stats" aria-pressed="${ST_TAB === 'stats'}">📊<small>${FL('Statistiques', 'Statistics')}</small></button><button type="button" data-act="sttab" data-v="bio" aria-pressed="${ST_TAB === 'bio'}">📖<small>${FL('Biographie', 'Biography')}</small></button><button type="button" data-act="sttab" data-v="rec" aria-pressed="${ST_TAB === 'rec'}">🏅<small>${FL('Records', 'Records')}</small></button></div>
+  openModal(`<div class="m-head"><div class="eyebrow">${esc(t('family', familyName(P(S.founderId))))} · ${esc(fmt(S.t))}</div><h2>${ST_TAB === 'stats' ? FL('Statistiques de la lignée', 'Line statistics') : ST_TAB === 'rec' ? FL('Les records', 'Records') : ST_TAB === 'mem' ? FL('Les souvenirs de la famille', 'Family keepsakes') : FL('La biographie de la famille', 'The family biography')}</h2></div>
+    <div class="ficalbtabs sttabs"><button type="button" data-act="sttab" data-v="stats" aria-pressed="${ST_TAB === 'stats'}">📊<small>${FL('Statistiques', 'Statistics')}</small></button><button type="button" data-act="sttab" data-v="bio" aria-pressed="${ST_TAB === 'bio'}">📖<small>${FL('Biographie', 'Biography')}</small></button><button type="button" data-act="sttab" data-v="rec" aria-pressed="${ST_TAB === 'rec'}">🏅<small>${FL('Records', 'Records')}</small></button>${svOn() ? `<button type="button" data-act="sttab" data-v="mem" aria-pressed="${ST_TAB === 'mem'}">🗂️<small>${FL('Souvenirs', 'Keepsakes')}</small></button>` : ''}</div>
     ${body}<div class="m-actions">${ST_TAB === 'bio' ? `<button class="gel" data-act="biodl"><span>💾 ${FL('Télécharger', 'Download')}</span></button><button class="gel ghost" data-act="biocopy"><span>📋 ${FL('Copier le texte', 'Copy text')}</span></button>` : ''}<button class="gel lime" data-act="${RC_BACK ? 'rcback' : 'close'}"><span>${RC_BACK ? '↩ ' + FL('Retour au récap', 'Back to the recap') : FL('Fermer', 'Close')}</span></button></div>`, {sound: !re});
   $('#modal').classList.add('wide', 'stm'); if(re) $('#modal').scrollTop = keep;
 }
@@ -11521,7 +11603,7 @@ function bioPerson(p){
   const par = (p.parents || []).map(P).filter(Boolean), kids = Object.values(S.people).filter(c => c.parents && c.parents.includes(p.id)).sort((a, b) => a.birth - b.birth);
   const s = [];
   s.push(FL(`${p.first} ${rng(2, ['voit le jour', 'naît', 'arrive au monde'])} ${bioDate(bornD(p))}${p.birthCity ? ' à ' + city(p.birthCity) : ''}${par.length ? `, ${he ? 'fille' : 'fils'} ${par.map(x => bioDe(x.first + ' ' + x.last)).join(' et ')}` : ''}.`,
-    `${p.first} ${p.last} ${rng(2, ['is born', 'comes into the world', 'arrives'])} ${bioDate(bornD(p))}${p.birthCity ? ' in ' + city(p.birthCity) : ''}${par.length ? `, ${he ? 'daughter' : 'son'} of ${par.map(x => x.first + ' ' + x.last).join(' and ')}` : ''}.`));
+    `${p.first} ${p.maiden || p.last} ${rng(2, ['is born', 'comes into the world', 'arrives'])} ${bioDate(bornD(p))}${p.birthCity ? ' in ' + city(p.birthCity) : ''}${par.length ? `, ${he ? 'daughter' : 'son'} of ${par.map(x => x.first + ' ' + x.last).join(' and ')}` : ''}.`));
   if(p.adopted) s.push(FL(`${he ? 'Elle' : 'Il'} a été ${he ? 'adoptée' : 'adopté'}.`, `${he ? 'She' : 'He'} was adopted.`));
   let job = '';
   if(S.fic){ if(p.work && p.work.s === 'fjob') job = ficJobName(p.work.j, p); }
@@ -11539,7 +11621,7 @@ function bioPerson(p){
     const endFr = brk ? (u.married ? ', avant de divorcer' : ', avant de se séparer') : wid ? `, jusqu’au décès ${bioDe(q.first)} en ${bioYear(q.death)}` : '';
     const endEn = brk ? (u.married ? ', before they divorce' : ', before they split') : wid ? `, until ${q.first}’s death in ${bioYear(q.death)}` : '';
     const y = bioYear(u.marriedAt != null ? u.marriedAt : u.start);
-    s.push(u.married ? FL(`${pre ? pre[0] + 'en' : 'En'} ${y}, ${he ? 'elle' : 'il'} épouse ${q.first} ${q.last}${endFr}.`, `${pre ? pre[1] + 'in' : 'In'} ${y}, ${he ? 'she' : 'he'} marries ${q.first} ${q.last}${endEn}.`)
+    s.push(u.married ? FL(`${pre ? pre[0] + 'en' : 'En'} ${y}, ${he ? 'elle' : 'il'} épouse ${q.first} ${q.maiden || q.last}${endFr}.`, `${pre ? pre[1] + 'in' : 'In'} ${y}, ${he ? 'she' : 'he'} marries ${q.first} ${q.maiden || q.last}${endEn}.`)
       : FL(`${pre ? pre[0] + (he ? 'elle' : 'il') : (he ? 'Elle' : 'Il')} partage sa vie avec ${q.first} ${q.last}${endFr}.`, `${pre ? pre[1] + (he ? 'she' : 'he') : (he ? 'She' : 'He')} shares life with ${q.first} ${q.last}${endEn}.`)); });
   s.push(...sagaBio(p));   // 0.3.9a
   if(kids.length){ const names = kids.slice(0, 6).map(c => c.first), more = kids.length - names.length, list = names.join(', ') + (more > 0 ? FL(` et ${more} autre${more > 1 ? 's' : ''}`, ` and ${more} more`) : '');
@@ -11708,40 +11790,57 @@ function gameQuit(){
 const REC_KEY = 'lignee.records.v1'; let REC = loadJSON(REC_KEY);
 const recCat = () => !S || S.creative || S.headless ? null : S.fic ? (S.fic.pre ? 'pre' : 'fic') : S.cust ? 'cust' : 'hum';
 const REC_CATS = [['hum', '🌳', 'Toutes les parties', 'All games'], ['fic', '🐉', 'Mode Fictif', 'Fictional mode'], ['pre', '🦣', 'Mode Préhistoire', 'Prehistory mode'], ['cust', '🛠️', 'Partie personnalisée', 'Custom game']];
-const REC_ROWS = [['kids', '🍼', 'Le plus d’enfants', 'Most children'], ['alive', '🌳', 'Le plus de membres vivants en même temps', 'Most members alive at once'], ['old', '🎂', 'L’âge le plus avancé', 'Oldest age'], ['mates', '💞', 'Le plus de conjoints', 'Most partners']];
-function recNow(){                                         // les quatre valeurs de la partie en cours
-  const all = Object.values(S.people).filter(p => !p.lost), yr = d => S.fic ? ficRecY(d) : yearOf(d), out = {}, kids = new Map(), mates = new Map(), came = new Map();
-  for(const c of all) for(const i of c.parents || []) kids.set(i, (kids.get(i) || 0) + 1);
+const REC_ROWS = [                                         // [clé, emoji, fr, en, groupe, unité]
+  ['kids', '🍼', 'Le plus d’enfants', 'Most children', 'p'], ['gkids', '🧸', 'Le plus de petits-enfants', 'Most grandchildren', 'p'], ['old', '🎂', 'L’âge le plus avancé', 'Oldest age', 'p', 'y'], ['mates', '💞', 'Le plus de conjoints', 'Most partners', 'p'], ['love', '💍', 'Le couple le plus long', 'Longest couple', 'p', 'y'],
+  ['oldpar', '👴', 'Le parent le plus âgé à une naissance', 'Oldest parent at a birth', 'p', 'y'], ['jobs', '🧰', 'Le plus de métiers exercés', 'Most jobs held', 'p'], ['reign', '👑', 'Le plus long règne', 'Longest reign', 'p', 'y'],
+  ['alive', '🌳', 'Le plus de membres vivants en même temps', 'Most members alive at once', 'f'], ['total', '👪', 'Le plus de personnes dans l’arbre', 'Most people in the tree', 'f'], ['gens', '🧬', 'Le plus de générations', 'Most generations', 'f'], ['baby', '👶', 'Le plus de naissances en un an', 'Most births in one year', 'f'], ['multi', '👯', 'La plus grande naissance multiple', 'Biggest multiple birth', 'f'],
+  ['cent', '🕯️', 'Le plus de centenaires', 'Most centenarians', 'f'], ['stars', '⭐', 'Le plus de stars', 'Most stars', 'f'], ['crims', '🔪', 'Le plus de criminels', 'Most criminals', 'f'], ['cyn', '💠', 'Le plus de Cyn gagnés en une partie', 'Most Cyn earned in one game', 'f'],
+  ['feuds', '💢', 'Le plus de brouilles', 'Most feuds', 's'], ['peace', '🤝', 'Le plus de réconciliations', 'Most reconciliations', 's'], ['secs', '🤫', 'Le plus de secrets révélés', 'Most secrets revealed', 's'], ['pros', '🔮', 'Le plus de prophéties accomplies', 'Most prophecies fulfilled', 's']];
+const REC_GR = {p: ['Les personnes', 'People'], f: ['La famille', 'The family'], s: ['Mode Saga', 'Saga mode']}, REC_MAIN = ['kids', 'alive', 'old', 'mates'];
+function recNow(){                                         // les valeurs de la partie en cours
+  const all = Object.values(S.people).filter(p => !p.lost), yr = d => S.fic ? ficRecY(d) : yearOf(d), out = {}, kids = new Map(), mates = new Map(), came = new Map(), fam = all.filter(p => inFamily(p));
+  for(const c of all) for(const i of c.parents || []) if(i != null){ if(!kids.has(i)) kids.set(i, []); kids.get(i).push(c); }
   for(const u of S.unions){ if(!mates.has(u.a)) mates.set(u.a, new Set()); mates.get(u.a).add(u.b); came.set(u.b, Math.min(came.get(u.b) ?? Infinity, u.start)); }
-  const who = (p, v) => ({v, n: `${p.first || '…'} ${p.last || ''}`.trim(), b: yr(bornD(p)), d: p.death != null ? yr(p.death) : null});
-  const best = f => all.filter(p => p.blood).reduce((m, p) => { const v = f(p); return v > 0 && (!m || v > m[1]) ? [p, v] : m; }, null);
-  const k = best(p => kids.get(p.id) || 0), m = best(p => (mates.get(p.id) || new Set()).size), o = all.filter(p => inFamily(p)).reduce((b, p) => { const a = age(p); return a > 0 && (!b || a > b[1]) ? [p, a] : b; }, null);
-  if(k) out.kids = who(...k); if(m) out.mates = who(...m); if(o) out.old = who(...o);
+  const who = (p, v) => ({v, n: sgN(p), b: yr(bornD(p)), d: p.death != null ? yr(p.death) : null}), num = (k, v, x) => { if(v > 0) out[k] = Object.assign({v}, x); };
+  const best = (k, f, list = all.filter(p => p.blood)) => { let m = null, top = 0; for(const p of list){ const v = f(p); if(v > top){ top = v; m = p; } } if(m) out[k] = who(m, top); };
+  best('kids', p => (kids.get(p.id) || []).length); best('gkids', p => (kids.get(p.id) || []).reduce((n, c) => n + (kids.get(c.id) || []).length, 0)); best('mates', p => (mates.get(p.id) || new Set()).size); best('old', p => age(p), fam);
+  best('oldpar', p => p.zombie ? 0 : (kids.get(p.id) || []).reduce((m, c) => c.adopted ? m : Math.max(m, ageAt(p, bornD(c))), 0), fam);
+  if(!S.fic) best('jobs', p => new Set((p.wh || []).map(h => h.w && h.w.job).filter(Boolean)).size); if(S.royal) best('reign', p => p.reignStart == null ? 0 : Math.floor(((p.reignEnd ?? p.death ?? S.t) - p.reignStart) / 365.25), all);
+  let L = null; for(const u of S.unions){ const a = P(u.a), b = P(u.b); if(!a || !b || a.lost || b.lost) continue; const v = Math.floor(((u.end ?? S.t) - u.start) / 365.25); if(v > 0 && (!L || v > L.v)) L = {v, n: `${a.first} & ${b.first}`, b: yr(u.start), d: u.end != null ? yr(u.end) : null, c: 1}; } if(L) out.love = L;
   const ev = [];                                           // le plus de vivants au même moment : on rejoue arrivées et départs (un conjoint arrive avec son couple)
   for(const p of all){ const a = p.blood ? bornD(p) : came.get(p.id); if(a == null) continue; ev.push([a, 1]); if(p.death != null) ev.push([Math.max(a, p.death), -1]); }
   ev.sort((a, b) => a[0] - b[0] || a[1] - b[1]); let n = 0, top = 0, at = 0; for(const [d, s] of ev){ n += s; if(n > top){ top = n; at = d; } }
   if(top) out.alive = {v: top, y: yr(at)};
+  const by = new Map(), mu = new Map(); let bb = null; for(const p of fam) if(p.blood && !p.sgh && p.id !== S.founderId){ const y = yr(bornD(p)), k = (by.get(y) || 0) + 1; by.set(y, k); if(!bb || k > bb.v) bb = {v: k, y}; if(p.multi) mu.set(p.multi.first, (mu.get(p.multi.first) || 0) + 1); } if(bb) out.baby = bb;
+  num('total', fam.length); num('gens', fam.reduce((m, p) => p.blood ? Math.max(m, genOf(p)) : m, 0)); num('multi', Math.max(0, ...mu.values())); if(!S.fic) num('cent', fam.filter(p => !p.zombie && age(p) >= 100).length);
+  num('stars', fam.filter(p => p.star && p.star.famous).length); num('crims', fam.filter(p => (p.crim && p.crim.declared) || p.exCrim).length); if(S.rc) num('cyn', S.rc.cyn);
+  if(S.saga){ num('feuds', S.saga.feud.length); num('peace', S.saga.feud.filter(f => f.how === 'ok').length); num('secs', S.saga.done.length); num('pros', (S.saga.pros || []).filter(x => x.ok).length); }
   return out;
 }
 const ficRecY = d => S.fic.pre ? bioYear(d) : yearOf(d);
 function recUpdate(){                                      // appelé toutes les 10 s de jeu et par le récap
   const cat = recCat(); if(!cat) return null; if(!S.gid) S.gid = Date.now().toString(36) + rnd(0, 999);
-  const now = recNow(), R0 = REC[cat] = REC[cat] || {}; let ch = false;
+  const now = recNow(), R0 = REC[cat] = REC[cat] || {}, beat = []; let ch = false;
   for(const k in now){ const o = R0[k], e = Object.assign({f: familyName(P(S.founderId)), g: S.gid}, now[k]);
-    if(!o || e.v > o.v || (o.g === S.gid && o.v === e.v && JSON.stringify(o) !== JSON.stringify(e))){ R0[k] = e; ch = true; } }
+    if(!o || e.v > o.v || (o.g === S.gid && o.v === e.v && JSON.stringify(o) !== JSON.stringify(e))){ if(o && o.g !== S.gid) beat.push(REC_ROWS.find(r => r[0] === k)); R0[k] = e; ch = true; } }
+  if(beat.length && !S.over){ const [f, en] = beat.length > 1 ? [`${beat.length} records battus d’un coup`, `${beat.length} records beaten at once`] : [`Record battu : ${lc(beat[0][2])}`, `Record beaten: ${lc(beat[0][3])}`]; log('star', 'saga', [`🏅 ${f} !`, `🏅 ${en}!`], today(), true); sfx.sparkle(); }   // 0.3.9b
   if(ch) store.set(REC_KEY, JSON.stringify(REC)); return now;
 }
-function recRows(cat, now){                                // now : montre aussi le score de la partie en cours
-  const R0 = REC[cat] || {};
-  return `<div class="rc-heroes recs">${REC_ROWS.map(([k, ic, fr, en]) => { const r = R0[k]; if(!r) return `<div><span>${ic} ${esc(FL(fr, en))}</span><b>—</b></div>`;
-    const val = k === 'old' ? FL(`${cynFmt(r.v)} ans`, `${cynFmt(r.v)} years`) : cynFmt(r.v), mine = now && r.g === S.gid;
-    const life = r.n ? `${r.b} – ${r.d != null ? r.d : FL('toujours en vie', 'still alive')}` : FL(`en ${r.y}`, `in ${r.y}`);
-    return `<div class="${mine ? 'mine' : ''}"><span>${ic} ${esc(FL(fr, en))}</span><b>${val}${r.n ? ` · ${esc(r.n)}` : ''}</b><small>${esc(String(life))} · ${esc(t('family', r.f))}</small>${mine ? `<em>🏅 ${FL('Record de cette partie !', 'Set in this game!')}</em>` : now && now[k] ? `<small>${FL('Cette partie', 'This game')} : ${cynFmt(now[k].v)}</small>` : ''}</div>`; }).join('')}</div>`;
+function recRow(r0, r, now){                               // un record ; now : le score de la partie en cours
+  const [k, ic, fr, en, , un] = r0, ys = v => un === 'y' ? FL(`${cynFmt(v)} ans`, `${cynFmt(v)} years`) : cynFmt(v); if(!r) return `<div><span>${ic} ${esc(FL(fr, en))}</span><b>—</b></div>`;
+  const mine = now && r.g === S.gid, life = r.n ? `${r.b} – ${r.d != null ? r.d : r.c ? FL('toujours ensemble', 'still together') : FL('toujours en vie', 'still alive')}` : r.y != null ? FL(`en ${r.y}`, `in ${r.y}`) : '';
+  return `<div class="${mine ? 'mine' : ''}"><span>${ic} ${esc(FL(fr, en))}</span><b>${ys(r.v)}${r.n ? ` · ${esc(r.n)}` : ''}</b><small>${life ? esc(life) + ' · ' : ''}${esc(t('family', r.f))}</small>${mine ? `<em>🏅 ${FL('Record de cette partie !', 'Set in this game!')}</em>` : now && now[k] ? `<small>${FL('Cette partie', 'This game')} : ${ys(now[k].v)}</small>` : ''}</div>`;
 }
-const recAll = () => REC_CATS.filter(c => c[0] === 'hum' || REC[c[0]]).map(([k, ic, fr, en]) => `<div class="eyebrow sect">${ic} ${esc(FL(fr, en))}</div>${recRows(k)}`).join('')
+function recRows(cat, now){                                // le récap : les quatre principaux, plus ceux battus dans cette partie
+  const R0 = REC[cat] || {}; return `<div class="rc-heroes recs">${REC_ROWS.filter(r => REC_MAIN.includes(r[0]) || (R0[r[0]] && R0[r[0]].g === S.gid)).map(r => recRow(r, R0[r[0]], now)).join('')}</div>`;
+}
+const recAll = () => REC_CATS.filter(c => c[0] === 'hum' || REC[c[0]]).map(([k, ic, fr, en]) => { const R0 = REC[k] || {};
+  return `<div class="eyebrow sect">${ic} ${esc(FL(fr, en))}</div>` + Object.keys(REC_GR).map(g => { const rows = REC_ROWS.filter(r => r[4] === g && (R0[r[0]] || (k === 'hum' && r[0] !== 'reign'))); return rows.length ? `<h3 class="rec-h">${esc(FL(...REC_GR[g]))}</h3><div class="rc-heroes recs">${rows.map(r => recRow(r, R0[r[0]])).join('')}</div>` : ''; }).join(''); }).join('')
   + `<p class="hint">${esc(FL('Les records restent d’une partie à l’autre. Les modes Normal, Saga, Royal, Zombie, Argent et Versus partagent le même tableau. Le mode libre ne compte pas.', 'Records are kept from game to game. Normal, Saga, Royal, Zombie, Money and Versus share the same board. Free mode does not count.'))}</p>`;
+const achTabs = v => `<div class="ficalbtabs sttabs"><button type="button" data-act="achs" aria-pressed="${v === 'ach'}">🏆<small>${esc(t('ach_title'))}</small></button><button type="button" data-act="records" aria-pressed="${v === 'rec'}">🏅<small>${FL('Records', 'Records')}</small></button></div>`;   // 0.3.9b : les records dans les succès
 function openRecords(){
-  openModal(`<div class="m-head"><div class="eyebrow">🏅</div><h2>${FL('Les records', 'Records')}</h2></div>${recAll()}<div class="m-actions"><button class="gel lime" data-act="close"><span>${FL('Fermer', 'Close')}</span></button></div>`);
+  if(S && !$('#game').hidden) recUpdate();
+  openModal(`<div class="m-head"><h2>${FL('Les records', 'Records')}</h2></div>${achTabs('rec')}${recAll()}<div class="m-actions"><button class="gel lime" data-act="close"><span>${FL('Fermer', 'Close')}</span></button></div>`);
   $('#modal').classList.add('wide', 'stm');
 }
 
@@ -11752,6 +11851,7 @@ const SG_Y = 365.25, sgN = p => `${p.first || '…'} ${p.last || ''}`.trim(), sg
 const sgOk = p => !!(p && p.death == null && !p.lost && !p.zombie && !jailed(p));
 const sgKids = id => Object.values(S.people).filter(c => c.parents && c.parents.includes(id));
 const sgSib = (a, b) => a.id !== b.id && !!(a.parents && b.parents && a.parents.some(i => i != null && b.parents.includes(i)));
+const sgCousin = (a, b) => !!(a.parents && b.parents && a.id !== b.id && a.parents.some(i => b.parents.some(j => i != null && j != null && i !== j && P(i) && P(j) && sgSib(P(i), P(j)))));
 const sgClose = (a, b) => !!(a && b) && (a.id === b.id || sgSib(a, b) || (a.parents || []).includes(b.id) || (b.parents || []).includes(a.id) || S.unions.some(u => (u.a === a.id && u.b === b.id) || (u.a === b.id && u.b === a.id)));
 const sgNear = (x, a) => sgClose(x, a) || (x.parents || []).some(i => sgClose(P(i), a));   // jusqu'aux neveux et nièces
 function sagaNew(day, name){
@@ -11762,25 +11862,34 @@ function sagaNew(day, name){
 }
 const sagaLog = (kind, fr, en, day, tst) => log(kind, 'saga', [fr, en], day, tst);
 const sagaFeuds = () => S.saga ? S.saga.feud.filter(f => f.at <= S.t && (f.end == null || f.end > S.t) && P(f.a) && P(f.b)) : [];   // à la date affichée (vidéo comprise)
+const sgIcon = id => { const f = sagaFeuds().find(x => x.a === id || x.b === id); return f && f.lv ? sgLv(f)[0] : '💢'; };
 let FEUD_IDS = new Set();                                   // les brouillés, recalculés à chaque dessin de l'arbre
 function sagaFeud(a, b, day, why){
   if(!a || !b || S.saga.feud.some(f => f.end == null && [f.a, f.b].includes(a.id) && [f.a, f.b].includes(b.id))) return;
   S.saga.feud.push({a: a.id, b: b.id, at: day, why, end: null}); dirty = true;
   sagaLog('sad', `💢 ${sgN(a)} et ${sgN(b)} sont brouillés : ${SG_WHY[why][0]}.`, `💢 ${sgN(a)} and ${sgN(b)} have fallen out: ${SG_WHY[why][1]}.`, day, true);
 }
-const SG_WHY = [
+const SG_CHEAT = 11, SG_CORNER = 12;
+const SG_WHY = [                                          // [fr, en, première année, dernière année] ; 8 à 12 : jamais tirés au hasard
   ['une remarque de trop au repas de famille', 'one remark too many at the family dinner'], ['un prêt jamais remboursé', 'a loan never paid back'], ['une vieille histoire d’amour', 'an old love story'],
-  ['la politique', 'politics'], ['une promesse oubliée', 'a forgotten promise'], ['le choix d’un prénom', 'the choice of a baby name'], ['une lettre lue sans permission', 'a letter read without permission'], ['une jalousie d’enfance', 'a childhood jealousy'],
-  ['un héritage de rancune', 'an inherited grudge'], ['un enfant caché', 'a hidden child'], ['une fortune volée', 'a stolen fortune']];   // les trois derniers : jamais tirés au hasard
+  ['la politique', 'politics'], ['une promesse oubliée', 'a forgotten promise'], ['le choix d’un prénom', 'the choice of a baby name'], ['une lettre lue sans permission', 'a letter read without permission', 0, 2005], ['une jalousie d’enfance', 'a childhood jealousy'],
+  ['un héritage de rancune', 'an inherited grudge'], ['un enfant caché', 'a hidden child'], ['une fortune volée', 'a stolen fortune'], ['une partie truquée à la cousinade', 'a rigged game at the reunion'], ['la dernière part de gâteau', 'the last slice of cake'],
+  ['un secret répété à tout le monde', 'a secret told to everyone'], ['un anniversaire oublié deux ans de suite', 'a birthday forgotten two years running'], ['la recette de la grand-mère, donnée aux voisins', 'grandma’s recipe, given to the neighbours'], ['un ronflement jugé offensant', 'a snore deemed offensive'], ['une blague qui n’a fait rire personne', 'a joke nobody laughed at'],
+  ['la place près du feu', 'the seat by the fire', 0, 1950], ['un cochon mal partagé', 'a badly shared pig', 0, 1940], ['une dot jugée trop maigre', 'a dowry deemed too small', 0, 1910], ['un duel refusé', 'a duel refused', 0, 1900], ['une vache qui a changé de pré toute seule', 'a cow that changed fields by itself', 0, 1960], ['le nom du cheval', 'the name of the horse', 0, 1930],
+  ['une bicyclette rendue sans selle', 'a bicycle returned without its saddle', 1890, 1980], ['un chapeau écrasé, exprès ou non', 'a hat sat on, maybe on purpose', 1850, 1960], ['le poste de radio trop fort', 'the radio, too loud', 1925, 1975], ['le téléphone coupé au milieu d’une phrase', 'a phone call cut mid-sentence', 1910, 2010],
+  ['la télécommande', 'the remote control', 1975, 2050], ['une cassette de mariage effacée', 'an erased wedding tape', 1980, 2006], ['un tricot offert et jamais porté', 'a knitted jumper never worn', 1900, 2060], ['une partie de cartes qui a mal tourné', 'a card game gone wrong'], ['un surnom qui est resté', 'a nickname that stuck'],
+  ['un message laissé en « vu »', 'a message left on read', 2012, 2080], ['le mot de passe du compte familial', 'the family account password', 2010, 2090], ['une photo publiée sans filtre', 'a photo posted without a filter', 2011, 2080], ['un groupe de discussion renommé', 'a renamed group chat', 2014, 2080], ['la voiture qui choisit toujours la même musique', 'the car that always picks the same music', 2035, 9999],
+  ['un robot ménager débauché', 'a poached house robot', 2050, 9999], ['une sauvegarde de souvenirs partagée par erreur', 'a memory backup shared by mistake', 2070, 9999], ['un clone invité à sa place', 'a clone sent instead', 2090, 9999], ['une concession sur Mars', 'a plot of land on Mars', 2100, 9999]].map(w => [w[0], w[1], w[2] ?? 0, w[3] ?? 9999]);
+const sgWhy = day => { const y = yearOf(day), old = new Set(S.saga.feud.map(f => f.why)), ok = SG_WHY.map((w, i) => i).filter(i => (i < 8 || i > 12) && y >= SG_WHY[i][2] && y <= SG_WHY[i][3]), nw = ok.filter(i => !old.has(i)); return pick(nw.length ? nw : ok); };   // jamais deux fois la même raison, tant qu'il en reste
 
 /* ---------- la vie des secrets ---------- */
 function sagaSecret(day){                                   // un nouveau secret naît, sans rien dire à personne
   const used = new Set(S.saga.sec.map(s => s.id)), fam = living().filter(p => sgOk(p) && inFamily(p) && !used.has(p.id)), A = p => ageAt(p, day), y = n => day + Math.round(n * SG_Y);
   const c = {child: fam.filter(p => p.blood && A(p) >= 18 && A(p) <= (p.sex === 'F' ? 42 : 58)),
     twin: fam.filter(p => p.blood && !p.adopted && !p.multi && !p.paraLink && p.parents && p.parents.length === 2 && P(p.parents[0]) && P(p.parents[1]) && A(p) <= 45),
-    ident: fam.filter(p => !p.blood && !p.egg && A(p) >= 18 && S.unions.some(u => u.b === p.id && u.end == null)), loot: fam.filter(p => p.blood && A(p) >= 25)};
+    ident: fam.filter(p => !p.blood && !p.egg && A(p) >= 18 && S.unions.some(u => u.b === p.id && u.end == null)), loot: fam.filter(p => p.blood && A(p) >= 25), hero: fam.filter(p => A(p) >= 18 && A(p) <= 60), muse: fam.filter(p => A(p) >= 18 && A(p) <= 60)};
   const ks = Object.keys(c).filter(k => c[k].length && k !== S.saga.last); if(!ks.length) return false;   // jamais deux fois de suite la même histoire
-  const k = pick(ks), p = pick(c[k]), due = {child: [18, 45], twin: [10, 35], ident: [6, 28], loot: [22, 50]}[k];
+  const k = pick(ks), p = pick(c[k]), due = {child: [18, 45], twin: [10, 35], ident: [6, 28], loot: [22, 50], hero: [12, 40], muse: [12, 40]}[k];
   S.saga.sec.push({sid: S.saga.n++, k, id: p.id, at: day, due: y(rnd(...due)), sx: Math.random() < .5 ? 'F' : 'M', n: 0}); S.saga.last = k;
   sagaLog('info', '🤫 Quelque chose s’est passé dans la famille. Personne n’en parle.', '🤫 Something happened in the family. Nobody talks about it.', day, false);
   return true;
@@ -11793,9 +11902,9 @@ function sagaFinder(s, day){                                // qui découvre la 
 function sagaYear(day){                                     // une fois par an
   const G = S.saga;
   for(const f of G.feud) if(f.end == null){ const x = [P(f.a), P(f.b)].find(p => p && p.death != null); if(x){ f.end = Math.max(f.at, x.death); f.how = 'dead'; dirty = true; } }   // mort sans passer par le journal (voyage dans le temps)
-  if(!SET.events) return;
+  sagaMore(day); if(!SET.events) return;   // 0.3.9b
   G.sec = G.sec.filter(s => P(s.id));                       // un voyage dans le temps a pu effacer quelqu'un
-  if(day >= G.nextSec && G.sec.length < 3 && sagaSecret(day)) G.nextSec = day + Math.round(rnd(14, 32) * SG_Y);
+  if(day >= G.nextSec && G.sec.length < 3 && sagaSecret(day)) G.nextSec = day + Math.round(rnd(11, 25) * SG_Y);
   sagaOrn(day);
   if(S.auto) return;                                        // en mode auto, les secrets attendent
   const busy = id => (S.evQ || []).some(e => e.id === id);
@@ -11806,9 +11915,9 @@ function sagaYear(day){                                     // une fois par an
     else { const w = sagaFinder(s, day); if(w && !busy(w.id)) evPush({k: 'secret', id: w.id, sid: s.sid}); }
   }
   if(day >= G.nextFeud && sagaFeuds().length < 3){
-    const ad = living().filter(p => p.blood && sgOk(p) && ageAt(p, day) >= R.legal && ageAt(p, day) <= 85 && !FEUD_IDS.has(p.id)), prs = [];
-    for(let i = 0; i < ad.length; i++) for(let j = i + 1; j < ad.length; j++) if(sgSib(ad[i], ad[j])) prs.push([ad[i], ad[j]]);
-    if(prs.length){ const [a, b] = pick(prs); if(!busy(a.id)){ evPush({k: 'feud', id: a.id, pid: b.id, why: rnd(0, 7)}); G.nextFeud = day + Math.round(rnd(9, 24) * SG_Y); } }
+    const ad = living().filter(p => p.blood && sgOk(p) && ageAt(p, day) >= R.legal && ageAt(p, day) <= 85 && !FEUD_IDS.has(p.id)), prs = [], cou = Math.random() < .45;
+    for(let i = 0; i < ad.length; i++) for(let j = i + 1; j < ad.length; j++) if(sgSib(ad[i], ad[j]) || (cou && sgCousin(ad[i], ad[j]))) prs.push([ad[i], ad[j]]);
+    if(prs.length){ const [a, b] = pick(prs); if(!busy(a.id)){ evPush({k: 'feud', id: a.id, pid: b.id, why: sgWhy(day)}); G.nextFeud = day + Math.round(rnd(6, 16) * SG_Y); } }
   }
 }
 function sagaOcc(kind, a, day){                             // un mariage ou un enterrement : les brouillés se retrouvent face à face
@@ -11828,6 +11937,7 @@ function sagaOcc(kind, a, day){                             // un mariage ou un 
   }
 }
 function sagaPeace(f, day){
+  if(!S.auto) sagaBig('', '🤝', FL('Réconciliation', 'Reconciliation'), `${P(f.a).first} & ${P(f.b).first}`);   // 0.3.9b
   const A = P(f.a), B = P(f.b); f.end = day; f.how = 'ok'; dirty = true;
   sagaLog('love', `🤝 ${sgN(A)} et ${sgN(B)} se réconcilient enfin.`, `🤝 ${sgN(A)} and ${sgN(B)} finally make up.`, day, true); sagaOrn(day);
 }
@@ -11838,12 +11948,14 @@ const sgClue = y => y < 1900 ? ['Une lettre jaunie, glissée derrière un cadre'
 function sagaOpen(e, p, day){                               // renvoie faux si l'histoire n'a plus lieu d'être
   const head = (ti, en) => `<div class="m-head"><div class="eyebrow">${t('ev_eye')} · ${fmt(day)}</div><h2>${FL(ti, en)}</h2></div>`;
   const btn = (v, c, fr, en, nf, ne) => `<button class="gel ${c} wide" data-act="evdo" data-v="${v}"><span>${esc(FL(fr, en))}</span></button>${nf ? `<p class="note">${esc(FL(nf, ne))}</p>` : ''}`;
-  const out = (h, pic, txt, acts) => { openModal(`${h}<div class="evpair">${pic}</div>${txt.map(x => `<p class="evtxt">${esc(FL(...x))}</p>`).join('')}<div class="acts tt-acts sgacts">${acts}</div>`, {locked: true}); return true; };
+  const out = (h, pic, txt, acts) => { openModal(`<div class="sgm sgm-${e.k}">${h}${e.k === 'secret' ? '<div class="sg-env" aria-hidden="true"><i>🤫</i></div>' : ''}<div class="evpair">${pic}</div>${txt.map(x => `<p class="evtxt">${esc(FL(...x))}</p>`).join('')}<div class="acts tt-acts sgacts">${acts}</div></div>`, {locked: true}); ({secret: sfx.pop, feud: sfx.zap, prank: sfx.hit, truce: sfx.heart, seer: sfx.stars, reunion: sfx.fame}[e.k] || (() => {}))(); return true; };
   if(e.k === 'secret'){
     const s = S.saga.sec.find(x => x.sid === e.sid), q = s && P(s.id); if(!s || !q) return false;
     const y = yearOf(day), yrs = Math.max(1, Math.floor((day - (s.k === 'twin' ? bornD(q) : s.at)) / SG_Y)), cl = sgClue(y), self = q.id === p.id, F = s.sx === 'F', burst2 = s.n > 0;
-    const h = burst2 ? head('Le secret éclate', 'The secret is out') : head('Un secret de famille', 'A family secret'), pic = `${orb(p, 'xl')}<i class="evbig">${s.k === 'loot' ? '💰' : s.k === 'ident' ? '🎭' : '🤫'}</i>${self ? '' : orb(q, 'xl')}`;
+    const h = burst2 ? head('Le secret éclate', 'The secret is out') : head('Un secret de famille', 'A family secret'), pic = `${orb(p, 'xl')}<i class="evbig">${{loot: '💰', ident: '🎭', hero: '🦸', muse: '🎼'}[s.k] || '👤'}</i>${self ? '' : orb(q, 'xl')}`;
     const lead = self ? [`${cl[0]}, et ${p.first} ne peut plus se taire.`, `${cl[1]}, and ${p.first} can no longer stay silent.`] : [`${cl[0]}, et ${p.first} apprend la vérité sur ${sgN(q)}.`, `${cl[1]}, and ${p.first} learns the truth about ${sgN(q)}.`];
+    if(s.k === 'hero' || s.k === 'muse') return out(h, pic, [lead, s.k === 'hero' ? [`En ${yearOf(s.at)}, une personne inconnue a sauvé tout un quartier des flammes, puis a disparu. C’était ${q.first}.`, `In ${yearOf(s.at)}, an unknown person saved a whole street from a fire, then vanished. It was ${q.first}.`] : [`La chanson que tout le monde fredonne depuis ${yearOf(s.at)} ? C’est ${q.first} qui l’a écrite, et quelqu’un d’autre l’a signée.`, `The tune everyone has hummed since ${yearOf(s.at)}? ${q.first} wrote it, and someone else signed it.`]],
+      btn('tell', 'lime', 'Le dire à tout le monde', 'Tell everyone', 'La presse va adorer (+60 Cyn).', 'The press will love it (+60 Cyn).') + (burst2 ? '' : btn('hush', '', 'Rester modeste', 'Stay modest')));
     if(s.k === 'loot') return out(h, pic, [[`En vidant le grenier, ${p.first} trouve un coffret et des aveux signés : en ${yearOf(s.at)}, ${sgN(q)} a volé la fortune d’une autre famille.`, `While clearing the attic, ${p.first} finds a box and a signed confession: in ${yearOf(s.at)}, ${sgN(q)} stole another family’s fortune.`],
       ['Il en reste une belle somme.', 'A good part of it is still there.']], btn('back', 'lime', 'Rendre l’argent', 'Give the money back', 'L’honneur est sauf : le blason s’en souviendra.', 'Honour is saved: the coat of arms will remember it.') + btn('keep', 'gold', 'Garder l’argent (+80 Cyn)', 'Keep the money (+80 Cyn)', 'Tout le monde ne sera pas d’accord…', 'Not everyone will agree…'));
     const tx = s.k === 'child' ? [`${q.first} a eu ${F ? 'une fille cachée' : 'un fils caché'}, il y a ${yrs} ans. ${F ? 'Elle' : 'Il'} porte un autre nom et veut connaître sa famille.`, `${q.first} had a hidden ${F ? 'daughter' : 'son'}, ${yrs} years ago. ${F ? 'She' : 'He'} bears another name and wants to meet the family.`]
@@ -11852,25 +11964,27 @@ function sagaOpen(e, p, day){                               // renvoie faux si l
     return out(h, pic, [lead, tx], burst2 ? btn('tell', 'gold', 'Faire face', 'Face it', 'On ne peut plus rien cacher.', 'Nothing can be hidden any more.')
       : btn('tell', 'lime', 'Révéler la vérité', 'Reveal the truth', s.k === 'ident' ? 'Son vrai nom entrera dans l’arbre.' : 'Une nouvelle branche entrera dans l’arbre.', s.k === 'ident' ? 'The real name will enter the tree.' : 'A new branch will join the tree.') + btn('hush', '', 'Étouffer l’affaire', 'Hush it up', 'Mais un secret finit souvent par ressortir.', 'But a secret often comes back.'));
   }
+  if(['seer', 'reunion', 'prank'].includes(e.k)) return sagaOpen2(e, p, day, head, btn, out);   // 0.3.9b
   const q = P(e.pid); if(!sgOk(q)) return false;
   if(e.k === 'feud') return out(head('Le ton monte', 'Tempers flare'), `${orb(p, 'xl')}<i>💢</i>${orb(q, 'xl')}`, [[`${sgN(p)} et ${sgN(q)} ne se parlent plus que pour se disputer. La cause : ${SG_WHY[e.why][0]}.`, `${sgN(p)} and ${sgN(q)} only talk to argue. The cause: ${SG_WHY[e.why][1]}.`]],
     btn('calm', 'lime', 'Tenter de les raisonner', 'Try to reason with them', 'Une chance sur deux, environ.', 'Roughly one chance in two.') + btn('let', '', 'Les laisser régler ça', 'Let them sort it out', 'Ils vont sans doute se brouiller.', 'They will probably fall out.'));
   const f = S.saga.feud.find(x => x.end == null && x.a === e.id && x.b === e.pid), x = P(e.w); if(!f || !x) return false;
   return out(head('Face à face', 'Face to face'), `${orb(p, 'xl')}<i>${e.o === 'wed' ? '💒' : '🕯️'}</i>${orb(q, 'xl')}`, [[`${e.o === 'wed' ? `Au mariage de ${x.first}` : `À l’enterrement de ${x.first}`}, ${sgN(p)} et ${sgN(q)} se retrouvent côte à côte. Ils ne se parlaient plus depuis ${yearOf(f.at)}.`, `At ${x.first}’s ${e.o === 'wed' ? 'wedding' : 'funeral'}, ${sgN(p)} and ${sgN(q)} end up side by side. They had not spoken since ${yearOf(f.at)}.`]],
-    btn('hand', 'lime', 'Se tendre la main', 'Reach out', 'Trois chances sur quatre.', 'Three chances in four.') + btn('cold', '', 'Garder ses distances', 'Keep their distance'));
+    btn('hand', 'lime', 'Se tendre la main', 'Reach out', (f.lv || 0) > 1 ? 'La brouille est grave : une chance sur deux.' : 'Trois chances sur quatre, environ.', (f.lv || 0) > 1 ? 'The feud is serious: one chance in two.' : 'About three chances in four.') + btn('cold', '', 'Garder ses distances', 'Keep their distance'));
 }
 function sagaAdd(o, day){                                   // quelqu'un entre dans l'arbre avec un passé
-  const c = addPerson(Object.assign({first: null, blood: true, sgh: true}, o)), y = yearOf(c.birth);
+  const c = addPerson(Object.assign({first: null, blood: true, sgh: true, sgAt: day}, o)), y = yearOf(c.birth);
   c.first = nameFor(c); regnalize(c); c.conds = rollConds([], y); planInterests(c, day); c.lastAge = ageAt(c, day);
   if(c.lastAge >= R.legal) rollAddictions(c, day); setupWork(c, day); scheduleYear(c, c.lastAge, day); accBirth(c.id); RH = undefined; return c;
 }
 function sagaResolve(e, p, v, day){
   const G = S.saga, note = (k, ids, fr, en) => G.done.push({at: day, k, ids, fr, en}), gay = ['#ffd000', '#ffffff', '#c9a8ff', '#3fd0ff'];
+  if(['seer', 'reunion', 'prank'].includes(e.k)){ sagaResolve2(e, p, v, day); return; }   // 0.3.9b
   if(e.k === 'feud'){ const q = P(e.pid); if(!q) return;
     if(Math.random() < (v === 'calm' ? .55 : .2)) sagaLog('love', `🕊️ ${sgN(p)} et ${sgN(q)} se calment. La famille respire.`, `🕊️ ${sgN(p)} and ${sgN(q)} calm down. The family can breathe.`, day, true);
     else { sagaFeud(p, q, day, e.why); sfx.breakup(); } return; }
   if(e.k === 'truce'){ const q = P(e.pid), f = G.feud.find(x => x.end == null && x.a === e.id && x.b === e.pid); if(!q || !f) return;
-    if(v === 'hand' && Math.random() < .75){ sagaPeace(f, day); payCyn(-25); sfx.sparkle(); burst(['#ffffff', '#8cff1a', '#ff9cc8', '#3fd0ff'], 40); }
+    if(v === 'hand' && Math.random() < .75 - .13 * (f.lv || 0)){ sagaPeace(f, day); payCyn(-25); sfx.sparkle(); burst(['#ffffff', '#8cff1a', '#ff9cc8', '#3fd0ff'], 40); }
     else { sagaLog('sad', v === 'hand' ? `💢 ${q.first} refuse la main tendue de ${p.first}.` : `💢 ${p.first} et ${q.first} s’évitent toute la journée.`, v === 'hand' ? `💢 ${q.first} turns down ${p.first}’s hand.` : `💢 ${p.first} and ${q.first} avoid each other all day.`, day, true); sfx.sad(); } return; }
   const s = G.sec.find(x => x.sid === e.sid), q = s && P(s.id); if(!s || !q) return;
   if(v === 'hush'){                                         // 6 fois sur 10, il ressortira, et plus personne n'aura le choix
@@ -11881,6 +11995,9 @@ function sagaResolve(e, p, v, day){
     const y0 = yearOf(s.at), sib = living().find(x => sgOk(x) && sgSib(x, p) && ageAt(x, day) >= R.legal);
     if(v === 'back'){ G.orn.dove = G.orn.dove || day; note('loot', [q.id, p.id], `En ${y0}, ${sgN(q)} avait volé une fortune ; ${sgN(p)} la rend en ${yearOf(day)}.`, `In ${y0}, ${sgN(q)} stole a fortune; ${sgN(p)} gives it back in ${yearOf(day)}.`); payCyn(-20); sfx.sparkle(); burst(gay, 36); }
     else { note('loot', [q.id, p.id], `En ${y0}, ${sgN(q)} avait volé une fortune ; ${sgN(p)} la garde en ${yearOf(day)}.`, `In ${y0}, ${sgN(q)} stole a fortune; ${sgN(p)} keeps it in ${yearOf(day)}.`); payCyn(-80); sfx.pop(); if(sib && Math.random() < .7) sagaFeud(p, sib, day, 10); }
+  } else if(s.k === 'hero' || s.k === 'muse'){
+    const y0 = yearOf(s.at); note(s.k, [q.id], s.k === 'hero' ? `En ${y0}, ${sgN(q)} a sauvé tout un quartier des flammes, sans jamais le dire.` : `La chanson que tout le monde fredonne depuis ${y0} a été écrite par ${sgN(q)}.`, s.k === 'hero' ? `In ${y0}, ${sgN(q)} saved a whole street from a fire and never told anyone.` : `The tune everyone has hummed since ${y0} was written by ${sgN(q)}.`);
+    const d = G.done[G.done.length - 1]; sagaLog('star', (s.k === 'hero' ? '🦸 ' : '🎼 ') + d.fr, (s.k === 'hero' ? '🦸 ' : '🎼 ') + d.en, day, true); payCyn(-60); sfx.fame(); burst(gay, 50); sagaFlash(day, 'hero');
   } else if(s.k === 'ident'){
     const old = sgN(q), y = yearOf(bornD(q)), nl = pickSurname(y); q.first = wpick(namePool(y, q.sex)); q.base = null; if(q.maiden) q.maiden = nl; else q.last = nl; q.sgo = old;
     const fr = `${old} s’appelle en réalité ${q.first} ${nl}.`, en = `${old} is really called ${q.first} ${nl}.`; note('ident', [q.id], fr, en); sagaLog('star', '🎭 ' + fr, '🎭 ' + en, day, true); sfx.sparkle();
@@ -11924,28 +12041,34 @@ function crestSVG(c, orn, mini){                            // mini : l'écu seu
 }
 function sagaOrn(day){                                      // les ornements gagnés par la famille (gardés pour toujours)
   const o = S.saga.orn, fam = Object.values(S.people).filter(p => inFamily(p) && !p.lost), add = (k, ok) => { if(o[k] || !ok) return; o[k] = day; const r = CR_O.find(x => x[0] === k); dirty = true;
-    sagaLog('star', `🛡️ Le blason gagne un ornement : ${r[2].toLowerCase()} (${r[4]}).`, `🛡️ The coat of arms gains an ornament: ${r[3].toLowerCase()} (${r[5]}).`, day, true); };
+    sagaLog('star', `🛡️ Le blason gagne un ornement : ${r[2].toLowerCase()} (${r[4]}).`, `🛡️ The coat of arms gains an ornament: ${r[3].toLowerCase()} (${r[5]}).`, day, true); if(!S.auto) sgShow('big orn', `<span>${crestSVG(S.saga.crest, o)}</span><small>${esc(FL('Le blason s’enrichit', 'The coat of arms grows'))}</small><b>${r[1]} ${esc(FL(r[2], r[3]))}</b>`, 4200, () => openSaga()); };
   if(!o.crown) add('crown', fam.some(p => p.crowned || (p.blood && genOf(p) >= 10)));
   add('stars', fam.some(p => p.star && p.star.famous)); add('swords', fam.some(p => (p.work && p.work.s === 'mil' && p.work.rank >= 7) || (p.milPast && p.milPast.rank >= 7)));
   add('laurel', fam.some(p => !p.zombie && age(p) >= 100)); add('heart', S.saga.feud.some(f => f.how === 'ok'));
 }
 function sagaBtn(){                                         // le bouton « Blason » au-dessus de l'arbre
-  const b = $('#btnSaga'); if(!b) return; b.hidden = !S.saga; if(!S.saga) return;
+  const b = $('#btnSaga'); if(!b) return; b.hidden = !S.saga; const pb = $('#btnPro'), q = S.saga && S.saga.pro; pb.hidden = !q;
+  if(q){ const h = `<b>🔮 ${SG_PRO[q.k][0]} ${Math.min(q.n, proVal(q))}/${q.n}</b>`; if(pb._h !== h){ pb._h = h; pb.innerHTML = h; pb.title = svUp(proTxt(q)); pb.setAttribute('aria-label', svUp(proTxt(q))); } }
+  if(!S.saga) return;
   const h = crestSVG(S.saga.crest, null, true) + `<span>${FL('Blason', 'Crest')}</span>`; if(b._h !== h){ b._h = h; b.innerHTML = h; b.title = FL('Blason, secrets et brouilles', 'Crest, secrets and feuds'); }
 }
 function openSaga(re){
-  if(!S || !S.saga) return; const G = S.saga, c = G.crest, keep = re ? ($('#modal') || {}).scrollTop : 0, day = today();
+  if(!S || !S.saga) return; const G = sagaFix(Math.floor(S.t)), c = G.crest, keep = re ? ($('#modal') || {}).scrollTop : 0, day = today();
   const sw = (k, lab) => `<div class="cr-row"><span class="lab">${lab}</span><div class="cr-opts" role="group">${Object.entries(CR_T).map(([v, x]) => `<button type="button" class="cr-c" data-act="crset" data-k="${k}" data-v="${v}" aria-pressed="${c[k] === v}" style="--cc:${x[0]}" title="${esc(FL(x[1], x[2]))}" aria-label="${esc(FL(x[1], x[2]))}"></button>`).join('')}</div></div>`;
   const pic = (k, list, lab, draw) => `<div class="cr-row"><span class="lab">${lab}</span><div class="cr-opts" role="group">${list.map(([v, n]) => `<button type="button" class="cr-o" data-act="crset" data-k="${k}" data-v="${v}" aria-pressed="${c[k] === v}" ${n ? `title="${esc(n)}"` : ''} aria-label="${esc(n || v)}">${draw(v)}</button>`).join('')}</div></div>`;
   const live = S.saga.feud.filter(f => f.end == null && P(f.a) && P(f.b)), old = S.saga.feud.filter(f => f.end != null && P(f.a) && P(f.b)).slice(-8).reverse(), li = x => `<li>${x}</li>`;
   openModal(`<div class="m-head"><div class="eyebrow">${esc(fmt(day))}</div><h2>${esc(FL(`La saga des ${familyName(P(S.founderId))}`, `The ${familyName(P(S.founderId))} saga`))}</h2></div>
+    ${G.pro ? `<div class="sg-prop">🔮 <b>${esc(svUp(proTxt(G.pro)))}</b> · ${Math.min(G.pro.n, proVal(G.pro))} / ${G.pro.n}<i><u style="width:${Math.min(100, proVal(G.pro) / G.pro.n * 100).toFixed(0)}%"></u></i></div>` : ''}
+    <div class="eyebrow sect">📖 ${FL('Les chapitres', 'Chapters')}</div><ol class="sg-ch">${G.ch.map((x, i) => `<li><b>${roman(i + 1)}.</b> ${esc(FL(x.fr, x.en))} <small>${yearOf(x.at)}</small></li>`).join('')}</ol>
+    <div class="eyebrow sect">🛡️ ${FL('Le blason', 'The coat of arms')}</div>
     <div class="cr-top"><div class="cr-pv" id="crPv">${crestSVG(c, G.orn)}</div><div class="cr-ed">
       ${pic('sh', Object.keys(CR_S).map(v => [v]), FL('Forme', 'Shape'), v => `<svg viewBox="0 0 100 112"><path d="${CR_S[v]}"/></svg>`)}${pic('pa', Object.keys(CR_P).map(v => [v]), FL('Découpe', 'Pattern'), v => `<svg viewBox="0 0 100 112"><path d="M4 4H96V108H4Z" class="b"/><path d="${CR_P[v] || 'M0 0'}"/></svg>`)}
       ${sw('c1', FL('Fond', 'Field'))}${CR_P[c.pa] ? sw('c2', FL('Découpe : couleur', 'Pattern colour')) : ''}${pic('em', CR_E.map(e => [e[0], FL(e[1], e[2])]), FL('Emblème', 'Emblem'), icon)}${sw('c3', FL('Emblème : couleur', 'Emblem colour'))}
       <label class="cr-row"><span class="lab">${FL('Devise', 'Motto')}</span><input class="inp" id="crMo" maxlength="36" autocomplete="off" value="${esc(c.mo)}" placeholder="${esc(FL('Ex. : Rien ne se perd', 'E.g.: Nothing is lost'))}"></label></div></div>
     <div class="cr-orn">${CR_O.map(([k, e, fr, en, wf, we]) => `<span class="${G.orn[k] ? 'on' : ''}"><i>${e}</i><b>${esc(FL(fr, en))}</b><small>${G.orn[k] ? '✓ ' + yearOf(G.orn[k]) : esc(FL(wf, we))}</small></span>`).join('')}</div>
     ${SET.events ? '' : `<p class="hint">⚠️ ${esc(FL('Les événements sont coupés dans les Paramètres : ni secrets, ni brouilles.', 'Events are turned off in Settings: no secrets, no feuds.'))}</p>`}
-    <div class="eyebrow sect">💢 ${FL('Les brouilles', 'Feuds')}</div>${live.length || old.length ? `<ul class="ulist">${live.map(f => li(`<b>${esc(sgN(P(f.a)))} ${FL('et', 'and')} ${esc(sgN(P(f.b)))}</b> · ${FL('depuis', 'since')} ${yearOf(f.at)} · ${esc(FL(...SG_WHY[f.why]))}`)).join('')}${old.map(f => li(`${esc(sgN(P(f.a)))} ${FL('et', 'and')} ${esc(sgN(P(f.b)))} · ${yearOf(f.at)} – ${yearOf(f.end)} · ${f.how === 'ok' ? '🤝 ' + FL('réconciliés', 'made up') : '🕯️ ' + FL('jamais réconciliés', 'never made up')}`)).join('')}</ul>` : `<p class="hint">${FL('Tout le monde s’entend bien. Pour l’instant.', 'Everyone gets along. For now.')}</p>`}
+    <div class="eyebrow sect">💢 ${FL('Les brouilles', 'Feuds')}</div>${live.length || old.length ? `<ul class="ulist">${live.map(f => li(`<b>${esc(sgN(P(f.a)))} ${FL('et', 'and')} ${esc(sgN(P(f.b)))}</b> · ${FL('depuis', 'since')} ${yearOf(f.at)} · ${esc(FL(...SG_WHY[f.why]))} · ${sgLv(f)[0]} ${esc(FL(sgLv(f)[1], sgLv(f)[2]))}`)).join('')}${old.map(f => li(`${esc(sgN(P(f.a)))} ${FL('et', 'and')} ${esc(sgN(P(f.b)))} · ${yearOf(f.at)} – ${yearOf(f.end)} · ${f.how === 'ok' ? '🤝 ' + FL('réconciliés', 'made up') : '🕯️ ' + FL('jamais réconciliés', 'never made up')}`)).join('')}</ul>` : `<p class="hint">${FL('Tout le monde s’entend bien. Pour l’instant.', 'Everyone gets along. For now.')}</p>`}
+    ${G.pros.length ? `<div class="eyebrow sect">🔮 ${FL('Les prophéties', 'Prophecies')}</div><ul class="ulist">${G.pros.slice(-8).reverse().map(x => li(`${x.ok ? '✅' : '❌'} ${yearOf(x.at)} · ${esc(svUp(FL(x.fr, x.en)))}`)).join('')}</ul>` : ''}
     <div class="eyebrow sect">🤫 ${FL('Les secrets', 'Secrets')}</div>${G.done.length ? `<ul class="ulist">${G.done.slice(-12).reverse().map(d => li(`<b>${yearOf(d.at)}</b> · ${esc(FL(d.fr, d.en))}`)).join('')}</ul>` : ''}
     <p class="hint">${G.sec.length ? esc(FL(`${G.sec.length} secret${G.sec.length > 1 ? 's dorment' : ' dort'} encore quelque part dans la famille.`, `${G.sec.length} secret${G.sec.length > 1 ? 's are' : ' is'} still sleeping somewhere in the family.`)) : FL('Aucun secret enfoui… à ta connaissance.', 'No buried secret… that you know of.')}${G.hush ? ' ' + esc(FL(`${G.hush} emporté${G.hush > 1 ? 's' : ''} dans la tombe.`, `${G.hush} taken to the grave.`)) : ''}</p>
     <div class="m-actions"><button class="gel ghost" data-act="crrand"><span>🎲 ${FL('Blason au hasard', 'Random crest')}</span></button><button class="gel lime" data-act="close"><span>${FL('Fermer', 'Close')}</span></button></div>`, {sound: !re});
@@ -11970,6 +12093,257 @@ Object.assign(TX.de, {rec_btn: 'Rekorde', md_saga: 'Saga', mt_saga: 'Geheimnisse
   saga_hint: 'Das klassische Spiel mit Geschichten: verborgene Kinder, falsche Identitäten, Streit und Versöhnung, ein eigenes Wappen und alle Ereignisse, bei denen du entscheidest. Erfolge zählen wie im normalen Modus.'});
 Object.assign(TX.es, {rec_btn: 'Récords', md_saga: 'Saga', mt_saga: 'Secretos, peleas y escudo familiar',
   saga_hint: 'El juego clásico, con historias: hijos ocultos, identidades falsas, peleas y reconciliaciones, un escudo que diseñar y todos los acontecimientos en los que eliges. Los logros cuentan como en el modo Normal.'});
+
+/* ================= 0.3.9b : LES SOUVENIRS (coupures de presse, faire-part, lettres…) ================= */
+// Rien n'est enregistré : chaque document est refabriqué à partir de l'arbre (dates, couples, décès). Il existe donc aussi pour les anciennes parties.
+const svOn = () => !!(S && !S.fic && !S.creative);
+const svEra = y => y < 1870 ? 0 : y < 1945 ? 1 : y < 1995 ? 2 : y < 2080 ? 3 : 4;
+const svA = c => { const n = cityName(c) || '…'; return LANG !== 'fr' ? 'in ' + n : /^Le /.test(n) ? 'au ' + n.slice(3) : /^Les /.test(n) ? 'aux ' + n.slice(4) : 'à ' + n; };
+const svB = p => `${p.first || '…'} ${p.maiden || p.last || ''}`.trim();   // le nom de naissance
+const svPick = (e, arr, k = 0) => arr[Math.abs(e.p.id * 7 + Math.floor(e.d) + k * 13) % arr.length];
+const svUp = s => s.charAt(0).toUpperCase() + s.slice(1);
+const SV_K = {birth: ['👶', 'Naissances', 'Births'], wed: ['💍', 'Mariages', 'Weddings'], death: ['🕯️', 'Décès', 'Deaths'], news: ['📰', 'À la une', 'Headlines'], mail: ['✉️', 'Lettres et télégrammes', 'Letters and telegrams']};
+function svList(){                                         // tous les documents de la famille, du plus récent au plus ancien
+  if(!svOn()) return []; const out = [], T = S.t, add = (k, d, p, x) => { if(d != null && d <= T && p) out.push(Object.assign({k, d, p, id: `${k}${(x && x.s) || ''}-${p.id}-${Math.floor(d)}`}, x)); };
+  for(const p of Object.values(S.people)){
+    if(p.lost || !inFamily(p)) continue;
+    if(p.blood && !p.sgh && !p.paraLink && p.parents && !(p.multi && p.multi.i > 0)){ add('birth', bornD(p), p); if(p.multi && p.multi.n > 2) add('news', bornD(p) + 1, p, {s: 'multi'}); }
+    if(p.death != null && !(p.cause && p.cause.vanished)){ if(p.cause && p.cause.war) add('mail', p.death + 4, p, {s: 'war'}); if(p.cause && p.cause.murder && P(p.cause.murder)) add('news', p.death + 1, p, {s: 'murder'}); add('death', p.death + 2, p); }
+    if(p.star && p.star.famous) add('news', p.star.at ?? p.star.day, p, {s: 'star'});
+    const cr = p.crim && p.crim.declared ? p.crim : p.exCrim; if(cr && cr.at != null) add('news', cr.at, p, {s: 'crim'});
+    if(p.wasKing && p.reignStart != null && p.id !== S.founderId) add('news', p.reignStart, p, {s: 'king'});
+    if(!p.zombie && age(p) >= 100) add('news', bornD(p) + 36525, p, {s: 'cent'});
+  }
+  for(const u of S.unions) if(u.married && u.marriedAt != null && P(u.a) && P(u.b)) add('wed', u.marriedAt, P(u.a), {q: P(u.b)});
+  if(S.saga){
+    for(const x of S.saga.done) add(x.k === 'hero' || x.k === 'muse' ? 'news' : 'mail', x.at, x.k === 'hero' || x.k === 'muse' ? P(x.ids[0]) : (x.k === 'loot' ? x.ids.slice().reverse() : x.ids).map(P).find(q => q && (q.death == null || q.death > x.at)) || P(x.ids[0]), {s: x.k === 'hero' || x.k === 'muse' ? 'hero' : 'secret', x});
+    for(const f of S.saga.feud) if(f.how === 'ok' && P(f.b)) add('mail', f.end, P(f.a), {s: 'peace', q: P(f.b), f});
+    for(const r of S.saga.reu || []) add('mail', r.at, P(r.id), {s: 'menu', r});
+  }
+  return out.sort((a, b) => b.d - a.d);
+}
+const SV_AD = [
+  [['Chandelles de première qualité. Elles brûlent, c’est promis.', 'Finest candles. They burn, we promise.'], ['Élixir du docteur Pompon : guérit tout, sauf la crédulité.', 'Doctor Pompon’s elixir: cures all but gullibility.'], ['Perds perruque grise. Récompense. Discrétion.', 'Lost: grey wig. Reward. Discretion.'], ['À vendre : cheval calme, très calme, peut-être trop.', 'For sale: calm horse, very calm, maybe too calm.']],
+  [['Savon Duvernet : le propre, enfin à la mode !', 'Duvernet soap: clean is in fashion at last!'], ['Bicyclettes Éclair : plus rapides que votre belle-mère.', 'Flash bicycles: faster than your mother-in-law.'], ['Apprenez le charleston en une nuit. Genoux non fournis.', 'Learn the Charleston in one night. Knees not included.'], ['Chapeaux Lemoine. Sans chapeau, qui êtes-vous ?', 'Lemoine hats. Without one, who are you?']],
+  [['La télévision en couleurs : on voit enfin le vert !', 'Colour television: see green at last!'], ['Robot Mixomatic : il fait tout, surtout du bruit.', 'Mixomatic: it does everything, mostly noise.'], ['Papier peint à fleurs orange : osez le salon.', 'Orange flower wallpaper: dare your living room.'], ['Cours de mobylette. Casque fortement conseillé.', 'Moped lessons. Helmet strongly advised.']],
+  [['Cette publicité vous suit depuis mardi.', 'This ad has been following you since Tuesday.'], ['Matelas livré en carton. Le remettre dedans : impossible.', 'Mattress in a box. Putting it back: impossible.'], ['Nos cookies : acceptez-les tous, ils sont tièdes.', 'Our cookies: accept them all, they are warm.'], ['Montre connectée : elle sait que vous êtes assis.', 'Smart watch: it knows you are sitting.']],
+  [['Vacances sur Mars : vue imprenable, air en option.', 'Holidays on Mars: great view, air optional.'], ['Louez un souvenir d’enfance. Satisfait ou effacé.', 'Rent a childhood memory. Satisfied or erased.'], ['Chat holographique : ne perd plus ses poils.', 'Holographic cat: sheds no more.'], ['Votre clone fait la vaisselle. Vous aussi, bientôt.', 'Your clone does the dishes. So will you, soon.']]];
+const SV_BR = [
+  [['Le pont est de nouveau ouvert. Il n’a jamais été fermé.', 'The bridge is open again. It was never closed.'], ['Un loup aperçu près du moulin : c’était le chien du meunier.', 'Wolf seen near the mill: it was the miller’s dog.'], ['Le prix du pain monte. Le boulanger aussi, au clocher.', 'Bread goes up. So does the baker, up the steeple.']],
+  [['Une automobile lancée à 40 km/h effraie trois poules.', 'A motor car at 25 mph frightens three hens.'], ['Le bal de samedi est maintenu malgré l’accordéoniste.', 'Saturday’s ball goes ahead despite the accordionist.'], ['On installe le téléphone à la mairie. Personne à appeler.', 'The town hall gets a telephone. No one to call.']],
+  [['Le nouveau rond-point fait tourner les têtes.', 'The new roundabout is turning heads.'], ['Grève du bus 12 : le 13 porte malheur.', 'Bus 12 on strike: 13 brings bad luck.'], ['La kermesse a rapporté 312 francs et un jambon.', 'The fair raised 312 francs and a ham.']],
+  [['Panne d’Internet : des voisins se sont parlé.', 'Internet outage: neighbours talked to each other.'], ['La trottinette du maire retrouvée dans le canal.', 'The mayor’s scooter found in the canal.'], ['Un pigeon devient viral. Il refuse tout commentaire.', 'A pigeon goes viral. It declines to comment.']],
+  [['La pluie est reportée à jeudi pour maintenance.', 'Rain postponed to Thursday for maintenance.'], ['Un drone tombe amoureux d’un lampadaire.', 'A drone falls in love with a lamp post.'], ['Les robots demandent le week-end. Accordé.', 'Robots ask for weekends. Granted.']]];
+function svHead(e){                                        // le gros titre d'un document (aussi dans la galerie et la une qui tourne)
+  const p = e.p, N = svB(p), M = sgN(p), c = cityName(p.city || p.birthCity) || '…', f = p.first;
+  if(e.k === 'birth') return FL(`Naissance ${bioDe(f)}`, `${f} is born`) + (p.multi && p.multi.n > 1 ? ' +' + (p.multi.n - 1) : '');
+  if(e.k === 'wed') return `${f} & ${e.q.first}`;
+  if(e.k === 'death') return M;
+  if(e.k === 'news'){
+    if(e.s === 'star') return FL(...svPick(e, [[`Un triomphe pour ${N} !`, `A triumph for ${N}!`], [`Tout le monde parle ${bioDe(N)}`, `Everyone is talking about ${N}`], [`${N}, la révélation de l’année`, `${N}, the find of the year`]]));
+    if(e.s === 'crim') return FL(...svPick(e, [[`L’affaire ${p.maiden || p.last}`, `The ${p.maiden || p.last} affair`], [`Stupeur : ${N} démasqué${sgE(p, '', 'e')}`, `Shock: ${N} unmasked`], [`On croyait bien connaître ${f}…`, `We thought we knew ${f}…`]]));
+    if(e.s === 'murder') return FL(...svPick(e, [[`Drame ${svA(p.deathCity || p.city)}`, `Tragedy ${svA(p.deathCity || p.city)}`], [`Qui en voulait à ${M} ?`, `Who wanted ${M} dead?`]]));
+    if(e.s === 'cent') return FL(...svPick(e, [[`Cent bougies pour ${f} !`, `A hundred candles for ${f}!`], [`${M} a cent ans, et toutes ses blagues`, `${M} turns 100, jokes intact`]]));
+    if(e.s === 'king') return FL(`Vive ${sgE(p, 'le roi', 'la reine')} ${f} !`, `Long live ${sgE(p, 'King', 'Queen')} ${f}!`);
+    if(e.s === 'hero') return e.x.k === 'muse' ? FL(`La chanson de l’année était ${sgE(p, 'de lui', 'd’elle')} !`, `${f} wrote the hit all along!`) : FL(`Le héros inconnu, c’était ${f} !`, `The unknown hero was ${f}!`);
+    if(e.s === 'multi') return FL(`${['Trois', 'Quatre', 'Cinq', 'Six'][p.multi.n - 3] || p.multi.n} bébés d’un coup !`, `${['Three', 'Four', 'Five', 'Six'][p.multi.n - 3] || p.multi.n} babies at once!`);
+  }
+  return e.s === 'war' ? FL('Télégramme officiel', 'Official telegram') : e.s === 'peace' ? FL('Faisons la paix', 'Let us make peace') : e.s === 'menu' ? FL('La grande cousinade', 'The big family reunion') : FL('Ce que je n’ai jamais dit', 'What I never said');
+}
+function svFace(p, era, cls = ''){                         // la photo choisie par le joueur, sinon un monogramme : aucun visage dessiné
+  if(p.photo) return `<figure class="d-ph e${era} ${cls}"><img src="${esc(p.photo)}" alt=""></figure>`;
+  return `<div class="d-mono e${era} ${cls}"><b>${esc((p.first || '?').charAt(0) + (p.maiden || p.last || '').charAt(0))}</b></div>`;
+}
+const svPar = p => (p.parents || []).map(P).filter(Boolean);
+const svJob = p => { const w = p.star && p.star.famous ? {job: p.star.job} : [...(p.wh || [])].reverse().map(h => h.w).find(x => x && x.job) || p.work || {}; try{ return w.job ? lc(jobName(w.job, p)) : ''; }catch(e){ return ''; } };
+function svNews(e, y, era){
+  const p = e.p, g = (m, f) => sgE(p, m, f), N = svB(p), f = p.first, il = g('il', 'elle'), he = g('he', 'she'), A = Math.max(0, ageAt(p, Math.floor(e.d))), par = svPar(p), job = svJob(p), city = e.s === 'murder' ? p.deathCity || p.city : p.city || p.birthCity;
+  const kids = sgKids(p.id).filter(c => bornD(c) <= e.d).length, L = [];
+  if(e.s === 'star') L.push([`Le nom ${bioDe(N)} est sur toutes les lèvres. À ${A} ans, ${il} s’impose${job ? ` comme ${job}` : ''} et le public en redemande.`, `${N} is the name on everyone’s lips. At ${A}, ${he} shines${job ? ` as ${art(job)}` : ''} and the public wants more.`],
+    svPick(e, [['« Enfant, c’était déjà un numéro », confie un voisin, qui vend désormais des autographes.', '“Already a character as a child,” says a neighbour, who now sells autographs.'], ['« Je lui avais dit de choisir un vrai métier », soupire un oncle, au premier rang.', '“I told them to get a real job,” sighs an uncle from the front row.']]));
+  if(e.s === 'crim') L.push([`Personne n’avait rien vu venir. ${N}, ${A} ans, serait derrière une série de crimes qui glace le pays.`, `No one saw it coming. ${N}, ${A}, is said to be behind a series of crimes that chills the country.`],
+    svPick(e, [[`« Toujours bonjour, toujours merci », répète la voisine. « Comme quoi. »`, '“Always hello, always thank you,” says the neighbour. “Go figure.”'], ['La famille refuse de répondre à nos questions. Les volets sont fermés.', 'The family will not answer our questions. The shutters are closed.']]), ['L’enquête continue.', 'The investigation goes on.']);
+  if(e.s === 'murder'){ const k = P(p.cause.murder); L.push([`${sgN(p)}, ${A} ans, a été ${g('retrouvé', 'retrouvée')} sans vie. Les soupçons se portent sur ${k ? sgN(k) : 'un proche'}.`, `${sgN(p)}, ${A}, was found dead. Suspicion falls on ${k ? sgN(k) : 'a relative'}.`], ['Le quartier est sous le choc. Une veillée est prévue ce soir.', 'The neighbourhood is in shock. A vigil is planned tonight.']); }
+  if(e.s === 'cent') L.push([`${g('Né', 'Née')} en ${yearOf(bornD(p))}, ${f} a soufflé ses cent bougies en une fois, avec l’aide discrète des pompiers.`, `Born in ${yearOf(bornD(p))}, ${f} blew out a hundred candles in one go, with quiet help from the fire brigade.`],
+    svPick(e, [['Son secret ? « Ne jamais écouter les conseils sur la longévité. »', 'The secret? “Never listen to advice about longevity.”'], ['Son secret ? « Une sieste, et l’art de changer de sujet. »', 'The secret? “A nap, and changing the subject.”']]));
+  if(e.s === 'king') L.push([`${g('Le nouveau souverain', 'La nouvelle souveraine')} monte sur le trône à ${A} ans. La foule a crié si fort que les pigeons sont partis.`, `The new monarch takes the throne at ${A}. The crowd cheered so loudly the pigeons left.`], ['Les cloches sonnent depuis ce matin.', 'Bells have been ringing since morning.']);
+  if(e.s === 'hero') L.push([e.x.fr, e.x.en], ['La mairie cherche déjà une rue à renommer.', 'The town hall is already looking for a street to rename.']);
+  if(e.s === 'multi') L.push([`${par.map(x => x.first).join(' et ')} attendaient un bébé. ${p.multi.n} sont arrivés. Tout le monde va bien, sauf le père, qui s’est assis.`, `${par.map(x => x.first).join(' and ')} were expecting one baby. ${p.multi.n} arrived. All are well, except the father, who had to sit down.`], ['Les voisins se relaient pour prêter des berceaux.', 'Neighbours are lending cradles in turns.']);
+  if(e.s !== 'multi' && e.s !== 'hero'){ if(par.length) L.push([`${f} est ${g('le fils', 'la fille')} ${par.map(x => bioDe(sgN(x))).join(' et ')}.`, `${f} is the ${g('son', 'daughter')} of ${par.map(sgN).join(' and ')}.`]); if(kids) L.push([`${svUp(il)} a ${kids > 1 ? kids + ' enfants' : 'un enfant'}.`, `${svUp(he)} has ${kids > 1 ? kids + ' children' : 'one child'}.`]); }
+  const mast = [['La Gazette', 'The Gazette'], ['L’Écho du jour', 'The Daily Echo'], ['Le Quotidien', 'The Daily'], ['L’Info en direct', 'Live News'], ['HoloPresse', 'HoloPress']][era], price = [['Deux sous', 'Tuppence'], ['10 centimes', 'One penny'], ['2 francs', '20 pence'], ['🔴 EN DIRECT', '🔴 LIVE'], ['Gratuit par la pensée', 'Free by thought']][era], w = warAt(Math.floor(e.d)), row = DECADES.find(r => y >= r[0] && y <= r[1]);
+  return `<article class="doc d-news e${era}"><header><span>${esc(cityName(city) || '')}</span><span>${esc(FL(...price))}</span></header><h1>${esc(FL(...mast))}</h1><p class="d-date">${esc(fmt(Math.floor(e.d)))}</p>
+    <h2>${esc(svHead(e))}</h2><div class="d-cols"><div>${svFace(p, era)}${L.map((x, i) => `<p${i ? '' : ' class="d-lead"'}>${esc(FL(...x))}</p>`).join('')}</div>
+    <aside>${w ? `<div><b>${esc(FL('La guerre', 'The war'))}</b><p>${esc(warName(warIndexAt(Math.floor(e.d))))}.</p></div>` : ''}<div><b>${esc(FL('En bref', 'In short'))}</b><p>${esc(FL(...svPick(e, SV_BR[era], 1)))}</p></div><div class="d-ad"><b>${esc(FL('Réclame', 'Advert'))}</b><p>${esc(FL(...svPick(e, SV_AD[era], 2)))}</p></div>${row && LANG === 'fr' && !w ? `<div><b>L’époque</b><p>${esc(row[3])}.</p></div>` : ''}</aside></div></article>`;
+}
+function svDoc(e){
+  const y = yearOf(Math.floor(e.d)), era = svEra(y), p = e.p, g = (m, f) => sgE(p, m, f), D = fmt(Math.floor(e.d)), ln = x => `<p>${x}</p>`, cr = S.saga && era < 3 ? `<div class="d-crest">${crestSVG(S.saga.crest, null, true)}</div>` : '';
+  if(e.k === 'news') return svNews(e, y, era);
+  if(e.k === 'birth'){
+    const sib = p.multi ? Object.values(S.people).filter(c => c.multi && c.multi.first === p.multi.first).sort((a, b) => a.id - b.id) : [p], names = sib.map(c => c.first), nl = names.length > 1 ? names.slice(0, -1).join(', ') + FL(' et ', ' and ') + names[names.length - 1] : names[0], par = svPar(p), pn = par.map(sgN), city = p.birthCity || p.city, many = names.length > 1, kg = (2.4 + (p.id * 37 % 21) / 10).toFixed(1).replace('.', LANG === 'en' ? '.' : ','), cm = 46 + p.id % 8;
+    if(era === 3) return `<article class="doc d-msg"><header>👨‍👩‍👧 ${esc(FL('Groupe famille', 'Family group'))} ${esc(par[0] ? par[0].maiden || par[0].last : '')}<small>${esc(D)}</small></header><div class="bb"><b>${esc(par[0] ? par[0].first : '')}</b>${esc(many ? FL(`ILS SONT LÀ !!! ${nl} 😭❤️`, `THEY’RE HERE!!! ${nl} 😭❤️`) : FL(`${g('IL EST LÀ', 'ELLE EST LÀ')} !!! ${nl} 😭❤️`, `${g('HE’S HERE', 'SHE’S HERE')}!!! ${nl} 😭❤️`))}</div>${svFace(p, era)}<div class="bb"><b>${esc(par[0] ? par[0].first : '')}</b>${esc(FL(`${kg} kg, ${cm} cm, et déjà un sacré caractère. ${many ? 'Tout le monde' : 'Tout le monde'} va bien.`, `${kg} kg, ${cm} cm, and quite a temper already. All is well.`))}</div><div class="bb me">${esc(FL(...svPick(e, [['Trop beau !! On arrive 🚗💨', 'So cute!! We’re on our way 🚗💨'], ['Félicitations ! Dormez… quand vous pourrez 😅', 'Congratulations! Sleep… when you can 😅'], ['Le portrait craché de mamie 🥹', 'Spitting image of grandma 🥹']])))}</div></article>`;
+    if(!era) return `<article class="doc d-reg"><h1>${esc(FL('Registre des naissances', 'Register of births'))}</h1><p class="d-date">${esc(cityName(city))} · n° ${100 + p.id * 17 % 800}</p>${ln(esc(FL(`Le ${D}, ${many ? 'sont nés' : g('est né', 'est née')} ${svA(city)} ${nl}, ${many ? 'enfants' : g('fils', 'fille')} ${pn.map(bioDe).join(' et ')}.`, `On ${D}, ${nl} ${many ? 'were' : 'was'} born ${svA(city)}, ${many ? 'children' : g('son', 'daughter')} of ${pn.join(' and ')}.`)))}${ln(esc(FL('Lecture faite, les témoins ont signé. L’un d’eux a signé d’une croix, l’autre d’un pâté d’encre.', 'Read aloud and signed by the witnesses: one with a cross, one with an ink blot.')))}<footer>${pn.map(x => `<i>${esc(x)}</i>`).join('')}</footer></article>`;
+    return `<article class="doc d-card b e${era} ${g('m', 'f')}">${cr}<p class="d-date">${esc(FL('Faire-part de naissance', 'Birth announcement'))}</p>${ln(esc(FL(`${pn.join(' et ')} ${pn.length > 1 ? 'ont' : 'a'} la joie de vous annoncer ${many ? 'l’arrivée de' : 'la naissance de'}`, `${pn.join(' and ')} ${pn.length > 1 ? 'are' : 'is'} delighted to announce the birth of`)))}<h1>${esc(nl)}</h1>${svFace(p, era)}${ln(esc(D) + '<br>' + esc(svUp(svA(city))))}${era === 4 ? ln(esc(FL(`${kg} kg · ${cm} cm · signal vital stable`, `${kg} kg · ${cm} cm · vital signal stable`))) : ln(esc(`${kg} kg · ${cm} cm`))}</article>`;
+  }
+  if(e.k === 'wed'){
+    const a = p, b = e.q, city = a.city || a.birthCity, pr = [a, b].map(x => svPar(x)).filter(x => x.length);
+    return `<article class="doc d-card w e${era}">${cr}<p class="d-date">${esc(era === 3 ? FL('Réservez la date !', 'Save the date!') : FL('Mariage', 'Wedding'))}</p>${pr.length ? ln(esc(pr.map(x => x.map(sgN).join(FL(' et ', ' and '))).join(' · '))) : ''}${ln(esc(FL('ont l’honneur de vous faire part du mariage de', 'request the honour of your presence at the marriage of')))}<h1>${esc(svB(a))}<em>&amp;</em>${esc(svB(b))}</h1><div class="d-duo">${svFace(a, era)}${svFace(b, era)}</div>${ln(`${esc(D)}<br>${esc(svUp(svA(city)))}`)}${ln(`<small>${esc(FL(...svPick(e, [[['Le bal suivra. Les chevaux sont acceptés.', 'A ball will follow. Horses welcome.'], ['On dansera jusqu’à la dernière chandelle.', 'Dancing until the last candle.']], [['Vin d’honneur, accordéon et oncle bavard.', 'Drinks, accordion and a talkative uncle.'], ['Tenue correcte et souliers solides.', 'Proper dress and sturdy shoes.']], [['Buffet froid, piste chaude.', 'Cold buffet, hot dance floor.'], ['Pièce montée à 23 h, chenille à minuit.', 'Cake at 11, conga line at midnight.']], [['Mot-dièse obligatoire. Vieux tubes aussi.', 'Hashtag compulsory. So are old hits.'], ['Merci de répondre avant que mamie n’appelle.', 'Please reply before grandma calls.']], [['Hologrammes d’ancêtres admis à la cérémonie.', 'Ancestor holograms welcome.'], ['Navette en orbite basse à 18 h.', 'Low-orbit shuttle at 6 p.m.']]][era])))}</small>`)}</article>`;
+  }
+  if(e.k === 'death'){
+    const A = ageAt(p, p.death), k = sgKids(p.id).filter(c => c.death == null || c.death > p.death), gk = k.flatMap(c => sgKids(c.id)).filter(c => bornD(c) <= p.death).length, job = svJob(p), u = S.unions.filter(x => (x.a === p.id || x.b === p.id) && x.end != null && x.end >= p.death - 1 && x.endReason === 'décès').map(x => P(x.a === p.id ? x.b : x.a))[0], fr = [], en = [];
+    if(u){ fr.push(`${u.first}, ${sgE(u, 'son compagnon', 'sa compagne')}`); en.push(`${u.first}, beloved partner`); } if(k.length){ fr.push(k.slice(0, 6).map(c => c.first).join(', ') + (k.length > 1 ? ', ses enfants' : `, ${sgE(k[0], 'son fils', 'sa fille')}`)); en.push(k.slice(0, 6).map(c => c.first).join(', ') + (k.length > 1 ? ', the children' : ', the child')); } if(gk){ fr.push(gk > 1 ? `ses ${gk} petits-enfants` : 'son petit-enfant'); en.push(gk > 1 ? `${gk} grandchildren` : 'one grandchild'); }
+    return `<article class="doc d-obit e${era}">${cr || '<div class="d-cross">✦</div>'}${fr.length ? ln(esc(svUp(FL(fr.join(' ; '), en.join('; '))))) : ln(esc(FL('Ses proches', 'Family and friends')))}${ln(esc(FL(`${fr.length === 1 && !k.length ? 'a' : 'ont'} la douleur de vous faire part du décès de`, 'announce with sorrow the passing of')))}<h1>${esc(sgN(p))}</h1>${p.maiden && p.maiden !== p.last ? ln(esc(FL(`née ${p.maiden}`, `born ${p.maiden}`))) : ''}${svFace(p, era, 'dead')}${ln(esc(`${fmt(bornD(p))} – ${fmt(p.death)}`))}${ln(esc(FL(`${g('Parti', 'Partie')} à ${A} ans${job ? `, ${g('ancien', 'ancienne')} ${job}` : ''}.`, `Aged ${A}${job ? `, ${job}` : ''}.`)))}<blockquote>${esc(FL(...svPick(e, [['Ce qu’on a semé continue de pousser.', 'What was sown keeps growing.'], ['Sa chaise reste à table.', 'The chair stays at the table.'], ['On racontera encore ses histoires, en les exagérant un peu.', 'The stories will be told again, slightly exaggerated.'], ['La maison est plus calme, le ciel un peu moins.', 'The house is quieter, the sky a little less.']])))}</blockquote></article>`;
+  }
+  if(e.s === 'menu'){ const r = e.r; return `<article class="doc d-card menu e${era}">${cr}<p class="d-date">${esc(D)}</p><h1>${esc(FL('La grande cousinade', 'The big family reunion'))}</h1>${ln(esc(FL(`${r.n} convives ${svA(p.city)}`, `${r.n} guests ${svA(p.city)}`)))}<ul>${[0, 1, 2].map(i => `<li>${esc(FL(...svPick(e, SV_MENU[i], i)))}</li>`).join('')}</ul>${ln(`<b>${esc(FL(r.fr, r.en))}</b>`)}</article>`; }
+  if(e.s === 'secret' || (e.s === 'peace' && era !== 1)) return `<article class="doc d-letter e${era}"><p class="d-date">${esc(svUp(svA(p.city || p.birthCity)))}, ${esc(FL('le', ''))} ${esc(D)}</p>${ln(esc(e.s === 'peace' ? FL(`${sgE(e.q, 'Cher', 'Chère')} ${e.q.first},`, `Dear ${e.q.first},`) : FL('À toute la famille,', 'To the whole family,')))}${e.s === 'peace' ? ln(esc(FL(`Depuis ${yearOf(e.f.at)}, on ne se parle plus. La cause : ${SG_WHY[e.f.why][0]}. Franchement, je ne sais même plus qui avait raison.`, `We have not spoken since ${yearOf(e.f.at)}. The cause: ${SG_WHY[e.f.why][1]}. Honestly, I no longer know who was right.`))) + ln(esc(FL('Viens dimanche. J’ai gardé ta place, et ta tasse ébréchée.', 'Come on Sunday. I kept your seat, and your chipped cup.')))
+      : ln(esc(FL(e.x.fr, e.x.en))) + ln(esc(FL('Voilà, c’est écrit. Je dors déjà mieux. Ne m’en voulez pas trop longtemps.', 'There, it is written. I sleep better already. Do not be angry for too long.')))}<footer>${esc(p.death != null && p.death < e.d ? FL('La famille', 'The family') : p.first)}</footer>${era < 2 ? '<i class="d-seal">✦</i>' : ''}</article>`;
+  const tx = e.s === 'war' ? FL(`REGRET VOUS INFORMER ${N0(sgN(p))} ${g('TOMBÉ', 'TOMBÉE')} AU FRONT LE ${N0(fmt(p.death))} STOP ${ageAt(p, p.death)} ANS STOP SES CAMARADES SALUENT SON COURAGE STOP LETTRE SUIT`, `REGRET TO INFORM YOU ${N0(sgN(p))} FELL AT THE FRONT ON ${N0(fmt(p.death))} STOP AGED ${ageAt(p, p.death)} STOP COMRADES SALUTE SUCH COURAGE STOP LETTER FOLLOWS`)
+    : FL(`${N0(e.q.first)} STOP ASSEZ DE SILENCE DEPUIS ${yearOf(e.f.at)} STOP J ARRIVE DIMANCHE STOP APPORTE LE VIN STOP PARDON STOP ${N0(p.first)}`, `${N0(e.q.first)} STOP ENOUGH SILENCE SINCE ${yearOf(e.f.at)} STOP ARRIVING SUNDAY STOP BRING WINE STOP SORRY STOP ${N0(p.first)}`);
+  return `<article class="doc d-tele e${era}"><header><b>${esc(era > 1 ? FL('MESSAGE OFFICIEL', 'OFFICIAL MESSAGE') : FL('TÉLÉGRAMME', 'TELEGRAM'))}</b><span>n° ${1000 + p.id * 31 % 9000}</span></header><p class="d-date">${esc(D)} · ${esc(cityName(p.deathCity || p.city || p.birthCity) || '')}</p>${tx.split(' STOP ').map((x, i, a) => `<p class="strip">${esc(x)}${i < a.length - 1 ? ' STOP' : ''}</p>`).join('')}<i class="d-stamp">${y}</i></article>`;
+}
+const N0 = s => String(s).toUpperCase();
+const SV_MENU = [
+  [['Soupe de la grand-tante (ne posez pas de question)', 'Great-aunt’s soup (do not ask)'], ['Œufs mimosa par dizaines', 'Devilled eggs by the dozen'], ['Terrine maison, moutarde qui pique', 'Home terrine, fierce mustard']],
+  [['Poulet rôti, disputé jusqu’à l’aile', 'Roast chicken, fought over to the last wing'], ['Gigot, cuisson débattue', 'Leg of lamb, doneness disputed'], ['Gratin géant, coins très demandés', 'Giant gratin, corners in high demand']],
+  [['Tarte aux pommes, version officielle de la famille', 'Apple tart, official family version'], ['Gâteau à étages, étage du haut disparu', 'Tiered cake, top tier missing'], ['Fromage, puis encore du fromage', 'Cheese, then more cheese']]];
+
+/* ---------- la galerie et la fenêtre d'un document ---------- */
+let SVF = {f: 'all', n: 48}, SVL = [];
+const svTh = e => { const y = yearOf(Math.floor(e.d)); return `<button type="button" class="sv-th k-${e.k} e${svEra(y)}" data-act="svopen" data-v="${e.id}"><small>${SV_K[e.k][0]} ${y}</small><b>${esc(svHead(e))}</b></button>`; };
+function svGallery(){
+  const all = svList(), list = SVF.f === 'all' ? all : all.filter(e => e.k === SVF.f); SVL = list;
+  if(!all.length) return `<p class="hint">${esc(FL('Pas encore de souvenir : le premier arrivera avec le premier événement de la famille.', 'No keepsake yet: the first will come with the first family event.'))}</p>`;
+  return `<div class="achnav svnav">${[['all', ['🗂️', 'Tout', 'All']], ...Object.entries(SV_K)].map(([k, x]) => `<button type="button" class="achchip${SVF.f === k ? ' full' : ''}" data-act="svfilter" data-v="${k}" aria-pressed="${SVF.f === k}"><span>${x[0]} ${esc(FL(x[1], x[2]))}</span><em>${k === 'all' ? all.length : all.filter(e => e.k === k).length}</em></button>`).join('')}</div>
+    <div class="sv-grid">${list.slice(0, SVF.n).map(svTh).join('')}</div>${list.length > SVF.n ? `<div class="m-actions"><button class="gel ghost" data-act="svmore"><span>${FL(`Voir plus (${list.length - SVF.n})`, `Show more (${list.length - SVF.n})`)}</span></button></div>` : ''}`;
+}
+function openDoc(id, list){
+  if(list) SVL = list; let i = SVL.findIndex(e => e.id === id); if(i < 0){ SVL = svList(); i = SVL.findIndex(e => e.id === id); } const e = SVL[i]; if(!e) return;
+  openModal(`<div class="sv-doc">${svDoc(e)}</div><p class="err" id="svErr" hidden></p><div class="m-actions svacts"><button class="gel ghost" data-act="svopen" data-v="${i > 0 ? SVL[i - 1].id : ''}" ${i > 0 ? '' : 'disabled'} aria-label="${FL('Document plus récent', 'Newer document')}"><span>‹</span></button><button class="gel ghost" data-act="svopen" data-v="${i < SVL.length - 1 ? SVL[i + 1].id : ''}" ${i < SVL.length - 1 ? '' : 'disabled'} aria-label="${FL('Document plus ancien', 'Older document')}"><span>›</span></button>
+    <button class="gel" data-act="svsave"><span>💾 ${FL('Enregistrer l’image', 'Save image')}</span></button><button class="gel ghost" data-act="fiche" data-id="${e.p.id}"><span>${esc(e.p.first || '…')}</span></button><button class="gel lime" data-act="svback"><span>🗂️ ${FL('Tous les souvenirs', 'All keepsakes')}</span></button></div>`, {sound: false});
+  $('#modal').classList.add('wide'); openDoc.e = e;
+}
+async function svSave(){                                    // même chemin que l'image de l'arbre : SVG, puis canvas
+  const el = $('#modal .doc'), e = openDoc.e; if(!el || !e || exBusy) return; exBusy = true;
+  const b = $('#modal [data-act="svsave"]'); if(b) b.disabled = true;
+  try{
+    const w = el.offsetWidth, h = el.offsetHeight, k = Math.min(3, 1800 / w), c0 = el.cloneNode(true); c0.style.width = w + 'px'; c0.style.margin = '0'; c0.style.boxShadow = 'none';
+    const css = exCSS() + '\n' + await exFonts('UnifrakturMaguntia,Cinzel') + '\n.xport *{animation:none!important}body.xbare{background:none!important}body.xbare::before,body.xbare::after{display:none!important}';
+    const img = await exImg(exSVG(new XMLSerializer().serializeToString(c0), {w, h, k, skin: document.documentElement.dataset.skin, css, bare: true})); await exSleep(150);
+    const cv = document.createElement('canvas'); cv.width = Math.round(w * k); cv.height = Math.round(h * k); cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+    const blob = await new Promise((res, rej) => cv.toBlob(x => x ? res(x) : rej(new Error('blob')), 'image/png'));
+    if(await exSave(blob, `cyngenetic-${exSlug(svHead(e))}-${yearOf(Math.floor(e.d))}.png`)) sfx.sparkle();
+  }catch(err){ const er = $('#svErr'); if(er){ er.textContent = t('ex_fail'); er.hidden = false; } sfx.refuse(); console.warn(err); }
+  finally{ exBusy = false; if(b) b.disabled = false; }
+}
+function svFiche(p){                                        // dans la fiche : ses documents
+  if(!svOn()) return ''; const l = svList().filter(e => e.p.id === p.id || (e.q && e.q.id === p.id)).slice(0, 8);
+  return l.length ? `<div class="eyebrow sect">🗂️ ${FL('Souvenirs', 'Keepsakes')}</div><div class="sv-grid mini">${l.map(svTh).join('')}</div>` : '';
+}
+
+/* ================= 0.3.9b : LES GRANDS MOMENTS DE LA SAGA (annonces animées) ================= */
+let SGQ = [], sgBusy = false;
+function sgShow(cls, html, ms, go){                         // une annonce à la fois, sans bloquer le jeu ; un clic l'ouvre
+  if(!S || !S.saga || VSH || S.headless || S.ttFF || document.hidden || !SET.toasts) return;
+  if(SGQ.length < 4) SGQ.push({cls, html, ms, go, s: S.gid || (S.gid = Date.now().toString(36) + rnd(0, 999))}); sgNext();
+}
+function sgNext(){
+  if(sgBusy || !SGQ.length) return; if(!S || !S.saga || $('#game').hidden || S.gid !== SGQ[0].s){ SGQ = []; return; }
+  if(modalOpen || evAnim){ sgBusy = true; setTimeout(() => { sgBusy = false; sgNext(); }, 500); return; }
+  sgBusy = true; const q = SGQ.shift(), el = document.createElement(q.go ? 'button' : 'div'); el.className = 'sgshow ' + q.cls; el.innerHTML = q.html; if(!q.go) el.setAttribute('role', 'status'); document.body.appendChild(el);
+  let done = false; const end = () => { if(done) return; done = true; el.classList.add('out'); setTimeout(() => { el.remove(); sgBusy = false; sgNext(); }, 450); };
+  if(q.go) el.addEventListener('click', () => { end(); if(!modalOpen) q.go(); }); setTimeout(end, q.ms);
+}
+function sagaFlash(day, s){                                 // la une qui arrive en tournant, comme dans les vieux films
+  if(S.auto || !svOn()) return; const e = svList().find(x => x.k === 'news' && x.s === s && Math.abs(x.d - day) < 3); if(!e) return; const era = svEra(yearOf(day));
+  sgShow('paper e' + era, `<small>${esc(FL('Édition spéciale', 'Special edition'))} · ${yearOf(day)}</small><b>${esc(svHead(e))}</b><i></i><i></i><i></i><em>${FL('Lire l’article', 'Read the story')}</em>`, 4600, () => openDoc(e.id)); sfx.swing && sfx.swing();
+}
+const sagaBig = (cls, ic, a, b, go) => sgShow('big ' + cls, `<span>${ic}</span><small>${esc(a)}</small><b>${esc(b)}</b>`, 3800, go);
+
+/* ---------- les chapitres ---------- */
+const SG_CH = {star: [['Sous les projecteurs', 'In the spotlight'], ['Le nom en lettres d’or', 'A name in gold']], crim: [['L’ombre au tableau', 'The dark side'], ['Ce qu’on murmure la nuit', 'Whispers at night']], sec: [['Les tiroirs secrets', 'Secret drawers'], ['Ce que cachait le grenier', 'What the attic hid']],
+  feud: [['Les portes claquées', 'Slamming doors'], ['Deux tables à Noël', 'Two tables at Christmas'], ['Le temps des rancunes', 'Season of grudges']], ok: [['La main tendue', 'The outstretched hand'], ['Autour de la même table', 'Around one table']], war: [['Sous l’orage', 'Under the storm'], ['Tenir bon', 'Holding on']],
+  birth: [['La maison pleine', 'A full house'], ['Des berceaux partout', 'Cradles everywhere'], ['Le bruit des petits pas', 'Little footsteps']], death: [['Les chaises vides', 'Empty chairs'], ['L’automne de la famille', 'The family’s autumn']], wed: [['Le temps des noces', 'Wedding season'], ['Riz et dentelles', 'Rice and lace']],
+  any: [['Les jours tranquilles', 'Quiet days'], ['Le vent tourne', 'The wind turns'], ['Une saison de plus', 'One more season'], ['Au coin du feu', 'By the fire'], ['Les valises', 'Suitcases'], ['Le grand jardin', 'The great garden'], ['Avant la tempête', 'Before the storm'], ['Un air de famille', 'A family likeness']]};
+function sagaFix(day){                                      // les champs arrivés en 0.3.9b (une saga commencée avant les reçoit ici)
+  const G = S.saga; if(!G.ch) G.ch = [{at: day, fr: 'Les racines', en: 'The roots'}]; if(G.nextCh == null) G.nextCh = day + Math.round(rnd(18, 25) * SG_Y);
+  if(!G.reu){ G.reu = []; G.nextReu = day + Math.round(rnd(15, 28) * SG_Y); } if(G.nextPro == null){ G.nextPro = day + Math.round(rnd(6, 14) * SG_Y); G.pros = []; } return G;
+}
+function sagaSpan(a, b){                                    // ce qui s'est passé entre deux dates
+  const inn = d => d != null && d >= a && d < b, all = Object.values(S.people).filter(p => !p.lost), G = S.saga;
+  return {birth: all.filter(p => p.blood && inn(bornD(p))).length, death: all.filter(p => inFamily(p) && inn(p.death)).length, wed: S.unions.filter(u => u.married && inn(u.marriedAt)).length, star: all.filter(p => p.star && p.star.famous && inn(p.star.at)).length, crim: all.filter(p => p.crim && p.crim.declared && inn(p.crim.at)).length,
+    sec: G.done.filter(x => inn(x.at)).length, feud: G.feud.filter(x => inn(x.at)).length, ok: G.feud.filter(x => x.how === 'ok' && inn(x.end)).length, war: warAt(Math.floor(b)) || warAt(Math.floor((a + b) / 2)) ? 1 : 0};
+}
+function sagaChapter(day){
+  const G = S.saga, z = sagaSpan(G.ch[G.ch.length - 1].at, day), used = new Set(G.ch.map(c => c.fr)), sc = {star: z.star * 5, crim: z.crim * 4, sec: z.sec * 3, feud: z.feud * 3, ok: z.ok * 4, war: z.war * 3, birth: z.birth * .8, death: z.death > z.birth ? z.death * 1.2 : 0, wed: z.wed * 1.1};
+  const k = Object.keys(sc).filter(x => sc[x] >= 3).sort((a, b) => sc[b] - sc[a]).concat('any').find(x => SG_CH[x].some(c => !used.has(c[0]))) || 'any', c = pick(SG_CH[k].filter(x => !used.has(x[0])).concat(k === 'any' && !SG_CH.any.some(x => !used.has(x[0])) ? SG_CH.any : []));
+  G.ch.push({at: day, fr: c[0], en: c[1]}); G.nextCh = day + Math.round(rnd(18, 26) * SG_Y); sagaChShow(z);
+  sagaLog('star', `📖 Chapitre ${roman(G.ch.length)} : ${c[0]}.`, `📖 Chapter ${roman(G.ch.length)}: ${c[1]}.`, day, false);
+}
+function sagaChShow(z){
+  const G = S.saga, c = G.ch[G.ch.length - 1], b = z ? [['🍼', z.birth], ['💍', z.wed], ['🕯️', z.death], ['💢', z.feud], ['🤝', z.ok]].filter(x => x[1]) : [];
+  sgShow('chap', `<small>${FL('Chapitre', 'Chapter')} ${roman(G.ch.length)}</small><b>${esc(FL(c.fr, c.en))}</b><em>${yearOf(c.at)}${b.length ? ' · ' + b.map(x => x[0] + ' ' + x[1]).join('  ') : ''}</em>`, 4800);
+}
+
+/* ---------- les prophéties ---------- */
+const proPast = (y, k) => sagaSpan(Math.floor(S.t) - y * SG_Y, Math.floor(S.t))[k];   // l'objectif suit le rythme récent de la famille
+const SG_PRO = {
+  birth: ['🍼', () => [10, Math.max(2, proPast(10, 'birth'))], (n, y) => [`${n} naissances avant ${y}`, `${n} births before ${y}`]], wed: ['💍', () => [12, Math.max(1, proPast(12, 'wed'))], (n, y) => [`${n} mariage${n > 1 ? 's' : ''} avant ${y}`, `${n} wedding${n > 1 ? 's' : ''} before ${y}`]],
+  multi: ['👯', () => [28, 1], (n, y) => [`des jumeaux avant ${y}`, `twins before ${y}`]], star: ['⭐', () => [45, 1], (n, y) => [`une star dans la famille avant ${y}`, `a star in the family before ${y}`]], old: ['🎂', () => [25, 1], (n, y) => [`quelqu’un fêtera ses 85 ans avant ${y}`, `someone turns 85 before ${y}`]],
+  alive: ['🌳', a => [20, a.length + Math.max(2, Math.round(a.length * .1))], (n, y) => [`${n} membres vivants avant ${y}`, `${n} living members before ${y}`]], ok: ['🕊️', () => [20, 1], (n, y) => [`une réconciliation avant ${y}`, `a reconciliation before ${y}`]]};
+function proVal(q){ if(q.k === 'alive') return living().filter(inFamily).length; const z = sagaSpan(q.at, Math.floor(S.t) + 1), all = Object.values(S.people);
+  return q.k === 'multi' ? all.filter(p => p.multi && p.multi.i === 0 && bornD(p) >= q.at).length : q.k === 'old' ? all.filter(p => { const d = bornD(p) + 85 * SG_Y; return inFamily(p) && !p.zombie && d >= q.at && d <= S.t && (p.death == null || p.death >= d); }).length : z[q.k]; }
+const proTxt = q => FL(...SG_PRO[q.k][2](q.n, yearOf(q.end)));
+function sagaPro(day){                                      // une prophétie en cours : accomplie, ou ratée
+  const G = S.saga, q = G.pro; if(!q) return; const v = proVal(q); if(v < q.n && day < q.end) return; const ok = v >= q.n, [f, e] = SG_PRO[q.k][2](q.n, yearOf(q.end));
+  G.pro = null; G.pros.push({at: day, fr: f, en: e, ok}); G.nextPro = day + Math.round(rnd(8, 20) * SG_Y); dirty = true;
+  if(ok){ payCyn(-90); sagaLog('star', `🔮 La prophétie s’accomplit : ${f} ! (+90 Cyn)`, `🔮 The prophecy comes true: ${e}! (+90 Cyn)`, day, true); sagaBig('pro', '🔮', FL('Prophétie accomplie', 'Prophecy fulfilled'), svUp(FL(f, e))); sfx.fame(); burst(['#c9a8ff', '#ffffff', '#ffd000', '#7a5cff'], 50); }
+  else sagaLog('info', `🔮 La voyante s’était trompée : ${f}, ce sera pour une autre fois.`, `🔮 The fortune teller was wrong: ${e}, maybe another time.`, day, true);
+}
+
+/* ---------- les coups bas ---------- */
+const SG_PRANK = [[0, 1900, 'a lâché les oies {de} dans la rue', 'let {de} geese loose in the street'], [0, 1920, 'a scié un pied de la chaise {de}', 'sawed a leg off {de} chair'], [0, 9999, 'a repeint la porte {de} en rose', 'painted {de} door pink'], [0, 9999, 'a mis du sel dans le gâteau {de}', 'put salt in {de} cake'],
+  [0, 9999, 'raconte à tout le village que {b} ronfle', 'tells the whole village that {b} snores'], [1850, 9999, 'a découpé {b} de la photo de famille', 'cut {b} out of the family photo'], [1920, 2000, 'a appelé {b} à trois heures du matin, sans parler', 'phoned {b} at 3 a.m. and said nothing'], [1950, 9999, 'a commandé quinze pizzas chez {b}', 'ordered fifteen pizzas to {b}’s house'],
+  [1970, 2010, 'a enregistré un feuilleton sur la cassette de mariage {de}', 'taped a soap opera over {de} wedding video'], [2005, 9999, 'a sorti {b} du groupe de famille', 'removed {b} from the family chat'], [2010, 9999, 'a publié une vieille photo {de}, avec la coupe au bol', 'posted an old photo of {b}, bowl cut included'], [2060, 9999, 'a reprogrammé le robot {de} pour qu’il soupire', 'reprogrammed {de} robot to sigh']];
+function sagaPrankTx(i, a, b){ const r = SG_PRANK[i], f = r[2].replace('{de}', bioDe(b.first)).replace('{b}', b.first), e = r[3].replace('{de}', b.first + '’s').replace('{b}', b.first); return [`${a.first} ${f}`, `${a.first} ${e}`]; }
+const sagaPrankPick = day => { const y = yearOf(day); return pick(SG_PRANK.map((r, i) => i).filter(i => y >= SG_PRANK[i][0] && y <= SG_PRANK[i][1])); };
+const SG_LV = [['❄️', 'froid', 'cold'], ['💢', 'tension', 'tense'], ['🔥', 'guerre ouverte', 'open war'], ['🌋', 'éruption', 'eruption']], sgLv = f => SG_LV[Math.min(3, f.lv || 0)];
+function sagaMore(day){                                     // chaque année : chapitres, prophéties, cousinades et coups bas
+  const G = sagaFix(day), Q = S.evQ || [], ad = living().filter(p => p.blood && sgOk(p) && ageAt(p, day) >= R.legal);
+  if(day >= G.nextCh) sagaChapter(day); sagaPro(day);
+  const c = Object.values(S.people).find(p => inFamily(p) && !p.lost && !p.zombie && p.death == null && !p.sg100 && ageAt(p, day) >= 100); if(c){ c.sg100 = 1; const d0 = bornD(c) + 36525; if(day - d0 < 800) sagaFlash(d0, 'cent'); }
+  if(S.auto || !SET.events || !ad.length) return; const busy = id => Q.some(e => e.id === id);
+  if(!G.pro && day >= G.nextPro && !Q.some(e => e.k === 'seer')){ const al = living().filter(inFamily), ks = shuffle(Object.keys(SG_PRO).filter(k => k === 'ok' ? sagaFeuds().length : k === 'star' ? al.some(p => p.star && !p.star.famous) : k === 'old' ? al.some(p => ageAt(p, day) >= 62 && ageAt(p, day) < 85) : true)).slice(0, 3), me = active(), p = sgOk(me) && me.blood && ageAt(me, day) >= R.legal ? me : pick(ad); if(!busy(p.id)) evPush({k: 'seer', id: p.id, o: ks.map(k => { const [y, n] = SG_PRO[k][1](al); return {k, y, n}; })}); }
+  if(day >= G.nextReu && ad.length >= 5 && !Q.some(e => e.k === 'reunion')){ const p = pick(ad); if(!busy(p.id)){ evPush({k: 'reunion', id: p.id, n: living().filter(inFamily).length}); G.nextReu = day + Math.round(rnd(18, 32) * SG_Y); } }
+  const f = G.feud.find(x => x.end == null && day - x.at > 300 && day - (x.pr || 0) > 3 * SG_Y && sgOk(P(x.a)) && sgOk(P(x.b)) && Math.random() < .2);
+  if(f && !Q.some(e => e.k === 'prank')){ f.pr = day; const s = Math.random() < .5; evPush({k: 'prank', id: s ? f.a : f.b, pid: s ? f.b : f.a, i: sagaPrankPick(day)}); }
+}
+const SG_EV = ['secret', 'feud', 'truce', 'seer', 'reunion', 'prank'];
+function sagaOpen2(e, p, day, head, btn, out){              // les fenêtres de ces événements
+  if(e.k === 'seer') return out(head('La voyante', 'The fortune teller'), `<i class="evbig sg-orb">🔮</i>`, [[`Une roulotte s’est arrêtée devant la maison. « Tirez une carte, ${p.first}. Mais une seule. »`, `A caravan has stopped by the house. “Draw a card, ${p.first}. But only one.”`]],
+    `<div class="sg-cards">${e.o.map((o, i) => `<button type="button" class="sg-card" data-act="evdo" data-v="${i}" style="--i:${i}"><span>${SG_PRO[o.k][0]}</span></button>`).join('')}</div><p class="note">${esc(FL('La carte devient une prophétie à accomplir : 90 Cyn à gagner.', 'The card becomes a prophecy to fulfil: 90 Cyn to win.'))}</p>`);
+  if(e.k === 'reunion') return out(head('La grande cousinade', 'The big family reunion'), `${orb(p, 'xl')}<i class="evbig">🎪</i>`, [[`${sgN(p)} réunit toute la famille : ${e.n} personnes, un seul barbecue. Que fait-on ?`, `${sgN(p)} gathers the whole family: ${e.n} people, one barbecue. What is the plan?`]],
+    btn('feast', 'lime', '🍽️ Un grand banquet', '🍽️ A great banquet', 'Bien manger rapproche les brouillés. Souvent.', 'Good food brings people together. Often.') + btn('games', 'gold', '🏆 Des jeux et des défis', '🏆 Games and challenges', '40 Cyn à la clé, et peut-être un mauvais perdant.', '40 Cyn at stake, and maybe a sore loser.') + btn('mem', '', '📖 Ouvrir les vieux cartons', '📖 Open the old boxes', 'S’il reste un secret, il pourrait en tomber.', 'If a secret is left, it may fall out.'));
+  if(e.k === 'prank'){ const q = P(e.pid), f = S.saga.feud.find(x => x.end == null && [x.a, x.b].includes(e.id) && [x.a, x.b].includes(e.pid)); if(!sgOk(q) || !f) return false; const [a, b] = sagaPrankTx(e.i, q, p), l = sgLv(f);
+    return out(head('Un coup bas !', 'A low blow!'), `${orb(q, 'xl')}<i class="sg-zap">${l[0]}</i>${orb(p, 'xl')}`, [[`${a}. Leur brouille dure depuis ${yearOf(f.at)}.`, `${b}. Their feud has lasted since ${yearOf(f.at)}.`]],
+      btn('laugh', 'lime', 'En rire', 'Laugh about it', `Une chance sur trois que ${q.first} rie aussi.`, `One chance in three that ${q.first} laughs too.`) + btn('back', 'gold', 'Rendre la pareille', 'Get even', 'Très drôle. La brouille s’aggrave.', 'Very funny. The feud gets worse.') + btn('zen', '', 'Ignorer', 'Ignore it')); }
+  return false;
+}
+function sagaResolve2(e, p, v, day){
+  const G = sagaFix(day);
+  if(e.k === 'seer'){ const o = e.o[+v] || e.o[0]; G.pro = {k: o.k, n: o.n, at: day, end: day + Math.round(o.y * SG_Y)}; const [f, en] = SG_PRO[o.k][2](o.n, yearOf(G.pro.end)); sagaLog('star', `🔮 La voyante a parlé : ${f}.`, `🔮 The fortune teller has spoken: ${en}.`, day, false); sagaBig('pro', SG_PRO[o.k][0], FL('La prophétie', 'The prophecy'), svUp(FL(f, en))); sfx.sparkle(); dirty = true; return; }
+  if(e.k === 'prank'){ const q = P(e.pid), f = G.feud.find(x => x.end == null && [x.a, x.b].includes(e.id) && [x.a, x.b].includes(e.pid)); if(!q || !f) return;
+    if(v === 'laugh' && Math.random() < .34){ sagaPeace(f, day); sfx.sparkle(); burst(['#ffffff', '#ffd000', '#8cff1a'], 30); }
+    else if(v === 'back'){ f.lv = Math.min(3, (f.lv || 0) + 1); const [a, b] = sagaPrankTx(sagaPrankPick(day), p, q); sagaLog('info', `${sgLv(f)[0]} En réponse, ${a} !`, `${sgLv(f)[0]} In return, ${b}!`, day, true); sfx.hit && sfx.hit(); if(f.lv === 3) sagaBig('feud', '🌋', FL('La brouille explose', 'The feud erupts'), `${p.first} / ${q.first}`); }
+    else sagaLog('info', `😶 ${p.first} ne répond pas à ${q.first}. Pour cette fois.`, `😶 ${p.first} does not answer ${q.first}. This time.`, day, false); dirty = true; return; }
+  const ad = living().filter(x => x.blood && sgOk(x) && ageAt(x, day) >= R.legal), r = {at: day, id: p.id, k: v, n: e.n}, live = G.feud.filter(f => f.end == null && sgOk(P(f.a)) && sgOk(P(f.b))), say = (f, en) => { r.fr = f; r.en = en; sagaLog('love', '🎪 ' + f, '🎪 ' + en, day, true); };
+  const two = () => { const pr = shuffle(ad.slice()); for(const a of pr) for(const b of pr) if(a.id !== b.id && !FEUD_IDS.has(a.id) && !FEUD_IDS.has(b.id)) return [a, b]; return null; };
+  if(v === 'games'){ const w = pick(ad), g = pick([['au jeu de quilles', 'at skittles'], ['à la course en sac', 'in the sack race'], ['au tir à la corde', 'at tug of war'], ['au concours de grimaces', 'in the funny face contest'], ['à la pétanque', 'at pétanque'], ['au quiz de la famille', 'in the family quiz']]); w.sgw = (w.sgw || 0) + 1; payCyn(-40); say(`${sgN(w)} l’emporte ${g[0]}.`, `${sgN(w)} wins ${g[1]}.`);
+    const l = ad.find(x => x.id !== w.id && !FEUD_IDS.has(x.id)); if(l && !FEUD_IDS.has(w.id) && Math.random() < .3) sagaFeud(l, w, day, SG_CHEAT); sfx.fame(); }
+  else if(v === 'mem' && G.sec.length){ const s = G.sec.reduce((a, b) => a.due < b.due ? a : b); s.due = day; say('Au fond d’un carton, une enveloppe jamais ouverte…', 'At the bottom of a box, an envelope never opened…'); }
+  else if(v === 'mem'){ payCyn(-25); say('On rit, on pleure, on retrouve la recette perdue de la tarte.', 'Laughter, tears, and the lost tart recipe is found.'); sfx.sparkle(); }
+  else { const f = live[0]; if(f && Math.random() < .65){ say(`Entre le fromage et le dessert, ${P(f.a).first} passe le sel à ${P(f.b).first}. Tout le monde a vu.`, `Between cheese and dessert, ${P(f.a).first} passes ${P(f.b).first} the salt. Everyone saw.`); sagaPeace(f, day); }
+    else { const t2 = Math.random() < .2 ? two() : null; payCyn(-30); say('On chante faux, on mange trop, on promet de recommencer.', 'They sing off-key, eat too much and promise to do it again.'); if(t2) sagaFeud(t2[0], t2[1], day, SG_CORNER); } sfx.heart && sfx.heart(); }
+  G.reu.push(r); burst(['#ffd000', '#ff9cc8', '#8cff1a', '#3fd0ff', '#ffffff'], 44); dirty = true;
+}
 
 function processDay(day){
   if(S.creative || (S.cust && S.cust.tools.freeze)){ freeDay(day); return; }   // 0.2.6b : mode libre (0.3.5a : ou monde figé)
@@ -12529,7 +12903,7 @@ function nodeHTML(p, x, y){
   const flames = p.crim && p.crim.declared && p.death == null && !jail ? `<span class="flames" style="left:${x-12}px;top:${y-50}px"></span>` : '';
   return `${flames}<button class="${cls.join(' ')}" style="left:${x}px;top:${y}px;width:${nodeWidths[p.id] || NW}px;--t:@T@${CL ? corVars(p, CL) : ''}" data-act="fiche" data-id="${p.id}" aria-label="${esc(nm(p))}">${S.fic ? `<i class="frace"></i><i class="frb">${FIC_R[S.fic.race].e}</i>` : ''}
     ${p.id===S.activeId && !S.creative?`<em class="rib you">${t('you')}</em>`:''}${p.id === S.activeId && !VSH ? accFxHTML() : ''}${rib}${sparkles}${!p.ill && p.death==null && mildOn(p).length ? `<em class="rib sick">${t('sick_rib', p)}</em>` : ''}${dazedOn(p) ? `<em class="rib dazed">${t('dazed_rib', p)}</em>` : ''}${p.race ? `<em class="rib race" title="${esc(p.race)}">🐾 ${esc(p.race)}</em>` : ''}
-    ${FEUD_IDS.has(p.id) ? `<i class="feudb" title="${esc(FL('Brouille en cours', 'Ongoing feud'))}">💢</i>` : ''}${isKing || isHeir ? `<i class="crownfx ${isHeir ? 'small' : ''}">${CROWN_SVG}</i>` : ''}
+    ${FEUD_IDS.has(p.id) ? `<i class="feudb" title="${esc(FL('Brouille en cours', 'Ongoing feud'))}">${sgIcon(p.id)}</i>` : ''}${p.sgAt != null && S.t - p.sgAt < 730 ? `<i class="feudb new" title="${esc(FL('Nouvelle branche', 'New branch'))}">🌿</i>` : ''}${isKing || isHeir ? `<i class="crownfx ${isHeir ? 'small' : ''}">${CROWN_SVG}</i>` : ''}
     <span class="n-top"><span class="orbw">${orb(p)}${nodeBadges(p)}</span><span class="nt"><b class="${rtt ? 'tt' : ''}"${CL >= 3 ? ` data-g="${esc(p.first||'…')}"` : ''}>${rtt ? `<small class="rtt">${esc(rtt.replace(' consort', ''))}</small>` : ''}${esc(p.first||'…')}</b><span${CL >= 3 ? ` data-g="${esc(p.last)}"` : ''}>${esc(p.last)}</span></span></span>
     <span class="n-life"><span>${years}</span><b>${ageL}</b></span>
     <span class="n-city">${icon('pin')}<span>${esc(cityLine(p))}</span></span>
@@ -14644,7 +15018,7 @@ function openFiche0(id, extra){
     </dl>
     ${unionLines ? `<div class="eyebrow sect">${t('couple_life')}</div><ul class="ulist">${unionLines}</ul>` : ''}
     ${kids.length ? `<div class="eyebrow sect">${t('children_n', kids.length)}</div>${chips(kids)}` : ''}
-    ${actions}`);
+    ${svFiche(p)}${actions}`);
 }
 
 function causeText(p){
@@ -15465,6 +15839,7 @@ function openSettings(re){
     <div class="setrow"><b>${t('set_lang')}</b><div class="pills" role="group">${['fr','en','de','es'].map(l => `<button data-act="lang" data-v="${l}" aria-pressed="${LANG===l}">${l.toUpperCase()}</button>`).join('')}</div></div>
     ${sw('data-set','toasts',SET.toasts,t('set_toasts'),t('set_toasts_hint'))}
     ${sw('data-set','events',SET.events,t('set_events'),t('set_events_hint'))}
+    <div class="setrow"><span><b>${esc(t('r_legal'))}</b><small>${esc(FL('16, 18 ou 21 ans. Compte pour les prochaines parties, et pour celle en cours en mode Normal, Saga, Royal, Zombie ou Argent.', '16, 18 or 21. Applies to your next games, and to the current one in Normal, Saga, Royal, Zombie or Money mode.'))}</small></span><div class="pills" role="group">${[16, 18, 21].map(v => `<button data-act="setleg" data-v="${v}" aria-pressed="${(legNow() ? R.legal : legalSet()) === v}">${v}</button>`).join('')}</div></div>
     ${sw('data-set','map',SET.map,t('set_map'),t('set_map_hint'))}
     ${sw('data-set','regnal',SET.regnal,t('set_regnal'),t('set_regnal_hint'))}
     <div class="setrow"><span><b>🛠️ ${FL('Métiers sur mesure', 'Custom jobs')}</b><small>${esc(cjMax() ? FL(`${cjLive().length} / ${cjMax()} métiers créés, utilisés dans toutes tes parties.`, `${cjLive().length} / ${cjMax()} jobs created, used in all your games.`) : FL(`Se débloque au niveau ${CJ_LV} du compte.`, `Unlocks at account level ${CJ_LV}.`))}</small></span><button class="gel ghost" data-act="cjopen" ${cjMax() ? '' : 'disabled'}><span>${FL('Gérer', 'Manage')}</span></button></div>
@@ -16426,8 +16801,11 @@ function cShadow(VT){
     if(u.married && u.marriedAt != null && u.marriedAt > VT) m.married = false;
     if(u.preg && u.preg.start > VT) m.preg = null;
     uns.push(Object.keys(m).length ? Object.assign({}, u, m) : u);
-    if(m.married === false) [u.a, u.b].forEach(x => { const q = ppl[x]; if(q.maiden && q.last !== q.maiden) ppl[x] = Object.assign({}, q, {last: q.maiden}); });   // pas encore mariée : son nom de jeune fille
   }
+  for(const id in ppl){ const q = ppl[id]; if(!q.maiden || q.last === q.maiden) continue;   // 0.3.9b : le nom porté ce jour-là. Pas encore mariée (ou pas encore rencontrée) : son nom de naissance
+    const ws = S.unions.filter(u => u.married && (u.a === +id || u.b === +id) && S.people[u.a] && S.people[u.b] && S.people[u.a].sex !== S.people[u.b].sex).map(u => [u.marriedAt ?? u.start, S.people[u.a === +id ? u.b : u.a]]).sort((a, b) => a[0] - b[0]);
+    const past = ws.filter(w => w[0] <= VT), nl = !ws.length || past.length === ws.length ? q.last : past.length ? past[past.length - 1][1].last : q.maiden;
+    if(nl !== q.last) ppl[id] = Object.assign({}, q, {last: nl}); }
   const inU = new Set(uns.map(u => u.b));
   const parA = new Set(); for(const id in ppl){ const c = ppl[id]; if(c.parents && c.parents[0] != null) parA.add(c.parents[0]); }
   for(const id in ppl){ const q = ppl[id]; if(!q.blood && !inU.has(+id) && !q.parents && !parA.has(+id) && !uns.some(u => u.a === +id)) delete ppl[id]; }   // un conjoint pas encore rencontré n'est pas encore de la famille
@@ -20077,8 +20455,10 @@ const ACT = {
     applySettings(); openDev();
   },
   records(){ openRecords(); }, saga(){ openSaga(); },   // 0.3.9a
+  svopen(d){ if(!d.v) return; openDoc(d.v); sfx.click(); }, svfilter(d){ SVF = {f: d.v, n: 48}; sfx.click(); openStats('mem', true); $('#modal').scrollTop = 0; }, svmore(){ SVF.n += 96; openStats('mem', true); }, svback(){ openStats('mem'); }, svsave(){ svSave(); },   // 0.3.9b
   crset(d){ if(!S || !S.saga || !['sh','pa','em','c1','c2','c3'].includes(d.k)) return; S.saga.crest[d.k] = d.v; sfx.click(); openSaga(true); sagaBtn(); save(); },
   crrand(){ if(!S || !S.saga) return; const mo = S.saga.crest.mo; S.saga.crest = Object.assign(sagaNew(0, Math.random().toString(36)).crest, {mo}); sfx.sparkle(); openSaga(true); sagaBtn(); save(); },
+  setleg(d){ SET.legal = +d.v; saveSet(); if(legNow()){ S.legal = SET.legal; custApply(); dirty = true; save(); } modeUI(); sfx.click(); openSettings(true); },   // 0.3.9b
   legpick(d){ SET.legal = +d.v; saveSet(); modeUI(); sfx.click(); },
   evdo(d){
     if(!S.evQ || !S.evQ.length) return;
@@ -20443,6 +20823,7 @@ function vsInline(){                                   // 0.2.6b : le Versus se 
     <small class="fieldhint vsnote">${t('vs_1780')}</small>`;
 }
 let SMODE = 'normal', freeOk = false;
+const legNow = () => !!(S && S.people && !$('#game').hidden && !S.over && !S.cust && !S.fic && !S.creative && !S.vs);   // 0.3.9b : une partie en cours où la majorité se règle
 const LEG_MODES = ['normal', 'saga', 'royal', 'zombie', 'money'], legalSet = () => [16, 18, 21].includes(SET.legal) ? SET.legal : 18;   // 0.3.9a : la majorité se choisit de nouveau
 function setMode(m){                                   // un seul mode à la fois ; les anciennes cases à cocher restent (cachées) pour tout le reste du code
   if(m === 'vs' && vsNoHere()) m = 'normal';
@@ -20554,7 +20935,7 @@ $('#setupForm').addEventListener('submit', e => {
   S = newState(s); S.country = CTRY;
   if(SMODE === 'cust'){ S.cust = custNorm(JSON.parse(JSON.stringify(custDraft()))); S.cust.won = 0; S.cust.play = 0; custApply(); }   // 0.3.5a
   if(LEG_MODES.includes(SMODE)){ S.legal = legalSet(); custApply(); }   // 0.3.9a
-  if(SMODE === 'saga') S.saga = sagaNew(today(), last);
+  if(SMODE === 'saga') { S.saga = sagaNew(today(), last); sagaFix(today()); setTimeout(() => { if(S && S.saga && S.saga.ch.length === 1) sagaChShow(); }, 1500); }
   const day = today(), city = fCity.value;
   const p = addPerson({first: cap(first), last: cap(last), sex:fSex(), birth:fromYMD(y,m,d), blood:true, city, birthCity:city});
   eggName(p);                                           // 0.2.3c
