@@ -2,6 +2,15 @@
 
 Jouer : https://azeleonze.github.io/cyngenetic/
 
+## v0.3.10a — 24 décembre 2026
+
+- Partie personnalisée, nouveau : la Fête de la Faucheuse. Tous les 20 ans, la Faucheuse se dresse au milieu de l’écran, lève sa faux et frappe le sol. Tout l’arbre, conjoints compris, tombe mortellement malade, et 8 % seulement survivent. Une barre de temps annonce sa venue : elle rougit et tremble dans les cinq dernières années. L’animation est en 3D, calée sur sa musique, et réagit à la souris, au doigt et aux clics. Aucune potion ne guérit son baiser.
+- Mode Saga : le décès d’un parent plonge ses enfants dans la dépression, 80 fois sur 100 avant 18 ans et 40 fois sur 100 ensuite.
+- Mode Saga : les policiers et les détectives ont un gyrophare au-dessus de la tête. Si leur parent, leur enfant, leur frère ou leur sœur tue quelqu’un, ils l’arrêtent toujours dans les mois qui suivent, au son de la sirène. La fiche du meurtrier garde la trace : « a été emprisonné par Rebecca Lasagne, sa propre mère ». Le métier de policier y est aussi un peu plus fréquent.
+- Records : le plus jeune grand-parent, arrière-grand-parent et arrière-arrière-grand-parent, au jour près et selon la majorité choisie, et le plus grand écart d’âge entre frères et sœurs. Les records battus par la partie en cours sont en surbrillance.
+- Le mode Préhistoire est retiré du jeu, et le menu des modes est réorganisé.
+- Correction : la potion de santé soigne de nouveau les maladies bénignes.
+
 ## v0.3.9b — 23 décembre 2026
 
 - Correction : dans les vidéos, une femme mariée porte son nom de naissance jusqu’au jour de son mariage. Avant, elle avait son nom de mariée dès le berceau. La biographie suit la même règle.
