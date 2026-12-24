@@ -122,6 +122,8 @@ button{font:inherit;color:inherit}
 #reapFx.hit .reap-h,#reapFx.sorry .reap-h{display:none}
 .reap-b{position:absolute;left:50%;bottom:max(5%,20px);width:min(620px,92vw);transform:translateX(-50%);box-sizing:border-box;padding:16px 20px 18px;border:2px solid #2dffba;border-radius:16px;background:rgba(4,8,14,.88);box-shadow:0 0 26px rgba(45,255,186,.35);color:#f2fff9;pointer-events:none}
 .reap-b[hidden]{display:none}
+.reap-c{position:absolute;left:0;right:0;bottom:13%;text-align:center;pointer-events:none;color:#f2fff9;font:900 clamp(34px,8vw,92px)/1 var(--font-display);text-shadow:0 0 6px #000,0 0 18px #000,0 0 50px #00ffae}
+.reap-c b{display:inline-block;animation:reapT .28s cubic-bezier(.15,.9,.2,1) both}
 .reap-b small{display:block;font:800 13px/1 var(--font-display);color:#2dffba;margin-bottom:8px}
 .reap-b p{margin:0;min-height:2.6em;font:700 clamp(17px,2.4vw,23px)/1.3 var(--font-display)}
 .reap-b p i{font-style:normal;opacity:0}
@@ -3660,9 +3662,16 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const BAIN_COLS = ['#3af4ff','#ff4fe0','#ffe84a','#ffffff','#b48cff'];   // 0.2.3d : les couleurs du thème Bain d'étoile
 const isBain = () => document.documentElement.dataset.skin === 'bain';
 let CTRY = 'fr';                                        // pays de la partie : 'fr' ou 'uk' (voir « Pays de la lignée »)
-const APP_VERSION = '0.3.10b';
+const APP_VERSION = '0.3.10c';
 /* Notes de mise à jour (la plus récente en premier) */
 const PATCHNOTES = [
+  {v:'0.3.10c', date:{fr:'24 décembre 2026', en:'December 24, 2026', de:'24. Dezember 2026', es:'24 de diciembre de 2026'},
+   fr:['Fête de la Faucheuse : trois nouvelles façons de frapper, à égalité avec le coup de bâton. Elle lance un dé de 20 qui tombe toujours sur 20, joue à pierre-feuille-ciseaux et sort le puits, ou trébuche, casse sa faux et se relève folle de rage pour faire tomber la foudre. Le résultat reste le même : 8 % de survivants.',
+       'Fête de la Faucheuse : à partir du 10e clic, chaque clic a maintenant 2,5 % de chances de l’interrompre, au lieu de 10 %.',
+       'Fête de la Faucheuse : quand elle renonce, elle choisit au hasard parmi sept discours, chacun avec ses gestes.'],
+   en:['Feast of the Reaper: three new ways to strike, as likely as the staff blow. The Reaper rolls a 20-sided die that always lands on 20, plays rock-paper-scissors and pulls out the well, or trips, breaks the scythe and gets back up in a rage to call down lightning. The outcome stays the same: 8% survive.',
+       'Feast of the Reaper: from the 10th click on, each click now has a 2.5% chance to interrupt it, instead of 10%.',
+       'Feast of the Reaper: when the Reaper gives up, one of seven speeches is picked at random, each with its own gestures.']},
   {v:'0.3.10b', date:{fr:'24 décembre 2026', en:'December 24, 2026', de:'24. Dezember 2026', es:'24 de diciembre de 2026'},
    fr:['Fête de la Faucheuse : à force de cliquer sur elle, elle peut s’arrêter net. À partir du 10e clic, chaque clic a 10 % de chances de l’interrompre : elle s’excuse du dérangement, rend les âmes et repart pour 20 ans. Personne n’est touché.',
        'Records : les parties personnalisées ne comptent plus, et leurs anciens records sont effacés.',
@@ -8880,7 +8889,7 @@ const sfx = (() => {
     n.connect(flt); flt.connect(g); g.connect(master); n.start(tt); n.stop(tt + dur + .05);
   }
   return {
-    init, get muted(){ return muted; }, setMuted(m){ muted = m; }, setVolume(v){ vol = v; if(master) master.gain.value = .55 * v; },
+    init, note, noise, get muted(){ return muted; }, setMuted(m){ muted = m; }, setVolume(v){ vol = v; if(master) master.gain.value = .55 * v; },
     click(){ note(1046,0,.09,{to:1568,vol:.06}); note(2093,0,.05,{vol:.02,type:'triangle'}); },
     open(){ note(420,0,.2,{to:980,glide:.12,vol:.08}); note(1318,.06,.22,{vol:.035,type:'triangle'}); },
     pop(){ note(260,0,.09,{to:1400,glide:.07,vol:.11}); note(1760,.07,.1,{vol:.04}); },
@@ -8970,7 +8979,7 @@ const sfx = (() => {
   };
 })();
 
-Object.keys(sfx).forEach(k => { const fn = sfx[k]; if(typeof fn === 'function' && !['init','setMuted','setVolume','ctx'].includes(k)) sfx[k] = (...a) => VSH || (S && S.ttFF && k !== 'ach') ? undefined : fn(...a); });
+Object.keys(sfx).forEach(k => { const fn = sfx[k]; if(typeof fn === 'function' && !['init','note','noise','setMuted','setVolume','ctx'].includes(k)) sfx[k] = (...a) => VSH || (S && S.ttFF && k !== 'ach') ? undefined : fn(...a); });
 /* ================= Musique douce en boucle (devient tendue tant qu'un criminel est en vie) ================= */
 const music = (() => {
   let ctx = null, out = null, lp = null, timer = null, step = 0, next = 0, mode = 'calm', vol = .35, on = true;
@@ -12722,9 +12731,10 @@ const REAP_FRAG = `#version 300 es
 precision highp float;
 uniform vec2 R; uniform float T,uDis,uEye,uFlash,uFA,uBg,uImp,uCh,uBlood,uScale,uJaw,uFl,uSil,uSt,uLite;
 uniform vec3 uRo,uTa,uPos,uB,uH,uE,uH2,uE2; uniform vec2 uLook,uOff;
-uniform sampler2D uN; out vec4 o;
+uniform sampler2D uN,uNu; out vec4 o;
+uniform vec3 uSoul,uIC,uLp,uPt; uniform vec4 uD,uFg,uSpr,uCo; uniform mat3 uDm,uPm,uHm; uniform float uFm,uDg,uTip,uBrk,uHand,uJag;
 #define S smoothstep
-const vec3 SOUL=vec3(.16,1.,.72);
+#define SOUL uSoul
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);vec2 u=i.xy+vec2(37.,239.)*i.z+f.xy;vec2 g=textureLod(uN,(u+.5)/256.,0.).yx;return mix(g.x,g.y,f.z);}
 float n2(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return textureLod(uN,(i+f+.5)/256.,0.).y;}
 float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n2(p);p=p*2.03+vec2(17.3,9.1);p=vec2(p.x*.8-p.y*.6,p.x*.6+p.y*.8);a*=.5;}return s;}
@@ -12764,6 +12774,16 @@ d=min(d,min(cone(p,a,c,.013,.011),cone(p,c,e,.012,.005)));d=min(d,length(p-c)-.0
 vec3 a=vec3(-.05,-.01,.02),c=vec3(-.14,.045,.07);
 return min(d,min(cone(p,a,c,.014,.012),cone(p,c,vec3(-.15,.12,.12),.012,.005)));
 }
+float hnd(vec3 p){
+float b=length(p-vec3(0.,.06,.03))-.36;if(b>.2)return b;
+float d=ell(p,vec3(.068,.080,.034));
+for(int i=0;i<4;i++){float k=float(i)-1.5,q=uFg[i],sp=(k+uSpr.y)*uSpr.x*(1.-q),L=.084-abs(k+.5)*.007;
+float t1=mix(.10,1.45,q),t2=t1+mix(.10,1.65,q),t3=t2+mix(.08,1.,q);vec3 a=vec3(k*.037,.055,0.);
+vec3 c=a+vec3(sin(sp),cos(sp)*cos(t1),sin(t1))*L,e=c+vec3(sin(sp),cos(sp)*cos(t2),sin(t2))*L*.70,g=e+vec3(sin(sp),cos(sp)*cos(t3),sin(t3))*L*.56;
+d=min(d,min(cone(p,a,c,.0150,.0120),min(cone(p,c,e,.0125,.0100),cone(p,e,g,.0100,.0060))));d=min(d,min(length(p-c)-.0170,length(p-e)-.0140));}
+float h=uSpr.z,w=uSpr.w;vec3 a=vec3(-.050,-.025,.012),c=mix(mix(vec3(-.120,.030,.040),vec3(-.070,.030,.085),h),vec3(-.050,-.030,.085),w),e=mix(mix(vec3(-.160,.090,.060),vec3(.005,.050,.112),h),vec3(-.035,.010,.140),w);
+return min(d,min(min(cone(p,a,c,.0165,.0130),cone(p,c,e,.0130,.0070)),length(p-c)-.0170));
+}
 float sleeve(vec3 p,vec3 s,vec3 e,vec3 h){
 vec3 w=mix(e,h,.74);float d=cone(p,s,e,.21,.18);
 float c=smin(smin(cone(p,e,w,.14,.185),cone(p,e-vec3(0.,.05,0.),w-vec3(0.,.22,.02),.10,.115),.16),cone(p,e-vec3(0.,.08,0.),w-vec3(0.,.50,.05),.06,.035),.22);
@@ -12773,6 +12793,25 @@ vec3 dir=normalize(h-e);d=smax(d,-cone(p,mix(e,w,.35),w+dir*.14,.06,.150),.03);
 return d*.75;
 }
 vec2 un(vec2 a,vec2 b){return a.x<b.x?a:b;}
+vec2 scy(vec2 res,vec3 g,float y0,float y1){
+float sb=max(max(abs(g.x-.8)-1.2,abs(g.z)-.2),max(g.y-min(4.5,y1+.1),y0-.1-g.y));
+if(sb>.25){res.x=min(res.x,sb);return res;}
+vec2 of=vec2(.026*sin(g.y*2.1+.5),.02*sin(g.y*1.7));
+float rd=.036+.010*n3(vec3(g.y*4.,g.x*20.,1.))+.012*S(.86,1.,sin(g.y*6.3+1.))*S(.4,.6,g.y);
+rd=mix(.004,rd,S(0.,.32,g.y));
+float sh=max(length(g.xz-of)-rd,max(-g.y,g.y-4.1))*.85;
+if(uBrk>.5){float j=.07*sin(g.x*85.)+.05*sin(g.z*110.+1.);sh=max(sh,max(y0+j-g.y,g.y-y1-j)*.35);}
+float mt=length(vec2(length(g.xz-of)-.042,g.y-.36))-.022;
+if(uBrk>.5&&y0>0.)mt=9.;
+if(y1>4.){
+mt=min(mt,length(vec2(length(g.xz-of)-.045,g.y-3.72))-.022);mt=min(mt,box(g-vec3(.02,3.99,.02),vec3(.07,.10,.045),.02));
+vec2 u=vec2(g.x,g.y-4.);
+float bl=max(length(u-vec2(.34,-1.392))-1.55,1.55-length(u-vec2(.53,-1.7065)));bl=max(bl,-.16-u.x);
+float hk=max(length(u-vec2(-.34,-.05))-.30,.26-length(u-vec2(-.36,-.16)));hk=max(hk,u.x+.05);bl=min(bl,max(hk,-.40-u.x));
+bl=max(bl,abs(g.z-.02)-(.004+.032*clamp(-bl*7.,0.,1.)))*.8;mt=min(mt,bl);
+}
+res=un(res,vec2(sh,2.));return un(res,vec2(mt,3.));
+}
 vec2 map(vec3 p){
 float y=p.y,h=clamp(y/2.45,0.,1.),lo=1.-h;vec3 q=p;
 q.x-=lo*lo*(.34+.12*sin(T*.7))+lo*.045*sin(T*2.1+y*3.2);q.z+=lo*lo*.12*sin(T*.9+1.);
@@ -12805,20 +12844,8 @@ res.x=smin(res.x,hd*.8,.05);
 res=un(res,vec2(skull(k)*.85,1.));
 }
 vec3 g=p-uB;g.xy*=rot(uSt);
-float sb=max(max(abs(g.x-.8)-1.2,abs(g.z)-.2),g.y-4.5);
-if(sb>.25)res.x=min(res.x,sb);
-else{
-vec2 of=vec2(.026*sin(g.y*2.1+.5),.02*sin(g.y*1.7));
-float rd=.036+.010*n3(vec3(g.y*4.,g.x*20.,1.))+.012*S(.86,1.,sin(g.y*6.3+1.))*S(.4,.6,g.y);
-rd=mix(.004,rd,S(0.,.32,g.y));
-float sh=max(length(g.xz-of)-rd,max(-g.y,g.y-4.1))*.85;
-float mt=length(vec2(length(g.xz-of)-.042,g.y-.36))-.022;
-mt=min(mt,length(vec2(length(g.xz-of)-.045,g.y-3.72))-.022);mt=min(mt,box(g-vec3(.02,3.99,.02),vec3(.07,.10,.045),.02));
-vec2 u=vec2(g.x,g.y-4.);
-float bl=max(length(u-vec2(.34,-1.392))-1.55,1.55-length(u-vec2(.53,-1.7065)));bl=max(bl,-.16-u.x);
-float hk=max(length(u-vec2(-.34,-.05))-.30,.26-length(u-vec2(-.36,-.16)));hk=max(hk,u.x+.05);bl=min(bl,max(hk,-.40-u.x));
-bl=max(bl,abs(g.z-.02)-(.004+.032*clamp(-bl*7.,0.,1.)))*.8;
-res=un(res,vec2(sh,2.));res=un(res,vec2(min(mt,bl),3.));
+res=scy(res,g,-1.,uBrk>.5?2.02:9.);if(uBrk>.5)res=scy(res,uPm*p+uPt,2.02,9.);
+{
 vec3 w=p-uH;w.xy*=rot(uSt);
 if(length(w)<.5){float id=clamp(floor(w.y/.056)+.5,-1.5,1.5),an=atan(w.x,w.z);
 float fg=length(vec2(length(w.xz)-.056,w.y-id*.056-.008*sin(an*2.+id)))-(.0165+.0045*cos(an*4.5+id));
@@ -12828,7 +12855,7 @@ res=un(res,vec2(fg*.85,1.));}
 res.x=smin(res.x,sleeve(p,vec3(-.42,2.26,.02),uE,uH),.06);
 res.x=smin(res.x,sleeve(p,vec3(.42,2.26,.02),uE2,uH2),.06);
 res=un(res,vec2(min(cone(p,uE,uH+vec3(.05,0.,-.05),.032,.022),cone(p,uE2,uH2-vec3(0.,.05,0.),.032,.022)),1.));
-vec3 c=p-uH2;c.yz*=rot(-.35);c.xy*=rot(-.35);res=un(res,vec2(claw(c),1.));
+vec3 c=p-uH2;if(uHand>0.)res=un(res,vec2(hnd(uHm*c/uHand)*uHand*.9,1.));else{c.yz*=rot(-.35);c.xy*=rot(-.35);res=un(res,vec2(claw(c),1.));}
 if(uDis>0.){float n=n3(p*3.1+vec3(0.,-T*.5,0.))*.65+n3(p*8.)*.35;res.x=max(res.x,(uDis*1.15-n)*.16);}
 return res;
 }
@@ -12859,7 +12886,7 @@ if(m<.5){float t=n3(p*34.)*.5+n3(p*9.)*.5;alb*=.45+1.0*t;alb*=.8+.4*n3(vec3(p.x*
 else if(m<1.5){float t=n3(p*17.)*.6+n3(p*52.)*.4;alb=mix(vec3(.17,.12,.075),vec3(.66,.60,.47),S(.18,.62,t));sp=.35;gs=22.;}
 else if(m<2.5){float t=n3(vec3(p.x*60.,p.y*5.,p.z*60.));alb=mix(vec3(.022,.013,.009),vec3(.095,.058,.035),t);sp=.4;gs=18.;}
 else{float t=n3(vec3(p.x*8.,p.y*30.,p.z*8.));alb=vec3(.07,.075,.085)*(.6+.8*t);sp=2.6;gs=46.;}
-vec3 mc=moonC(),L1=normalize(vec3(-.55,.75,.62)),L2=normalize(vec3(sin(uFA)*1.2,.9,cos(uFA)*.4-.35)),L3=normalize(vec3(.30,.62,-.62));
+vec3 mc=moonC(),L1=normalize(vec3(-.55,.75,.62)),L2=normalize(vec3(sin(uFA)*1.2,.9,cos(uFA)*.4-.35)),L3=normalize(vec3(.30,.62,-.62));if(uTip!=0.){mat2 q=rot(-uTip);L1.yz*=q;L2.yz*=q;L3.yz*=q;}
 float fr=pow(1.-max(dot(n,v),0.),3.),sh=uLite>.5?.7:sha(p+n*.02,L1);
 vec3 kk=headP(p);float ins=S(.075,.03,ell(kk-vec3(0.,-.045,.22),vec3(.250,.372,.50)))*S(.40,.24,kk.z);if(m<.5)alb*=1.-.93*ins;else if(length(kk)<.5)occ*=mix(.30,1.,S(.02,.26,kk.z));
 c=alb*(vec3(.10,.13,.20)*(.5+.5*n.y)*occ+vec3(.62,.74,1.)*.95*max(dot(n,L1),0.)*occ*sh);
@@ -12867,22 +12894,42 @@ c+=vec3(.5,.62,.9)*sp*.35*pow(max(dot(reflect(-v,n),L1),0.),gs)*occ*sh;
 c+=mc*(alb*2.2*max(dot(n,L3),0.)+fr*S(-.35,.75,dot(n,L3))*.42*(1.-ins)+sp*.5*pow(max(dot(reflect(-v,n),L3),0.),gs*.6))*(.35+.65*occ);
 c+=uFlash*vec3(.62,.78,1.)*(alb*5.*max(dot(n,L2),0.)+fr*.55*S(-.5,.6,dot(n,L2))+sp*.6*pow(max(dot(reflect(-v,n),L2),0.),gs*.5));
 vec3 bp=uB+vec3(.75,3.75,.05)-p;float bd=dot(bp,bp);c+=SOUL*uCh*(alb*2.4*max(dot(n,normalize(bp)),0.)+fr*.10+.12*sp*pow(max(dot(reflect(-v,n),normalize(bp)),0.),8.))/(.25+bd);
-vec3 hp=uH2+vec3(.05,.32,.14)-p;c+=SOUL*uCh*(alb*.55*max(dot(n,normalize(hp)),0.)+fr*.03)/(.03+dot(hp,hp));
+vec3 hp=uLp-p;c+=SOUL*uCh*(alb*.55*max(dot(n,normalize(hp)),0.)+fr*.03)/(.03+dot(hp,hp));
 vec3 ey=headP(p)-vec3(0.,.0,.42);{vec3 en=normalize(ey);c+=SOUL*uEye*alb*(.010+.030*max(dot(n,en),0.))/(.03+dot(ey,ey))*step(m,1.6)*occ;}
-if(uImp>0.){vec3 ip=uB-p+vec3(0.,.12,.1);c+=mix(SOUL,vec3(1.),.35)*(alb*13.+fr*.5+.02)*max(dot(n,normalize(ip)),.0)*exp(-uImp*1.8)/(.35+dot(ip,ip));}
-if(m>2.5){vec3 g=p-uB;g.xy*=rot(uSt);vec2 u=vec2(g.x,g.y-4.);float e=1.55-length(u-vec2(.53,-1.7065));
+if(uImp>0.){vec3 ip=uIC-uPos-p+vec3(0.,.12,.1);if(uTip!=0.)ip.yz*=rot(-uTip);c+=mix(SOUL,vec3(1.),.35)*(alb*13.+fr*.5+.02)*max(dot(n,normalize(ip)),.0)*exp(-uImp*1.8)/(.35+dot(ip,ip));}
+if(m>2.5){vec3 g=p-uB;g.xy*=rot(uSt);if(uBrk>.5)g=uPm*p+uPt;vec2 u=vec2(g.x,g.y-4.);float e=1.55-length(u-vec2(.53,-1.7065));
 if(g.y>3.&&u.x>.12&&u.x<1.5){float s=atan(u.x-.4,u.y+1.55)*17.,l=abs(e+.105);float ru=S(.026,.012,abs(l-.012*sin(s*3.)))*S(.1,.35,abs(fract(s)-.5))*step(.35,n2(vec2(floor(s)*3.1,floor(l*60.))+7.));c+=SOUL*ru*(.10+2.6*uCh)*step(abs(e),.4);}
 c+=SOUL*uCh*1.5*S(-.035,0.,e)*step(3.,g.y);}
 if(uDis>0.){float q=n3(p*3.1+vec3(0.,-T*.5,0.))*.65+n3(p*8.)*.35-uDis*1.15;float k=S(.006,.016,q),e=n3(p*26.+vec3(0.,-T*2.,0.));c=mix(vec3(.004,.006,.007)+SOUL*.22*pow(n3(p*7.-vec3(0.,T,0.)),3.),c*S(.0,.12,q),k);c+=k*(SOUL*1.3*S(.075,.012,q)*(.25+e)+vec3(.7,1.,.9)*S(.026,.010,q)*.8);}
 return c;
 }
 float mist(vec3 p,float sd){return fbm(p.xz*.55+vec2(T*.10,-T*.06)+sd)*.7+n2(p.xy*1.6+vec2(-T*.22,-T*.12)+sd*3.)*.45;}
+const vec3 DN[10]=vec3[10](vec3(.57735),vec3(.57735,.57735,-.57735),vec3(.57735,-.57735,.57735),vec3(-.57735,.57735,.57735),vec3(0.,.93417,.35682),vec3(0.,.93417,-.35682),vec3(.35682,0.,.93417),vec3(.35682,0.,-.93417),vec3(.93417,.35682,0.),vec3(.93417,-.35682,0.));
+const vec3 DU[10]=vec3[10](vec3(-.75576,.11026,.64550),vec3(.11026,.64550,.75576),vec3(.64550,.75576,.11026),vec3(.75576,.11026,.64550),vec3(.86603,.17841,-.46709),vec3(.86603,.17841,.46709),vec3(-.46709,.86603,.17841),vec3(-.46709,.86603,-.17841),vec3(.17841,-.46709,.86603),vec3(.17841,.46709,.86603));
+const float DV[10]=float[10](20.,8.,14.,3.,11.,17.,5.,12.,19.,6.);
+float die(vec3 ro,vec3 rd,out vec3 col){
+vec3 q=uDm*(ro-uD.xyz)/uD.w,d=uDm*rd;float a=-1e5,b=1e5,sg=0.;int id=0;
+for(int i=0;i<10;i++){float x=dot(q,DN[i]),v=dot(d,DN[i]);v=abs(v)<1e-5?1e-5:v;float s=sign(v),n=(-s-x)/v,m=(s-x)/v;if(n>a){a=n;id=i;sg=-s;}b=min(b,m);}
+if(a>b||a<0.)return -1.;
+vec3 p=q+d*a,n=DN[id]*sg,up=DU[id]*sg;float m2=0.;vec3 nb=n;
+for(int i=0;i<10;i++){if(i==id)continue;float x=dot(p,DN[i]);if(abs(x)>m2){m2=abs(x);nb=DN[i]*sign(x);}}
+float e=(1.-m2)/.667;vec3 nn=normalize(n+nb*.9*S(.07,0.,e)+(n3(p*9.)-.5)*.05);
+float num=sg>0.?DV[id]:21.-DV[id];vec2 uv=vec2(dot(p,cross(up,n)),dot(p,up))/.62*.5+.5;float tx=0.;
+if(uv.x>.02&&uv.y>.02&&uv.x<.98&&uv.y<.98){float k=num-1.;tx=textureGrad(uNu,(vec2(mod(k,5.),floor(k/5.))+vec2(uv.x,1.-uv.y))/vec2(5.,4.),vec2(.0008/uD.w,0.),vec2(0.,.0008/uD.w)).r;}
+vec3 rf=reflect(d,nn),mm=uDm*MD;float fr=pow(1.-max(dot(nn,-d),0.),4.),g=0.;vec3 t=refract(d,nn,.72);
+for(int i=1;i<5;i++){vec3 w=p+t*float(i)*.28;g+=pow(n3(w*3.2+vec3(0.,-T*.5,0.)),3.)*(1.-float(i)*.17);}
+col=vec3(.006,.020,.018)+SOUL*g*.26*(.5+min(uDg,.8)*.6)+moonC()*(fr*.55+1.8*pow(max(dot(rf,mm),0.),40.)+.10*max(dot(nn,mm),0.))+vec3(.5,.7,1.)*.05*max(dot(nn,uDm*vec3(-.5,.75,.43)),0.);
+col+=SOUL*S(.055,.0,e)*(.30+.25*min(uDg,1.))+uFlash*vec3(.4,.55,.8)*.25*max(dot(nn,uDm*vec3(.3,.9,.3)),0.);
+col+=mix(SOUL,vec3(1.),.35+.4*step(19.5,num)*min(uDg,1.))*tx*(num>19.5?.9+1.9*uDg:.9-.6*S(.9,1.4,uDg));
+if(uDis>0.){float k=n3(p*4.+vec3(0.,-T,0.))*.7+n3(p*11.)*.3-uDis*1.15;if(k<0.)return -1.;col+=SOUL*1.6*S(.07,0.,k);}
+return a*uD.w;
+}
 void main(){
 vec2 uv=(gl_FragCoord.xy-.5*R)/R.y*2.+uOff;
 vec3 f=normalize(uTa-uRo),r=normalize(cross(f,vec3(0.,1.,0.))),u=cross(r,f),rd=normalize(uv.x*r+uv.y*u+1.75*f),ro=uRo;
 float cl;vec3 col=sky(rd,cl);
 float al=clamp(uBg*2.6-(1.-uv.y*.5-.5)*1.05-(cl-.45)*1.6*(1.-uBg),0.,1.)*S(0.,.25,uBg);
-vec3 bp=uB*uScale+uPos;float tg=1e5;
+vec3 bp=uIC;float tg=1e5;
 if(rd.y<-.002){
 tg=-ro.y/rd.y;vec3 p=ro+rd*tg;float dd=length(p.xz-uRo.xz);
 float n=fbm(p.xz*1.3),n1=n2(p.xz*7.);vec3 g=vec3(.020,.022,.030)*(.35+1.1*n+.35*n1);g=mix(g,g*vec3(1.6,.75,.7),uBlood);
@@ -12890,6 +12937,8 @@ vec3 nn=normalize(vec3((n-.45)*.55+(n1-.5)*.12,1.,(n2(p.xz*3.+9.)-.5)*.3));vec3 
 g+=moonC()*(.55*pow(max(dot(rf,MD),0.),14.)+.10*pow(max(dot(rf,MD),0.),3.))*(.25+n);
 g+=uFlash*vec3(.5,.66,1.)*(.05+.22*pow(max(rf.y,0.),2.)*n);
 vec2 gc=p.xz-uPos.xz;if(uSil<.5)g*=1.-.85*exp(-dot(gc,gc)*.9)*(1.-uDis);
+if(uD.w>.01){vec2 c=p.xz-uD.xz;float q=dot(c,c)/(uD.w*uD.w);g*=1.-.85*exp(-q*.8/(1.+uD.y*uD.y*3.));g+=SOUL*(.05+.20*uDg)*exp(-q*.22)/(1.+uD.y*uD.y);}
+if(uCo.w>.01){vec2 c=p.xz-uCo.xz;g+=(uJag>.5?vec3(.6,.75,1.):SOUL)*uCo.w*(.10+n*.5)/(.25+dot(c,c));}
 if(uImp>=0.){vec2 c=p.xz-bp.xz;float rr=length(c),rad=1.-exp(-uImp*5.);
 vec2 wq=c*1.15+vec2(n2(c*2.),n2(c*2.+7.))*.7;float e=min(vor(wq).y,vor(wq*2.1+3.).y*1.5+S(1.,4.,rr)*.3+S(4.,8.,dd)*.6);
 float mk=S(rad*8.5,rad*8.5-2.5,rr+n*2.)*exp(-rr*.10),w=.028+.05*exp(-rr*.6)+.0035*dd;float ck=S(w,w*.25,e)*mk,ha=S(.42,0.,e)*mk;float lf=exp(-max(uImp-.4,0.)*.55);
@@ -12897,16 +12946,17 @@ g*=1.-.8*S(w*2.5,w,e)*mk;g+=(mix(SOUL,vec3(1.),.5)*ck*3.2+SOUL*ha*ha*.55)*lf*(.6
 float wv=rr-uImp*9.5;g+=mix(SOUL,vec3(1.),.4)*exp(-wv*wv*5.)*2.2*exp(-uImp*1.7);g+=vec3(.8,1.,.95)*exp(-rr*1.6)*3.*exp(-uImp*5.);}
 col=mix(col,g,exp(-dd*.045)*S(0.,.02,-rd.y));
 }
-vec3 lo=(ro-uPos)/uScale;float hit=-1.,mt=0.,md=9.,tm=0.;
+vec3 wd=rd,lo=(ro-uPos)/uScale;if(uTip!=0.){lo.yz*=rot(-uTip);rd.yz*=rot(-uTip);}float hit=-1.,mt=0.,md=9.,tm=0.;
 if(uDis<.99){
-vec3 iv=1./rd,a=(vec3(-2.15,-.05,-1.35)-lo)*iv,b=(vec3(2.05,5.75,1.45)-lo)*iv,mn=min(a,b),mx=max(a,b);
+vec3 iv=1./rd,a=((uBrk>.5?vec3(-3.6,-3.,-4.2):vec3(-2.15,-.05,-1.35))-lo)*iv,b=((uBrk>.5?vec3(2.4,5.75,4.4):uHand>0.?vec3(2.05,5.75,2.1):vec3(2.05,5.75,1.45))-lo)*iv,mn=min(a,b),mx=max(a,b);
 float t0=max(max(mn.x,mn.y),max(mn.z,0.)),t1=min(min(mx.x,mx.y),mx.z);
 if(t1>t0){float t=t0+.02*n2(gl_FragCoord.xy+T*60.);int N=uLite>.5?64:96;
 for(int i=0;i<N;i++){vec2 h=map(lo+rd*t);if(h.x<md){md=h.x;tm=t;}if(h.x<.0011*t*.55){hit=t;mt=h.y;break;}t+=h.x*.92;if(t>t1)break;}}
 if(hit>0.&&hit*uScale>tg)hit=-1.;
 }
-float cov=0.;
-if(hit>0.){vec3 p=lo+rd*hit;
+float cov=0.,dh=-1.;vec3 dc;if(uD.w>.01)dh=die(ro,wd,dc);
+if(dh>0.&&(hit<0.||dh<hit*uScale)){col=dc;cov=1.;hit=dh/uScale;md=9.;}
+else if(hit>0.){vec3 p=lo+rd*hit;
 if(uSil>.5){col=mix(vec3(.004,.005,.009),col,.10+.18*S(.4,.8,cl));}
 else{vec3 n=nrm(p,mt<.5?.0035+.0006*hit+.022*S(1.3,.5,p.y):.0014+.0004*hit);float oc=ao(p,n);vec3 c=light(p,n,-rd,mt,oc,0.);c=mix(c,vec3(.02,.025,.045)*(1.+uFlash*3.),clamp((hit-6.)*.02,0.,.3));col=c;}
 cov=1.;
@@ -12916,11 +12966,18 @@ col=mix(col,vec3(.006,.008,.012)+SOUL*uCh*.02,s);cov=s;}
 if(uEye>.01){for(int i=0;i<2;i++){vec3 e=vec3(i==0?-.083:.083,-.010,.255);e.yz*=rot(-uLook.y);e.xz*=rot(-uLook.x);e+=vec3(0.,2.93,.10);
 vec3 q=e-lo;float te=dot(q,rd),dq=length(q-rd*te);if(uSil>.5||hit<0.||hit>te-.16){
 float g=.00042/(dq*dq+.00032)+.0030/(dq+.05);float fl=.85+.15*sin(T*23.+float(i));col+=mix(SOUL,vec3(1.),S(.6,1.3,g))*g*uEye*fl;}}}
-if(uCh>.01&&uSil<.5){vec3 e=uH2+vec3(.05,.34,.12)-lo;float te=dot(e,rd);vec3 q=lo+rd*te-uH2-vec3(.05,.27,.12);float w=n3(vec3(q.xy*9.+vec2(0.,-T*4.),T))-.5;q.x+=w*.12*S(0.,.4,q.y);
-float fl=S(1.,0.,length(q.xy*vec2(9.,q.y>0.?2.9:9.)));if(hit<0.||hit>te-.05)col+=(SOUL*fl*.9+vec3(1.)*pow(fl,4.)*.9)*uCh;col+=SOUL*uCh*.005/(.03+dot(q.xy,q.xy));}
+if(uCh*uFm>.01&&uSil<.5){vec3 e=uH2+vec3(.05,.34,.12)-lo;float fm=uCh*uFm;float te=dot(e,rd);vec3 q=lo+rd*te-uH2-vec3(.05,.27,.12);float w=n3(vec3(q.xy*9.+vec2(0.,-T*4.),T))-.5;q.x+=w*.12*S(0.,.4,q.y);
+float fl=S(1.,0.,length(q.xy*vec2(9.,q.y>0.?2.9:9.)));if(hit<0.||hit>te-.05)col+=(SOUL*fl*.9+vec3(1.)*pow(fl,4.)*.9)*fm;col+=SOUL*fm*.005/(.03+dot(q.xy,q.xy));}
+rd=wd;
+if(uCo.w>.01){float t=(uCo.z-ro.z)/rd.z;vec3 p=ro+rd*t;float y=p.y-uCo.y;if(t>0.&&y>(uJag>.5?-.04:-.5)&&(hit<0.||t<hit*uScale+.35)){
+float g=0.,co=0.;
+if(uJag>.5){float k0=floor(T*22.);for(int i=0;i<4;i++){float k=float(i),a=S(0.,.9,y);float x=uCo.x+a*((n2(vec2(y*.8+k*9.,k0+k*3.))-.5)*(.7+k*.9)+(n2(vec2(y*3.1+k*5.,k0*1.7))-.5)*.36+(n2(vec2(y*11.,k0+k))-.5)*.10);float d=abs(p.x-x);float w=i==0?1.:.38;g+=w*.055/(d+.03);co+=w*S(.052,.012,d);}
+g+=.45*exp(-length(vec2(p.x-uCo.x,y))*1.7);col+=(mix(SOUL,vec3(.45,.62,1.),.85)*g*.30+vec3(1.)*co*2.4)*uCo.w;}
+else{float x=p.x-uCo.x,w=.10+.075*y;g=exp(-x*x/(w*w));float n=n3(vec3(x*9.,y*2.2-T*6.,T));co=g*S(.45,.8,n);col+=(SOUL*(g*.75+.03/(abs(x)+.10))+vec3(1.)*(co*.8+pow(g,5.)*.5))*uCo.w*S(3.8,.3,y)*S(-.10,.16,y);g*=S(-.1,.16,y);}
+cov=max(cov,clamp(g*uCo.w,0.,1.));}}
 float far=hit>0.?hit*uScale:tg;
 for(int i=0;i<4;i++){float z=i==0?-3.4:i==1?-1.1:i==2?.95:2.3;float t=(z-ro.z)/rd.z;if(t<0.||t>far+.6)continue;vec3 p=ro+rd*t;
-float h=S(1.55,-.1,p.y)*S(-.5,.0,p.y),d=S(.42,.95,mist(p,float(i)*7.3))*h*.62*S(0.,.35,uBg);
+float h=S(1.55,-.1,p.y)*S(-.5,.0,p.y)*mix(1.,S(0.,.7,p.y),S(.24,.42,-f.y)),d=S(.42,.95,mist(p,float(i)*7.3))*h*.62*S(0.,.35,uBg);
 vec3 fc=mix(vec3(.060,.075,.115),vec3(.13,.045,.045),uBlood)+uFlash*vec3(.20,.27,.38)+SOUL*(uCh*.05+(uImp>0.?.55*exp(-uImp*1.6)*exp(-length(p.xz-bp.xz)*.5):0.));
 col=mix(col,fc,d);cov=max(cov,d*uBg);}
 col*=1.-.30*dot(uv/vec2(max(R.x/R.y,1.),1.),uv/vec2(max(R.x/R.y,1.),1.))*.62;
@@ -12946,18 +13003,23 @@ void main(){
   o=vec4(clamp(k.rgb,0.,1.),k.a);
 }`;
 /* ---------- l'animation : tout dépend du temps t de la musique (en secondes), donc rien ne peut se désynchroniser ---------- */
-const REAP_WAVE = 1500, REAP_HIT = 16.61, REAP_END = 20.3, REAP_SORRY = 11.4;                    // le bâton touche le sol, la fin de la scène
+const REAP_WAVE = 1500, REAP_HIT = 16.61, REAP_END = 20.3;                    // le bâton touche le sol, la fin de la scène
 const REAP_FL = [[4.55, 1], [8.5, 1.15], [10.55, .9], [12.55, .75], [13.55, .6], [14.5, .7], [15.02, .55], [15.55, .7], [16, 1], [REAP_HIT, 3]];   // les éclairs, sur les coups de la musique
 const Reaper = (() => {
   const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); }, mix = (a, b, u) => a + (b - a) * u, mx3 = (a, b, u) => a.map((v, i) => mix(v, b[i], u));
   const back = (a, b, x) => { x = cl((x - a) / (b - a)); return 1 + 2.4 * Math.pow(x - 1, 3) + 1.4 * Math.pow(x - 1, 2); };   // dépasse un peu, puis revient
   const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], len = a => Math.hypot(a[0], a[1], a[2]), nor = a => { const l = len(a) || 1; return a.map(v => v / l); }, crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
   const rng = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
-  let gl = null, cv = null, c2 = null, g2 = null, pr = null, pp = null, fb = null, rt = null, rw = 0, rh = 0, U = {}, V = {}, ok = false, err = '', q = 1, slow = 0, base = 0, tryN = 0, tryS = 0, tryQ = 1, W = 0, H = 0, px = 0, py = 0, tx = 0, ty = 0, taps = [], srcs = [], calm = false, lite = false;
+  let gl = null, cv = null, c2 = null, g2 = null, pr = null, pp = null, fb = null, rt = null, rw = 0, rh = 0, U = {}, V = {}, ok = false, err = '', q = 1, slow = 0, base = 0, tryN = 0, tryS = 0, tryQ = 1, W = 0, H = 0, px = 0, py = 0, tx = 0, ty = 0, taps = [], srcs = [], vr = 0, say = null, calm = false, lite = false;
   function elbow(s, h, l1, l2, pole){                       // le coude, entre l'épaule et la main
     const d = sub(h, s), L = Math.min(len(d), l1 + l2 - .01), n = nor(d), a = (l1 * l1 - l2 * l2 + L * L) / (2 * L), r = Math.sqrt(Math.max(0, l1 * l1 - a * a));
     const k = dot(pole, n), p = nor(sub(pole, n.map(v => v * k))); return s.map((v, i) => v + n[i] * a + p[i] * r);
   }
+  const mm = (a, b) => [0, 1, 2].map(i => [0, 1, 2].map(j => a[i][0] * b[0][j] + a[i][1] * b[1][j] + a[i][2] * b[2][j])), mv = (m, v) => m.map(r => dot(r, v)), tr = m => [0, 1, 2].map(i => m.map(r => r[i])), ax = (u, a) => { const c = Math.cos(a), s = Math.sin(a), k = 1 - c, [x, y, z] = u; return [[c + x * x * k, x * y * k - z * s, x * z * k + y * s], [y * x * k + z * s, c + y * y * k, y * z * k - x * s], [z * x * k - y * s, z * y * k + x * s, c + z * z * k]]; };
+  const RX = a => ax([1, 0, 0], a), RY = a => ax([0, 1, 0], a), RZ = a => ax([0, 0, 1], a), I3 = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+  const DIE = (() => {                                      // 0.3.10c : le dé de 20 ; pose finale = la face 20 vers le ciel, lisible depuis la caméra
+    const n = [1, 1, 1].map(v => v / Math.sqrt(3)), u = [-.75576, .11026, .64550], F = [crs(u, n), n, u.map(v => -v)], p = (1 + Math.sqrt(5)) / 2, V = []; for(const a of [1, -1]) for(const b of [p, -p]) V.push([0, a, b], [a, b, 0], [b, 0, a]);
+    const k = 1.25842741 / Math.hypot(1, p), W = V.map(v => mv(F, v.map(x => x * k))), low = W.filter(v => v[1] < -.9).sort((a, b) => a[2] - b[2])[0], d = nor(low); return {F, W, ax: nor(crs(d, [0, -1, 0])), tilt: Math.acos(cl(-d[1]))}; })();
   const flash = t => REAP_FL.reduce((m, [h, a]) => t < h ? m : m + a * (Math.exp(-(t - h) * 6.5) + .55 * Math.exp(-Math.abs(t - h - .13) * 26)) * (calm ? .3 : 1), 0);
   function pose(t, s = 0){                                         // la position de tout le monde à l'instant t
     const o = {t: t + s, k: t, s}, D = REAP_HIT, c = o.t, up = [[12.55, .34], [13.55, .30], [14.5, .22], [15.02, .13], [15.55, .11], [16, .10]].reduce((v, [h, a]) => v + a * back(h, h + .55, t), 0);
@@ -12987,21 +13049,78 @@ const Reaper = (() => {
     o.ta = ta; o.ro = [ta[0] + Math.sin(yaw) * dist, Math.max(.12, v[3] - py * .30), Math.cos(yaw) * dist];
     const sh = calm ? 0 : REAP_FL.reduce((m, [h, A]) => t < h ? m : m + A * .010 * Math.exp(-(t - h) * (h === D ? 2.3 : 6)), 0) + .004 * ss(14.5, 16.3, t) * (t < D ? 1 : 0);
     o.off = [sh * Math.sin(t * 91) + sh * .6 * Math.sin(t * 57 + 1), sh * Math.cos(t * 83)];
+    Object.assign(o, {tip: 0, brk: 0, pm: I3, pt: [0, 0, 0], die: [0, 0, 0, 0], dm: I3, dg: 0, hand: 0, hm: I3, fg: [0, 0, 0, 0], spr: [0, 0, 0, 0], co: [0, 0, 0, 0], jag: 0, fm: 1, rage: 0});
+    if(vr && !o.sil && t > 12.3) VAR[vr](o, t, asp, c, ch);
     if(s > 0) sorry(o, s, asp);
+    if(!o.ic) o.ic = o.b.map((v, i) => v * o.scale + o.pos[i]); if(!o.lp) o.lp = [o.h2[0] + .05, o.h2[1] + .32, o.h2[2] + .14]; if(o.piece){ o.pm = mm(o.pm0, RX(o.tip)); o.pt = o.piece(o.pos); } o.soul = mx3([.16, 1, .72], [1, .13, .035], o.rage);
     return o;
   }
-  const SAY = [[1.7, 1.2], [3.6, 1.3], [5.6, 1.9], [8.2, 1.2]];   // 0.3.10b : les quatre répliques, [début, durée de la parole]
-  function sorry(o, s, asp){                                // 0.3.10b : trop de clics, elle s'arrête et s'excuse ; s = secondes depuis l'arrêt
-    const jump = Math.exp(-s * 7) * Math.sin(cl(s * 5) * 3.14), a = ss(.9, 1.7, s), bow = ss(5.5, 6.1, s) * (1 - ss(7.3, 7.9, s)), bye = ss(8.0, 8.5, s), end = ss(9.7, 11.2, s), talk = SAY.reduce((m, [h, d]) => s > h && s < h + d ? 1 : m, 0);
-    const r0 = o.raise, h0 = o.h2, e0 = o.e2, b0 = o.b; o.raise = mix(r0, 0, ss(1.0, 2.6, s)); o.b = [b0[0], o.raise, b0[2]]; o.pos = [0, mix(o.pos[1], 0, cl(s * 3)) + .16 * jump, 0];
-    const ch = o.raise / 1.2, g = Math.min(o.raise + mix(1.72, 1.80, ch), 2.98) - o.raise; o.st = mix(.05, -.07, ch); o.h = [o.b[0] + Math.sin(o.st) * g, o.b[1] + Math.cos(o.st) * g, .46]; o.e = elbow([-.42, 2.26, .02], o.h, .66, .64, [-.75, -.55, -.25]);
-    const up = [.60, 3.12 + .035 * Math.sin(s * 17) * ss(1.4, 1.7, s) * (1 - ss(3.2, 3.5, s)), .20], heart = [.14, 2.10, .70], wave = [1.12 + .17 * Math.sin(s * 9), 2.92, .52];   // la main : derrière la tête, sur le cœur, puis au revoir
-    o.h2 = mx3(mx3(mx3(h0, up, a), heart, ss(5.0, 5.7, s)), wave, bye); o.e2 = mx3(e0, elbow([.42, 2.26, .02], o.h2, .66, .64, mx3(mx3([1, .1, -.2], [.8, -.6, -.1], ss(5.0, 5.7, s)), [.8, -.8, -.1], bye)), ss(.5, 1.2, s));
-    const blink = [.55, .85, 3.3, 5.2, 8.05].reduce((m, h) => m * (1 - Math.exp(-Math.pow((s - h) * 15, 2))), 1);
-    o.eye = mix(o.eye, 1.0, cl(s * 3)) * blink * (1 - ss(9.8, 10.7, s)) + .5 * jump; o.jaw = .55 * Math.exp(-s * 2.5) + talk * (.14 + .30 * Math.abs(Math.sin(s * 11)));
-    o.ch *= Math.exp(-s * 5); o.flash *= Math.exp(-s * 6); o.blood *= 1 - ss(.3, 2.8, s); o.fl = .12 * ch + .12 * jump; o.dis = end; o.bg = 1 - ss(10.5, REAP_SORRY, s); o.off = o.off.map(v => v * Math.exp(-s * 6));
-    o.look = [mix(o.look[0], cl(px * .5 + .10 * Math.sin(s * 9) * ss(3.5, 3.8, s) * (1 - ss(4.7, 5.0, s)), -.6, .6), cl(s * 2)), mix(o.look[1], cl(py * .2 - .05 - .26 * bow, -.5, .4), cl(s * 2))];
-    const u = ss(.25, 1.6, s), w = ss(7.6, 9.0, s), d = mix(4.1, 5.8, w) * Math.max(1, mix(.66, .86, w) / asp), y = mix(.10, -.06, w) + px * .13, ta = [mix(.06, .04, w), mix(2.30, 1.5, w), 0];
+  /* ---- 0.3.10c : trois autres façons de frapper, toutes sur les temps de la musique ---- */
+  function staff(o, r, x = -1.02, z = .46){                 // replace la faux et la main droite pour une hauteur donnée
+    const ch = cl(r / 1.2), g = Math.min(r + mix(1.72, 1.80, ch), 2.98) - r; o.raise = r; o.st = mix(.05, -.07, ch); o.b = [x, r, z]; o.h = [x + Math.sin(o.st) * g, r + Math.cos(o.st) * g, z]; o.e = elbow([-.42, 2.26, .02], o.h, .66, .64, [-.75, -.55, -.25]);
+  }
+  const arm = (o, h, pole) => { o.h2 = h; o.e2 = elbow([.42, 2.26, .02], h, .66, .64, pole); };
+  function cam(o, K, t, asp, f = .86){                      // K : [temps, caméra, cible] ; la première clé est la caméra d'origine
+    let i = 0; while(i < K.length - 2 && t >= K[i + 1][0]) i++; const a = K[i], b = K[i + 1], w = ss(a[0], b[0], t), k = Math.max(1, f / asp), pt = q => { if(!q[1]) return [o.ro, o.ta]; const g = q[3] ? Math.max(1, q[3] / asp) : k; return [q[1].map((v, j) => q[2][j] + (v - q[2][j]) * g), q[2]]; }, A = pt(a), B = pt(b);
+    o.ta = mx3(A[1], B[1], w); o.ro = mx3(A[0], B[0], w); const d = sub(o.ro, o.ta), y = px * .10; o.ro = [o.ta[0] + d[0] * Math.cos(y) + d[2] * Math.sin(y), Math.max(.15, o.ta[1] + d[1] - py * .25), o.ta[2] + d[2] * Math.cos(y) - d[0] * Math.sin(y)];
+  }
+  const D = REAP_HIT, HOLD = [.80, 1.46, .60], VAR = [null,
+    function dice(o, t, asp, c){                            // le dé de 20 : il roule, hésite sur une pointe, et tombe toujours sur 20
+      const a = ss(12.35, 13.0, t), shk = ss(13.4, 13.6, t) * (1 - ss(14.3, 14.45, t)), thr = ss(14.36, 14.58, t), rest = ss(14.9, 15.5, t), laugh = ss(16.75, 16.85, t) * (1 - ss(17.5, 17.8, t));
+      staff(o, 0); let h = mx3(HOLD, [.74, 2.02, 1.02], a); h = h.map((v, i) => v + shk * [.10 * Math.sin(t * 31), .13 * Math.sin(t * 27 + 1), .07 * Math.cos(t * 29)][i]); h = mx3(mx3(h, [1.02, 2.95, .85], thr), [.95, 1.62, .78], rest); arm(o, h, [.8, -.8, -.1]);
+      const R1 = .15, R2 = .56, r = mix(R1, R2, ss(14.5, 15.45, t)) * back(12.55, 13.0, t) * (t > 12.55 ? 1 : 0), H0 = [1.02, 3.2, .95], L1 = [.62, 1.75], L2 = [.12, 2.45];
+      let tilt = DIE.tilt, spin = 0, x, z, up = 0; const te = 16.0;
+      if(t < 14.5){ const q = h; x = q[0] + .05; z = q[2] + .12; up = q[1] + .30 + .03 * Math.sin(c * 3); tilt = t * 2.2 + shk * Math.sin(t * 40) * .8; spin = t * 1.6; }
+      else if(t < 15.55){ const u = (t - 14.5) / 1.05; x = mix(H0[0], L1[0], u); z = mix(H0[2], L1[1], u); up = mix(H0[1], R2 * 1.2, u) + 4 * 1.25 * u * (1 - u); tilt = DIE.tilt - (15.55 - t) * 9; spin = 6 + (15.55 - t) * 3; }
+      else if(t < te){ const u = (t - 15.55) / (te - 15.55); x = mix(L1[0], L2[0], u); z = mix(L1[1], L2[1], u); up = 4 * .62 * u * (1 - u); tilt = DIE.tilt - (te - t) * 14; spin = 6; }
+      else { const u = cl((t - te) / (D - te)); x = L2[0] + .05 * Math.sin(u * 9) * (1 - u); z = L2[1] + .05 * Math.cos(u * 9) * (1 - u); spin = 6 * Math.pow(1 - u, 1.35); tilt = DIE.tilt * (1 - Math.pow(cl((t - D + .17) / .17), 2.2)) + .10 * Math.sin(u * 21) * (1 - u) * (u < .72 ? 1 : 0); }
+      const M = mm(RY(spin), mm(ax(DIE.ax, tilt), DIE.F)), low = -Math.min(...DIE.W.map(v => dot(mm(RY(spin), ax(DIE.ax, tilt))[1], v)));
+      const y = t < 14.5 ? up : t < 15.55 ? Math.max(up, low * r) : up + low * r; o.die = [x, y, z, Math.max(0, r)]; o.dm = tr(M); o.dg = .35 + .5 * ss(13.4, 14.4, t) + (t > D ? 1.6 * Math.exp(-(t - D) * .55) : 0);
+      o.lp = t < 14.5 ? [x, y, z] : [mix(h[0], x, .7), Math.max(y, .6), Math.min(z, 1.6)]; o.fm = 1 - ss(12.5, 12.8, t); o.ic = [L2[0], 0, L2[1]]; o.tg = [x, y, z];
+      const w = ss(12.6, 13.2, t); o.look = [mix(o.look[0], cl((x - .1) * .32 + px * .15, -.5, .5), w), mix(o.look[1], cl(t < 14.5 ? -.10 : (y - 2.6) * .13, -.34, .3) + .3 * laugh, w)]; o.jaw = laugh * (.35 + .4 * Math.abs(Math.sin(t * 19))) + .5 * ss(16.0, 16.4, t) * (1 - ss(16.6, 16.75, t)); o.pos[1] += laugh * .035 * Math.abs(Math.sin(t * 19));
+      cam(o, [[12.35], [13.1, [.95, 2.55, 3.9], [.36, 2.38, .5], .7], [14.35, [.75, 2.45, 3.7], [.42, 2.40, .6], .7], [15.1, [.5, 2.1, 7.4], [.30, 2.25, .8]], [15.75, [.55, 1.7, 6.9], [.15, 1.35, 1.2]], [16.25, [.32, 3.0, 6.0], [.10, 1.30, 1.5], .8], [16.6, [.14, 4.45, 5.55], [.08, 1.22, 1.55], .8], [18, [.10, 4.5, 6.0], [.05, 1.30, 1.4], .84], [21, [0, 4.4, 6.8], [.05, 1.4, 1.2], .86]], t, asp);
+    },
+    function shifumi(o, t, asp, c){                         // pierre, feuille, ciseaux… et le puits
+      staff(o, 0); const B = [13.55, 14.5, 15.55, D], a = ss(12.35, 13.0, t); let k = 0; while(k < 3 && t >= B[k + 1] - .16) k++; const g = t < B[0] - .16 ? 0 : k;
+      const nx = B.find(b => t < b), pv = B.filter(b => b <= t).pop(), low = nx == null ? 1 : Math.pow(ss(nx - .30, nx, t), 1.5), was = pv == null ? 0 : 1 - ss(pv + .28, pv + .62, t), dn = nx == null ? 1 : Math.max(low, was), kick = pv == null ? 0 : Math.exp(-(t - pv) * 9) * Math.sin((t - pv) * 34) * .05;
+      const well = ss(D - .17, D - .01, t), hi = [.78, 2.66, 1.05], lo = [.74, 2.12, 1.48]; let h = mx3(HOLD, mx3(hi, lo, dn), a); h = mx3(h, [.92, 1.98, 1.42], well); h[1] += kick; arm(o, h, mx3([.8, -.9, -.1], [1, -.35, .2], well));
+      const P = [[[1, 1, 1, 1], [0, 0, 1, 0]], [[0, 0, 0, 0], [.10, 0, 0, 0]], [[0, 0, 1, 1], [.52, 1, 1, 0]], [[.56, .56, .56, .56], [0, 0, 0, 1]]], j = Math.max(0, g - 1), w = g ? ss(B[g] - .16, B[g] - .02, t) : 1, m4 = (x, y) => x.map((v, i) => mix(v, y[i], w));
+      o.fg = m4(P[j][0], P[g][0]); o.spr = m4(P[j][1], P[g][1]); o.hand = 2.3 * a + .001; const sh = g ? 0 : .12 * Math.sin(t * 6);
+      o.hm = tr(mm(RX(mix(-.10 + .35 * (1 - dn), .62, well)), mm(RZ(mix(-.12 + sh, Math.PI / 2, well)), RY(Math.PI * well)))); o.fm = 1 - ss(12.4, 12.7, t); o.lp = [h[0] - .5, h[1] + .9, h[2] + .9]; o.ic = [.75, 0, 1.45];
+      const v = t - D; o.co = [h[0] - .20, h[1] + .16, h[2] - .10, v > 0 ? Math.min(1, v * 14) * (1.15 * Math.exp(-v * .55)) * (1 - ss(18.2, 19.2, t)) : 0];
+      const q = ss(12.6, 13.2, t); o.look = [mix(o.look[0], .16 + px * .3, q), mix(o.look[1], -.10 - .08 * dn + (v > 0 ? .20 * ss(0, .5, v) : 0) + py * .12, q)]; o.jaw = B.reduce((m, b) => m + .75 * Math.exp(-Math.pow((t - b) * 7, 2)), 0) + (v > 0 ? .35 * Math.abs(Math.sin(t * 17)) * (1 - ss(17.3, 17.6, t)) : 0);
+      cam(o, [[12.35], [13.2, [.70, 2.72, 4.4], [.42, 2.44, .5], .84], [15.6, [.58, 2.80, 4.1], [.44, 2.42, .6], .84], [16.35, [.52, 2.95, 4.0], [.46, 2.42, .7], .84], [16.62, [.46, 3.75, 4.3], [.42, 2.25, .8], .86], [18, [.36, 3.4, 5.6], [.34, 2.05, .6], .9], [21, [.2, 3.0, 6.6], [.2, 1.9, .5], .9]], t, asp);
+    },
+    function fall(o, t, asp, c){                            // il se prend les pieds dans sa robe, casse sa faux, se relève furieux : la foudre s'abat
+      const G = 14.5, wob = ss(13.75, 13.95, t) * (1 - ss(14.02, 14.12, t)), u = cl((t - 14.02) / (G - 14.02)), up = ss(15.05, 15.52, t), HP = Math.PI / 2, tip = HP * Math.pow(u, 2.3) * (1 - back(15.05, 15.55, t) * (t > 15.05 ? 1 : 0)) - .14 * wob - (t > G ? .13 * Math.exp(-(t - G) * 8) * Math.abs(Math.sin((t - G) * 19)) : 0);
+      const roar = ss(15.5, 15.65, t) * (1 - ss(16.62, 17.2, t)), slam = Math.pow(cl((t - D + .16) / .16), 2.2), sk = roar * (calm ? .2 : 1); o.tip = tip; o.rage = ss(15.02, 15.45, t);
+      const r0 = t < 14.0 ? o.raise : .64; staff(o, mix(mix(mix(r0, .02, ss(14.02, G, t)), .95, ss(15.45, 15.95, t)), .10, slam), -1.02);
+      let h = mx3(HOLD, o.h2, 1 - ss(13.6, 13.8, t)); const fl = ss(13.75, 13.95, t) * (1 - ss(14.4, 14.5, t)); h = mx3(h, [1.18, 2.75 + .35 * Math.sin(t * 38), .55 + .2 * Math.cos(t * 33)], fl); h = mx3(h, [1.25, 2.55, .12], ss(14.3, G, t) * (1 - ss(15.1, 15.5, t))); h = mx3(h, [1.08, 3.05, .50], ss(15.45, 15.9, t)); h = mx3(h, [.95, 1.55, .95], slam); h[1] += sk * .05 * Math.sin(t * 61); arm(o, h, mx3([.9, -.5, -.2], [1, -.1, -.3], ss(15.4, 15.9, t)));
+      o.pos = [sk * .022 * Math.sin(t * 73), o.pos[1] + .44 * Math.sin(cl(tip, 0, HP)), -.55 * ss(14.1, G, t) * (1 - ss(15.05, 15.6, t))];
+      if(t > G - .001){                                     // la moitié haute de la faux glisse au sol et y reste
+        const v = Math.max(0, c - G), e = 1 - Math.exp(-v * 3.2), hop = v < .75 ? .42 * Math.abs(Math.sin(v * 4.19)) * (1 - v / .75) : 0, sr = .05, B0 = [-1.02, .02, .46], g0 = [.3, 3.2, 0], T0 = RX(HP), S0 = [[Math.cos(sr), Math.sin(sr), 0], [-Math.sin(sr), Math.cos(sr), 0], [0, 0, 1]];
+        const W0 = mv(T0, mv(S0, g0).map((x, i) => x + B0[i])), W = [W0[0] - .75 * e, .07 + hop, W0[2] - .55 - .75 * e], M = mm(RY(-.75 * e), mm(T0, S0)), Mt = tr(M); o.brk = 1; o.pm0 = Mt; o.piece = p => { const a = mv(Mt, sub(p, W)); return a.map((x, i) => x + g0[i]); }; }
+      const k = Math.min(1, Math.max(0, t - 15.02) * 6); o.eye = t < G ? o.eye * (1 + .8 * ss(13.8, 14, t)) : t < 15.02 ? 0 : k * (2.0 + .5 * roar) * (1 - ss(18.6, 19.4, t)); o.jaw = .8 * ss(13.8, 13.95, t) * (1 - ss(G, 14.6, t)) + roar * (1.9 + .3 * Math.sin(t * 47));
+      o.look = [t > G ? sk * .07 * Math.sin(t * 53) + px * .2 * up : o.look[0], t > G ? mix(.05 + .30 * ss(15.0, 15.2, t) * (1 - up), .10 + .10 * roar - .22 * slam * (1 - ss(17.2, 17.8, t)), up) + py * .1 * up : o.look[1]];
+      o.ch = t < G ? o.ch * (1 - ss(14.02, 14.3, t)) : 1.25 * ss(15.45, 16.4, t) * (1 + .5 * o.flash) * (t > D ? Math.exp(-(t - D) * 1.6) : 1); o.fm = t < G ? 1 : 1.2; o.ic = [0, 0, 1.75]; o.tg = t < G ? null : [0, 3.3, .3]; o.nob = t > G;
+      const v = t - D; o.jag = 1; o.co = [0, 0, 1.75, v < 0 ? 0 : [[0, 1], [.21, .7], [.44, .85], [.74, .55], [1.05, .4]].reduce((m, [q, A]) => v < q ? m : Math.max(m, A * Math.exp(-(v - q) * 6)), 0) * 1.35 * (calm ? .5 : 1)]; if(v > 0) o.flash = o.flash * .38 + o.co[3] * .22;
+      if(t > G && !calm){ const a = .10 * Math.exp(-(t - G) * 7) + (v > 0 ? .035 * Math.exp(-v * 1.7) : 0) + .006 * sk; o.off = [o.off[0] + a * Math.sin(t * 97), o.off[1] + a * Math.cos(t * 89)]; }
+      cam(o, [[13.0], [13.9, [.7, 2.35, 7.3], [.05, 1.95, .4]], [14.5, [.95, 2.7, 7.6], [-.05, 1.05, 1.3]], [15.0, [.70, 2.0, 7.0], [-.1, 1.0, 1.4]], [15.6, [.10, 1.5, 4.4], [0, 2.72, 0], .7], [16.3, [-.08, 1.45, 4.0], [0, 2.80, 0], .7], [16.6, [0, 1.9, 8.8], [0, 2.35, .3]], [18, [0, 2.1, 9.0], [0, 2.1, .3]], [21, [0, 2.2, 9.6], [0, 2.0, .3]]], t, asp);
+    }];
+  /* ---- trop de clics : il s'arrête et s'excuse. say = {l: [[début, durée, geste]], e: départ, w: s'en va au loin} ---- */
+  const GES = {                                             // geste : [main gauche, coude, tête à gauche ou à droite, tête en haut ou en bas]
+    scratch: s => [[.60, 3.12 + .035 * Math.sin(s * 17), .20], [1, .1, -.2], .10 * Math.sin(s * 5), -.05], heart: () => [[.14, 2.10, .70], [.8, -.6, -.1], 0, -.31], wave: s => [[1.12 + .17 * Math.sin(s * 9), 2.92, .52], [.8, -.8, -.1], 0, 0],
+    sad: () => [[.74, 1.30, .36], [.6, -.8, -.2], .06, -.36], phone: s => [[.44, 2.84, .42], [1, -.55, 0], -.26, -.06 + .03 * Math.sin(s * 7)], shrug: s => [[1.14, 1.98 + .05 * Math.sin(s * 5), .66], [.5, -1, -.2], .20, .04], point: s => [[.46, 2.42, 1.16 + .04 * Math.sin(s * 8)], [.9, -.6, 0], 0, -.10], still: () => [HOLD, [.6, -.8, -.2], 0, 0]};
+  function sorry(o, s, asp){
+    const L = say.l, E = say.e, jump = Math.exp(-s * 7) * Math.sin(cl(s * 5) * 3.14), end = ss(E, E + 1.5, s), talk = L.reduce((m, [h, d]) => s > h && s < h + d ? 1 : m, 0), last = L[L.length - 1][0], far = say.w ? cl((s - say.w) / (E + 1.2 - say.w)) : 0;
+    const h0 = o.h2, e0 = o.e2, rz = o.pos[2]; staff(o, mix(o.raise, 0, ss(1.0, 2.6, s))); o.pos = [0, mix(o.pos[1], 0, cl(s * 3)) + .16 * jump + .10 * Math.abs(Math.sin(s * 3.2)) * Math.min(1, far * 8), mix(rz, 0, cl(s * 2)) - 11 * far * far * (1.6 - .6 * far)];
+    let h = h0, pole = null, lx = 0, ly = 0; L.forEach(([q, , g], i) => { const w = i ? ss(q - .65, q + .05, s) : ss(.9, 1.7, s), G = GES[g](s); h = mx3(h, G[0], w); pole = pole ? mx3(pole, G[1], w) : G[1]; lx = mix(lx, G[2], w); ly = mix(ly, G[3], w); }); o.h2 = h; o.e2 = mx3(e0, elbow([.42, 2.26, .02], h, .66, .64, pole), ss(.5, 1.2, s));
+    const blink = [.55, .85, ...L.slice(1).map(l => l[0] - .3)].reduce((m, h) => m * (1 - Math.exp(-Math.pow((s - h) * 15, 2))), 1);
+    o.eye = mix(o.eye, 1.0, cl(s * 3)) * blink * (1 - ss(E + .1, E + 1, s)) + .5 * jump; o.jaw = .55 * Math.exp(-s * 2.5) + talk * (.14 + .30 * Math.abs(Math.sin(s * 11)));
+    o.ch *= Math.exp(-s * 5); o.flash *= Math.exp(-s * 6); o.blood *= 1 - ss(.3, 2.8, s); o.fl = .12 * o.raise / 1.2 + .12 * jump; o.dis = end; o.bg = 1 - ss(E + .8, E + 1.7, s); o.off = o.off.map(v => v * Math.exp(-s * 6));
+    o.tip *= 1 - ss(.15, .95, s); if(o.tip === 0 || s > .95) o.tip = 0; o.rage *= Math.exp(-s * 4); o.co[3] = 0; o.hand *= s < .7 ? 1 : 0; o.die[3] *= 1 - ss(.05, .45, s); o.lp = null;
+    o.look = [mix(o.look[0], cl(px * .5 + lx, -.6, .6), cl(s * 2)), mix(o.look[1], cl(py * .2 + ly, -.5, .4), cl(s * 2))];
+    const u = ss(.25, 1.6, s), w = L.length > 1 ? ss(last - .6, last + .8, s) : 0, d = mix(4.1, 5.8, w) * Math.max(1, mix(.66, .86, w) / asp), y = mix(.10, -.06, w) + px * .13, ta = [mix(.06, .04, w), mix(2.30, 1.5, w), 0];
     const ro = [ta[0] + Math.sin(y) * d, mix(2.75, 2.35, w) - py * .30, Math.cos(y) * d]; o.ta = mx3(o.ta, ta, u); o.ro = mx3(o.ro, ro, u);
   }
   function project(o, p, local){                            // un point de la scène → l'écran
@@ -13024,6 +13143,9 @@ const Reaper = (() => {
       const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
       const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 256, 256, 0, gl.RGBA, gl.UNSIGNED_BYTE, noise());
       [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.REPEAT], [gl.TEXTURE_WRAP_T, gl.REPEAT]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v));
+      const n = document.createElement('canvas'), x = n.getContext('2d'); n.width = 640; n.height = 512; x.fillStyle = '#000'; x.fillRect(0, 0, 640, 512); x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '900 74px Georgia, "Times New Roman", serif';
+      for(let i = 0; i < 20; i++){ const X = i % 5 * 128 + 64, Y = Math.floor(i / 5) * 128 + 66; x.fillText(i + 1, X, Y); if(i === 5 || i === 8) x.fillRect(X - 18, Y + 32, 36, 6); }
+      gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, n); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.activeTexture(gl.TEXTURE0);
     }catch(e){ gl = null; err = String(e); }
     cv.addEventListener('webglcontextlost', () => { gl = null; ok = false; err = 'perdu'; });
   }
@@ -13042,7 +13164,8 @@ const Reaper = (() => {
     gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, rt, 0); gl.activeTexture(gl.TEXTURE0); gl.useProgram(pr);
     gl.viewport(0, 0, w, h); const f = (k, v) => U[k] && gl.uniform1f(U[k], v), v3 = (k, v) => U[k] && gl.uniform3f(U[k], v[0], v[1], v[2]);
     gl.uniform2f(U.R, w, h); f('T', o.t); f('uDis', o.dis); f('uEye', o.eye); f('uFlash', o.flash); f('uFA', o.fa); f('uBg', o.bg); f('uImp', o.imp); f('uCh', o.ch); f('uBlood', o.blood); f('uScale', o.scale); f('uJaw', o.jaw); f('uFl', o.fl); f('uSil', o.sil); f('uSt', o.st); f('uLite', lite ? 1 : 0);
-    v3('uRo', o.ro); v3('uTa', o.ta); v3('uPos', o.pos); v3('uB', o.b); v3('uH', o.h); v3('uE', o.e); v3('uH2', o.h2); v3('uE2', o.e2); gl.uniform2f(U.uLook, o.look[0], o.look[1]); gl.uniform2f(U.uOff, o.off[0], o.off[1]); gl.uniform1i(U.uN, 0);
+    v3('uRo', o.ro); v3('uTa', o.ta); v3('uPos', o.pos); v3('uB', o.b); v3('uH', o.h); v3('uE', o.e); v3('uH2', o.h2); v3('uE2', o.e2); gl.uniform2f(U.uLook, o.look[0], o.look[1]); gl.uniform2f(U.uOff, o.off[0], o.off[1]); gl.uniform1i(U.uN, 0); gl.uniform1i(U.uNu, 2);
+    f('uTip', o.tip); f('uBrk', o.brk); f('uHand', o.hand); f('uJag', o.jag); f('uFm', o.fm); f('uDg', o.dg); v3('uSoul', o.soul); v3('uIC', o.ic); v3('uLp', o.lp); v3('uPt', o.pt || [0, 0, 0]); for(const [k, v] of [['uD', o.die], ['uFg', o.fg], ['uSpr', o.spr], ['uCo', o.co]]) if(U[k]) gl.uniform4f(U[k], ...v); for(const [k, m] of [['uDm', o.dm], ['uPm', o.pm], ['uHm', o.hm]]) if(U[k]) gl.uniformMatrix3fv(U[k], true, m.flat());
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.activeTexture(gl.TEXTURE1); gl.generateMipmap(gl.TEXTURE_2D); gl.useProgram(pp); gl.viewport(0, 0, cw, chh); gl.uniform1i(V.uI, 1); gl.uniform2f(V.R, cw, chh); gl.uniform1f(V.T, o.t % 7); gl.uniform1f(V.uCA, calm ? 0 : .004 * Math.min(1, o.flash)); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.activeTexture(gl.TEXTURE0);
   }
@@ -13058,7 +13181,7 @@ const Reaper = (() => {
     g.restore(); }
   function draw2(o){
     const g = g2, t = o.k, c0 = o.t, s0 = o.s, off = s0 ? Math.exp(-s0 * 2.2) : 1, D = REAP_HIT, m = Math.min(W, H); g.clearRect(0, 0, W, H); g.globalCompositeOperation = 'source-over';
-    const ip = project(o, [o.b[0], .02, o.b[2]], true) || [W / 2, H * .8, 1], bp = project(o, blade(o), true) || [W / 2, H * .2, 1], P = (x, y, r, c, a) => { g.globalAlpha = a; g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill(); };
+    const hot = o.rage > .5, C1 = hot ? '#ff4a1c' : '#2dffba', C2 = hot ? '#ffb08a' : '#8affdc', C3 = hot ? '#ff8a5a' : '#7dffd6', ip = project(o, [o.ic[0], .02, o.ic[2]]) || [W / 2, H * .8, 1], bp = (o.tg ? project(o, o.tg) : project(o, blade(o), true)) || [W / 2, H * .2, 1], P = (x, y, r, c, a) => { g.globalAlpha = a; g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill(); };
     if(!ok){ g.globalAlpha = o.bg * .96; g.fillStyle = '#07060d'; g.fillRect(0, 0, W, H); const r = m * .2, x = W * .5, y = H * .34, z = g.createRadialGradient(x, y, r * .2, x, y, r * 1.9); z.addColorStop(0, o.blood > .5 ? '#ff5a3c' : '#e8efff'); z.addColorStop(.5, o.blood > .5 ? '#a3150a' : '#8fa0c8'); z.addColorStop(.56, 'rgba(120,60,90,.25)'); z.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = z; g.fillRect(0, 0, W, H); }
     // corbeaux de mauvais augure
     g.fillStyle = '#05060a'; if(c0 < 12) for(const c of CROWS){ const u = (c0 - c.a) / c.d; if(u <= 0 || u >= 1) continue; const x = c.k > 0 ? u : 1 - u; crow((x * 1.24 - .12) * W, (c.y + c.c * Math.sin(u * 3.1) - .05 * u) * H, c.s * m / 720, c0 * c.f + c.w, c.k, .95); }
@@ -13066,22 +13189,24 @@ const Reaper = (() => {
     g.lineCap = g.lineJoin = 'round'; g.globalCompositeOperation = 'lighter';
     if(!s0) REAP_FL.forEach(([h, A], i) => { const u = t - h; if(u < 0 || u > .34 || (u > .07 && u < .11)) return; const a = (1 - u / .34) * (calm ? .35 : 1), late = i === 9;
       for(const b of BOLT[i]) b.forEach((l, j) => { const pth = () => { g.beginPath(); l.forEach((p, k) => k ? g.lineTo(p[0] * W, p[1] * H) : g.moveTo(p[0] * W, p[1] * H)); g.stroke(); }; const w = (j ? .45 : 1) * m / 700 * (late ? 1.5 : 1);
-        g.globalAlpha = a * .16; g.strokeStyle = late ? '#5fffc8' : '#6d9bff'; g.lineWidth = 26 * w; pth(); g.globalAlpha = a * .35; g.lineWidth = 9 * w; pth(); g.globalAlpha = a; g.strokeStyle = '#f4faff'; g.lineWidth = 2.4 * w; pth(); }); });
+        g.globalAlpha = a * .16; g.strokeStyle = late && vr !== 3 ? '#5fffc8' : '#6d9bff'; g.lineWidth = 26 * w; pth(); g.globalAlpha = a * .35; g.lineWidth = 9 * w; pth(); g.globalAlpha = a; g.strokeStyle = '#f4faff'; g.lineWidth = 2.4 * w; pth(); }); });
     // cendres et braises : elles flottent, puis tourbillonnent vers la lame
     const pull = ss(12.6, 16, t) * (t < D ? 1 : 0) * off, aa = ss(3, 8, t) * (1 - ss(18.6, 20, t)) * (1 - ss(9.8, 11, s0)); if(aa > 0) for(const s of ASH){ let x = ((s[0] + c0 * .018 * s[2] + .02 * Math.sin(c0 + s[3])) % 1) * W, y = (1 - (s[1] + c0 * .045 * s[2]) % 1) * H; const k = (c0 * .55 * s[2] + s[4]) % 1;
       if(pull){ const an = s[3] + k * 9, r = (1 - k) * m * .62; x = mix(x, bp[0] + Math.cos(an) * r, pull); y = mix(y, bp[1] + Math.sin(an) * r * .75, pull); } if(t > D){ const e = 1 - Math.exp(-(t - D) * 2.2), an = Math.atan2(y - ip[1], x - ip[0]); x += Math.cos(an) * e * m * .55; y += Math.sin(an) * e * m * .4; }
-      P(x, y, (.8 + s[2] * 1.5) * m / 700, s[4] < .55 || t > 12.6 ? '#7dffd6' : '#ff8a5a', aa * (.25 + .6 * s[2]) * (.6 + .4 * Math.sin(c0 * 5 + s[3]))); }
+      P(x, y, (.8 + s[2] * 1.5) * m / 700, s[4] < .55 || t > 12.6 ? C3 : '#ff8a5a', aa * (.25 + .6 * s[2]) * (.6 + .4 * Math.sin(c0 * 5 + s[3]))); }
     // les âmes de l'arbre, arrachées une à une et aspirées par la lame
     if(t > 12.4 && t < D + .1) srcs.forEach((s, i) => { for(let n = 0; n < 2; n++){ const a = 12.5 + ((i * .618 + n * .5) % 1) * 2.6, d = 1.15 + (i % 5) * .14, u0 = (t - a) / d - (t > a && t < a + d ? Math.max(0, s0 - .35) * .7 : 0); if(u0 <= 0 || u0 >= 1.12) continue; const side = i % 2 ? 1 : -1;
       let ox = null, oy = 0; g.lineCap = 'butt'; g.strokeStyle = '#3dffc0'; for(let k = 0; k < 18; k++){ const u = cl(u0 - k * (s0 > .35 ? -.016 : .016)); if(u >= 1 || u <= 0) continue; const e = u * u * (3 - 2 * u), cx = mix(s[0], bp[0], .5) + side * m * .24, cy = Math.min(s[1], bp[1]) + (Math.abs(s[1] - bp[1])) * .25 - m * .06, x = (1 - e) * (1 - e) * s[0] + 2 * e * (1 - e) * cx + e * e * bp[0] + Math.sin(u * 14 + i) * m * .010 * (1 - e), y = (1 - e) * (1 - e) * s[1] + 2 * e * (1 - e) * cy + e * e * bp[1];
         if(ox !== null){ g.globalAlpha = .75 * Math.pow(1 - k / 18, 1.6); g.lineWidth = (5 - k * .26) * m / 700; g.beginPath(); g.moveTo(ox, oy); g.lineTo(x, y); g.stroke(); } if(!k){ P(x, y, 9 * m / 700, '#2dffba', .22); P(x, y, 3.2 * m / 700, '#ffffff', .95); } ox = x; oy = y; } } });
-    if(o.ch > .02){ const r = m * .20 * o.ch, gr = g.createRadialGradient(bp[0], bp[1], 0, bp[0], bp[1], Math.max(1, r)); gr.addColorStop(0, 'rgba(160,255,225,.55)'); gr.addColorStop(.3, 'rgba(40,255,185,.20)'); gr.addColorStop(1, 'rgba(0,255,170,0)'); g.globalAlpha = cl(o.ch); g.fillStyle = gr; g.fillRect(bp[0] - r, bp[1] - r, 2 * r, 2 * r); }
+    if(o.ch > .02 && !o.nob){ const r = m * .20 * o.ch, gr = g.createRadialGradient(bp[0], bp[1], 0, bp[0], bp[1], Math.max(1, r)); gr.addColorStop(0, 'rgba(160,255,225,.55)'); gr.addColorStop(.3, 'rgba(40,255,185,.20)'); gr.addColorStop(1, 'rgba(0,255,170,0)'); g.globalAlpha = cl(o.ch); g.fillStyle = gr; g.fillRect(bp[0] - r, bp[1] - r, 2 * r, 2 * r); }
     // un clic : une gerbe d'étincelles, et ses yeux se tournent vers toi
     taps = taps.filter(k => c0 - k.t < 1.1 && c0 >= k.t); for(const k of taps){ const u = (c0 - k.t) / 1.1; for(let i = 0; i < 16; i++){ const a = i * .3927 + k.t * 7, r = (1 - Math.pow(1 - u, 3)) * m * (.07 + .05 * ((i * 7) % 5) / 4); P(k.x + Math.cos(a) * r, k.y + Math.sin(a) * r + u * u * m * .05, 3 * (1 - u) * m / 700, i % 3 ? '#7dffd6' : '#ffffff', 1 - u); } g.globalAlpha = (1 - u) * .7; g.strokeStyle = '#7dffd6'; g.lineWidth = 2 * (1 - u); g.beginPath(); g.arc(k.x, k.y, m * .13 * Math.sqrt(u), 0, 6.283); g.stroke(); }
+    if(vr === 3 && c0 > 14.5 && c0 < 16){ const u = c0 - 14.5, q = project(o, [0, .1, 2.0]) || ip; g.globalCompositeOperation = 'source-over'; for(let i = 0; i < 34; i++){ const k = ROCK[i], e = 1 - Math.exp(-u * (2.2 + k.v)), dx = Math.cos(k.a) * e * m * (.30 + .22 * k.v), dy = Math.sin(k.a) * e * m * .13 * k.v; const X = q[0] + dx, Y = q[1] + dy - u * m * .03, r = m * (.03 + .09 * e) * (.5 + k.v), z = g.createRadialGradient(X, Y, 0, X, Y, r); z.addColorStop(0, 'rgba(120,108,100,.34)'); z.addColorStop(1, 'rgba(120,108,100,0)'); g.globalAlpha = Math.pow(1 - u / 1.5, 1.4); g.fillStyle = z; g.fillRect(X - r, Y - r, 2 * r, 2 * r); }
+      for(let i = 40; i < 62; i++){ const k = ROCK[i], x = q[0] - m * .12 + Math.cos(k.a) * k.v * u * m * .7, y = q[1] + (Math.sin(k.a) * k.v * u * .95 + u * u * .9) * m; g.save(); g.translate(x, y); g.rotate(k.r + k.w * u); g.globalAlpha = cl(2.2 - u * 1.8); g.fillStyle = '#3a2416'; g.fillRect(-k.s * m / 700, -1.2 * m / 700, 2.4 * k.s * m / 700, 2.4 * m / 700); g.restore(); } g.globalCompositeOperation = 'lighter'; }   // la poussière et les éclats du manche
     if(t >= D){ const u = t - D;                             // LE COUP
-      g.globalAlpha = 1; if(u < .5 && !calm){ for(let i = 0; i < 40; i++){ const a = i * 2.399, r1 = m * (.06 + u * 2.4), r2 = r1 + m * (.18 + (i % 7) * .07); g.globalAlpha = (1 - u / .5) * .5; g.strokeStyle = i % 3 ? '#8affdc' : '#ffffff'; g.lineWidth = 1 + i % 3; g.beginPath(); g.moveTo(ip[0] + Math.cos(a) * r1, ip[1] + Math.sin(a) * r1); g.lineTo(ip[0] + Math.cos(a) * r2, ip[1] + Math.sin(a) * r2); g.stroke(); } }
-      for(let k = 0; k < 3; k++){ const r = (u - k * .11) * REAP_WAVE; if(r <= 0) continue; const a = Math.exp(-u * 1.25) * (1 - k * .28); [[34, .10], [13, .28], [3, .95]].forEach(([w, z]) => { g.globalAlpha = a * z; g.strokeStyle = w < 5 ? '#eafff6' : '#2dffba'; g.lineWidth = w; g.beginPath(); g.ellipse(ip[0], ip[1], r, r * .92, 0, 0, 6.283); g.stroke(); }); }
-      g.globalCompositeOperation = 'source-over'; if(u < 1.9) for(const k of ROCK){ const x = ip[0] + Math.cos(k.a) * k.v * u * m * .95, y = ip[1] + (Math.sin(k.a) * k.v * u * 1.15 + u * u * .78) * m; if(y > H + 20) continue; g.save(); g.translate(x, y); g.rotate(k.r + k.w * u); g.globalAlpha = cl(2.6 - u * 1.5); g.fillStyle = '#0c0e14'; const s = k.s * m / 700; g.beginPath(); k.p.forEach(([a, r]) => g.lineTo(Math.cos(a) * r * s, Math.sin(a) * r * s * .75)); g.closePath(); g.fill(); g.globalAlpha *= .45; g.strokeStyle = '#4dffc6'; g.lineWidth = .8; g.stroke(); g.restore(); }
+      g.globalAlpha = 1; if(u < .5 && !calm){ for(let i = 0; i < 40; i++){ const a = i * 2.399, r1 = m * (.06 + u * 2.4), r2 = r1 + m * (.18 + (i % 7) * .07); g.globalAlpha = (1 - u / .5) * .5; g.strokeStyle = i % 3 ? C2 : '#ffffff'; g.lineWidth = 1 + i % 3; g.beginPath(); g.moveTo(ip[0] + Math.cos(a) * r1, ip[1] + Math.sin(a) * r1); g.lineTo(ip[0] + Math.cos(a) * r2, ip[1] + Math.sin(a) * r2); g.stroke(); } }
+      for(let k = 0; k < 3; k++){ const r = (u - k * .11) * REAP_WAVE; if(r <= 0) continue; const a = Math.exp(-u * 1.25) * (1 - k * .28); [[34, .10], [13, .28], [3, .95]].forEach(([w, z]) => { g.globalAlpha = a * z; g.strokeStyle = w < 5 ? '#fbfff9' : C1; g.lineWidth = w; g.beginPath(); g.ellipse(ip[0], ip[1], r, r * .92, 0, 0, 6.283); g.stroke(); }); }
+      g.globalCompositeOperation = 'source-over'; if(u < 1.9) for(const k of ROCK){ const x = ip[0] + Math.cos(k.a) * k.v * u * m * .95, y = ip[1] + (Math.sin(k.a) * k.v * u * 1.15 + u * u * .78) * m; if(y > H + 20) continue; g.save(); g.translate(x, y); g.rotate(k.r + k.w * u); g.globalAlpha = cl(2.6 - u * 1.5); g.fillStyle = '#0c0e14'; const s = k.s * m / 700; g.beginPath(); k.p.forEach(([a, r]) => g.lineTo(Math.cos(a) * r * s, Math.sin(a) * r * s * .75)); g.closePath(); g.fill(); g.globalAlpha *= .45; g.strokeStyle = C1; g.lineWidth = .8; g.stroke(); g.restore(); }
       const o2 = project(o, [0, 2.1, 0], true) || [W / 2, H / 2]; g.fillStyle = '#05060a'; if(t > 17.35) for(const c of BURST){ const v = t - 17.35 - c.b; if(v <= 0) continue; const e = 1 - Math.exp(-v * 1.1), x = o2[0] + Math.cos(c.a) * c.v * e * W * .75, y = o2[1] + Math.sin(c.a) * c.v * e * H * .55 - v * v * H * .06; crow(x, y, c.s * m / 560 * (.6 + v * .35), t * c.f + c.w, Math.cos(c.a) > 0 ? 1 : -1, cl(v * 4) * (1 - ss(19.6, REAP_END, t))); }
       if(u < .55){ g.globalAlpha = Math.pow(1 - u / .55, 2) * (calm ? .35 : 1); g.fillStyle = '#f2fff9'; g.fillRect(0, 0, W, H); } }
     const bar = ss(4.0, 4.6, t) * (1 - ss(D - .02, D + .02, t)) * (1 - ss(0, .5, s0)) * H * .075; if(bar > .5){ g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.fillStyle = '#000'; g.fillRect(0, 0, W, bar); g.fillRect(0, H - bar, W, bar); }
@@ -13091,7 +13216,7 @@ const Reaper = (() => {
   return {
     init, size, pose, ready: () => ready() || !gl, error: () => err, set calm(v){ calm = v; }, set quality(v){ q = v; }, get quality(){ return q; }, set lite(v){ lite = v; },
     souls(l){ srcs = l; }, point(x, y){ tx = cl(x / W * 2 - 1, -1, 1); ty = cl(1 - y / H * 2, -1, 1); }, tap(x, y, t){ taps.push({x, y, t}); }, reset(){ taps = []; srcs = []; px = py = tx = ty = 0; last = slow = base = tryN = 0; }, impact: () => ipt,
-    say: SAY, draw(t, now, s){                                           // la résolution s'adapte toute seule à l'ordinateur ou au téléphone
+    get variant(){ return vr; }, set variant(v){ vr = v; }, set say(v){ say = v; }, get say(){ return say; }, draw(t, now, s){                                           // la résolution s'adapte toute seule à l'ordinateur ou au téléphone
       px += (tx - px) * .07; py += (ty - py) * .07; const o = pose(t, s); draw3(o); ipt = draw2(o);
       if(now){ const d = now - last; last = now; if(d > 0 && d < 400 && ok){ slow = slow ? slow * .9 + d * .1 : d;
         if(tryN){ if(!--tryN && slow > tryS * .92){ q = tryQ; base = slow; } }        // baisser la qualité n'a rien changé : c'est l'écran qui est limité, on la remet
@@ -13102,7 +13227,7 @@ const Reaper = (() => {
 function reapDom(){
   let el = $('#reapFx'); if(el) return el;
   el = document.createElement('div'); el.id = 'reapFx'; el.hidden = true; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
-  el.innerHTML = '<canvas></canvas><canvas></canvas><div class="reap-t" aria-live="assertive"></div><div class="reap-h" aria-hidden="true"><b></b><i class="zbar"><i></i></i></div><div class="reap-b" hidden><small></small><p></p></div><button type="button" class="reap-s"></button>';
+  el.innerHTML = '<canvas></canvas><canvas></canvas><div class="reap-t" aria-live="assertive"></div><div class="reap-h" aria-hidden="true"><b></b><i class="zbar"><i></i></i></div><div class="reap-c" aria-hidden="true"></div><div class="reap-b" hidden><small></small><p></p></div><button type="button" class="reap-s"></button>';
   document.body.appendChild(el); const [a, b] = el.querySelectorAll('canvas'); Reaper.init(a, b);
   el.addEventListener('pointermove', e => Reaper.point(e.clientX, e.clientY));
   el.addEventListener('pointerdown', e => { if(!REAP || e.target.closest('button')) return; Reaper.point(e.clientX, e.clientY); Reaper.tap(e.clientX, e.clientY, REAP.sy ? REAP.sy.t + reapSy() : reapNow()); reapPoke(); });
@@ -13130,14 +13255,16 @@ function reapStart(){
   document.querySelectorAll('.tip').forEach(x => x.remove()); if(document.body.dataset.mtab && document.body.dataset.mtab !== 'tree') setMobileTab('tree'); if(curView !== 'tree') setView('tree');
   render(); setTimeout(() => { if(REAP) fitZoom(); }, 90); setTimeout(reapSouls, 700);
   Reaper.calm = reduced || !SET.anim; Reaper.reset(); el.hidden = false; Reaper.size(innerWidth, innerHeight); addEventListener('resize', reapSize); addEventListener('keydown', reapKey, true);
-  el.setAttribute('aria-label', FL('La Fête de la Faucheuse', 'The Feast of the Reaper')); el.querySelector('.reap-s').textContent = FL('Passer »', 'Skip »'); el.querySelector('.reap-t').innerHTML = ''; el.classList.remove('hit', 'sorry'); el.querySelector('.reap-b').hidden = true; el.querySelector('.reap-s').focus({preventScroll: true});
+  el.setAttribute('aria-label', FL('La Fête de la Faucheuse', 'The Feast of the Reaper')); el.querySelector('.reap-s').textContent = FL('Passer »', 'Skip »'); el.querySelector('.reap-t').innerHTML = ''; el.classList.remove('hit', 'sorry'); el.querySelector('.reap-b').hidden = true; el.querySelector('.reap-c').innerHTML = '';
+  REAP.v = Reaper.variant = Math.floor(Math.random() * 4); REAP.cue = 0;   // 0.3.10c : quatre façons de frapper, à égalité
+  el.querySelector('.reap-s').focus({preventScroll: true});
   sfx.setMuted(true); music.setOn(false); if(REAP.snd) reapPlay(0);
   requestAnimationFrame(reapFrame);
 }
-const reapSize = () => Reaper.size(innerWidth, innerHeight);
+const el0 = () => $('#reapFx'), reapSize = () => Reaper.size(innerWidth, innerHeight);
 function reapKey(e){ if(!REAP) return; e.stopPropagation(); if(e.key === 'Escape'){ e.preventDefault(); reapSkip(); } else if(!(e.key === 'Enter' || e.key === ' ')) e.preventDefault(); }
 function reapSkip(){                                       // on saute juste avant le coup, puis à la fin
-  if(!REAP) return; REAP.want = 0; const t = reapNow(); if(REAP.sy || t > REAP_HIT){ reapEnd(); return; } const to = REAP_HIT - .7; if(t >= to) return;
+  if(!REAP) return; REAP.want = 0; el0().querySelector('.reap-c').innerHTML = ''; const t = reapNow(); if(REAP.sy || t > REAP_HIT){ reapEnd(); return; } const to = REAP_HIT - .7; if(t >= to) return;
   REAP.p0 = performance.now() - to * 1000; if(REAP.src) reapPlay(to);
 }
 function reapSouls(){                                      // les âmes partent des bulles des vivants
@@ -13146,7 +13273,7 @@ function reapSouls(){                                      // les âmes partent 
 }
 function reapTick(){                                       // le calendrier suit la musique
   const r = REAP, t = reapNow(); if(S.over){ reapEnd(); return; }
-  if(r.sy){ if(reapSy() > REAP_SORRY + .4) reapEnd(); return; }   // elle s'est excusée : le temps attend qu'elle parte
+  if(r.sy){ if(reapSy() > Reaper.say.e + 2.1) reapEnd(); return; }   // elle s'est excusée : le temps attend qu'elle parte
   if(!r.hit){ const to = Math.min(r.at, r.t0 + (r.at - r.t0) * t / REAP_HIT);
     while(r.d < Math.floor(to) && !blocked() && !S.over) processDay(++r.d);
     if(S.over){ reapEnd(); return; }
@@ -13157,22 +13284,48 @@ function reapTick(){                                       // le calendrier suit
 function reapFrame(now){
   const r = REAP, el = $('#reapFx'); if(!r) return; const t = reapNow();
   if(r.want && !r.sy && t > 10.8 && t < REAP_HIT - .35) reapSorry(t);
-  if(r.sy){ const s = reapSy(); Reaper.draw(r.sy.t, now, s); reapTalk(el, s); if(s >= REAP_SORRY) reapEnd(); else requestAnimationFrame(reapFrame); return; }
-  Reaper.draw(t, now);
+  if(r.sy){ const s = reapSy(); Reaper.draw(r.sy.t, now, s); reapTalk(el, s); if(s >= Reaper.say.e + 1.7) reapEnd(); else requestAnimationFrame(reapFrame); return; }
+  Reaper.draw(t, now); reapCue(el, t);
   if(t < REAP_HIT){ if(!r.h || now - r.h > 90){ r.h = now; const h = el.querySelector('.reap-h'); h.firstChild.textContent = FL(`La Faucheuse dans ${feastTxt()}`, `The Reaper in ${feastTxt()}`); h.querySelector('.zbar i').style.width = (100 - Math.max(0, r.at - S.t) / 365.2425 / FEAST_Y * 100).toFixed(2) + '%'; h.style.setProperty('--k', (.5 + 1.3 * t / REAP_HIT).toFixed(2)); } }
   else if(r.hit){
     if(!r.shown && t > REAP_HIT + .07){ r.shown = 1; el.classList.add('hit'); render(); reapWave(); }
-    if(!r.ttl && t > 17.25){ r.ttl = 1; const {n, k} = r.hit; el.querySelector('.reap-t').innerHTML = `<b>${esc(FL('La Faucheuse a frappé', 'The Reaper has struck'))}</b><span>${esc(n ? FL(`${n} ${n > 1 ? 'condamnés' : 'condamné'}, ${k} ${k > 1 ? 'survivront' : 'survivra'}`, `${n} doomed, ${k} will survive`) : FL('Personne à emporter', 'Nobody to take'))}</span>`; } }
+    if(!r.ttl && t > 17.25){ r.ttl = 1; const {n, k} = r.hit; el.querySelector('.reap-t').innerHTML = `<b>${esc(FL(...REAP_TTL[r.v]))}</b><span>${esc(n ? FL(`${n} ${n > 1 ? 'condamnés' : 'condamné'}, ${k} ${k > 1 ? 'survivront' : 'survivra'}`, `${n} doomed, ${k} will survive`) : FL('Personne à emporter', 'Nobody to take'))}</span>`; } }
   el.querySelector('.reap-t').style.opacity = Math.max(0, Math.min(1, (REAP_END - t) / .6));
   if(t >= REAP_END){ reapEnd(); return; }
   requestAnimationFrame(reapFrame);
 }
-/* 0.3.10b : à partir du 10e clic, chaque clic a 10 % de chances de l'interrompre ; elle s'excuse et repart, personne n'est touché */
-const REAP_POKES = 10, REAP_GIVEUP = .1, reapSy = () => (performance.now() - REAP.sy.p) / 1000;
-const REAP_SAY = [['Oh… pardon.', 'Oh… sorry.'], ['Je vois que je tombe mal.', 'I can see this is a bad time.'], ['Toutes mes excuses pour le dérangement.', 'My deepest apologies for the disturbance.'], ['Je repasserai dans 20 ans !', 'I’ll come back in 20 years!']];
+/* 0.3.10b : à partir du 10e clic, chaque clic a une petite chance de l'interrompre ; elle s'excuse et repart, personne n'est touché */
+const REAP_POKES = 10, REAP_GIVEUP = .025, reapSy = () => (performance.now() - REAP.sy.p) / 1000;
+const REAP_TTL = [['La Faucheuse a frappé', 'The Reaper has struck'], ['20 naturel !', 'Natural 20!'], ['Le puits gagne toujours', 'The well always wins'], ['La Faucheuse est vexée', 'The Reaper is offended']];
+const REAP_SAY = [                                         // 0.3.10c : sept discours, à égalité ; [français, anglais, geste]
+  [['Oh… pardon.', 'Oh… sorry.', 'scratch'], ['Je vois que je tombe mal.', 'I can see this is a bad time.', 'scratch'], ['Toutes mes excuses pour le dérangement.', 'My deepest apologies for the disturbance.', 'heart'], ['Je repasserai dans 20 ans !', 'I’ll come back in 20 years!', 'wave']],
+  [['Oups… j’ai missclick.', 'Oops… misclick.', 'scratch'], ['Attends, on est en quelle année, là ?', 'Wait, what year is it?', 'shrug'], ['Mince, je me suis trompée de temporalité.', 'Dang, I got the wrong timeline.', 'scratch'], ['Tu n’as rien vu, hein ?', 'You saw nothing, right?', 'wave']],
+  [['Oh là, tu es à fond dans ta famille, toi.', 'Wow, you’re really into your family.', 'shrug'], ['Je m’en voudrais de casser l’ambiance.', 'I’d hate to kill the mood.', 'heart'], ['Allez, je te laisse 20 ans de plus.', 'Go on, have 20 more years.', 'wave']],
+  [['Ah… tu ne veux pas que j’intervienne.', 'Ah… you don’t want me to step in.', 'sad'], ['Bon, bah… tant pis, alors…', 'Well… never mind, then…', 'sad'], ['Je repars. Tristement. Loin… très loin…', 'I’ll go. Sadly. Far… very far…', 'sad', 1], ['Tu ne m’aimes pas, ça se voit…', 'You don’t like me, I can tell…', 'sad']],
+  [['Attends… je crois qu’on m’appelle ailleurs.', 'Hold on… I think I’m needed elsewhere.', 'phone'], ['J’ai un truc sur le feu… qui sonne à la porte.', 'I’ve got something on the stove… ringing the doorbell.', 'phone'], ['Bon, je file !', 'Gotta run!', 'wave']],
+  [['Ok.', 'Ok.', 'still']],
+  [['Tu crois pouvoir négocier avec moi ?', 'You think you can bargain with me?', 'point'], ['…', '…', 'point'], ['Bon. Bravo, t’as gagné.', 'Fine. Well played, you win.', 'shrug'], ['Mais dans 20 ans, je reviens.', 'But in 20 years, I’ll be back.', 'point']]];
+function reapSpeech(n){                                    // le minutage découle de la longueur des phrases
+  let q = 1.7, w = 0; const l = REAP_SAY[n].map(x => { const tx = FL(x[0], x[1]), d = tx.length < 5 ? .35 : Math.max(.9, tx.length / 24), r = [q, d, x[2], tx]; if(x[3]) w = q; q += d + (tx.length < 5 ? .8 : .95); return r; });
+  return {l, w, e: q + (l.length < 2 ? .4 : -.5)};
+}
+/* 0.3.10c : les bruitages et les mots des variantes, calés sur la musique */
+const REAP_CUE = [[],
+  [[12.6, 'sparkle'], [13.55, 'rattle'], [13.95, 'rattle'], [14.5, 'swing'], [15.55, 'hit'], [16.0, 'hit'], [16.05, 'roll'], [16.62, 'crit']],
+  [[13.55, 'swing', 'Pierre…', 'Rock…'], [14.5, 'swing', 'Feuille…', 'Paper…'], [15.55, 'swing', 'Ciseaux…', 'Scissors…'], [16.56, 'crit', 'LE PUITS !', 'THE WELL!'], [17.2, '', '', '']],
+  [[13.78, 'slip'], [14.5, 'hit'], [14.52, 'crack'], [15.05, 'growlr'], [15.52, 'roar'], [16.6, 'thunder'], [17.05, 'thunder']]];
+const REAP_SND = {
+  rattle(){ for(let i = 0; i < 6; i++) reapBip(1500 + 700 * Math.random(), .025, .10, i * .06, 'square'); }, roll(){ for(let i = 0; i < 9; i++) reapBip(1900 - i * 60, .02, .07, i * i * .0062, 'square'); },
+  slip(){ sfx.note(1100, 0, .62, {to: 160, glide: .6, vol: .12}); }, crack(){ sfx.noise(0, .07, {f: 2600, q: .8, vol: .5}); sfx.noise(.06, .10, {f: 1500, q: .8, vol: .35}); }, growlr(){ sfx.note(70, 0, .55, {to: 105, type: 'sawtooth', vol: .10, att: .1}); },
+  thunder(){ sfx.noise(0, .12, {f: 5200, q: .4, vol: .5}); sfx.noise(.02, 2.2, {type: 'lowpass', f: 900, to: 60, vol: .8}); sfx.note(48, 0, 1.6, {to: 26, vol: .3}); }};
+function reapCue(el, t){
+  const r = REAP, l = REAP_CUE[r.v]; while(r.cue < l.length && t >= l[r.cue][0]){ const [h, k, fr, en] = l[r.cue++]; if(t - h > .3) continue;
+    if(fr != null) el.querySelector('.reap-c').innerHTML = fr ? `<b>${esc(FL(fr, en))}</b>` : '';
+    if(k && r.snd){ sfx.setMuted(false); try{ (REAP_SND[k] || sfx[k])(); }catch(e){} sfx.setMuted(true); } }
+}
 function reapPoke(){ const r = REAP; if(r.sy || r.hit) return; r.n = (r.n || 0) + 1; if(r.n >= REAP_POKES && Math.random() < REAP_GIVEUP) r.want = 1; }
 function reapSorry(t){
-  const r = REAP, el = $('#reapFx'), c = sfx.ctx(); r.sy = {t, p: performance.now(), l: -1, i: 0}; S.cust.fnext = feastNext(r.at); el.classList.add('sorry');
+  const r = REAP, el = $('#reapFx'), c = sfx.ctx(); r.sy = {t, p: performance.now(), l: -1, i: 0}; Reaper.say = reapSpeech(Math.floor(Math.random() * REAP_SAY.length)); el.querySelector('.reap-c').innerHTML = ''; S.cust.fnext = feastNext(r.at); el.classList.add('sorry');
   if(r.src && c){ const q = c.currentTime; r.src.playbackRate.setValueAtTime(1, q); r.src.playbackRate.linearRampToValueAtTime(.05, q + .75); r.g.gain.setValueAtTime(r.g.gain.value, q + .4); r.g.gain.linearRampToValueAtTime(0, q + .8); r.src.stop(q + .9); }   // la musique s'arrête comme un vieux disque
   for(let i = 0; i < 6; i++) reapBip(4300, .035, .10, .95 + (i > 2 ? .22 : 0) + i * .055, 'sine');   // un grillon dans le silence
   sagaLog('crime', '💀 La Faucheuse a été interrompue. Elle s’est excusée du dérangement : personne n’est tombé malade.', '💀 The Reaper was interrupted, and apologised for the disturbance: nobody fell ill.', r.d, false);
@@ -13182,11 +13335,11 @@ function reapBip(f, len, vol, at = 0, type = 'triangle'){
   g.gain.setValueAtTime(0, q); g.gain.linearRampToValueAtTime(vol, q + .006); g.gain.linearRampToValueAtTime(0, q + len); o.connect(g); g.connect(c.destination); o.start(q); o.stop(q + len + .02);
 }
 function reapTalk(el, s){                                  // le texte s'écrit lettre par lettre, avec sa petite voix grave
-  const r = REAP.sy, L = Reaper.say, k = L.reduce((m, [h], i) => s >= h ? i : m, -1), box = el.querySelector('.reap-b'); if(k < 0) return;
-  const tx = FL(...REAP_SAY[k]), n = Math.min(tx.length, Math.ceil((s - L[k][0]) / L[k][1] * tx.length)), p = box.querySelector('p');
+  const r = REAP.sy, L = Reaper.say.l, k = L.reduce((m, [h], i) => s >= h ? i : m, -1), box = el.querySelector('.reap-b'); if(k < 0) return;
+  const tx = L[k][3], n = Math.min(tx.length, Math.ceil((s - L[k][0]) / L[k][1] * tx.length)), p = box.querySelector('p');
   if(k !== r.l){ r.l = k; r.i = 0; box.hidden = false; box.querySelector('small').textContent = FL('La Faucheuse', 'The Reaper'); box.setAttribute('aria-hidden', 'true'); el.setAttribute('aria-label', tx); p.innerHTML = '<b></b><i></i>'; }
   if(n > r.i){ r.i = n; p.firstChild.textContent = tx.slice(0, n); p.lastChild.textContent = tx.slice(n); if(n % 2 && /[a-zà-ÿ]/i.test(tx[n - 1])) reapBip(105 + tx.charCodeAt(n - 1) % 7 * 7, .07, .22); }
-  if(s > 10.4) box.hidden = true;
+  if(s > Reaper.say.e + .7) box.hidden = true;
 }
 function reapWave(){                                       // l'onde de choc marque les bulles une à une
   const p = Reaper.impact(); if(!p || reduced) return; const l = [...document.querySelectorAll('#treeCanvas .node.ill')]; if(l.length > 500) return;

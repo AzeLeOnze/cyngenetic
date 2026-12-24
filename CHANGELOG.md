@@ -2,6 +2,12 @@
 
 Jouer : https://azeleonze.github.io/cyngenetic/
 
+## v0.3.10c — 24 décembre 2026
+
+- Fête de la Faucheuse : trois nouvelles façons de frapper, à égalité avec le coup de bâton. Elle lance un dé de 20 qui tombe toujours sur 20, joue à pierre-feuille-ciseaux et sort le puits, ou trébuche, casse sa faux et se relève folle de rage pour faire tomber la foudre. Le résultat reste le même : 8 % de survivants.
+- Fête de la Faucheuse : à partir du 10e clic, chaque clic a maintenant 2,5 % de chances de l’interrompre, au lieu de 10 %.
+- Fête de la Faucheuse : quand elle renonce, elle choisit au hasard parmi sept discours, chacun avec ses gestes.
+
 ## v0.3.10b — 24 décembre 2026
 
 - Fête de la Faucheuse : à force de cliquer sur elle, elle peut s’arrêter net. À partir du 10e clic, chaque clic a 10 % de chances de l’interrompre : elle s’excuse du dérangement, rend les âmes et repart pour 20 ans. Personne n’est touché.
