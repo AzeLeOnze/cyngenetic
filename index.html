@@ -17,7 +17,7 @@
 <title>Cyngenetic</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cinzel:wght@600;700;800&family=UnifrakturMaguntia&family=Texturina:wght@500;700;800&family=Pirata+One&family=Fredoka:wght@500;600;700&family=Istok+Web:wght@400;700&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cinzel:wght@600;700;800&family=UnifrakturMaguntia&family=Texturina:wght@500;700;800&family=Pirata+One&family=Fredoka:wght@500;600;700&family=Istok+Web:wght@400;700&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Sniglet:wght@800&family=Nunito:wght@500;700;800&display=swap">
 <style>
 /* Layout : ciel saturé + collines vertes en fond ; barre de verre en haut avec l'horloge « LCD » et la décennie ;
    arbre à gauche, panneau latéral de verre à droite (empilés sur téléphone). Un seul look lumineux, assumé. */
@@ -3314,6 +3314,73 @@ body.no-deco .donfx :is(.dfog,.dsnow){display:none}
 :root[data-skin="donjon"] .skin.thc.on{border-color:#e6e1d3;box-shadow:0 0 0 2px #0a0a09,0 0 0 4px rgba(230,225,211,.5)}
 :root[data-skin="donjon"] .skin.thc em{border-radius:2px;background:#3a362d;color:#e6e1d3}:root[data-skin="donjon"] .skin.thc.on em{background:#e6e1d3;color:#0f0e0c}
 .skin.sk-donjon i{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 48' preserveAspectRatio='xMidYMax slice'%3E%3Crect width='80' height='48' fill='%230b0b0a'/%3E%3Ccircle cx='62' cy='12' r='6' fill='%23e6e1d3'/%3E%3Cpath d='M0 36 14 20l9 9 12-15 13 17 10-8 22 15v12H0z' fill='%23575246'/%3E%3Cpath d='M12 48V30h4v-9l3-7 3 7v5h5V16l3-8 3 8v12h5v-6h7v26zM56 48l5-20 5 20zM64 48l6-26 6 26z' fill='%23000'/%3E%3Cpath d='M29 21h2v3h-2zM18 27h2v3h-2zM41 28h2v3h-2z' fill='%23e6e1d3'/%3E%3C/svg%3E") center/cover}
+/* ===== 0.3.10d : thème Glitter (secret) — le ciel pailleté et les couleurs holographiques de Paillettes ===== */
+:root[data-skin="glitter"]{--sky-top:#05020c;--sky-mid:#0d0720;--sky-low:#170d30;--sky-haze:#2a1060;--holo:linear-gradient(100deg,#ff8ad8,#ffd36b 25%,#a6ff8a 45%,#7ce6ff 65%,#b897ff 85%,#ff8ad8);
+  --ink:#f7f2ff;--ink-soft:#d3c7ee;--ink-faint:#b4a6d6;--aqua:#6fe3ff;--aqua-deep:#ffa3e2;--magenta:#ff4fc8;--magenta-deep:#ff9be2;
+  --g1:#ffd9f4;--g2:#ff8ad8;--g3:#ff4fc8;--gedge:#7a0f5e;--lcd-a:#24104a;--lcd-b:#12082a;--lcd-c:#05020c;--lcd-d:#170d30;--lcd-edge:#ffb3ea;--lcd-glow:rgba(255,138,216,.85);
+  --hill-a1:#0d0720;--hill-a2:#0d0720;--hill-a3:#05020c;--hill-b1:#0d0720;--hill-b2:#05020c;--shadow:0 14px 34px rgba(0,0,0,.65);
+  --font-display:"Nunito","Fredoka",sans-serif;--font-body:"Nunito","Inter",sans-serif}
+.glifx{position:absolute;inset:0;display:none;overflow:hidden;background:#05020c}
+:root[data-skin="glitter"] .glifx{display:block}
+.glifx canvas{position:absolute;left:0;bottom:0;width:100%}
+:root[data-skin="glitter"] :is(.sky-sun,.flare,.swoosh,.hills,.bubble){display:none}
+/* le titre en holographique, les intertitres avec le décalage rouge et bleu des vieux écrans */
+:root[data-skin="glitter"] :is(.logo,.m-head h2,#treeTitle,.card h2,.setup h2){font-family:"Sniglet","Fredoka",sans-serif;font-weight:800}
+:root[data-skin="glitter"] .logo{background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(2px 0 0 rgba(255,42,106,.75)) drop-shadow(-2px 0 0 rgba(42,122,255,.75))}
+:root[data-skin="glitter"] .logo span{background:none;color:inherit;-webkit-text-fill-color:inherit}
+:root[data-skin="glitter"] :is(.m-head h2,#treeTitle,.card h2,.setup h2,.lcd span){text-shadow:1.5px 0 0 rgba(255,42,106,.7),-1.5px 0 0 rgba(42,122,255,.8)}
+:root[data-skin="glitter"] .setup .brand{width:max-content;max-width:100%;margin-inline:auto;padding:8px 26px;border-radius:26px;background:rgba(13,7,32,.82)}
+:root[data-skin="glitter"] .setup .tag{width:max-content;max-width:100%;margin-inline:auto;padding:3px 16px;border-radius:99px;background:rgba(13,7,32,.82);color:var(--ink);text-shadow:none}
+/* panneaux nets et sombres, avec l'aberration chromatique sur les bords */
+:root[data-skin="glitter"] .glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(180deg,rgba(20,10,46,.94),rgba(10,5,26,.95));border:1px solid rgba(255,255,255,.16);
+  box-shadow:-3px 0 0 rgba(255,42,106,.7),3px 0 0 rgba(42,138,255,.7),0 0 46px rgba(255,79,200,.16),var(--shadow)}
+:root[data-skin="glitter"] .modal.glass,:root[data-skin="glitter"].noblur .modal.glass{background:linear-gradient(180deg,#170b36,#0b051d)}
+:root[data-skin="glitter"] .glass.treebox{background:linear-gradient(180deg,rgba(15,8,36,.9) 0 80px,rgba(11,5,28,.6) 190px,rgba(8,3,20,.52))}
+:root[data-skin="glitter"] .tree-scroll{background:none}
+/* boutons pailletés */
+:root[data-skin="glitter"] .gel{--txt:#1a0628;--ts:transparent;background-image:var(--gtile,none),linear-gradient(180deg,var(--c1),var(--c2) 49%,var(--c3) 51%,var(--c2))}
+:root[data-skin="glitter"] .gel::before{opacity:.45}
+:root[data-skin="glitter"] .gel.lime{--edge:#6a2a86;background-image:var(--gtile,none),var(--holo)}
+:root[data-skin="glitter"] .gel.gold{--c1:#fff6cf;--c2:#ffd36b;--c3:#ffb52e;--edge:#7a4a00}
+:root[data-skin="glitter"] .gel.shopb{--c1:#dcfff0;--c2:#8affc4;--c3:#3fe39a;--edge:#0a6a44}
+:root[data-skin="glitter"] .gel.invb{--c1:#eee2ff;--c2:#b897ff;--c3:#8f62f5;--edge:#3f1f8a}
+:root[data-skin="glitter"] .gel.danger{--c1:#ffd0d8;--c2:#ff7a92;--c3:#ff4a6a;--edge:#7a0a22}
+:root[data-skin="glitter"] .gel.ghost{--c1:#24124a;--c2:#1b0d3b;--c3:#12082a;--edge:#5b3f9c;--txt:#f7f2ff;background-image:linear-gradient(180deg,var(--c1),var(--c3))}
+:root[data-skin="glitter"] :is(.pills button[aria-pressed="true"],.mnav button[aria-pressed="true"],.segs input:checked+.seg,.rib.you){background:var(--gtile,none),var(--holo);color:#1a0628;text-shadow:none;border-color:#6a2a86}
+:root[data-skin="glitter"] .inp{background:#0f0725;border-color:#4a3385;color:var(--ink)}
+:root[data-skin="glitter"] .lcd{box-shadow:-2px 0 0 rgba(255,42,106,.8),2px 0 0 rgba(42,138,255,.8),inset 0 0 18px rgba(255,79,200,.22)}
+:root[data-skin="glitter"] .lcd::before{display:none}
+:root[data-skin="glitter"] :is(.yearbar i,.switch input:checked+.sw,.zbar i){background:var(--gtile,none),var(--holo);border-color:#6a2a86}
+:root[data-skin="glitter"] :is(.ctry,.segs .seg,.achchip,.achtier,.achlist .ach.got,.pickrow,.albc,.skin,.shc,.vsopt,.pcard,.cand,.heir,.chip,.decade,.tree-head .cyn,.zbox){background:linear-gradient(180deg,#22114a,#120828);border-color:rgba(190,160,255,.34)}
+:root[data-skin="glitter"] .ctry[aria-pressed="true"]{border-color:#ff8ad8;box-shadow:-2px 0 0 #ff2a6a,2px 0 0 #2a8aff}
+:root[data-skin="glitter"] .gel:disabled{background-image:none;--txt:#d3c7ee}
+:root[data-skin="glitter"] .tree-head .cyn::after{color:#8affc4}
+:root[data-skin="glitter"] .facts :is(.condf,.intf,.skf,.goldf,.atf,.red){background:linear-gradient(180deg,#22114a,#120828);border-color:rgba(190,160,255,.34);border-left:4px solid var(--fl);color:var(--ink)}
+:root[data-skin="glitter"] .facts :is(.condf,.intf,.skf,.goldf,.atf,.red) :is(dt,dd){color:var(--fc)}
+:root[data-skin="glitter"] .facts .condf{--fl:#b897ff;--fc:#dccbff}:root[data-skin="glitter"] .facts .intf{--fl:#7ce6ff;--fc:#c4f3ff}:root[data-skin="glitter"] .facts .skf{--fl:#ff8ad8;--fc:#ffcbee}
+:root[data-skin="glitter"] .facts :is(.goldf,.atf){--fl:#ffd36b;--fc:#ffe7ae}:root[data-skin="glitter"] .facts .red{--fl:#ff4a6a;--fc:#ffb3c0}
+:root[data-skin="glitter"] :is(.ccond,.condnote){background:#1b0d3b;border-color:rgba(190,160,255,.34);color:var(--ink)}
+/* l'arbre : bulles sombres, bandeau pailleté, fils en néon rose et bleu */
+:root[data-skin="glitter"] .node:not(.star):not(.ill):not(.crim):not(.pol){background:linear-gradient(180deg,#24124e,#0f0726);border-color:rgba(255,255,255,.3);box-shadow:-2px 0 0 rgba(255,42,106,.65),2px 0 0 rgba(42,138,255,.65),0 8px 20px rgba(0,0,0,.5)}
+:root[data-skin="glitter"] .node:not(.star):not(.ill):not(.crim):not(.pol) .n-band{background:var(--gtile,none),linear-gradient(90deg,rgba(255,79,200,.42),rgba(111,99,255,.42));color:#fff;text-shadow:0 1px 2px rgba(5,2,12,.9)}
+:root[data-skin="glitter"] .node.active{box-shadow:0 0 0 2px #fff,-4px 0 0 1px #ff2a6a,4px 0 0 1px #2a8aff,0 0 30px 8px rgba(255,138,216,.55);animation:gliglow 2.4s ease-in-out var(--t,0s) infinite}
+@keyframes gliglow{50%{box-shadow:0 0 0 2px #fff,-4px 0 0 1px #ff4fc8,4px 0 0 1px #6fe3ff,0 0 22px 5px rgba(111,227,255,.5)}}
+:root[data-skin="glitter"] .ln-wire{stroke:#ffb3ea}:root[data-skin="glitter"] .ln-wire-under{stroke:rgba(80,130,255,.6)}:root[data-skin="glitter"] .lnf{filter:none!important}
+:root[data-skin="glitter"] .tree-head .fbox.near{background:linear-gradient(180deg,#5a0f26,#2a0613);border-color:#ff4a6a;color:#ffb3c0}:root[data-skin="glitter"] .fbox.near .zbar i{background:linear-gradient(90deg,#ff8a6a,#ff2a4a)}
+:root[data-skin="glitter"] ::selection{background:#ff4fc8;color:#1a0628}
+:root[data-skin="glitter"] *{scrollbar-color:#8f62f5 transparent}
+.skin.sk-glitter i{background:radial-gradient(circle at 24% 26%,#fff 0 1.2px,transparent 2px),radial-gradient(circle at 58% 18%,#ffd36b 0 1.4px,transparent 2.4px),radial-gradient(circle at 82% 34%,#7ce6ff 0 1.6px,transparent 2.8px),radial-gradient(circle at 40% 40%,#ff8ad8 0 1.4px,transparent 2.4px),radial-gradient(circle at 70% 52%,#fff 0 1px,transparent 1.8px),
+  radial-gradient(circle at 18% 30%,#e9eeff 0 9px,transparent 10px),linear-gradient(100deg,#ff8ad8,#ffd36b 25%,#a6ff8a 45%,#7ce6ff 65%,#b897ff 85%,#ff8ad8) 0 100%/100% 34% no-repeat,linear-gradient(180deg,#05020c,#2a1060);box-shadow:inset 3px 0 0 #ff2a6a,inset -3px 0 0 #2a8aff}
+/* 0.3.10d : sur téléphone, la barre de la Faucheuse tient sur la ligne des Cyn, et les boutons à côté du nom : l'arbre gagne deux lignes */
+@media (max-width:900px){
+  .treebox:not(.aibox) .tree-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;align-items:center}
+  .treebox:not(.aibox) .tree-head>:is(.hud,.lifex){grid-column:1/-1}
+  .treebox:not(.aibox) .tree-head>.thbtns{grid-column:2;grid-row:2/span 2;flex-wrap:nowrap;gap:6px}
+  .treebox:not(.aibox) .tree-head>.stats{grid-column:1;min-width:0;white-space:normal;font-size:12.5px;line-height:1.25}
+  .treebox:not(.aibox) .tree-head>.stats .sxm{white-space:normal}
+  .tree-head .fbox{flex:1 1 104px;min-width:0;max-width:230px;padding:3px 10px 3px 4px;gap:7px}
+  .tree-head .fbox .ztxt{flex:1;min-width:0}.tree-head .fbox b{overflow:hidden;text-overflow:ellipsis}.tree-head .fbox .fl{font-size:0}
+}
 /* ===== 0.3.9a : records, mode Saga et blason ===== */
 .gel.accset{overflow:visible}   /* la pastille des défis du jour dépasse du bouton : elle ne doit pas être coupée */
 .recs div{gap:1px}.recs small{font-size:11.5px;color:var(--st-ink2,var(--ink-soft))}.recs em{font:800 11.5px var(--font-display);font-style:normal;color:#b87900}.recs .mine{outline:3px solid #f2b21e;background:linear-gradient(135deg,#fff3c4,#ffe08a);box-shadow:0 0 0 3px rgba(255,205,70,.35),0 6px 18px rgba(230,160,0,.35);color:#3d2a00}.recs .mine :is(span,b,small){color:#3d2a00}.recs .mine em{color:#8a5200}
@@ -3452,6 +3519,7 @@ body.no-deco .donfx :is(.dfog,.dsnow){display:none}
   <div class="galfx" aria-hidden="true"><i class="neb n1"></i><i class="neb n2"></i><i class="neb n3"></i><i class="spiral"></i><i class="spiral s2"></i></div>
   <div class="zcracks deco" id="zSkyCracks"></div>
   <div class="donfx" id="donfx" aria-hidden="true"><canvas></canvas><i class="dfog"></i><i class="dsnow"></i><i class="dsnow s2"></i></div>
+  <div class="glifx" id="glifx" aria-hidden="true"><canvas></canvas></div>
   <div class="gothfx" id="gothfx"><i class="fog"></i><i class="fog f2"></i></div>
 </div>
 
@@ -3662,33 +3730,38 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const BAIN_COLS = ['#3af4ff','#ff4fe0','#ffe84a','#ffffff','#b48cff'];   // 0.2.3d : les couleurs du thème Bain d'étoile
 const isBain = () => document.documentElement.dataset.skin === 'bain';
 let CTRY = 'fr';                                        // pays de la partie : 'fr' ou 'uk' (voir « Pays de la lignée »)
-const APP_VERSION = '0.3.10c';
+const APP_VERSION = '0.3.10d';
 /* Notes de mise à jour (la plus récente en premier) */
 const PATCHNOTES = [
+  {v:'0.3.10d', date:{fr:'24 décembre 2026', en:'December 24, 2026', de:'24. Dezember 2026', es:'24 de diciembre de 2026'},
+   fr:['Fête de la Faucheuse : sur téléphone, la barre de temps tient maintenant sur la ligne des Cyn, et les boutons de l’arbre passent à côté du nom de famille. L’arbre a beaucoup plus de place.',
+       '10 métiers : pompier, fleuriste, bibliothécaire, opticien, aiguilleur du ciel, rémouleur et maître-nageur, plus trois rares, gardien de phare, luthier et démineur.',
+       '8 centres d’intérêt : tricot, yoga, karaoké et apiculture, deux rares, l’origami et la ventriloquie, et deux légendaires à découvrir.',
+       '3 morts, 4 maladies et 3 particularités de plus, dont une légendaire.',
+       'Un nouveau thème secret se cache dans le jeu.'],
+   en:['Feast of the Reaper: on phones, the time bar now sits on the Cyn row, and the tree buttons move next to the family name. The tree has much more room.',
+       '10 jobs: firefighter, florist, librarian, optician, air traffic controller, knife grinder and swimming instructor, plus three rare ones, lighthouse keeper, violin maker and bomb disposal expert.',
+       '8 interests: knitting, yoga, karaoke and beekeeping, two rare ones, origami and ventriloquism, and two legendary ones to discover.',
+       '3 more deaths, 4 illnesses and 3 traits, one of them legendary.',
+       'A new secret theme is hidden in the game.']},
   {v:'0.3.10c', date:{fr:'24 décembre 2026', en:'December 24, 2026', de:'24. Dezember 2026', es:'24 de diciembre de 2026'},
-   fr:['Fête de la Faucheuse : trois nouvelles façons de frapper, à égalité avec le coup de bâton. Elle lance un dé de 20 qui tombe toujours sur 20, joue à pierre-feuille-ciseaux et sort le puits, ou trébuche, casse sa faux et se relève folle de rage pour faire tomber la foudre. Le résultat reste le même : 8 % de survivants.',
-       'Fête de la Faucheuse : à partir du 10e clic, chaque clic a maintenant 2,5 % de chances de l’interrompre, au lieu de 10 %.',
-       'Fête de la Faucheuse : quand elle renonce, elle choisit au hasard parmi sept discours, chacun avec ses gestes.'],
-   en:['Feast of the Reaper: three new ways to strike, as likely as the staff blow. The Reaper rolls a 20-sided die that always lands on 20, plays rock-paper-scissors and pulls out the well, or trips, breaks the scythe and gets back up in a rage to call down lightning. The outcome stays the same: 8% survive.',
-       'Feast of the Reaper: from the 10th click on, each click now has a 2.5% chance to interrupt it, instead of 10%.',
-       'Feast of the Reaper: when the Reaper gives up, one of seven speeches is picked at random, each with its own gestures.']},
+   fr:['Fête de la Faucheuse : trois nouvelles façons de frapper, à égalité avec le coup de bâton. Elle lance un dé de 20 qui tombe toujours sur 20, joue à pierre-feuille-ciseaux et sort le puits, ou trébuche, casse sa faux et se relève folle de rage pour faire tomber la foudre. Le résultat reste le même : 8 % de survivants.'],
+   en:['Feast of the Reaper: three new ways to strike, as likely as the staff blow. The Reaper rolls a 20-sided die that always lands on 20, plays rock-paper-scissors and pulls out the well, or trips, breaks the scythe and gets back up in a rage to call down lightning. The outcome stays the same: 8% survive.']},
   {v:'0.3.10b', date:{fr:'24 décembre 2026', en:'December 24, 2026', de:'24. Dezember 2026', es:'24 de diciembre de 2026'},
-   fr:['Fête de la Faucheuse : à force de cliquer sur elle, elle peut s’arrêter net. À partir du 10e clic, chaque clic a 10 % de chances de l’interrompre : elle s’excuse du dérangement, rend les âmes et repart pour 20 ans. Personne n’est touché.',
-       'Records : les parties personnalisées ne comptent plus, et leurs anciens records sont effacés.',
+   fr:['Records : les parties personnalisées ne comptent plus, et leurs anciens records sont effacés.',
        'Records : quand la partie est finie ou abandonnée, un record tenu par quelqu’un d’encore en vie affiche l’année où il a été obtenu, au lieu de « toujours en vie ».',
        'Paramètres : un bouton pour réinitialiser les records.'],
-   en:['Feast of the Reaper: click on the Reaper enough and the strike can be called off. From the 10th click on, each click has a 10% chance to interrupt it: the Reaper apologises for the disturbance, gives the souls back and leaves for 20 years. Nobody is harmed.',
-       'Records: custom games no longer count, and their old records are erased.',
+   en:['Records: custom games no longer count, and their old records are erased.',
        'Records: once a game is over or abandoned, a record held by someone still alive shows the year it was set instead of “still alive”.',
        'Settings: a button to reset the records.']},
   {v:'0.3.10a', date:{fr:'24 décembre 2026', en:'December 24, 2026', de:'24. Dezember 2026', es:'24 de diciembre de 2026'},
-   fr:['Partie personnalisée, nouveau : la Fête de la Faucheuse. Tous les 20 ans, la Faucheuse se dresse au milieu de l’écran, lève sa faux et frappe le sol. Tout l’arbre, conjoints compris, tombe mortellement malade, et 8 % seulement survivent. Une barre de temps annonce sa venue : elle rougit et tremble dans les cinq dernières années. L’animation est en 3D, calée sur sa musique, et réagit à la souris, au doigt et aux clics. Aucune potion ne guérit son baiser.',
+   fr:['Partie personnalisée, nouveau : la Fête de la Faucheuse. Tous les 20 ans, la Faucheuse se dresse au milieu de l’écran, lève sa faux et frappe le sol. Tout l’arbre, conjoints compris, tombe mortellement malade, et 8 % seulement survivent. Une barre de temps annonce sa venue : elle rougit et tremble dans les cinq dernières années. L’animation est en 3D, calée sur sa musique, et réagit à la souris et au doigt. Aucune potion ne guérit son baiser.',
        'Mode Saga : le décès d’un parent plonge ses enfants dans la dépression, 80 fois sur 100 avant 18 ans et 40 fois sur 100 ensuite.',
        'Mode Saga : les policiers et les détectives ont un gyrophare au-dessus de la tête. Si leur parent, leur enfant, leur frère ou leur sœur tue quelqu’un, ils l’arrêtent toujours dans les mois qui suivent, au son de la sirène. La fiche du meurtrier garde la trace : « a été emprisonné par Rebecca Lasagne, sa propre mère ». Le métier de policier y est aussi un peu plus fréquent.',
        'Records : le plus jeune grand-parent, arrière-grand-parent et arrière-arrière-grand-parent, au jour près et selon la majorité choisie, et le plus grand écart d’âge entre frères et sœurs. Les records battus par la partie en cours sont en surbrillance.',
        'Le mode Préhistoire est retiré du jeu, et le menu des modes est réorganisé.',
        'Correction : la potion de santé soigne de nouveau les maladies bénignes.'],
-   en:['Custom game, new: the Feast of the Reaper. Every 20 years, the Reaper rises in the middle of the screen, lifts the scythe and strikes the ground. The whole tree, partners included, falls fatally ill, and only 8% survive. A time bar announces it: it turns red and shakes during the last five years. The animation is in 3D, synced to its music, and reacts to the mouse, touch and clicks. No potion cures the kiss.',
+   en:['Custom game, new: the Feast of the Reaper. Every 20 years, the Reaper rises in the middle of the screen, lifts the scythe and strikes the ground. The whole tree, partners included, falls fatally ill, and only 8% survive. A time bar announces it: it turns red and shakes during the last five years. The animation is in 3D, synced to its music, and reacts to mouse and touch. No potion cures the kiss.',
        'Saga mode: the death of a parent plunges their children into depression, 80 times out of 100 before 18 and 40 times out of 100 after.',
        'Saga mode: police officers and detectives have a flashing light above their head. If their parent, child, brother or sister kills someone, they always arrest them within the following months, to the sound of the siren. The murderer’s sheet keeps the record: “was jailed by Rebecca Lasagne, his own mother”. The police officer job is also slightly more common there.',
        'Records: the youngest grandparent, great-grandparent and great-great-grandparent, to the day and by chosen legal age, and the biggest age gap between siblings. Records set by the current game are highlighted.',
@@ -5206,7 +5279,17 @@ const JOBS = [
  ['chocolatier','Chocolatier','Chocolatière','Chocolatier','Chocolatier',1660,2100],['vigile','Vigile','Vigile','Security guard','Security guard',1960,2100],
  ['gardecorps','Garde du corps','Garde du corps','Bodyguard','Bodyguard',1850,2100],['voyant','Voyant','Voyante','Psychic','Psychic',1500,2100],
  ['allumeur','Allumeur de réverbères','Allumeuse de réverbères','Lamplighter','Lamplighter',1700,1930],['porteureau',"Porteur d'eau","Porteuse d'eau",'Water carrier','Water carrier',1500,1880],
- ['poinconneur','Poinçonneur','Poinçonneuse','Ticket puncher','Ticket puncher',1900,1973]
+ ['poinconneur','Poinçonneur','Poinçonneuse','Ticket puncher','Ticket puncher',1900,1973],
+ ['pompier','Pompier','Pompière','Firefighter','Firefighter',1716,2100],
+ ['fleuriste','Fleuriste','Fleuriste','Florist','Florist',1700,2100],
+ ['bibliothecaire','Bibliothécaire','Bibliothécaire','Librarian','Librarian',1500,2100],
+ ['opticien','Opticien','Opticienne','Optician','Optician',1600,2100],
+ ['controleurciel','Aiguilleur du ciel','Aiguilleuse du ciel','Air traffic controller','Air traffic controller',1922,2100],
+ ['remouleur','Rémouleur','Rémouleuse','Knife grinder','Knife grinder',1500,1960],
+ ['maitrenageur','Maître-nageur','Maître-nageuse','Swimming instructor','Swimming instructor',1890,2100],
+ ['gardienphare','Gardien de phare','Gardienne de phare','Lighthouse keeper','Lighthouse keeper',1600,2015],
+ ['luthier','Luthier','Luthière','Violin maker','Violin maker',1550,2100],
+ ['demineur','Démineur','Démineuse','Bomb disposal expert','Bomb disposal expert',1915,2100]   // 0.3.10d
 ];
 const STARJOBS = [
  ['peintre','Peintre','Peintre','Painter','Painter',1500,2100],['ecrivain','Écrivain','Écrivaine','Writer','Writer',1500,2100],
@@ -5249,7 +5332,10 @@ const CONDS = [
  ['peterpan','Syndrome de Peter Pan','Syndrome de Peter Pan','Peter Pan syndrome','rocket',1983],['persoprinc','Syndrome du personnage principal','Syndrome du personnage principal','Main character syndrome','film',2005],
  ['synesthesie','Synesthésie','Synesthésie','Synaesthesia','palette',1880],['daltonisme','Daltonisme','Daltonisme','Colour blindness','eyeoff',1798],['oreilleabs','Oreille absolue','Oreille absolue','Perfect pitch','ear'],
  ['ambidextre','Ambidextre','Ambidextre','Ambidextrous','user'],['somnambule','Somnambule','Somnambule','Sleepwalker','moon'],['prosopagnosie','Prosopagnosie','Prosopagnosie','Face blindness','user',1947],
- ['aphantasie','Aphantasie','Aphantasie','Aphantasia','eyeoff',2015],['albinisme','Albinisme','Albinisme','Albinism','sun']   // 0.3.1a
+ ['aphantasie','Aphantasie','Aphantasie','Aphantasia','eyeoff',2015],['albinisme','Albinisme','Albinisme','Albinism','sun'],   // 0.3.1a
+ ['hypersensible','Hypersensible','Hypersensible','Highly sensitive','heart'],
+ ['misophonie','Misophonie','Misophonie','Misophonia','ear',2001],
+ ['luminescent','Peau luminescente','Peau luminescente','Glowing skin','sparkle']   // 0.3.10d
 ];
 /* Atouts (0.1.2a) : un seul par personne, reçu à la naissance par tout le monde, visible seulement dans la fiche.
    [id, fr masc., fr fém., en, icône, effet fr, effet en] */
@@ -5366,7 +5452,15 @@ const INTERESTS = [
  ['graffeur','Graffeur','Graffeuse','Graffiti artist','Graffiti artist','palette',1980,9999],['starwars','Fan de séries','Fan de séries','TV series fan','TV series fan','film',1960,9999],
  ['fanof',"Fan d'une célébrité de la famille","Fan d'une célébrité de la famille",'Fan of a family celebrity','Fan of a family celebrity','sparkle',1500,9999],
  ['comics','Fan de comics','Fan de comics','Comics fan','Comics fan','book',1938,9999],['streamex','Streameur extra-planétaire','Streameuse extra-planétaire','Off-world streamer','Off-world streamer','rocket',2084,9999],
- ['tiktok','Tiktokeur','Tiktokeuse','TikToker','TikToker','phone',2018,2037],['neotiktok','Néo-Tiktokeur','Néo-Tiktokeuse','Neo-TikToker','Neo-TikToker','phone',2037,2087]
+ ['tiktok','Tiktokeur','Tiktokeuse','TikToker','TikToker','phone',2018,2037],['neotiktok','Néo-Tiktokeur','Néo-Tiktokeuse','Neo-TikToker','Neo-TikToker','phone',2037,2087],
+ ['tricot','Tricoteur','Tricoteuse','Knitter','Knitter','shirt',1500,9999],
+ ['yoga','Adepte du yoga','Adepte du yoga','Yoga enthusiast','Yoga enthusiast','sun',1960,9999,true],
+ ['karaoke','Roi du karaoké','Reine du karaoké','Karaoke star','Karaoke star','music',1985,9999],
+ ['abeilles','Apiculteur amateur','Apicultrice amateure','Hobby beekeeper','Hobby beekeeper','leaf',1500,9999],
+ ['origami','Plieur d\'origami','Plieuse d\'origami','Origami folder','Origami folder','puzzle',1900,9999],
+ ['ventriloque','Ventriloque','Ventriloque','Ventriloquist','Ventriloquist','mute',1750,9999],
+ ['ufologue','Chasseur de soucoupes volantes','Chasseuse de soucoupes volantes','Flying saucer hunter','Flying saucer hunter','planet',1947,9999],
+ ['licornes','Chercheur de licornes','Chercheuse de licornes','Unicorn seeker','Unicorn seeker','sparkle',1500,9999]   // 0.3.10d
 ];
 const byId = list => Object.fromEntries(list.map(r => [r[0], r]));
 const INT = byId(INTERESTS);
@@ -5410,6 +5504,7 @@ const RARITY = {                                      // 0.2.2a : Rare (un peu r
      c:new Set(['nanisme','tourette','hpi','aveugle','sourd','muet','delirant','borderline','megalomane','egocentrique','maniaque','autisme_nv']),
      m:new Set(['goutte','teigne','gale','zona','mono','glaucome','acouphenes','polyarthrite','hepatitea','fatiguevr'])}};
 ['synesthesie','albinisme','prosopagnosie'].forEach(x => RARITY.r.c.add(x)); RARITY.e.c.add('oreilleabs');   // 0.3.1a
+['gardienphare','luthier','demineur'].forEach(x => RARITY.r.j.add(x)); ['origami','ventriloque'].forEach(x => RARITY.r.i.add(x)); ['ufologue','licornes'].forEach(x => LEGS.i.add(x)); LEGS.c.add('luminescent');   // 0.3.10d
 const rarityOf = (k, id) => LEGS[k] && LEGS[k].has(id) ? 'l' : RARITY.e[k] && RARITY.e[k].has(id) ? 'e' : RARITY.r[k] && RARITY.r[k].has(id) ? 'r' : 'c';
 const RAR_W = {c:1, r:.25, e:.07, l:0};                  // poids au tirage
 const rarW = (k, id) => k === 'j' && isCJ(id) ? 1.15 : RAR_W[rarityOf(k, id)] * (k === 'j' && id === 'policier' && S && S.saga ? 1.1 : 1);   // 0.3.10a : policier un peu plus fréquent en Saga   // 0.3.7a : métiers sur mesure, un peu plus fréquents
@@ -5526,7 +5621,11 @@ const MILDS = [
  ['glaucome','Glaucome','Glaucoma',1500,2100,9125,12775,{minA:40}],['cholesterol','Excès de cholestérol','High cholesterol',1900,2100,9125,12775,{minA:30}],
  ['allergiesynth','Allergie aux protéines synthétiques','Synthetic protein allergy',2040,2100,90,700,{}],['fatiguevr','Fatigue de réalité virtuelle','VR fatigue',2040,2100,60,400,{minA:10}],
  ['dysgravite','Dysgravité','Dysgravity',2080,2100,120,900,{}],['rejetimplant',"Rejet d'implant neuronal",'Neural implant rejection',2080,2100,90,600,{minA:16}],
- ['covid','Covid-19','Covid-19',2019,2024,120,540,{special:true}]
+ ['covid','Covid-19','Covid-19',2019,2024,120,540,{special:true}],
+ ['scarlatine','Scarlatine','Scarlet fever',1500,2100,60,120,{maxA:14}],
+ ['calculs','Calculs rénaux','Kidney stones',1500,2100,60,240,{minA:25}],
+ ['apnee','Apnée du sommeil','Sleep apnoea',1965,2100,365,1800,{minA:35}],
+ ['pouce','Pouce du texteur','Texting thumb',2000,2100,60,300,{minA:12}]   // 0.3.10d
 ];
 const MILD = byId(MILDS);
 /* Mode Royal : ce que fait le roi (ou la reine) à la place d'un métier — [id, fr, en, icône] */
@@ -5758,7 +5857,10 @@ const DISEASES = [
  ['paludisme','Paludisme','du paludisme','malaria',1500,2100,7,60,.08],
  ['grippeaviaire','Grippe aviaire','de la grippe aviaire','bird flu',1997,2100,7,30,.06],
  ['bpco','BPCO',"d'une BPCO",'COPD',1900,2100,365,2900,.03,{minA:40}],
- ['rage','Rage','de la rage','rabies',1500,2100,7,30,.02]
+ ['rage','Rage','de la rage','rabies',1500,2100,7,30,.02],
+ ['foudre','Foudroiement','de la foudre','a lightning strike',1500,2100,1,1,0,{minA:4}],
+ ['avalanche','Avalanche','d\'une avalanche','an avalanche',1500,2100,1,1,0,{minA:8}],
+ ['trottinette','Accident de trottinette électrique','d\'un accident de trottinette électrique','an electric scooter crash',2017,2100,1,1,0,{minA:12,maxA:75}]   // 0.3.10d
 ];
 // guerres : la mortalité de la famille augmente de 35 % — [début a,m,j, fin a,m,j, fr, en]
 const WARS = [[1500,0,1,1559,3,3,"Guerres d'Italie",'Italian Wars'],[1562,2,1,1598,3,13,'Guerres de Religion','Wars of Religion'],
@@ -5808,7 +5910,7 @@ function pickWarCause(p, day){
 const DZ = byId(DISEASES);
 // accidents et événements soudains : on en est « victime », on n'en est pas « atteint »
 const EVENTS = new Set(['piranhas','sucuri','troll','kraken','latrines','tsunami','cobaye','sportx','combat','noyade','asteroide','mortderire','cocotier','orgorge','electrocution','hydrocution','incendie','chutefatale','etouffement','spatial','mortcerebrale','embolie','domestique','charrette','route','route2','accident_alcool','bagarre_casino','rapt_casino','overdose_lsd','badtrip',
-  'overdose_ecstasy','nanorobots','rage_jeux','cyn_fusion','arret_cafe','infarctus_tabac','infarctus_cannabis','avc','avc_tabac','avc_alcool','avc_cannabis']);
+  'overdose_ecstasy','nanorobots','rage_jeux','cyn_fusion','arret_cafe','infarctus_tabac','infarctus_cannabis','avc','avc_tabac','avc_alcool','avc_cannabis','foudre','avalanche','trottinette']);
 function pickDisease(p, day){
   const y = dataYear(yearOf(day)), A = ageAt(p, day);
   const safe = hasAtout(p,'intel') ? ['domestique','charrette','route','route2','spatial'] : [];      // atout Intelligence
@@ -6151,6 +6253,7 @@ fr:{
   skin_vwave:'Vaporwave', skin_coral:'Corail', shop_coral:'Thème Corail', shop_coral_d:"Plonge dans les abysses : une eau profonde et sombre, illuminée de bioluminescence.",
   skin_locked_vwave:'Se débloque quand un membre de la famille est fan de vaporwave.', skin_locked_coral:"S'achète dans la boutique pour 3 400 Cyn.",
   skin_parch:'Parchemin ancestral', skin_celeste:'Or céleste', skin_locked_parch:'Se débloque au niveau 30 du compte.', skin_locked_celeste:'Se débloque au niveau 99 du compte.', skin_how_parch:'Récompense du niveau 30 du compte.', skin_how_celeste:'Récompense du niveau 99 du compte : la légende.', skin_mini:'Minimaliste', skin_minidark:'Minimaliste sombre', skin_locked_mini:'Se débloque en gagnant une partie en Versus.', skin_how_mini:'A été débloqué en gagnant une partie en Versus.', skin_how_minidark:'A été débloqué en gagnant une partie en Versus.',
+  skin_glitter:'Glitter', skin_locked_glitter:'Un secret bien gardé.', skin_how_glitter:'A été débloqué en découvrant un secret.', log_glitter_skin:()=>'Secret découvert ! Le thème Glitter est débloqué dans le menu Thèmes.',
   skin_donjon:'Dungeon synth', skin_locked_donjon:()=>`Se débloque quand 10 personnes de la famille meurent en 5 ans. Ton record : ${Math.min(10, UNL.donDead || 0)}/10.`, skin_how_donjon:'A été débloqué quand la famille a perdu 10 personnes en 5 ans.', log_donjon_skin:()=>'10 morts en 5 ans… Le thème Dungeon synth est débloqué dans le menu Thèmes.',
   log_mini_skin:()=>'Victoire en Versus ! Les thèmes Minimaliste et Minimaliste sombre sont débloqués dans le menu Thèmes.', skin_bain:"Bain d'étoile", skin_locked_bain:"S'achète dans la boutique pour 10 000 Cyn.", skin_how_bain:"A été débloqué en l'achetant dans la boutique (10 000 Cyn).",
   shop_bain:"Thème Bain d'étoile", shop_bain_d:"Plonge dans une pluie d'étoiles vivante : un vrai ciel animé, des étoiles filantes, de la poussière d'étoiles au bout des doigts et une musique céleste.",
@@ -6674,6 +6777,7 @@ en:{
   skin_vwave:'Vaporwave', skin_coral:'Coral', shop_coral:'Coral theme', shop_coral_d:'Dive into the abyss: deep, dark water lit by bioluminescence.',
   skin_locked_vwave:'Unlocks when a family member is a vaporwave fan.', skin_locked_coral:'Buy it in the shop for 3,400 Cyn.',
   skin_parch:'Ancestral parchment', skin_celeste:'Celestial gold', skin_locked_parch:'Unlocks at account level 30.', skin_locked_celeste:'Unlocks at account level 99.', skin_how_parch:'Account level 30 reward.', skin_how_celeste:'Account level 99 reward: the legend.', skin_mini:'Minimalist', skin_minidark:'Minimalist dark', skin_locked_mini:'Unlock it by winning a Versus game.', skin_how_mini:'Unlocked by winning a Versus game.', skin_how_minidark:'Unlocked by winning a Versus game.',
+  skin_glitter:'Glitter', skin_locked_glitter:'A well-kept secret.', skin_how_glitter:'Unlocked by discovering a secret.', log_glitter_skin:()=>'Secret found! The Glitter theme is now available in the Themes menu.',
   skin_donjon:'Dungeon synth', skin_locked_donjon:()=>`Unlocks when 10 family members die within 5 years. Your record: ${Math.min(10, UNL.donDead || 0)}/10.`, skin_how_donjon:'Unlocked when the family lost 10 people within 5 years.', log_donjon_skin:()=>'10 deaths in 5 years… The Dungeon synth theme is now available in the Themes menu.',
   log_mini_skin:()=>'Versus victory! The Minimalist and Minimalist dark themes are now available in the Themes menu.', skin_bain:'Starbath', skin_locked_bain:'Buy it in the shop for 10,000 Cyn.', skin_how_bain:'Unlocked by buying it in the shop (10,000 Cyn).',
   shop_bain:'Starbath theme', shop_bain_d:'Dive into a living rain of stars: a real animated sky, shooting stars, stardust at your fingertips and celestial music.',
@@ -7195,6 +7299,7 @@ TX.de = {
   skin_vwave:'Vaporwave', skin_coral:'Koralle', shop_coral:'Design Koralle', shop_coral_d:'Tauche in die Tiefsee: dunkles, tiefes Wasser voller Biolumineszenz.',
   skin_locked_vwave:'Wird freigeschaltet, wenn ein Familienmitglied Vaporwave-Fan ist.', skin_locked_coral:'Im Shop für 3.400 Cyn erhältlich.',
   skin_mini:'Minimalistisch', skin_minidark:'Minimalistisch dunkel', skin_locked_mini:'Wird durch einen Sieg im Versus-Modus freigeschaltet.', skin_how_mini:'Freigeschaltet durch einen Sieg im Versus-Modus.', skin_how_minidark:'Freigeschaltet durch einen Sieg im Versus-Modus.',
+  skin_glitter:'Glitter', skin_locked_glitter:'Ein gut gehütetes Geheimnis.', skin_how_glitter:'Durch ein entdecktes Geheimnis freigeschaltet.', log_glitter_skin:()=>'Geheimnis entdeckt! Das Design Glitter ist jetzt im Design-Menü verfügbar.',
   skin_donjon:'Dungeon synth', skin_locked_donjon:()=>`Wird freigeschaltet, wenn 10 Familienmitglieder in 5 Jahren sterben. Dein Rekord: ${Math.min(10, UNL.donDead || 0)}/10.`, skin_how_donjon:'Freigeschaltet, als die Familie in 5 Jahren 10 Menschen verlor.', log_donjon_skin:()=>'10 Tote in 5 Jahren… Das Design Dungeon synth ist jetzt im Design-Menü verfügbar.',
   log_mini_skin:()=>'Versus-Sieg! Die Designs Minimalistisch und Minimalistisch dunkel sind jetzt im Design-Menü verfügbar.', skin_bain:'Sternenbad', skin_locked_bain:'Im Shop für 10.000 Cyn erhältlich.', skin_how_bain:'Freigeschaltet durch Kauf im Shop (10.000 Cyn).',
   shop_bain:'Design Sternenbad', shop_bain_d:'Tauche ein in einen lebendigen Sternenregen: ein echter animierter Himmel, Sternschnuppen, Sternenstaub an den Fingerspitzen und himmlische Musik.',
@@ -7719,6 +7824,7 @@ TX.es = {
   skin_vwave:'Vaporwave', skin_coral:'Coral', shop_coral:'Tema Coral', shop_coral_d:'Sumérgete en el abismo: aguas profundas y oscuras iluminadas por la bioluminiscencia.',
   skin_locked_vwave:'Se desbloquea cuando alguien de la familia es fan del vaporwave.', skin_locked_coral:'Cómpralo en la tienda por 3400 Cyn.',
   skin_mini:'Minimalista', skin_minidark:'Minimalista oscuro', skin_locked_mini:'Se desbloquea ganando una partida en Versus.', skin_how_mini:'Desbloqueado al ganar una partida en Versus.', skin_how_minidark:'Desbloqueado al ganar una partida en Versus.',
+  skin_glitter:'Glitter', skin_locked_glitter:'Un secreto bien guardado.', skin_how_glitter:'Desbloqueado al descubrir un secreto.', log_glitter_skin:()=>'¡Secreto descubierto! El tema Glitter ya está disponible en el menú Temas.',
   skin_donjon:'Dungeon synth', skin_locked_donjon:()=>`Se desbloquea cuando 10 personas de la familia mueren en 5 años. Tu récord: ${Math.min(10, UNL.donDead || 0)}/10.`, skin_how_donjon:'Desbloqueado cuando la familia perdió a 10 personas en 5 años.', log_donjon_skin:()=>'10 muertes en 5 años… El tema Dungeon synth ya está disponible en el menú Temas.',
   log_mini_skin:()=>'¡Victoria en Versus! Los temas Minimalista y Minimalista oscuro ya están disponibles en el menú Temas.', skin_bain:'Baño de estrellas', skin_locked_bain:'Cómpralo en la tienda por 10 000 Cyn.', skin_how_bain:'Desbloqueado al comprarlo en la tienda (10 000 Cyn).',
   shop_bain:'Tema Baño de estrellas', shop_bain_d:'Sumérgete en una lluvia de estrellas viva: un cielo animado de verdad, estrellas fugaces, polvo de estrellas en la punta de los dedos y música celestial.',
@@ -8490,6 +8596,17 @@ Object.assign(ESx.track, esStr("humgrec:Humanidades · latín y griego|gensci:Se
 Object.assign(DEx.cond, {synesthesie:['Synästhesie','Synästhesie'], daltonisme:['Farbenblindheit','Farbenblindheit'], oreilleabs:['Absolutes Gehör','Absolutes Gehör'], ambidextre:['Beidhänder','Beidhänderin'],
   somnambule:['Schlafwandler','Schlafwandlerin'], prosopagnosie:['Gesichtsblindheit','Gesichtsblindheit'], aphantasie:['Aphantasie','Aphantasie'], albinisme:['Albinismus','Albinismus']});
 Object.assign(ESx.cond, esPairs("synesthesie:Sinestesia|daltonisme:Daltonismo|oreilleabs:Oído absoluto|ambidextre:Ambidiestro/Ambidiestra|somnambule:Sonámbulo/Sonámbula|prosopagnosie:Prosopagnosia|aphantasie:Afantasía|albinisme:Albinismo"));
+/* 0.3.10d : nouveaux contenus */
+Object.assign(DEx.job, {pompier:['Feuerwehrmann','Feuerwehrfrau'], fleuriste:['Florist','Floristin'], bibliothecaire:['Bibliothekar','Bibliothekarin'], opticien:['Optiker','Optikerin'], controleurciel:['Fluglotse','Fluglotsin'], remouleur:['Scherenschleifer','Scherenschleiferin'], maitrenageur:['Bademeister','Bademeisterin'], gardienphare:['Leuchtturmwärter','Leuchtturmwärterin'], luthier:['Geigenbauer','Geigenbauerin'], demineur:['Minenräumer','Minenräumerin']});
+Object.assign(DEx.int, {tricot:['Stricker','Strickerin'], yoga:['Yoga-Fan','Yoga-Fan'], karaoke:['Karaoke-König','Karaoke-Königin'], abeilles:['Hobbyimker','Hobbyimkerin'], origami:['Origami-Falter','Origami-Falterin'], ventriloque:['Bauchredner','Bauchrednerin'], ufologue:['Ufojäger','Ufojägerin'], licornes:['Einhornsucher','Einhornsucherin']});
+Object.assign(DEx.cond, {hypersensible:['Hochsensibel','Hochsensibel'], misophonie:['Misophonie','Misophonie'], luminescent:['Leuchtende Haut','Leuchtende Haut']});
+Object.assign(DEx.mild, {scarlatine:'Scharlach', calculs:'Nierensteine', apnee:'Schlafapnoe', pouce:'Handydaumen'});
+Object.assign(DEx.dz, {foudre:['Blitzschlag','einem Blitzschlag'], avalanche:['Lawine','einer Lawine'], trottinette:['E-Scooter-Unfall','einem E-Scooter-Unfall']});
+Object.assign(ESx.job, {pompier:['Bombero','Bombera'], fleuriste:['Florista','Florista'], bibliothecaire:['Bibliotecario','Bibliotecaria'], opticien:['Óptico','Óptica'], controleurciel:['Controlador aéreo','Controladora aérea'], remouleur:['Afilador','Afiladora'], maitrenageur:['Socorrista','Socorrista'], gardienphare:['Farero','Farera'], luthier:['Lutier','Lutier'], demineur:['Artificiero','Artificiera']});
+Object.assign(ESx.int, {tricot:['Tejedor','Tejedora'], yoga:['Aficionado al yoga','Aficionada al yoga'], karaoke:['Rey del karaoke','Reina del karaoke'], abeilles:['Apicultor aficionado','Apicultora aficionada'], origami:['Origamista','Origamista'], ventriloque:['Ventrílocuo','Ventrílocua'], ufologue:['Cazador de ovnis','Cazadora de ovnis'], licornes:['Buscador de unicornios','Buscadora de unicornios']});
+Object.assign(ESx.cond, {hypersensible:['Hipersensible','Hipersensible'], misophonie:['Misofonía','Misofonía'], luminescent:['Piel luminiscente','Piel luminiscente']});
+Object.assign(ESx.mild, {scarlatine:'Escarlatina', calculs:'Cálculos renales', apnee:'Apnea del sueño', pouce:'Pulgar del móvil'});
+Object.assign(ESx.dz, {foudre:['Fulminación por un rayo','un rayo'], avalanche:['Avalancha','una avalancha'], trottinette:['Accidente de patinete eléctrico','un accidente de patinete eléctrico']});
 Object.assign(ESx.warn, {'Guerre de Hollande':'Guerra franco-neerlandesa', "Guerre de la Ligue d'Augsbourg":'Guerra de los Nueve Años', "Guerre de Succession d'Espagne":'Guerra de Sucesión Española',
   "Guerre de Succession d'Autriche":'Guerra de Sucesión Austriaca', 'Révolution brabançonne':'Revolución de Brabante', 'Guerre de la Première Coalition':'Guerra de la Primera Coalición',
   'Campagne de Belgique et Waterloo':'La campaña de Waterloo', 'Révolution belge':'Revolución belga', 'Guerre de Corée':'Guerra de Corea', 'Guerre de la mer du Nord':'Guerra del mar del Norte'});
@@ -10900,6 +11017,7 @@ const JOB_TIER = Object.assign({},
   [2.6,'biomedecin novaphysiste depute'],[2.8,'dentiste medecin juge senateur'],[3,'mathquant fusion genetique psychiatre endocrino avocat entrepreneur pilotejet lunaire'],
   [3.2,'nanomedecin notaire astronaute'],[3.5,'ambassadeur'],[3.6,'neurologue'],[4,'tradercrypto ministre'],[4.2,'chirurgien'],[5,'investisseur premierministre'],[6,'president'],[7,'pdg']]
   .map(([k, ids]) => Object.fromEntries(ids.split(' ').map(id => [id, k]))));
+Object.assign(JOB_TIER, {pompier:1.1, fleuriste:0.8, bibliothecaire:1.1, opticien:1.4, controleurciel:2.2, remouleur:0.72, maitrenageur:0.9, gardienphare:0.9, luthier:1.2, demineur:1.9});   // 0.3.10d
 Object.assign(JOB_TIER, {seringueiro:.65, garimpeiro:.9, vaqueiro:.72, gaucho:.8, cafeicultor:1.4, canne:.65, sambista:1, capoeirista:1, carnavalesco:1.3, feirante:.9,
   jangadeiro:.72, bandeirante:1.2, tropeiro:.8, brpetro:1.8, guideamaz:1.1, bioethanol:2, gardeforet:1.2});   // 0.2.5a : Brésil
 Object.assign(JOB_TIER, {compagnon:1.2, paludier:.72, garconcafe:.72, chcomplic:1.7, chpostauto:.9, chfuni:.9, chcouteau:.9, chcabane:.8,
@@ -11193,7 +11311,7 @@ function feastHud(){                                       // la barre de temps 
   const box = $('#fBox'); if(!box) return; if(!feastOn()){ box.hidden = true; return; }
   if(S.cust.tools.freeze) while(S.cust.fnext <= S.t) S.cust.fnext = feastNext(S.cust.fnext);
   const rem = Math.max(0, S.cust.fnext - S.t) / 365.2425, k = Math.max(0, Math.min(1, 1 - rem / 5));
-  box.hidden = false; $('#fTxt').textContent = FL(`La Faucheuse dans ${feastTxt()}`, `The Reaper in ${feastTxt()}`); $('#fFill').style.width = Math.max(0, Math.min(100, 100 - rem / FEAST_Y * 100)).toFixed(1) + '%';
+  box.hidden = false; const tx = `<span class="fl">${FL('La Faucheuse dans', 'The Reaper in')} </span>${esc(feastTxt())}`, ft = $('#fTxt'); if(ft.dataset.v !== tx){ ft.dataset.v = tx; ft.innerHTML = tx; } $('#fFill').style.width = Math.max(0, Math.min(100, 100 - rem / FEAST_Y * 100)).toFixed(1) + '%';
   box.classList.toggle('near', k > 0); box.style.setProperty('--k', k.toFixed(2)); if(rem < 8) reapPrep();
 }
 function custGoalVal(k){
@@ -13107,7 +13225,7 @@ const Reaper = (() => {
       if(t > G && !calm){ const a = .10 * Math.exp(-(t - G) * 7) + (v > 0 ? .035 * Math.exp(-v * 1.7) : 0) + .006 * sk; o.off = [o.off[0] + a * Math.sin(t * 97), o.off[1] + a * Math.cos(t * 89)]; }
       cam(o, [[13.0], [13.9, [.7, 2.35, 7.3], [.05, 1.95, .4]], [14.5, [.95, 2.7, 7.6], [-.05, 1.05, 1.3]], [15.0, [.70, 2.0, 7.0], [-.1, 1.0, 1.4]], [15.6, [.10, 1.5, 4.4], [0, 2.72, 0], .7], [16.3, [-.08, 1.45, 4.0], [0, 2.80, 0], .7], [16.6, [0, 1.9, 8.8], [0, 2.35, .3]], [18, [0, 2.1, 9.0], [0, 2.1, .3]], [21, [0, 2.2, 9.6], [0, 2.0, .3]]], t, asp);
     }];
-  /* ---- trop de clics : il s'arrête et s'excuse. say = {l: [[début, durée, geste]], e: départ, w: s'en va au loin} ---- */
+  /* ---- il s'arrête et s'excuse. say = {l: [[début, durée, geste]], e: départ, w: s'en va au loin} ---- */
   const GES = {                                             // geste : [main gauche, coude, tête à gauche ou à droite, tête en haut ou en bas]
     scratch: s => [[.60, 3.12 + .035 * Math.sin(s * 17), .20], [1, .1, -.2], .10 * Math.sin(s * 5), -.05], heart: () => [[.14, 2.10, .70], [.8, -.6, -.1], 0, -.31], wave: s => [[1.12 + .17 * Math.sin(s * 9), 2.92, .52], [.8, -.8, -.1], 0, 0],
     sad: () => [[.74, 1.30, .36], [.6, -.8, -.2], .06, -.36], phone: s => [[.44, 2.84, .42], [1, -.55, 0], -.26, -.06 + .03 * Math.sin(s * 7)], shrug: s => [[1.14, 1.98 + .05 * Math.sin(s * 5), .66], [.5, -1, -.2], .20, .04], point: s => [[.46, 2.42, 1.16 + .04 * Math.sin(s * 8)], [.9, -.6, 0], 0, -.10], still: () => [HOLD, [.6, -.8, -.2], 0, 0]};
@@ -13294,7 +13412,6 @@ function reapFrame(now){
   if(t >= REAP_END){ reapEnd(); return; }
   requestAnimationFrame(reapFrame);
 }
-/* 0.3.10b : à partir du 10e clic, chaque clic a une petite chance de l'interrompre ; elle s'excuse et repart, personne n'est touché */
 const REAP_POKES = 10, REAP_GIVEUP = .025, reapSy = () => (performance.now() - REAP.sy.p) / 1000;
 const REAP_TTL = [['La Faucheuse a frappé', 'The Reaper has struck'], ['20 naturel !', 'Natural 20!'], ['Le puits gagne toujours', 'The well always wins'], ['La Faucheuse est vexée', 'The Reaper is offended']];
 const REAP_SAY = [                                         // 0.3.10c : sept discours, à égalité ; [français, anglais, geste]
@@ -13350,6 +13467,7 @@ function reapEnd(){
   if(r.src && !r.sy){ try{ const c = sfx.ctx(); r.g.gain.setTargetAtTime(0, c.currentTime, .12); r.src.stop(c.currentTime + .7); }catch(e){} }
   sfx.setMuted(!SET.sound); music.setOn(SET.sound); lastTick = performance.now();
   if(Reaper.error()){ el.remove(); reapPre = 0; }          // carte graphique perdue : on repart d'une scène neuve la prochaine fois
+  if(r.sy) unlockSkin('glitter');
   dirty = true; save();
 }
 
@@ -15949,8 +16067,8 @@ function openAlbum(k, re){
 }
 
 /* ================= Paramètres & personnalisation ================= */
-const SKINS = ['aqua','orange','xp','vapor','vwave','arcade','kid','pastel','night','moon','galaxy','coral','hacker','cyber','dark','goth','donjon','gold','bain','mini','minidark','parch','celeste'];
-const SKIN_LOCK = {donjon:'skin_locked_donjon', parch:'skin_locked_parch', celeste:'skin_locked_celeste', mini:'skin_locked_mini', minidark:'skin_locked_mini', bain:'skin_locked_bain', vwave:'skin_locked_vwave', arcade:'skin_locked_arcade', coral:'skin_locked_coral', hacker:'skin_locked_hacker', cyber:'skin_locked_cyber', pastel:'skin_locked_pastel', moon:'skin_locked_moon', galaxy:'skin_locked_galaxy', goth:'skin_locked_goth', gold:'skin_locked', night:'skin_locked_night', vapor:'skin_locked_neon', kid:'skin_locked_kid', orange:'skin_locked_orange', dark:'skin_locked_dark', xp:'skin_locked_xp'};
+const SKINS = ['aqua','orange','xp','vapor','vwave','arcade','kid','pastel','night','moon','galaxy','coral','hacker','cyber','dark','goth','donjon','glitter','gold','bain','mini','minidark','parch','celeste'];
+const SKIN_LOCK = {glitter:'skin_locked_glitter', donjon:'skin_locked_donjon', parch:'skin_locked_parch', celeste:'skin_locked_celeste', mini:'skin_locked_mini', minidark:'skin_locked_mini', bain:'skin_locked_bain', vwave:'skin_locked_vwave', arcade:'skin_locked_arcade', coral:'skin_locked_coral', hacker:'skin_locked_hacker', cyber:'skin_locked_cyber', pastel:'skin_locked_pastel', moon:'skin_locked_moon', galaxy:'skin_locked_galaxy', goth:'skin_locked_goth', gold:'skin_locked', night:'skin_locked_night', vapor:'skin_locked_neon', kid:'skin_locked_kid', orange:'skin_locked_orange', dark:'skin_locked_dark', xp:'skin_locked_xp'};
 function skinHint(v){                                 // thème bloqué : on explique comment le débloquer
   const h = $('#skinHint'); if(!h) return;
   h.innerHTML = `${icon('lock')}<span><b>${esc(t('skin_' + v))}</b> · ${esc(t(SKIN_LOCK[v]))}</span>`; h.hidden = false;
@@ -15961,13 +16079,13 @@ function skinGot(v){                                  // thème débloqué chois
   h.innerHTML = `${icon('trophy')}<span><b>${esc(t('skin_' + v))}</b> · ${esc(t('skin_how_' + v))}</span>`; h.hidden = false;
   h.classList.remove('pop'); void h.offsetWidth; h.classList.add('pop');
 }
-const skinLocked = s => (s === 'parch' && accLv() < 30) || (s === 'celeste' && accLv() < 99) || ((s === 'mini' || s === 'minidark') && !UNL.mini) || (s === 'bain' && !UNL.bain) || (s === 'vwave' && !UNL.vwave) || (s === 'arcade' && !UNL.arcade) || (s === 'coral' && !UNL.coral) || (s === 'hacker' && !UNL.hacker) || (s === 'cyber' && !UNL.cyber) || (s === 'pastel' && !UNL.pastel) || (s === 'moon' && !UNL.moon) || (s === 'galaxy' && !UNL.galaxy) || (s === 'xp' && !UNL.xp) || (s === 'goth' && !UNL.goth) || (s === 'donjon' && !UNL.donjon) || (s === 'dark' && !UNL.dark) || (s === 'orange' && !UNL.orange) || (s === 'gold' && !goldUnlocked()) || (s === 'night' && !UNL.night) || (s === 'vapor' && !UNL.neon) || (s === 'kid' && !UNL.kid);
+const skinLocked = s => (s === 'parch' && accLv() < 30) || (s === 'celeste' && accLv() < 99) || ((s === 'mini' || s === 'minidark') && !UNL.mini) || (s === 'bain' && !UNL.bain) || (s === 'vwave' && !UNL.vwave) || (s === 'arcade' && !UNL.arcade) || (s === 'coral' && !UNL.coral) || (s === 'hacker' && !UNL.hacker) || (s === 'cyber' && !UNL.cyber) || (s === 'pastel' && !UNL.pastel) || (s === 'moon' && !UNL.moon) || (s === 'galaxy' && !UNL.galaxy) || (s === 'xp' && !UNL.xp) || (s === 'goth' && !UNL.goth) || (s === 'donjon' && !UNL.donjon) || (s === 'glitter' && !UNL.glitter) || (s === 'dark' && !UNL.dark) || (s === 'orange' && !UNL.orange) || (s === 'gold' && !goldUnlocked()) || (s === 'night' && !UNL.night) || (s === 'vapor' && !UNL.neon) || (s === 'kid' && !UNL.kid);
 function unlockSkin(key){                            // Néon (16 générations), Enfantin (quadruplés)
   if(UNL[key] || VSH || (S && S.creative)) return; UNL[key] = true; store.set(UNL_KEY, JSON.stringify(UNL));
   setTimeout(() => { toast({d: S ? today() : 0, kind:'star', k: key + '_skin', a:[]}); sfx.ach(); }, 1500);
 }
 if(ACH.quads && !UNL.kid){ UNL.kid = true; store.set(UNL_KEY, JSON.stringify(UNL)); }   // déjà eu des quadruplés avant la 0.1.3a
-const DARK_SKINS = new Set(['dark', 'goth', 'donjon', 'moon', 'galaxy', 'hacker', 'cyber', 'vwave', 'coral', 'arcade', 'bain', 'minidark']);   // 0.3.7c : thèmes sombres → :root[data-dark] dans le CSS
+const DARK_SKINS = new Set(['dark', 'goth', 'donjon', 'glitter', 'moon', 'galaxy', 'hacker', 'cyber', 'vwave', 'coral', 'arcade', 'bain', 'minidark']);   // 0.3.7c : thèmes sombres → :root[data-dark] dans le CSS
 const setSkin = (el, sk) => { el.dataset.skin = sk; el.toggleAttribute('data-dark', DARK_SKINS.has(sk)); };
 function applySettings(){
   setSkin(document.documentElement, skinLocked(SET.skin) ? 'aqua' : SET.skin);
@@ -15976,7 +16094,7 @@ function applySettings(){
   $('#mnavMap').hidden = !SET.map;
   if(S && !$('#game').hidden){ if(!SET.map && mtab === 'map') setMobileTab('tree'); setView(curView); renderSide(); }
   document.body.classList.toggle('no-deco', !SET.deco);
-  setTimeout(() => { if(window.bainSync) window.bainSync(); if(window.donSync) window.donSync(); }, 0);   // 0.2.3d : vidéos du thème Bain d'étoile
+  setTimeout(() => { if(window.bainSync) window.bainSync(); if(window.donSync) window.donSync(); if(window.gliSync) window.gliSync(); }, 0);   // 0.2.3d : vidéos du thème Bain d'étoile
   document.documentElement.classList.toggle('noanim', !SET.anim);     // Vidéo et graphismes : animations coupées
   document.documentElement.classList.toggle('noblur', !SET.blur);     // … et verre dépoli coupé (plus léger pour la carte graphique)
   const D = window.cyngeneticDesktop; if(D && D.setZoom) D.setZoom(1);   // 0.1.9d : plus de « taille de l'interface » (remplacée par la résolution)
@@ -16642,7 +16760,7 @@ function devDo(v){
     case 'cyn10k': return give(10000);
     case 'cyn100k': return give(100000);
     case 'cyn0': payCyn(CYN); return 'Cyn remis à 0';
-    case 'themes': ['mini','bain','vwave','arcade','coral','hacker','cyber','pastel','moon','galaxy','orange','xp','dark','neon','kid','night','goth','donjon'].forEach(k => { UNL[k] = true; }); UNL.kills = Math.max(UNL.kills || 0, 50); store.set(UNL_KEY, JSON.stringify(UNL)); return 'Thèmes débloqués';
+    case 'themes': ['mini','bain','vwave','arcade','coral','hacker','cyber','pastel','moon','galaxy','orange','xp','dark','neon','kid','night','goth','donjon','glitter'].forEach(k => { UNL[k] = true; }); UNL.kills = Math.max(UNL.kills || 0, 50); store.set(UNL_KEY, JSON.stringify(UNL)); return 'Thèmes débloqués';
     case 'achall': ACHS.forEach(a => { if(!ACH[a[0]]) ACH[a[0]] = {y: S ? yearOf(S.t) : null, f:'dev'}; }); store.set(ACH_KEY, JSON.stringify(ACH)); return 'Tous les succès débloqués (sans Cyn)';
     case 'achreset': Object.keys(ACH).forEach(k => delete ACH[k]); store.set(ACH_KEY, JSON.stringify(ACH)); return 'Succès effacés';
     case 'albfull': ALB_CATS.forEach(([k]) => albItems(k).forEach(x => { if(!ALB[k][x.id]){ ALB.n = (ALB.n || 1) + 1; ALB[k][x.id] = ALB.n; } })); store.set(ALB_KEY, JSON.stringify(ALB)); return 'Album complet';
@@ -16855,6 +16973,114 @@ document.addEventListener('keydown', e => {
   }
   window.donSync = sync;
   addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(sync, 250); });
+})();
+
+/* ================= 0.3.10d : thème Glitter ================= */
+// Le ciel vient de Paillettes (Paillettes/index.html) : un décor lisse, des paillettes qui scintillent grain par grain,
+// puis halo, étoiles, aberration chromatique et lignes VHS. Dix images calculées une fois, puis simplement affichées en boucle.
+(() => {
+  const box = $('#glifx'), cv = box.querySelector('canvas'), out = cv.getContext('2d'), F = 10; let key = '', job = 0, timer = 0, fr = [], n = 0;
+  const RIVER = [0,28,52,120,195,240,285], LIGHTS = [0,40,58,120,190,280,320], TAU = 6.2832;
+  const mk = (w, h = w) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+  const rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const one = (r, a) => a[Math.floor(r() * a.length)], hsl = (h, s, l, a = 1) => `hsla(${h},${s}%,${l}%,${a})`, disc = (x, X, Y, R) => { x.beginPath(); x.arc(X, Y, R, 0, 7); x.fill(); };
+  const rgb = h => { const f = m => { const k = (m + h / 30) % 12; return 255 * (.5 - .5 * Math.max(-1, Math.min(k - 3, 9 - k, 1))); }; return [f(0), f(8), f(4)]; };
+  function cloud(l, cx, cy, w, h, r){
+    const m = 7 + Math.floor(r() * 6), pf = [];
+    for(let i = 0; i < m; i++){ const t = i / (m - 1), a = Math.sin(Math.PI * t), rad = h * (.35 + .4 * a) * (.8 + r() * .4); pf.push([cx - w / 2 + t * w + (r() - .5) * w * .08, cy - rad * .45 - h * .25 * a * r(), rad]); }
+    l.save(); l.beginPath(); l.rect(cx - w, cy - h * 3, w * 2, h * 3.22); l.clip(); l.fillStyle = '#2a3cff'; for(const [px, py, pr] of pf) disc(l, px, py + pr * .14, pr * 1.05);
+    for(const [px, py, pr] of pf){ const g = l.createRadialGradient(px - pr * .3, py - pr * .4, 0, px, py, pr); g.addColorStop(0, '#fff'); g.addColorStop(.55, '#f4f6ff'); g.addColorStop(1, '#2a3cff'); l.fillStyle = g; disc(l, px, py, pr * .93); }
+    l.restore();
+  }
+  function moon(l, mx, my, R){
+    const g = l.createRadialGradient(mx, my, R * .5, mx, my, R * 2.2); g.addColorStop(0, '#e9eeff55'); g.addColorStop(1, 'transparent'); l.fillStyle = g; disc(l, mx, my, R * 2.2);
+    const M = mk(l.canvas.width, l.canvas.height), m = M.getContext('2d'); m.fillStyle = '#e9eeff'; disc(m, mx, my, R); m.globalCompositeOperation = 'destination-out'; disc(m, mx + R * .45, my - R * .25, R * .9); l.drawImage(M, 0, 0);
+  }
+  function scene(W, h){                                    // dessinée au carré puis recadrée ; H = l'horizon
+    const S = Math.max(W, h), r = rng(7), u = S / 1000, c = mk(S), x = c.getContext('2d'), H = S * (.58 + r() * .06), clouds = [];
+    x.fillStyle = '#000'; x.fillRect(0, 0, S, S);
+    for(let i = 0; i < 4; i++){ const gx = r() * S, gy = r() * S * .6, gr = (200 + r() * 300) * u, g = x.createRadialGradient(gx, gy, 0, gx, gy, gr); g.addColorStop(0, hsl(one(r, LIGHTS), 80, 35, .3)); g.addColorStop(1, 'transparent'); x.fillStyle = g; x.fillRect(0, 0, S, S); }
+    for(let i = 0; i < S * S / 900; i++){ x.fillStyle = r() < .8 ? '#fff' : hsl(r() * 360, 90, 75); const s = Math.max(1, (r() < .9 ? 1.3 : 2.6) * u); x.fillRect(r() * S, r() * S, s, s); }
+    const vis = W < h ? [(1 - W / h) / 2, W / h] : [0, 1];  // téléphone : les éléments restent dans la colonne visible
+    for(let i = 1; i < 6; i++){ const w = (120 + r() * 190) * u * (vis[1] < 1 ? .6 : 1); clouds.push([S * (vis[0] + vis[1] * (i + r()) / 6), S * .2 + r() * (H - S * .3), w, w * .42]); }
+    const [ax, ay, aw] = clouds[1], AR = aw * 1.3; x.lineWidth = 5 * u;
+    [0,30,55,120,200,250,290].forEach((q, i) => { x.strokeStyle = hsl(q, 100, 60, .9); x.beginPath(); x.arc(ax + aw * .45, ay + AR * .15, AR - i * 5 * u, Math.PI * 1.12, Math.PI * 1.75); x.stroke(); });
+    for(const [cx, cy, w, k] of clouds) cloud(x, cx, cy, w, k, r);
+    moon(x, S * (vis[0] + vis[1] * .13), (S - h) * .45 + h * (vis[1] < 1 ? .09 : .2), 58 * u);
+    for(const [cx, cy, w, k] of clouds){ if(r() < .45) continue;
+      for(let X = cx - w * .4; X < cx + w * .4; X += 9 * u){ const len = (40 + r() * 150) * u, hu = one(r, LIGHTS); for(let Y = 0; Y < len; Y += 7 * u){ x.fillStyle = hsl(hu, 100, 62, 1 - Y / len * .8); disc(x, X, cy + k * .25 + Y, (1.2 + r() * 1.6) * u); } } }
+    const f = r() * 6, a1 = S * (.02 + r() * .06), c1 = .45 + r() * .15, a2 = S * (.02 + r() * .06), c2 = .45 + r() * .15;
+    for(const top of [X => H - S * .02 + S * .015 * Math.sin(X / S * 5 + f), X => H + a1 + S * .5 * (X / S / c1) ** 2.2, X => H + a2 + S * .5 * ((S - X) / S / c2) ** 2.2]){
+      const line = () => { for(let X = 0; X <= S; X += 4 * u) x[X ? 'lineTo' : 'moveTo'](X, top(X)); };
+      x.beginPath(); line(); x.lineTo(S, S); x.lineTo(0, S); const g = x.createLinearGradient(0, H, 0, S); g.addColorStop(0, '#0b3008'); g.addColorStop(.35, '#000'); x.fillStyle = g; x.fill(); x.beginPath(); line(); x.strokeStyle = '#62ff3a'; x.lineWidth = 5 * u; x.stroke();
+      for(let i = 0; i < S * 1.2; i++){ const X = r() * S, d = r() ** 2; if(top(X) + d * S * .25 > S) continue; x.fillStyle = r() < .8 ? '#62ff3a' : hsl(one(r, LIGHTS), 100, 65); x.globalAlpha = 1 - d; disc(x, X, top(X) + d * S * .25, 1.3 * u); }
+      x.globalAlpha = 1; }
+    const R = mk(S), q = R.getContext('2d'), ph = r() * 6, pts = [];
+    for(let i = 0; i <= 70; i++){ const t = i / 70; pts.push([S * .5 + S * .12 * Math.sin(t * 3.2 + ph) * (1 - t * .6), S * 1.02 - t * (S * 1.02 - H - 4 * u), S * .36 * (1 - t) ** 1.4 + 6 * u]); }
+    RIVER.forEach((hu, k) => { const K = RIVER.length; q.fillStyle = hsl(hu, 100, 56); q.beginPath(); pts.forEach(([X, Y, w], i) => q[i ? 'lineTo' : 'moveTo'](X + (k / K - .5) * w, Y)); for(let i = pts.length - 1; i >= 0; i--){ const [X, Y, w] = pts[i]; q.lineTo(X + ((k + 1) / K - .5) * w + .6, Y); } q.fill(); });
+    q.globalCompositeOperation = 'source-atop'; q.fillStyle = 'rgba(0,0,0,.55)'; for(let Y = 0; Y < S; Y += 4 * u) q.fillRect(0, Y, S, 1.6 * u); x.drawImage(R, 0, 0);
+    for(let k = 7; k--;){ const gx = r() * S, gy = H + S * .05 + r() * (S - H) * .6; for(let m = 14; m--;){ const X = gx + (r() - .5) * 90 * u, Y = gy + (r() - .5) * 50 * u, L = (2 + r() * 6) * u, g = x.createRadialGradient(X, Y, 0, X, Y, L); g.addColorStop(0, '#fff'); g.addColorStop(.4, hsl(one(r, LIGHTS), 100, 60)); g.addColorStop(1, 'transparent'); x.fillStyle = g; disc(x, X, Y, L); } }
+    for(let k = 9; k--;){ const X = r() * S, Y0 = H + r() * S * .12, hh = (40 + r() * 140) * u, w = (3 + r() * 4) * u, hu = one(r, LIGHTS); for(let Y = 0; Y < hh; Y += 4 * u){ x.fillStyle = hsl(hu + (r() - .5) * 40, 100, 60, (1 - Y / hh) * (.5 + r() * .5)); x.fillRect(X, Y0 - Y, w, 2.2 * u); } }
+    const d = x.getImageData((S - W) / 2 | 0, (S - h) * .45 | 0, W, h).data;
+    for(let p = 0; p < d.length; p += 4){ const l = .3 * d[p] + .59 * d[p + 1] + .11 * d[p + 2]; for(let k = 0; k < 3; k++) d[p + k] = l + (d[p + k] - l) * 1.4; }
+    return d;
+  }
+  function grains(W, H, g){                               // une valeur par grain de paillette
+    const cw = Math.ceil(W / g), m = cw * Math.ceil(H / g), r = rng(0x5bd1e992), fa = () => new Float32Array(m), o = {g, cw, m, ph: fa(), amp: fa(), thr: fa(), kr: fa(), spd: new Uint8Array(m), col: new Uint8Array(m * 3)};
+    for(let i = 0; i < m; i++){ o.ph[i] = r() * TAU; o.amp[i] = r() ** 1.5; o.thr[i] = r() * .5; o.kr[i] = r(); o.spd[i] = r() < .7 ? 1 : 2; o.col.set(rgb(r() * 360), i * 3); }
+    return o;
+  }
+  function twinkle(base, o, W, H, f){
+    const {g, cw, m, ph, amp, thr, kr, spd, col} = o, t = TAU * f / F, B = new Float32Array(m), Z = new Float32Array(m), img = new ImageData(W, H), d = img.data;
+    for(let i = 0; i < m; i++){ const w = (.5 + .5 * Math.cos(ph[i] + t * spd[i])) ** 3; Z[i] = w; B[i] = (.45 + .95 * amp[i]) * (.52 + 1.2 * w); }
+    for(let y = 0, p = 0; y < H; y++){ const row = (y / g | 0) * cw; for(let x = 0; x < W; x++, p += 4){
+      d[p + 3] = 255; const R = base[p], G = base[p + 1], L0 = base[p + 2], L = Math.max(R, G, L0) / 255; if(L < .015) continue;
+      const c = row + (x / g | 0); let b = B[c]; if(L < thr[c]) b *= (L / thr[c]) ** 3;
+      if(kr[c] < .06){ const a = Z[c] * Z[c] * 420 * Math.min(1, L * 2.5); d[p] = R * b + a; d[p + 1] = G * b + a; d[p + 2] = L0 * b + a; }
+      else if(kr[c] < .18){ const q = L * b * .9; d[p] = R * b * .25 + col[c * 3] * q; d[p + 1] = G * b * .25 + col[c * 3 + 1] * q; d[p + 2] = L0 * b * .25 + col[c * 3 + 2] * q; }
+      else { d[p] = R * b; d[p + 1] = G * b; d[p + 2] = L0 * b; } } }
+    return img;
+  }
+  function star4(x, X, Y, s, a, hue){
+    if(a < .02 || s < 1) return; const c = hue == null ? '255,255,255' : rgb(hue).map(v => v * .5 + 128 | 0).join(','); x.save(); x.translate(X, Y); x.globalAlpha = a;
+    let g = x.createRadialGradient(0, 0, 0, 0, 0, s * .35); g.addColorStop(0, `rgba(${c},.9)`); g.addColorStop(1, `rgba(${c},0)`); x.fillStyle = g; disc(x, 0, 0, s * .35);
+    for(const [len, ang] of [[s, 0], [s, Math.PI / 2], [s * .45, Math.PI / 4], [s * .45, -Math.PI / 4]]){ x.save(); x.rotate(ang); const w = Math.max(1, s * .035); g = x.createLinearGradient(-len, 0, len, 0); g.addColorStop(0, `rgba(${c},0)`); g.addColorStop(.5, '#fff'); g.addColorStop(1, `rgba(${c},0)`); x.fillStyle = g; x.beginPath(); x.moveTo(-len, 0); x.lineTo(0, -w); x.lineTo(len, 0); x.lineTo(0, w); x.fill(); x.restore(); }
+    x.restore();
+  }
+  function rays(x, b, f, u){                               // étoile à rayons arc-en-ciel, qui tourne sur elle-même
+    const sp = TAU / b.N, rot = b.rot + 2 * sp * f / F, pulse = 1 + .08 * Math.cos(TAU * f / F); x.save(); x.translate(b.x, b.y);
+    for(let i = 0; i < b.N; i++){ const ang = rot + i * sp, len = b.L * (i % 2 ? .55 : 1) * pulse, w = 3.6 * u * b.L / (100 * u), hu = (ang * 720 / TAU % 360 + 360) % 360, g = x.createLinearGradient(0, 0, len, 0);
+      x.save(); x.rotate(ang); g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(.25, hsl(hu, 100, 65, .9)); g.addColorStop(.6, hsl(hu + 60, 100, 55, .6)); g.addColorStop(1, hsl(hu + 120, 100, 50, 0)); x.fillStyle = g; x.beginPath(); x.moveTo(0, 0); x.lineTo(len * .25, -w); x.lineTo(len, 0); x.lineTo(len * .25, w); x.fill(); x.restore(); }
+    const g = x.createRadialGradient(0, 0, 0, 0, 0, b.L * .25); g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; disc(x, 0, 0, b.L * .25); x.restore();
+  }
+  function image(base, o, fx, W, H, f){
+    const c = mk(W, H), w = c.getContext('2d'), u = Math.max(W, H) / 1000; w.putImageData(twinkle(base, o, W, H, f), 0, 0);
+    w.globalCompositeOperation = 'lighter';                // halo : l'image réduite puis agrandie, un flou qui marche partout
+    for(const [k, a] of [[5, .38], [18, .3]]){ const s = mk(Math.ceil(W / k), Math.ceil(H / k)), y = s.getContext('2d'); y.drawImage(c, 0, 0, s.width, s.height); w.globalAlpha = a; w.drawImage(s, 0, 0, W, H); } w.globalAlpha = 1;
+    for(const b of fx.bu) rays(w, b, f, u); for(const s of fx.sp){ const k = .5 + .5 * Math.cos(TAU * (f / F + s.ph)); star4(w, s.x, s.y, s.s * (.4 + .6 * k), k * k, s.hue); }
+    const src = w.getImageData(0, 0, W, H).data, img = new ImageData(W, H), d = img.data, r = rng(217 + f * 7), gy = f % 5 ? -99 : r() * H | 0, gs = Math.round((r() - .5) * 22 * u), cl = v => v < 0 ? 0 : v >= W ? W - 1 : v;
+    for(let y = 0, p = 0; y < H; y++){ const oy = Math.round(3 * u * (2 * y / H - 1)), dim = y % 3 ? 1 : .66, up = Math.min(H - 1, Math.max(0, y + oy)) * W, dn = Math.min(H - 1, Math.max(0, y - oy)) * W, sh = y >= gy && y < gy + 18 * u ? gs : 0;
+      for(let x = 0; x < W; x++, p += 4){ const e = Math.round(5 * u * (.35 + .65 * (2 * x / W - 1))); d[p] = src[(up + cl(x + sh + e)) * 4] * dim; d[p + 1] = src[(y * W + cl(x + sh)) * 4 + 1] * dim; d[p + 2] = src[(dn + cl(x + sh - e)) * 4 + 2] * dim; d[p + 3] = 255; } }
+    w.putImageData(img, 0, 0); return c;
+  }
+  function tile(){                                         // le semis de paillettes posé sur les boutons et les bandeaux
+    const c = mk(96), x = c.getContext('2d'), r = rng(42); for(let i = 0; i < 190; i++){ x.fillStyle = r() < .5 ? `rgba(255,255,255,${(.25 + r() * .6).toFixed(2)})` : hsl(r() * 360, 100, 78, .25 + r() * .45); const s = r() < .9 ? 1 : 2; x.fillRect(r() * 96 | 0, r() * 96 | 0, s, s); }
+    document.documentElement.style.setProperty('--gtile', `url(${c.toDataURL()})`);
+  }
+  const paint = () => { if(fr[n]) out.drawImage(fr[n], 0, 0); };
+  function sync(){
+    if(document.documentElement.dataset.skin !== 'glitter'){ if(key){ key = ''; job++; clearInterval(timer); fr = []; } return; }
+    const k = Math.max(innerWidth > 700 ? 2 : 1, Math.sqrt(innerWidth * innerHeight / 6e5)), w = Math.ceil(innerWidth / k), h = Math.ceil(innerHeight / k / 90) * 90, move = SET.anim && SET.deco && !reduced;   // hauteur arrondie : la barre d'adresse du téléphone ne fait pas tout recalculer
+    if(key === w + 'x' + h + move) return; key = w + 'x' + h + move; clearInterval(timer); fr = []; n = 0; tile();
+    cv.width = w; cv.height = h; cv.style.height = h * k + 'px';
+    const id = ++job, u = Math.max(w, h) / 1000, base = scene(w, h), o = grains(w, h, 2), r = rng(52), sp = [], bu = [];
+    for(let i = 0; i < 28; i++){ let X, Y; for(let q = 0; q < 30; q++){ X = r() * w | 0; Y = r() * h | 0; const p = (Y * w + X) * 4; if(Math.max(base[p], base[p + 1], base[p + 2]) > 115) break; } sp.push({x: X, y: Y, s: (.5 + r() ** 2) * 70 * u, ph: r(), hue: r() < .6 ? null : r() * 360}); }
+    for(let i = 0; i < 3; i++) bu.push({x: w * (.34 + .28 * i + r() * .06), y: h * (.1 + r() * .42), L: (90 + r() * 110) * u, N: 12 + 2 * Math.floor(r() * 5), rot: r() * 6});
+    const step = () => { if(id !== job) return; const f = fr.length; fr.push(image(base, o, {sp, bu}, w, h, f)); if(!f) paint(); if(!move) return;
+      if(f < F - 1) setTimeout(step, 20); else timer = setInterval(() => { if(document.hidden || REAP) return; n = (n + 1) % F; paint(); }, 100); };
+    step();
+  }
+  window.gliSync = sync; let wait = 0; addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(sync, 250); });
 })();
 
 /* ================= 0.2.3d : thème Bain d'étoile ================= */
@@ -20353,7 +20579,7 @@ const ACT = {
   lang(d){ const wasOpen = modalOpen && $('#modal .setlist'); setLang(d.v); if(wasOpen) openSettings(true); },
   settings(){ openSettings(false); },
   custom(){ openCustOpts('mut'); },
-  skin(d){ if(skinLocked(d.v)){ sfx.refuse(); return; } SET.skin = d.v; saveSet(); applySettings(); sfx.click(); if(d.v === 'gold'){ sfx.fame(); burst(['#ffd000','#ffffff','#ffb300','#fff3a0'], 50); } if(d.v === 'bain'){ sfx.stars(); if(window.bainRain) window.bainRain(); } openThemes(true); },
+  skin(d){ if(skinLocked(d.v)){ sfx.refuse(); return; } SET.skin = d.v; saveSet(); applySettings(); sfx.click(); if(d.v === 'glitter'){ sfx.stars(); burst(['#ff8ad8','#ffd36b','#a6ff8a','#7ce6ff','#b897ff','#ffffff'], 50); } if(d.v === 'gold'){ sfx.fame(); burst(['#ffd000','#ffffff','#ffb300','#fff3a0'], 50); } if(d.v === 'bain'){ sfx.stars(); if(window.bainRain) window.bainRain(); } openThemes(true); },
   themes(){ openThemes(false); },
   legal(d){ const c = custObj(); c.r.legal = +d.v; custSave(c); custApply(); sfx.click(); custRefresh('rules'); },
   rstep(d){ const sl = custSldDef(d.k); if(!sl) return; const c = custObj(), v0 = c.r[d.k] ?? RULES_DEF[d.k]; c.r[d.k] = Math.max(sl[0], Math.min(sl[1], +(v0 + (+d.v) * sl[2]).toFixed(4))); custSave(c); custApply(); sfx.click(); custRefresh(); },

@@ -2,22 +2,27 @@
 
 Jouer : https://azeleonze.github.io/cyngenetic/
 
+## v0.3.10d — 24 décembre 2026
+
+- Fête de la Faucheuse : sur téléphone, la barre de temps tient maintenant sur la ligne des Cyn, et les boutons de l’arbre passent à côté du nom de famille. L’arbre a beaucoup plus de place.
+- 10 métiers : pompier, fleuriste, bibliothécaire, opticien, aiguilleur du ciel, rémouleur et maître-nageur, plus trois rares, gardien de phare, luthier et démineur.
+- 8 centres d’intérêt : tricot, yoga, karaoké et apiculture, deux rares, l’origami et la ventriloquie, et deux légendaires à découvrir.
+- 3 morts, 4 maladies et 3 particularités de plus, dont une légendaire.
+- Un nouveau thème secret se cache dans le jeu.
+
 ## v0.3.10c — 24 décembre 2026
 
 - Fête de la Faucheuse : trois nouvelles façons de frapper, à égalité avec le coup de bâton. Elle lance un dé de 20 qui tombe toujours sur 20, joue à pierre-feuille-ciseaux et sort le puits, ou trébuche, casse sa faux et se relève folle de rage pour faire tomber la foudre. Le résultat reste le même : 8 % de survivants.
-- Fête de la Faucheuse : à partir du 10e clic, chaque clic a maintenant 2,5 % de chances de l’interrompre, au lieu de 10 %.
-- Fête de la Faucheuse : quand elle renonce, elle choisit au hasard parmi sept discours, chacun avec ses gestes.
 
 ## v0.3.10b — 24 décembre 2026
 
-- Fête de la Faucheuse : à force de cliquer sur elle, elle peut s’arrêter net. À partir du 10e clic, chaque clic a 10 % de chances de l’interrompre : elle s’excuse du dérangement, rend les âmes et repart pour 20 ans. Personne n’est touché.
 - Records : les parties personnalisées ne comptent plus, et leurs anciens records sont effacés.
 - Records : quand la partie est finie ou abandonnée, un record tenu par quelqu’un d’encore en vie affiche l’année où il a été obtenu, au lieu de « toujours en vie ».
 - Paramètres : un bouton pour réinitialiser les records.
 
 ## v0.3.10a — 24 décembre 2026
 
-- Partie personnalisée, nouveau : la Fête de la Faucheuse. Tous les 20 ans, la Faucheuse se dresse au milieu de l’écran, lève sa faux et frappe le sol. Tout l’arbre, conjoints compris, tombe mortellement malade, et 8 % seulement survivent. Une barre de temps annonce sa venue : elle rougit et tremble dans les cinq dernières années. L’animation est en 3D, calée sur sa musique, et réagit à la souris, au doigt et aux clics. Aucune potion ne guérit son baiser.
+- Partie personnalisée, nouveau : la Fête de la Faucheuse. Tous les 20 ans, la Faucheuse se dresse au milieu de l’écran, lève sa faux et frappe le sol. Tout l’arbre, conjoints compris, tombe mortellement malade, et 8 % seulement survivent. Une barre de temps annonce sa venue : elle rougit et tremble dans les cinq dernières années. L’animation est en 3D, calée sur sa musique, et réagit à la souris et au doigt. Aucune potion ne guérit son baiser.
 - Mode Saga : le décès d’un parent plonge ses enfants dans la dépression, 80 fois sur 100 avant 18 ans et 40 fois sur 100 ensuite.
 - Mode Saga : les policiers et les détectives ont un gyrophare au-dessus de la tête. Si leur parent, leur enfant, leur frère ou leur sœur tue quelqu’un, ils l’arrêtent toujours dans les mois qui suivent, au son de la sirène. La fiche du meurtrier garde la trace : « a été emprisonné par Rebecca Lasagne, sa propre mère ». Le métier de policier y est aussi un peu plus fréquent.
 - Records : le plus jeune grand-parent, arrière-grand-parent et arrière-arrière-grand-parent, au jour près et selon la majorité choisie, et le plus grand écart d’âge entre frères et sœurs. Les records battus par la partie en cours sont en surbrillance.
