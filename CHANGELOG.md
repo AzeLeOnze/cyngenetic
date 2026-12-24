@@ -2,6 +2,13 @@
 
 Jouer : https://azeleonze.github.io/cyngenetic/
 
+## v0.3.10b — 24 décembre 2026
+
+- Fête de la Faucheuse : à force de cliquer sur elle, elle peut s’arrêter net. À partir du 10e clic, chaque clic a 10 % de chances de l’interrompre : elle s’excuse du dérangement, rend les âmes et repart pour 20 ans. Personne n’est touché.
+- Records : les parties personnalisées ne comptent plus, et leurs anciens records sont effacés.
+- Records : quand la partie est finie ou abandonnée, un record tenu par quelqu’un d’encore en vie affiche l’année où il a été obtenu, au lieu de « toujours en vie ».
+- Paramètres : un bouton pour réinitialiser les records.
+
 ## v0.3.10a — 24 décembre 2026
 
 - Partie personnalisée, nouveau : la Fête de la Faucheuse. Tous les 20 ans, la Faucheuse se dresse au milieu de l’écran, lève sa faux et frappe le sol. Tout l’arbre, conjoints compris, tombe mortellement malade, et 8 % seulement survivent. Une barre de temps annonce sa venue : elle rougit et tremble dans les cinq dernières années. L’animation est en 3D, calée sur sa musique, et réagit à la souris, au doigt et aux clics. Aucune potion ne guérit son baiser.
