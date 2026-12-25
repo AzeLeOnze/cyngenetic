@@ -2,6 +2,20 @@
 
 Jouer : https://azeleonze.github.io/cyngenetic/
 
+## v0.3.11b — 25 décembre 2026
+
+- Ascendants déjà présents : il y a maintenant toujours 4 générations, ni plus ni moins. À chaque génération, le hasard va de l’enfant unique à 10 naissances.
+- Nouveau métier légendaire : dresseur de dragon. Qui l’a exercé un jour peut adopter un dragon, un compagnon qui vit des siècles.
+- Animaux : ils sont rangés en bas à droite de la bulle, 3 au plus par personne. Passe la souris dessus (ou touche-les) pour voir leur prénom.
+- Quand un animal meurt, sa petite bulle s’envole en douceur.
+- Passe la souris sur une personne : sa date de naissance complète s’affiche au-dessus de sa bulle, avec sa date de décès si elle n’est plus là. Le signe astrologique est dessiné à côté de l’année de naissance.
+- « Déménager » se trouve maintenant sur ta propre fiche : un vrai bouton ouvre une fenêtre avec les villes proches, d’autres plus loin, et qui part avec toi. Il marche aussi quand tu vis seul.
+- Un des thèmes secrets a été entièrement refait, avec bien plus de couleurs et d’éclat.
+- Fête de la Faucheuse : 2 survivants seulement, quelle que soit la taille de la famille. Le baiser de la Faucheuse disparaît : chacun attrape une vraie maladie grave, tirée au hasard. La musique est 25 % moins forte.
+- Correction : une partie commencée vers 1500 avec des ascendants pouvait ne pas démarrer.
+- Correction : les étiquettes « Vous » et « Enfant de star » ne se chevauchent plus.
+- Discord : le statut affiche le mode Inversé et la partie personnalisée.
+
 ## v0.3.11a — 25 décembre 2026
 
 - Nouveau mode Inversé : la partie commence en 2100 et le temps recule. On arrive au monde entre 80 et 121 ans, déjà à la retraite, puis on rajeunit : métier, études, école… jusqu’à mourir « de naissance », à zéro an. Fin en 1780, et tu peux continuer jusqu’à l’an 1000. Ce mode a ses propres records, surtout de temps.

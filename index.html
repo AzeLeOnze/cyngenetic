@@ -114,6 +114,7 @@ button{font:inherit;color:inherit}
 #reapFx canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .reap-t{position:absolute;left:0;right:0;bottom:11%;text-align:center;color:#f2fff9;pointer-events:none;padding:0 16px;text-shadow:0 0 6px #000,0 0 18px #000,0 0 34px #000,0 0 60px #00ffae}
 .reap-t b{display:block;font:900 clamp(28px,6.4vw,76px)/1.05 var(--font-display);animation:reapT .7s cubic-bezier(.15,.9,.2,1) both}
+.reap-t small{display:block;margin-top:4px;font:600 clamp(10px,1.1vw,13px)/1.2 var(--font-body);opacity:.8;animation:reapT .7s .5s both}
 .reap-t span{display:block;margin-top:8px;font:800 clamp(16px,2.6vw,30px)/1.2 var(--font-display);animation:reapT .7s .22s cubic-bezier(.15,.9,.2,1) both}
 @keyframes reapT{from{opacity:0;transform:scale(1.35);filter:blur(12px)}to{opacity:1;transform:none;filter:none}}
 .reap-h{position:absolute;left:50%;bottom:max(1.6%,10px);width:min(420px,86vw);margin-left:calc(min(420px,86vw)/-2);text-align:center;color:#ff4a3d;pointer-events:none;animation:fshake .1s linear infinite;text-shadow:0 0 8px #000,0 0 14px rgba(255,40,20,.6)}
@@ -3314,61 +3315,86 @@ body.no-deco .donfx :is(.dfog,.dsnow){display:none}
 :root[data-skin="donjon"] .skin.thc.on{border-color:#e6e1d3;box-shadow:0 0 0 2px #0a0a09,0 0 0 4px rgba(230,225,211,.5)}
 :root[data-skin="donjon"] .skin.thc em{border-radius:2px;background:#3a362d;color:#e6e1d3}:root[data-skin="donjon"] .skin.thc.on em{background:#e6e1d3;color:#0f0e0c}
 .skin.sk-donjon i{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 48' preserveAspectRatio='xMidYMax slice'%3E%3Crect width='80' height='48' fill='%230b0b0a'/%3E%3Ccircle cx='62' cy='12' r='6' fill='%23e6e1d3'/%3E%3Cpath d='M0 36 14 20l9 9 12-15 13 17 10-8 22 15v12H0z' fill='%23575246'/%3E%3Cpath d='M12 48V30h4v-9l3-7 3 7v5h5V16l3-8 3 8v12h5v-6h7v26zM56 48l5-20 5 20zM64 48l6-26 6 26z' fill='%23000'/%3E%3Cpath d='M29 21h2v3h-2zM18 27h2v3h-2zM41 28h2v3h-2z' fill='%23e6e1d3'/%3E%3C/svg%3E") center/cover}
-/* ===== 0.3.10d : thème Glitter (secret) — le ciel pailleté et les couleurs holographiques de Paillettes ===== */
-:root[data-skin="glitter"]{--sky-top:#05020c;--sky-mid:#0d0720;--sky-low:#170d30;--sky-haze:#2a1060;--holo:linear-gradient(100deg,#ff8ad8,#ffd36b 25%,#a6ff8a 45%,#7ce6ff 65%,#b897ff 85%,#ff8ad8);
-  --ink:#f7f2ff;--ink-soft:#d3c7ee;--ink-faint:#b4a6d6;--aqua:#6fe3ff;--aqua-deep:#ffa3e2;--magenta:#ff4fc8;--magenta-deep:#ff9be2;
-  --g1:#ffd9f4;--g2:#ff8ad8;--g3:#ff4fc8;--gedge:#7a0f5e;--lcd-a:#24104a;--lcd-b:#12082a;--lcd-c:#05020c;--lcd-d:#170d30;--lcd-edge:#ffb3ea;--lcd-glow:rgba(255,138,216,.85);
-  --hill-a1:#0d0720;--hill-a2:#0d0720;--hill-a3:#05020c;--hill-b1:#0d0720;--hill-b2:#05020c;--shadow:0 14px 34px rgba(0,0,0,.65);
+/* ===== 0.3.10d, refait en 0.3.11b : thème Glitter (secret) — boutons bonbon, cadres et bulles en paillettes, étoiles qui scintillent ===== */
+:root[data-skin="glitter"]{--sky-top:#1c0646;--sky-mid:#4a1080;--sky-low:#8a1fa0;--sky-haze:#ff6ac8;--holo:linear-gradient(100deg,#ff6ad0,#ffd23f 22%,#9dfc5a 42%,#4fdcff 62%,#b07bff 82%,#ff6ad0);
+  --ink:#fff6ff;--ink-soft:#ecd9ff;--ink-faint:#d3b8f2;--aqua:#6fe3ff;--aqua-deep:#ffb0e8;--magenta:#ff6ad0;--magenta-deep:#ffb0e8;
+  --g1:#ffe3f6;--g2:#ff86d6;--g3:#ff45bd;--gedge:#9c0f70;--lcd-a:#4a1080;--lcd-b:#2c0858;--lcd-c:#1c0646;--lcd-d:#3a0c6c;--lcd-edge:#ffb3ea;--lcd-glow:rgba(255,138,216,.95);
+  --hill-a1:#3a0c6c;--hill-a2:#3a0c6c;--hill-a3:#1c0646;--hill-b1:#3a0c6c;--hill-b2:#1c0646;--shadow:0 14px 34px rgba(30,0,60,.6);--tl:var(--gtile,none) 0 0/384px 96px;--du:var(--gdust,none) 0 0/192px 192px;
   --font-display:"Nunito","Fredoka",sans-serif;--font-body:"Nunito","Inter",sans-serif}
-.glifx{position:absolute;inset:0;display:none;overflow:hidden;background:#05020c}
+.glifx{position:absolute;inset:0;display:none;overflow:hidden;background:#1c0646}
 :root[data-skin="glitter"] .glifx{display:block}
 .glifx canvas{position:absolute;left:0;bottom:0;width:100%}
 :root[data-skin="glitter"] :is(.sky-sun,.flare,.swoosh,.hills,.bubble){display:none}
-/* le titre en holographique, les intertitres avec le décalage rouge et bleu des vieux écrans */
+/* les paillettes : une planche de 4 images posée sur la couleur, qui avance d'une image à la fois */
+@keyframes gli4{to{background-position:-384px 0,0 0}}
+:where(:root[data-skin="glitter"] :is(.gel:not(:disabled),.logo,#treeTitle,.pills button[aria-pressed="true"],.mnav button[aria-pressed="true"],.yearbar i,.rib.you,.node.active .n-band)){animation:gli4 1.3s steps(4) infinite}
+:root[data-skin="glitter"] :is(.gel.ghost:nth-child(7n+1),.acts:nth-of-type(7n+1)>.gel.ghost,.facts>div:nth-child(7n+1),.pn:nth-child(7n+1),:is(.ctry,.pcard,.skin,.shc,.albc,.petg button,.wlg button):nth-child(7n+1),.node[data-id$="1"],.node[data-id$="7"]){--c1:#ffe3f6;--c2:#ff86d6;--c3:#ff45bd;--edge:#9c0f70}
+:root[data-skin="glitter"] :is(.gel.ghost:nth-child(7n+2),.acts:nth-of-type(7n+2)>.gel.ghost,.facts>div:nth-child(7n+2),.pn:nth-child(7n+2),:is(.ctry,.pcard,.skin,.shc,.albc,.petg button,.wlg button):nth-child(7n+2),.node[data-id$="2"],.node[data-id$="8"]){--c1:#dcfcff;--c2:#66e4ff;--c3:#22bcff;--edge:#0a5f9c}
+:root[data-skin="glitter"] :is(.gel.ghost:nth-child(7n+3),.acts:nth-of-type(7n+3)>.gel.ghost,.facts>div:nth-child(7n+3),.pn:nth-child(7n+3),:is(.ctry,.pcard,.skin,.shc,.albc,.petg button,.wlg button):nth-child(7n+3),.node[data-id$="3"],.gel.lime){--c1:#f4ffd0;--c2:#b2f545;--c3:#74dc12;--edge:#3b7d00}
+:root[data-skin="glitter"] :is(.gel.ghost:nth-child(7n+4),.acts:nth-of-type(7n+4)>.gel.ghost,.facts>div:nth-child(7n+4),.pn:nth-child(7n+4),:is(.ctry,.pcard,.skin,.shc,.albc,.petg button,.wlg button):nth-child(7n+4),.node[data-id$="4"],.node[data-id$="0"],.gel.invb){--c1:#f1e4ff;--c2:#c896ff;--c3:#a267ff;--edge:#5418ae}
+:root[data-skin="glitter"] :is(.gel.ghost:nth-child(7n+5),.acts:nth-of-type(7n+5)>.gel.ghost,.facts>div:nth-child(7n+5),.pn:nth-child(7n+5),:is(.ctry,.pcard,.skin,.shc,.albc,.petg button,.wlg button):nth-child(7n+5),.node[data-id$="5"],.gel.move){--c1:#ffecd6;--c2:#ffb067;--c3:#ff8526;--edge:#a34400}
+:root[data-skin="glitter"] :is(.gel.ghost:nth-child(7n+6),.acts:nth-of-type(7n+6)>.gel.ghost,.facts>div:nth-child(7n+6),.pn:nth-child(7n+6),:is(.ctry,.pcard,.skin,.shc,.albc,.petg button,.wlg button):nth-child(7n+6),.node[data-id$="6"],.gel.gold){--c1:#fffad2;--c2:#ffdf55;--c3:#ffba22;--edge:#966000}
+:root[data-skin="glitter"] :is(.gel.ghost:nth-child(7n+0),.acts:nth-of-type(7n+0)>.gel.ghost,.facts>div:nth-child(7n+0),.pn:nth-child(7n+0),:is(.ctry,.pcard,.skin,.shc,.albc,.petg button,.wlg button):nth-child(7n+0),.node[data-id$="9"],.gel.shopb){--c1:#dcfff0;--c2:#74f7c4;--c3:#2be0a0;--edge:#0a6a4c}
+/* titres */
 :root[data-skin="glitter"] :is(.logo,.m-head h2,#treeTitle,.card h2,.setup h2){font-family:"Sniglet","Fredoka",sans-serif;font-weight:800}
-:root[data-skin="glitter"] .logo{background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(2px 0 0 rgba(255,42,106,.75)) drop-shadow(-2px 0 0 rgba(42,122,255,.75))}
+:root[data-skin="glitter"] :is(.logo,#treeTitle,.m-head h2,.setup h2){background:var(--tl),var(--holo);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}
+:root[data-skin="glitter"] .logo{color:transparent;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 2px 0 rgba(120,0,110,.9)) drop-shadow(0 0 9px rgba(255,106,208,.75))}
 :root[data-skin="glitter"] .logo span{background:none;color:inherit;-webkit-text-fill-color:inherit}
-:root[data-skin="glitter"] :is(.m-head h2,#treeTitle,.card h2,.setup h2,.lcd span){text-shadow:1.5px 0 0 rgba(255,42,106,.7),-1.5px 0 0 rgba(42,122,255,.8)}
-:root[data-skin="glitter"] .setup .brand{width:max-content;max-width:100%;margin-inline:auto;padding:8px 26px;border-radius:26px;background:rgba(13,7,32,.82)}
-:root[data-skin="glitter"] .setup .tag{width:max-content;max-width:100%;margin-inline:auto;padding:3px 16px;border-radius:99px;background:rgba(13,7,32,.82);color:var(--ink);text-shadow:none}
-/* panneaux nets et sombres, avec l'aberration chromatique sur les bords */
-:root[data-skin="glitter"] .glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(180deg,rgba(20,10,46,.94),rgba(10,5,26,.95));border:1px solid rgba(255,255,255,.16);
-  box-shadow:-3px 0 0 rgba(255,42,106,.7),3px 0 0 rgba(42,138,255,.7),0 0 46px rgba(255,79,200,.16),var(--shadow)}
-:root[data-skin="glitter"] .modal.glass,:root[data-skin="glitter"].noblur .modal.glass{background:linear-gradient(180deg,#170b36,#0b051d)}
-:root[data-skin="glitter"] .glass.treebox{background:linear-gradient(180deg,rgba(15,8,36,.9) 0 80px,rgba(11,5,28,.6) 190px,rgba(8,3,20,.52))}
+:root[data-skin="glitter"] :is(#treeTitle,.m-head h2,.setup h2){filter:drop-shadow(0 0 5px rgba(255,106,208,.7))}
+:root[data-skin="glitter"] .setup .brand{width:max-content;max-width:100%;margin-inline:auto;padding:8px 26px;border-radius:26px;border:4px solid transparent;background:linear-gradient(#3a0c6c,#1c0646) padding-box,var(--tl) border-box,var(--holo) border-box}
+:root[data-skin="glitter"] .setup .tag{width:max-content;max-width:100%;margin-inline:auto;padding:3px 16px;border-radius:99px;background:rgba(44,8,88,.9);color:var(--ink);text-shadow:none}
+/* panneaux violets poudrés, cadre holographique pailleté */
+:root[data-skin="glitter"] .glass{-webkit-backdrop-filter:none;backdrop-filter:none;border:4px solid transparent;background:var(--du) padding-box,linear-gradient(180deg,#5a1690,#2f0a5e 55%,#3f0d6e) padding-box,var(--tl) border-box,var(--holo) border-box;box-shadow:0 0 26px rgba(255,106,208,.45),var(--shadow)}
+:root[data-skin="glitter"] .glass.treebox{border:0;background:linear-gradient(180deg,rgba(74,18,122,.94) 0 80px,rgba(40,10,84,.5) 190px,rgba(28,6,70,.42)) padding-box}
+:root[data-skin="glitter"] .glass.treebox::after{content:"";position:absolute;inset:0;z-index:4;padding:4px;border-radius:inherit;pointer-events:none;background:var(--tl),var(--holo);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 :root[data-skin="glitter"] .tree-scroll{background:none}
-/* boutons pailletés */
-:root[data-skin="glitter"] .gel{--txt:#1a0628;--ts:transparent;background-image:var(--gtile,none),linear-gradient(180deg,var(--c1),var(--c2) 49%,var(--c3) 51%,var(--c2))}
-:root[data-skin="glitter"] .gel::before{opacity:.45}
-:root[data-skin="glitter"] .gel.lime{--edge:#6a2a86;background-image:var(--gtile,none),var(--holo)}
-:root[data-skin="glitter"] .gel.gold{--c1:#fff6cf;--c2:#ffd36b;--c3:#ffb52e;--edge:#7a4a00}
-:root[data-skin="glitter"] .gel.shopb{--c1:#dcfff0;--c2:#8affc4;--c3:#3fe39a;--edge:#0a6a44}
-:root[data-skin="glitter"] .gel.invb{--c1:#eee2ff;--c2:#b897ff;--c3:#8f62f5;--edge:#3f1f8a}
-:root[data-skin="glitter"] .gel.danger{--c1:#ffd0d8;--c2:#ff7a92;--c3:#ff4a6a;--edge:#7a0a22}
-:root[data-skin="glitter"] .gel.ghost{--c1:#24124a;--c2:#1b0d3b;--c3:#12082a;--edge:#5b3f9c;--txt:#f7f2ff;background-image:linear-gradient(180deg,var(--c1),var(--c3))}
-:root[data-skin="glitter"] :is(.pills button[aria-pressed="true"],.mnav button[aria-pressed="true"],.segs input:checked+.seg,.rib.you){background:var(--gtile,none),var(--holo);color:#1a0628;text-shadow:none;border-color:#6a2a86}
-:root[data-skin="glitter"] .inp{background:#0f0725;border-color:#4a3385;color:var(--ink)}
-:root[data-skin="glitter"] .lcd{box-shadow:-2px 0 0 rgba(255,42,106,.8),2px 0 0 rgba(42,138,255,.8),inset 0 0 18px rgba(255,79,200,.22)}
+/* boutons bonbon : une couleur par place, texte sombre sur halo clair */
+:root[data-skin="glitter"] :is(.gel,.gel.ghost,.gel.x.x){--txt:#2b0436;--ts:transparent;border:2px solid var(--edge);background:var(--tl),linear-gradient(180deg,var(--c1),var(--c2) 45%,var(--c3));text-shadow:0 0 2px #fff,0 0 4px #fff,0 0 7px rgba(255,255,255,.9);
+  box-shadow:0 0 0 2px rgba(255,255,255,.75),0 0 16px color-mix(in srgb,var(--c3) 70%,transparent),0 5px 12px rgba(20,0,50,.45),inset 0 -4px 8px rgba(80,0,80,.18)}
+:root[data-skin="glitter"] .gel::before{opacity:.5}
+:root[data-skin="glitter"] .gel.accset{--txt:#fff;text-shadow:0 1px 2px rgba(20,0,50,.95),0 0 5px rgba(20,0,50,.8)}
+:root[data-skin="glitter"] .gel svg{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff)}
+:root[data-skin="glitter"] .gel.gel.lime{background:var(--tl),var(--holo)}
+:root[data-skin="glitter"] .gel.danger{--c1:#ffd6dc;--c2:#ff8396;--c3:#ff4a6a;--edge:#8a0a26}
+:root[data-skin="glitter"] .gel:hover:not(:disabled){filter:brightness(1.1) saturate(1.25);transform:translateY(-2px) scale(1.03)}
+:root[data-skin="glitter"] .gel.gel.gel:disabled{background:linear-gradient(180deg,#6a5486,#47345f);--txt:#efe4ff;text-shadow:none;box-shadow:none;border-color:#8d76ad;filter:none;opacity:.8}
+:root[data-skin="glitter"] .pills{background:#2c0858;border-color:#ff9be2}
+:root[data-skin="glitter"] :is(.pills button[aria-pressed="true"],.mnav button[aria-pressed="true"],.segs input:checked+.seg,.rib.you){background:var(--tl),var(--holo);color:#2b0436;text-shadow:0 0 3px #fff,0 0 5px #fff;border-color:#fff}
+:root[data-skin="glitter"] .inp{background:#2a0856;border:2px solid #c77bff;color:var(--ink)}
+:root[data-skin="glitter"] .inp:focus{border-color:#ffd23f}
+:root[data-skin="glitter"] .lcd{border:3px solid transparent;background:var(--du) padding-box,linear-gradient(180deg,#5a1690,#25064c) padding-box,var(--tl) border-box,var(--holo) border-box;box-shadow:0 0 20px rgba(255,106,208,.6)}
 :root[data-skin="glitter"] .lcd::before{display:none}
-:root[data-skin="glitter"] :is(.yearbar i,.switch input:checked+.sw,.zbar i){background:var(--gtile,none),var(--holo);border-color:#6a2a86}
-:root[data-skin="glitter"] :is(.ctry,.segs .seg,.achchip,.achtier,.achlist .ach.got,.pickrow,.albc,.skin,.shc,.vsopt,.pcard,.cand,.heir,.chip,.decade,.tree-head .cyn,.zbox){background:linear-gradient(180deg,#22114a,#120828);border-color:rgba(190,160,255,.34)}
-:root[data-skin="glitter"] .ctry[aria-pressed="true"]{border-color:#ff8ad8;box-shadow:-2px 0 0 #ff2a6a,2px 0 0 #2a8aff}
-:root[data-skin="glitter"] .gel:disabled{background-image:none;--txt:#d3c7ee}
+:root[data-skin="glitter"] :is(.yearbar i,.switch input:checked+.sw,.zbar i){background:var(--tl),var(--holo);border-color:#fff}
+:root[data-skin="glitter"] :is(.segs .seg,.achchip,.achtier,.achlist .ach.got,.pickrow,.vsopt,.cand,.heir,.chip,.decade,.tree-head .cyn,.zbox){background:linear-gradient(180deg,#5c1a94,#36096a);border-color:#e6a6ff;color:var(--ink)}
+:root[data-skin="glitter"] :is(.ctry,.pcard,.skin,.shc,.albc,.pn,.petg button,.wlg button){background:linear-gradient(180deg,#4d147f,#2c0858);border:2px solid var(--c2);color:var(--ink)}
+:root[data-skin="glitter"] :is(.ctry,.petg button,.wlg button)[aria-pressed="true"]{border-color:#fff;background:var(--tl),linear-gradient(180deg,var(--c1),var(--c2));color:#2b0436;text-shadow:0 0 3px #fff,0 0 6px #fff;box-shadow:0 0 14px var(--c3)}
+:root[data-skin="glitter"] :is(.petg,.wlg) button[aria-pressed="true"] small{color:#2b0436}
+:root[data-skin="glitter"] .tree-head .cyn{border:2px solid #74f7c4;box-shadow:0 0 14px rgba(43,224,160,.55)}
 :root[data-skin="glitter"] .tree-head .cyn::after{color:#8affc4}
-:root[data-skin="glitter"] .facts :is(.condf,.intf,.skf,.goldf,.atf,.red){background:linear-gradient(180deg,#22114a,#120828);border-color:rgba(190,160,255,.34);border-left:4px solid var(--fl);color:var(--ink)}
-:root[data-skin="glitter"] .facts :is(.condf,.intf,.skf,.goldf,.atf,.red) :is(dt,dd){color:var(--fc)}
-:root[data-skin="glitter"] .facts .condf{--fl:#b897ff;--fc:#dccbff}:root[data-skin="glitter"] .facts .intf{--fl:#7ce6ff;--fc:#c4f3ff}:root[data-skin="glitter"] .facts .skf{--fl:#ff8ad8;--fc:#ffcbee}
-:root[data-skin="glitter"] .facts :is(.goldf,.atf){--fl:#ffd36b;--fc:#ffe7ae}:root[data-skin="glitter"] .facts .red{--fl:#ff4a6a;--fc:#ffb3c0}
-:root[data-skin="glitter"] :is(.ccond,.condnote){background:#1b0d3b;border-color:rgba(190,160,255,.34);color:var(--ink)}
-/* l'arbre : bulles sombres, bandeau pailleté, fils en néon rose et bleu */
-:root[data-skin="glitter"] .node:not(.star):not(.ill):not(.crim):not(.pol){background:linear-gradient(180deg,#24124e,#0f0726);border-color:rgba(255,255,255,.3);box-shadow:-2px 0 0 rgba(255,42,106,.65),2px 0 0 rgba(42,138,255,.65),0 8px 20px rgba(0,0,0,.5)}
-:root[data-skin="glitter"] .node:not(.star):not(.ill):not(.crim):not(.pol) .n-band{background:var(--gtile,none),linear-gradient(90deg,rgba(255,79,200,.42),rgba(111,99,255,.42));color:#fff;text-shadow:0 1px 2px rgba(5,2,12,.9)}
-:root[data-skin="glitter"] .node.active{box-shadow:0 0 0 2px #fff,-4px 0 0 1px #ff2a6a,4px 0 0 1px #2a8aff,0 0 30px 8px rgba(255,138,216,.55);animation:gliglow 2.4s ease-in-out var(--t,0s) infinite}
-@keyframes gliglow{50%{box-shadow:0 0 0 2px #fff,-4px 0 0 1px #ff4fc8,4px 0 0 1px #6fe3ff,0 0 22px 5px rgba(111,227,255,.5)}}
-:root[data-skin="glitter"] .ln-wire{stroke:#ffb3ea}:root[data-skin="glitter"] .ln-wire-under{stroke:rgba(80,130,255,.6)}:root[data-skin="glitter"] .lnf{filter:none!important}
-:root[data-skin="glitter"] .tree-head .fbox.near{background:linear-gradient(180deg,#5a0f26,#2a0613);border-color:#ff4a6a;color:#ffb3c0}:root[data-skin="glitter"] .fbox.near .zbar i{background:linear-gradient(90deg,#ff8a6a,#ff2a4a)}
-:root[data-skin="glitter"] ::selection{background:#ff4fc8;color:#1a0628}
-:root[data-skin="glitter"] *{scrollbar-color:#8f62f5 transparent}
+/* tuiles de la fiche : une couleur chacune */
+:root[data-skin="glitter"] .facts>div:not(.legf):not(.ttf):not(.milf){background:var(--du),linear-gradient(120deg,color-mix(in srgb,var(--c3) 42%,#2c0858),#36096a)!important;border:2px solid var(--c2)!important;color:var(--ink);box-shadow:none}
+:root[data-skin="glitter"] .facts>div>dt{color:var(--c1)}
+:root[data-skin="glitter"] .facts>div:not(.red)>dd{color:#fff!important}
+:root[data-skin="glitter"] .facts .red{--c1:#ffd6dc;--c2:#ff8396;--c3:#ff2a4a}
+:root[data-skin="glitter"] .facts .red dd{color:#ffd0d8}
+:root[data-skin="glitter"] :is(.ccond,.condnote){background:#36096a;border-color:#e6a6ff;color:var(--ink)}
+/* l'arbre : cadre pailleté de la couleur de la personne, bandeau assorti, fils en néon */
+:root[data-skin="glitter"] .node:not(.star):not(.ill):not(.crim):not(.pol){border:3px solid transparent;padding:8px 8px 6px;background:var(--du) padding-box,linear-gradient(180deg,#5a1a92,#2c0858) padding-box,var(--tl) border-box,linear-gradient(135deg,var(--c1),var(--c2) 40%,var(--c3)) border-box;box-shadow:0 0 14px color-mix(in srgb,var(--c3) 60%,transparent),0 8px 18px rgba(20,0,50,.5)}
+:root[data-skin="glitter"] .node:not(.star):not(.ill):not(.crim):not(.pol) .n-band{background:var(--tl),linear-gradient(180deg,var(--c1),var(--c2));color:#2b0436;text-shadow:0 0 2px #fff,0 0 4px #fff,0 0 6px #fff}
+:root[data-skin="glitter"] .node:not(.star):not(.ill):not(.crim):not(.pol).dead{filter:saturate(.35) brightness(.85)}
+:root[data-skin="glitter"] .node.active{box-shadow:0 0 0 2px #fff,0 0 30px 9px rgba(255,138,216,.75);animation:gliglow 2.4s ease-in-out var(--t,0s) infinite}
+:root[data-skin="glitter"] .node:not(.star):not(.ill):not(.crim):not(.pol).active{background:var(--du) padding-box,linear-gradient(180deg,#7a1fa8,#3a0c6c) padding-box,var(--tl) border-box,var(--holo) border-box}
+@keyframes gliglow{50%{box-shadow:0 0 0 2px #fff,0 0 26px 7px rgba(111,227,255,.75)}}
+:root[data-skin="glitter"] .ln-wire{stroke:#fff0fb}:root[data-skin="glitter"] .ln-wire-under{stroke:#ff5cc8}:root[data-skin="glitter"] .lnf{filter:none!important}
+:root[data-skin="glitter"] .tree-head .fbox.near{background:linear-gradient(180deg,#7a1230,#3a0818);border-color:#ff4a6a;color:#ffd0d8}:root[data-skin="glitter"] .fbox.near .zbar i{background:linear-gradient(90deg,#ff8a6a,#ff2a4a)}
+:root[data-skin="glitter"] ::selection{background:#ff4fc8;color:#2b0436}
+:root[data-skin="glitter"] *{scrollbar-color:#ff86d6 transparent}
+/* étoiles qui naissent au bord des boutons et des bulles, et traînée de paillettes derrière la souris */
+.glst,.gltr{position:fixed;left:0;top:0;pointer-events:none;z-index:74}
+.glst{width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);animation:glst var(--d) ease-in-out infinite;filter:drop-shadow(0 0 4px var(--c))}
+.glst::before,.gltr{clip-path:polygon(50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0 50%,43% 43%)}
+.glst::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#fff 30%,var(--c))}
+@keyframes glst{0%,100%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1) rotate(45deg);opacity:1}}
 .skin.sk-glitter i{background:radial-gradient(circle at 24% 26%,#fff 0 1.2px,transparent 2px),radial-gradient(circle at 58% 18%,#ffd36b 0 1.4px,transparent 2.4px),radial-gradient(circle at 82% 34%,#7ce6ff 0 1.6px,transparent 2.8px),radial-gradient(circle at 40% 40%,#ff8ad8 0 1.4px,transparent 2.4px),radial-gradient(circle at 70% 52%,#fff 0 1px,transparent 1.8px),
   radial-gradient(circle at 18% 30%,#e9eeff 0 9px,transparent 10px),linear-gradient(100deg,#ff8ad8,#ffd36b 25%,#a6ff8a 45%,#7ce6ff 65%,#b897ff 85%,#ff8ad8) 0 100%/100% 34% no-repeat,linear-gradient(180deg,#05020c,#2a1060);box-shadow:inset 3px 0 0 #ff2a6a,inset -3px 0 0 #2a8aff}
 /* 0.3.10d : sur téléphone, la barre de la Faucheuse tient sur la ligne des Cyn, et les boutons à côté du nom : l'arbre gagne deux lignes */
@@ -3496,7 +3522,24 @@ html.txt2 :is(#modal>*,#toasts>*,#setupForm,#tpbar){zoom:1.27}
 @keyframes seasfall{0%{opacity:0;transform:translate3d(0,0,0) rotate(0)}10%{opacity:.85}50%{transform:translate3d(var(--sx),calc(var(--h)*.5),0) rotate(200deg)}85%{opacity:.8}100%{opacity:0;transform:translate3d(calc(var(--sx)*-.4),var(--h),0) rotate(430deg)}}
 @media (prefers-reduced-motion:reduce){ .seasfx{display:none} }
 .node.fig{border-style:dashed;border-color:rgba(120,150,190,.75)}
-.petb{position:absolute;left:-10px;bottom:16px;z-index:6;display:flex;align-items:center;justify-content:center;gap:1px;min-width:25px;height:25px;padding:0 4px;box-sizing:border-box;border-radius:99px;font-size:14px;line-height:1;font-style:normal;background:#fff;box-shadow:0 0 0 1.5px #7dd63a,0 3px 8px rgba(0,60,20,.3)}
+.petr{position:absolute;right:4px;bottom:-17px;z-index:7;display:flex;gap:4px}.badge + .petr{right:22px}
+.petb{display:flex;align-items:center;justify-content:center;gap:3px;min-width:26px;height:26px;box-sizing:border-box;border-radius:99px;font-size:14px;line-height:1;font-style:normal;background:#fff;color:#1c3d10;box-shadow:0 0 0 1.5px #7dd63a,0 3px 8px rgba(0,60,20,.3)}
+.petb b{display:none;font:800 11.5px/1 var(--font-display);white-space:nowrap;letter-spacing:0;text-transform:none}
+.petb.on{padding:0 9px 0 6px}.petb.on b{display:block}
+/* 0.3.11b : à sa mort, l'animal s'élève avec une auréole, puis sa petite bulle se referme */
+.petb[data-bye]{pointer-events:none;animation:pbye 2.1s ease-in-out calc(var(--t,0s) + var(--pb)) both}
+.petb[data-bye]>span{position:relative;animation:pfly 2.1s ease-in-out calc(var(--t,0s) + var(--pb)) both}
+.petb[data-bye]>span::before{content:"";position:absolute;left:50%;top:-7px;width:13px;height:5px;margin-left:-8px;border:1.5px solid #ffc800;border-radius:50%;box-shadow:0 0 6px #ffe27a;animation:phalo 2.1s ease-in-out calc(var(--t,0s) + var(--pb)) both}
+@keyframes pbye{0%{max-width:26px;opacity:1}18%{transform:scale(1.18)}35%{transform:none;background:#fff}70%{max-width:26px;min-width:26px;margin-right:0;background:rgba(255,255,255,0);box-shadow:0 0 0 1.5px rgba(255,255,255,0)}100%{max-width:0;min-width:0;margin-right:-4px;background:rgba(255,255,255,0);box-shadow:none;opacity:0}}
+@keyframes pfly{0%,25%{transform:none;opacity:1;filter:none}60%{opacity:1;filter:grayscale(.5)}100%{transform:translateY(-54px) scale(1.25);opacity:0;filter:grayscale(.8)}}
+@keyframes phalo{0%,20%{opacity:0;transform:translateY(5px)}40%,100%{opacity:1;transform:none}}
+@media (hover:hover){ .petb:hover{padding:0 9px 0 6px}.petb:hover b{display:block} }
+.node:has(.petr) .rib:is(.race,.dazed){right:auto;left:8px;max-width:calc(100% - 100px)}.node:has(.petr):has(.rib.sick) .rib:is(.race,.dazed){bottom:-29px}
+.ribs{position:absolute;left:8px;right:8px;bottom:calc(100% - 9px);z-index:6;display:flex;flex-wrap:wrap-reverse;gap:2px 4px;pointer-events:none}.ribs .rib{position:static}.ribs .rib:not(.you){margin-left:auto}
+.zod{display:inline-grid;place-items:center;width:15px;height:15px;margin-left:4px;border-radius:50%;vertical-align:-3px;box-shadow:0 0 0 1px rgba(255,255,255,.75)}.zod svg{width:11px;height:11px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.zod.zf{background:#e0452b}.zod.zt{background:#4c842a}.zod.za{background:#8a5cd6}.zod.ze{background:#1f7fd0}
+.node.dead:has(.bday){opacity:1;filter:none}.bday .zod{margin:0 3px 0 0}.petg.mvg{grid-template-columns:repeat(3,1fr)}.petg.mvg button>span{font-size:22px}.mvp{cursor:default}
+.bday{display:flex;flex-direction:column;align-items:center;position:absolute;left:50%;bottom:calc(100% + 13px);transform:translateX(-50%);z-index:9;padding:4px 11px;border-radius:99px;font:800 12px/1.3 var(--font-display);font-style:normal;letter-spacing:0;white-space:nowrap;color:#fff;background:rgba(8,24,52,.92);box-shadow:0 0 0 1px rgba(255,255,255,.5),0 4px 12px rgba(0,10,40,.35);pointer-events:none}.bday.hi{bottom:calc(100% + 34px)}
 .petg{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:10px 0}
 .petg button,.wlg button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:16px;border:2px solid transparent;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);font:inherit;cursor:pointer;text-align:center}
 .petg button>span{font-size:30px;line-height:1.1}.petg b,.wlg b{font:800 13px/1.2 var(--font-display)}.petg small,.wlg small{font-size:11.5px;color:var(--ink-soft)}
@@ -3818,9 +3861,32 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const BAIN_COLS = ['#3af4ff','#ff4fe0','#ffe84a','#ffffff','#b48cff'];   // 0.2.3d : les couleurs du thème Bain d'étoile
 const isBain = () => document.documentElement.dataset.skin === 'bain';
 let CTRY = 'fr';                                        // pays de la partie : 'fr' ou 'uk' (voir « Pays de la lignée »)
-const APP_VERSION = '0.3.11a';
+const APP_VERSION = '0.3.11b';
 /* Notes de mise à jour (la plus récente en premier) */
 const PATCHNOTES = [
+  {v:'0.3.11b', date:{fr:'25 décembre 2026', en:'December 25, 2026', de:'25. Dezember 2026', es:'25 de diciembre de 2026'},
+   fr:['Ascendants déjà présents : il y a maintenant toujours 4 générations, ni plus ni moins. À chaque génération, le hasard va de l’enfant unique à 10 naissances.',
+       'Nouveau métier légendaire : dresseur de dragon. Qui l’a exercé un jour peut adopter un dragon, un compagnon qui vit des siècles.',
+       'Animaux : ils sont rangés en bas à droite de la bulle, 3 au plus par personne. Passe la souris dessus (ou touche-les) pour voir leur prénom.',
+       'Quand un animal meurt, sa petite bulle s’envole en douceur.',
+       'Passe la souris sur une personne : sa date de naissance complète s’affiche au-dessus de sa bulle, avec sa date de décès si elle n’est plus là. Le signe astrologique est dessiné à côté de l’année de naissance.',
+       '« Déménager » se trouve maintenant sur ta propre fiche : un vrai bouton ouvre une fenêtre avec les villes proches, d’autres plus loin, et qui part avec toi. Il marche aussi quand tu vis seul.',
+       'Un des thèmes secrets a été entièrement refait, avec bien plus de couleurs et d’éclat.',
+       'Fête de la Faucheuse : 2 survivants seulement, quelle que soit la taille de la famille. Le baiser de la Faucheuse disparaît : chacun attrape une vraie maladie grave, tirée au hasard. La musique est 25 % moins forte.',
+       'Correction : une partie commencée vers 1500 avec des ascendants pouvait ne pas démarrer.',
+       'Correction : les étiquettes « Vous » et « Enfant de star » ne se chevauchent plus.',
+       'Discord : le statut affiche le mode Inversé et la partie personnalisée.'],
+   en:['Ancestors already there: there are now always 4 generations, no more, no less. Each generation randomly has anything from an only child to 10 births.',
+       'New legendary job: dragon tamer. Anyone who has ever done it can adopt a dragon, a companion that lives for centuries.',
+       'Pets: they now sit at the bottom right of the bubble, 3 at most per person. Hover over them (or tap them) to see their name.',
+       'When a pet dies, its little bubble gently floats away.',
+       'Hover over someone: their full date of birth appears above their bubble, with their date of death if they are gone. Their star sign is drawn next to the year of birth.',
+       '“Move” is now on your own profile: a real button opens a window with nearby towns, others further away, and who is coming with you. It also works when you live alone.',
+       'One of the secret themes has been completely redone, with far more colour and sparkle.',
+       'Feast of the Reaper: only 2 survivors, whatever the size of the family. The Reaper’s kiss is gone: everyone catches a real serious illness, picked at random. The music is 25% quieter.',
+       'Fix: a game starting around 1500 with ancestors could fail to start.',
+       'Fix: the “You” and “Star kid” labels no longer overlap.',
+       'Discord: the status shows Reversed mode and custom games.']},
   {v:'0.3.11a', date:{fr:'25 décembre 2026', en:'December 25, 2026', de:'25. Dezember 2026', es:'25 de diciembre de 2026'},
    fr:['Nouveau mode Inversé : la partie commence en 2100 et le temps recule. On arrive au monde entre 80 et 121 ans, déjà à la retraite, puis on rajeunit : métier, études, école… jusqu’à mourir « de naissance », à zéro an. Fin en 1780, et tu peux continuer jusqu’à l’an 1000. Ce mode a ses propres records, surtout de temps.',
        'Ascendants déjà présents : une case à cocher avant de créer une famille (décochée par défaut). Parents, grands-parents, oncles, tantes, grands-oncles… tirés au sort, vivants ou non, jusqu’à 4 générations. Ils font de la figuration : on ne peut pas les jouer.',
@@ -4007,7 +4073,7 @@ const fromYMD = (y,m,d) => calD(Math.round((ymdT(y,m,d) - BASE)/DAY));
 const daysIn = (y,m) => new Date(ymdT(y,m+1,0)).getUTCDate();
 const yearOf = d => toDate(d).getUTCFullYear();
 const DATA_END = 2100, DAY2100 = fromYMD(2100,0,1), INVP = 2 * DAY2100;
-const dataYear = y => S && S.inv && y < 1500 ? 1500 : Math.min(y, DATA_END);   // la bibliothèque de données s'arrête en 2100
+const dataYear = y => S && !S.fic && y < 1500 ? 1500 : Math.min(y, DATA_END);   // la bibliothèque de données va de 1500 (avant : ascendants, mode Inversé) à 2100
 function ageAt(p,d){
   const iv = S && S.inv && p.a0 != null, b=toDate(iv ? p.birth + p.a0 : p.birth), n=toDate(d);
   let a=n.getUTCFullYear()-b.getUTCFullYear();
@@ -4370,7 +4436,8 @@ const JOBS = [
  ['maitrenageur','Maître-nageur','Maître-nageuse','Swimming instructor','Swimming instructor',1890,2100],
  ['gardienphare','Gardien de phare','Gardienne de phare','Lighthouse keeper','Lighthouse keeper',1600,2015],
  ['luthier','Luthier','Luthière','Violin maker','Violin maker',1550,2100],
- ['demineur','Démineur','Démineuse','Bomb disposal expert','Bomb disposal expert',1915,2100]   // 0.3.10d
+ ['demineur','Démineur','Démineuse','Bomb disposal expert','Bomb disposal expert',1915,2100],   // 0.3.10d
+ ['dresseurdragon','Dresseur de dragon','Dresseuse de dragon','Dragon tamer','Dragon tamer',1500,2100]   // 0.3.11b
 ];
 const STARJOBS = [
  ['peintre','Peintre','Peintre','Painter','Painter',1500,2100],['ecrivain','Écrivain','Écrivaine','Writer','Writer',1500,2100],
@@ -4573,7 +4640,7 @@ function planInterests(p, day){              // 70 % des gens ont un centre d'in
 const JOB = byId(JOBS), STARJOB = byId(STARJOBS), COND = byId(CONDS), ADD = byId(ADDICTIONS), ATOUT = byId(ATOUTS);
 // 0.2.0a : objets légendaires, 0,025 % de chances chacun, qui brillent dans l'album
 const LEGS = {i:new Set(['trolleur','tresors','sourcier','fantomes','cryptozoo','meteorites','funambule','exorciste']), c:new Set(['vairons','memoire','etoile','bulle']),
-  j:new Set(['chuchoteur','dresseurours','polaire','gouteurglace','tornades','lunaire','pilotejet','astronaute']), e:new Set(['f_cirque','f_polar','f_spatiale','f_flemme','tr_capflemme']),
+  j:new Set(['chuchoteur','dresseurours','polaire','gouteurglace','tornades','lunaire','pilotejet','astronaute','dresseurdragon']), e:new Set(['f_cirque','f_polar','f_spatiale','f_flemme','tr_capflemme']),
   m:new Set(['hoquet','fourire','accent','teteexplose']), d:new Set(['ttmurder','paradoxe','piranhas','sucuri','troll','kraken','asteroide','mortderire','cocotier','orgorge','tsunami','cobaye','progeria','latrines']), a:new Set(['montagnesrusses'])};
 const RARITY = {                                      // 0.2.2a : Rare (un peu rare) et Épique (rare) ; les légendaires restent à part
   e:{j:new Set(['agentsecret','espion','astrophysicien','paleontologue','egyptologue','voyant','gardecorps','bourreau','calineur','createurespece','therapeuteia','escapegm','kungfu','beefeater','gardesuisse']),
@@ -4864,7 +4931,7 @@ const DISEASES = [
  ['depression','Dépression suicidaire',"d'une dépression suicidaire",'suicidal depression',1500,2100,60,900,.08,{minA:14}],
  ['domestique','Accident domestique',"d'un accident domestique",'a household accident',1500,2100,1,4,.05],
  ['charrette','Accident de charrette',"d'un accident de charrette",'a cart accident',1500,1899,1,5,.05],
- ['faucheuse','Baiser de la Faucheuse','du baiser de la Faucheuse','the Reaper’s kiss',1,0,60,900,.08],   // 0.3.10a : jamais au hasard, seulement à la Fête de la Faucheuse
+ ['faucheuse','Baiser de la Faucheuse','du baiser de la Faucheuse','the Reaper’s kiss',1,0,60,900,.08],   // 0.3.11b : n'est plus donné, gardé pour les vieilles parties
  ['route','Accident de la route',"d'un accident de la route",'a road accident',1,0,1,6,.06,{w:.5}],   // ancien doublon, gardé pour les vieilles parties
  ['route2','Accident de la route',"d'un accident de la route",'a road accident',1950,2075,1,6,.06,{w:3,minA:5}],
  ['spatial','Accident spatial',"d'un accident spatial",'a space accident',2083,2100,1,3,.04,{w:1.2,minA:12}],
@@ -7678,12 +7745,12 @@ Object.assign(DEx.cond, {synesthesie:['Synästhesie','Synästhesie'], daltonisme
   somnambule:['Schlafwandler','Schlafwandlerin'], prosopagnosie:['Gesichtsblindheit','Gesichtsblindheit'], aphantasie:['Aphantasie','Aphantasie'], albinisme:['Albinismus','Albinismus']});
 Object.assign(ESx.cond, esPairs("synesthesie:Sinestesia|daltonisme:Daltonismo|oreilleabs:Oído absoluto|ambidextre:Ambidiestro/Ambidiestra|somnambule:Sonámbulo/Sonámbula|prosopagnosie:Prosopagnosia|aphantasie:Afantasía|albinisme:Albinismo"));
 /* 0.3.10d : nouveaux contenus */
-Object.assign(DEx.job, {pompier:['Feuerwehrmann','Feuerwehrfrau'], fleuriste:['Florist','Floristin'], bibliothecaire:['Bibliothekar','Bibliothekarin'], opticien:['Optiker','Optikerin'], controleurciel:['Fluglotse','Fluglotsin'], remouleur:['Scherenschleifer','Scherenschleiferin'], maitrenageur:['Bademeister','Bademeisterin'], gardienphare:['Leuchtturmwärter','Leuchtturmwärterin'], luthier:['Geigenbauer','Geigenbauerin'], demineur:['Minenräumer','Minenräumerin']});
+Object.assign(DEx.job, {dresseurdragon:['Drachenbändiger','Drachenbändigerin'], pompier:['Feuerwehrmann','Feuerwehrfrau'], fleuriste:['Florist','Floristin'], bibliothecaire:['Bibliothekar','Bibliothekarin'], opticien:['Optiker','Optikerin'], controleurciel:['Fluglotse','Fluglotsin'], remouleur:['Scherenschleifer','Scherenschleiferin'], maitrenageur:['Bademeister','Bademeisterin'], gardienphare:['Leuchtturmwärter','Leuchtturmwärterin'], luthier:['Geigenbauer','Geigenbauerin'], demineur:['Minenräumer','Minenräumerin']});
 Object.assign(DEx.int, {tricot:['Stricker','Strickerin'], yoga:['Yoga-Fan','Yoga-Fan'], karaoke:['Karaoke-König','Karaoke-Königin'], abeilles:['Hobbyimker','Hobbyimkerin'], origami:['Origami-Falter','Origami-Falterin'], ventriloque:['Bauchredner','Bauchrednerin'], ufologue:['Ufojäger','Ufojägerin'], licornes:['Einhornsucher','Einhornsucherin']});
 Object.assign(DEx.cond, {hypersensible:['Hochsensibel','Hochsensibel'], misophonie:['Misophonie','Misophonie'], luminescent:['Leuchtende Haut','Leuchtende Haut']});
 Object.assign(DEx.mild, {scarlatine:'Scharlach', calculs:'Nierensteine', apnee:'Schlafapnoe', pouce:'Handydaumen'});
 Object.assign(DEx.dz, {foudre:['Blitzschlag','einem Blitzschlag'], avalanche:['Lawine','einer Lawine'], trottinette:['E-Scooter-Unfall','einem E-Scooter-Unfall']});
-Object.assign(ESx.job, {pompier:['Bombero','Bombera'], fleuriste:['Florista','Florista'], bibliothecaire:['Bibliotecario','Bibliotecaria'], opticien:['Óptico','Óptica'], controleurciel:['Controlador aéreo','Controladora aérea'], remouleur:['Afilador','Afiladora'], maitrenageur:['Socorrista','Socorrista'], gardienphare:['Farero','Farera'], luthier:['Lutier','Lutier'], demineur:['Artificiero','Artificiera']});
+Object.assign(ESx.job, {dresseurdragon:['Domador de dragones','Domadora de dragones'], pompier:['Bombero','Bombera'], fleuriste:['Florista','Florista'], bibliothecaire:['Bibliotecario','Bibliotecaria'], opticien:['Óptico','Óptica'], controleurciel:['Controlador aéreo','Controladora aérea'], remouleur:['Afilador','Afiladora'], maitrenageur:['Socorrista','Socorrista'], gardienphare:['Farero','Farera'], luthier:['Lutier','Lutier'], demineur:['Artificiero','Artificiera']});
 Object.assign(ESx.int, {tricot:['Tejedor','Tejedora'], yoga:['Aficionado al yoga','Aficionada al yoga'], karaoke:['Rey del karaoke','Reina del karaoke'], abeilles:['Apicultor aficionado','Apicultora aficionada'], origami:['Origamista','Origamista'], ventriloque:['Ventrílocuo','Ventrílocua'], ufologue:['Cazador de ovnis','Cazadora de ovnis'], licornes:['Buscador de unicornios','Buscadora de unicornios']});
 Object.assign(ESx.cond, {hypersensible:['Hipersensible','Hipersensible'], misophonie:['Misofonía','Misofonía'], luminescent:['Piel luminiscente','Piel luminiscente']});
 Object.assign(ESx.mild, {scarlatine:'Escarlatina', calculs:'Cálculos renales', apnee:'Apnea del sueño', pouce:'Pulgar del móvil'});
@@ -8880,7 +8947,7 @@ function baseRisk(p, A, day = S.t){
 }
 const riskOf = p => { const A = age(p); if(A < 0) return 0; return Math.min(1, baseRisk(p, A) + (A >= R.legal ? addictsOf(p).reduce((s,id) => s + addRisk(id, A), 0) : 0)); };
 function contract(p, day){
-  p.onset = null; if(p.ill && p.ill.dz === 'faucheuse') return;   // 0.3.10a : on n'échappe pas au baiser en attrapant autre chose
+  p.onset = null; if(reaped(p)) return;   // 0.3.10a : on n'échappe pas à la Faucheuse en attrapant autre chose
   if(immune(p, day)){ p.onsetAddict = false; return; }
   const aid = p.onsetAddict === true ? addictsOf(p)[0] : p.onsetAddict;
   const own = aid ? DISEASES.filter(x => x[9] && x[9].addict === aid) : [];
@@ -9209,16 +9276,33 @@ function cityNear(day, from){                          // 0.2.2a : une des 5 vil
 }
 function move(p, day, target){
   if(R.move < 100 && !target && Math.random() * 100 >= R.move) return;   // 0.3.5a : monde fermé / moins de déménagements
-  const city = target || cityNear(day, p.city);
+  const city = target || cityNear(day, p.city), group = movers(p, day);
+  group.forEach(x => { x.city = city; });
+  log('move','move',[p.id, city, group.size-1], day, !!(S.activeId && group.has(active())));
+  if(group.has(active())) sfx.move();
+}
+function movers(p, day){                               // qui part : la personne, son conjoint, leurs enfants mineurs
   const u = householdUnion(p.id), partner = u ? P(u.a===p.id ? u.b : u.a) : null;
   const group = new Set([p]);
   if(partner && partner.death==null) group.add(partner);
   const adults = [...group];
   for(const c of living()) if(c.parents && ageAt(c, day) < 18 && adults.some(a => c.parents.includes(a.id))) group.add(c);
-  group.forEach(x => { x.city = city; });
-  log('move','move',[p.id, city, group.size-1], day, !!(S.activeId && group.has(active())));
-  if(group.has(active())) sfx.move();
+  return group;
 }
+function openMove(){                                   // 0.3.11b : la fenêtre « Déménager », ouverte depuis sa propre fiche
+  const me = active(), o = CITY_POS[me.city], y = yearOf(today()), km = c => o && CITY_POS[c] ? Math.round(111 * Math.hypot((CITY_POS[c][0] - o[0]) * Math.cos(o[1] * Math.PI / 180), CITY_POS[c][1] - o[1])) : null;
+  const all = CITIES.filter(c => c !== me.city && !(CITY_FROM[c] > y)), by = l => l.sort((a, b) => (km(a) ?? 9e9) - (km(b) ?? 9e9)), near = o ? by(all.slice()).slice(0, 6) : [], far = by(all.filter(c => !near.includes(c)).sort(() => Math.random() - .5).slice(0, 6));
+  const tile = c => `<button type="button" data-act="mvk" data-v="${esc(cityName(c))}" aria-pressed="false"><span>🏠</span><b>${esc(cityName(c))}</b>${km(c) != null ? `<small>${km(c).toLocaleString(mLoc())} km</small>` : ''}</button>`;
+  openModal(`<div class="m-head"><div class="eyebrow">🧳 ${esc(cityName(me.city))} → ?</div><h2>${t('relocate_title')}</h2></div>
+    <div class="eyebrow sect">${FL('Qui part', 'Who is leaving')}</div><div class="chips">${[...movers(me, today())].map(p => `<span class="chip mvp">${orb(p)}${esc(p.first || '…')}</span>`).join('')}</div>
+    ${near.length ? `<div class="eyebrow sect">${FL('Tout près', 'Nearby')}</div><div class="petg mvg">${near.map(tile).join('')}</div>` : ''}
+    <div class="eyebrow sect">${FL('Changer d’air', 'Further away')}</div><div class="petg mvg">${far.map(tile).join('')}</div>
+    <form id="mvF" class="custom"><input class="inp" id="mvN" maxlength="28" list="mvL" autocomplete="off" placeholder="${esc(t('relocate_custom'))}" aria-label="${esc(t('relocate_custom'))}"><datalist id="mvL">${allCities().filter(c => c !== me.city).map(c => `<option value="${esc(cityName(c))}"></option>`).join('')}</datalist>
+      <button class="gel lime" type="submit" id="mvB" disabled><span>${t('relocate_title')}</span></button></form>`);
+}
+const mvPick = () => { const v = $('#mvN').value.trim(); $('#mvB').disabled = !v; document.querySelectorAll('.mvg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); };
+document.addEventListener('input', e => { if(e.target.id === 'mvN') mvPick(); });
+document.addEventListener('submit', e => { if(e.target.id !== 'mvF') return; e.preventDefault(); ACT.relocate(); });
 const MIL_UP = [.45,.28,.2,.15,.12,.1,.035,.2,.15,.1,.07,.05];   // 0.2.0b : chances de promotion par an ; passer officier (adjudant-chef → lieutenant) est rare
 const milName = r => t('mil_ranks')[r] || '';
 function milYear(p, A, day){                           // 0.2.0b : armée, de 16 à 24 ans on peut s'engager ; on n'en part qu'à la retraite militaire
@@ -10256,7 +10340,7 @@ const CUST_MUT = [   // [id, emoji, fr, en, description fr, description en, diff
   ['twins', '👶', 'Toujours des jumeaux', 'Always twins', 'Chaque naissance donne au moins des jumeaux.', 'Every birth brings at least twins.', 'easy'],
   ['immortal', '⏳', 'Fondateur immortel', 'Immortal founder', 'Le premier ancêtre ne meurt jamais.', 'The first ancestor never dies.', 'easy'],
   ['reaper', '💀', 'La Faucheuse', 'The Reaper', 'Chaque décennie, un membre de la famille pris au hasard disparaît.', 'Every decade, a random family member dies.', 'hard'],
-  ['feast', '⚰️', 'Fête de la Faucheuse', 'Feast of the Reaper', 'Tous les 20 ans, la Faucheuse frappe le sol : tout l’arbre tombe mortellement malade, et 8 % seulement survivent.', 'Every 20 years, the Reaper strikes the ground: the whole tree falls fatally ill, and only 8% survive.', 'hard'],
+  ['feast', '⚰️', 'Fête de la Faucheuse', 'Feast of the Reaper', 'Tous les 20 ans, la Faucheuse frappe le sol : tout l’arbre attrape une maladie grave, et 2 personnes seulement survivent.', 'Every 20 years, the Reaper strikes the ground: the whole tree catches a serious illness, and only 2 people survive.', 'hard'],
   ['matri', '👑', 'Héritage par les femmes', 'Female inheritance', 'Les filles passent en premier pour reprendre le flambeau.', 'Daughters come first to carry on the line.', ''],
   ['destiny', '🎲', 'Destin aléatoire', 'Random destiny', 'Chaque bébé de la famille reçoit un destin extrême : star, criminel, longévité, génie créatif ou charisme.', 'Every family baby gets an extreme fate: star, criminal, longevity, creative genius or charisma.', ''],
   ['heredity', '🧬', 'Ressemblance familiale', 'Family likeness', 'Les enfants reprennent très souvent le métier de leurs parents.', 'Children very often take up their parents’ job.', ''],
@@ -10383,17 +10467,22 @@ function custDay(day){
   }
   custGoalCheck();
 }
-/* ---------- 0.3.10a : la Fête de la Faucheuse (tous les 20 ans, tout l'arbre est condamné, 8 % survivent) ---------- */
-const FEAST_Y = 20, FEAST_LIVE = .08;
+/* ---------- 0.3.10a : la Fête de la Faucheuse (tous les 20 ans, tout l'arbre est condamné ; 0.3.11b : 2 survivants) ---------- */
+const FEAST_Y = 20, FEAST_LIVE = 2;
+const reaped = p => !!(p.ill && (p.ill.reap || p.ill.dz === 'faucheuse'));   // frappé par la Faucheuse ('faucheuse' : parties d'avant la 0.3.11b)
+const NOT_ILL = new Set('disparu faim deshydratation empoisonnement commotion foudre avalanche trottinette neurolink nanorobots cyber'.split(' '));
+function reapIll(p, day, cure){ const no = d => !d || EVENTS.has(d[0]) || NOT_ILL.has(d[0]); let d = null; for(let i = 0; i < 60 && no(d); i++) d = pickDisease(p, day); if(no(d)) d = DZ.pneumonie;   // une vraie maladie, pas un accident
+  return {dz: d[0], start: day, end: day + Math.max(30, Math.min(900, rnd(d[6], d[7]))), cure, reap: 1}; }
 const feastOn = () => !!(S && S.cust && S.cust.mut.feast && S.cust.fnext != null && !VSH);
 const feastNext = d => { const x = toDate(d); return fromYMD(x.getUTCFullYear() + FEAST_Y, x.getUTCMonth(), x.getUTCDate()); };
 function feastStrike(day){                                 // le bâton touche le sol
   const c = S.cust; do c.fnext = feastNext(c.fnext); while(c.fnext <= day);
   const l = shuffle(living().filter(p => !p.zombie && !p.immortal && !p.lost)), n = l.length; dirty = true;
   if(!n) return {n: 0, k: 0};
-  const k = Math.min(n, Math.max(1, Math.round(n * FEAST_LIVE))), y = l.findIndex(p => p.blood && inFamily(p) && ageAt(p, day) <= 40);
+  l.sort((a, b) => !!a.fig - !!b.fig);                     // la figuration n'est jamais épargnée à la place de la famille
+  const k = Math.min(n, FEAST_LIVE), y = l.findIndex(p => p.blood && inFamily(p) && ageAt(p, day) <= 40);
   if(y > 0) l.unshift(l.splice(y, 1)[0]);                  // au moins un descendant capable de continuer la lignée est épargné
-  l.forEach((p, i) => { p.onset = p.deathAt = null; p.warDeath = p.milDeath = false; p.ill = {dz: 'faucheuse', start: day, end: day + Math.round(rnd(60, 900)), cure: i < k}; });
+  l.forEach((p, i) => { p.onset = p.deathAt = null; p.warDeath = p.milDeath = false; p.ill = reapIll(p, day, i < k); });
   sagaLog('crime', `💀 La Faucheuse a frappé le sol. Condamnés : ${n}. Survivants à venir : ${k}.`, `💀 The Reaper struck the ground. Doomed: ${n}. Survivors to come: ${k}.`, day, true);
   return {n, k};
 }
@@ -11337,9 +11426,9 @@ const TXI = {                                            // les textes qui chang
     end_title: 'The year 1780!', end_txt: (l, n) => `The game ends here: the ${l} family has rewound ${Math.abs(n)} years of history. You can keep going back until the year 1000, and not a day further.`,
     end_note_2100: 'If you carry on, Cyn no longer count, but the time records of Reversed mode still do.'}
 };
-Object.assign(TX.fr, {md_inv: 'Inversé', mt_inv: 'On naît vieux et on rajeunit', find_btn: 'Chercher', asc_on: 'Ascendants déjà présents', asc_hint: 'Parents, grands-parents, oncles et tantes tirés au sort, vivants ou non, jusqu’à 4 générations. Ils font de la figuration : on ne peut pas les jouer.',
+Object.assign(TX.fr, {md_inv: 'Inversé', mt_inv: 'On naît vieux et on rajeunit', find_btn: 'Chercher', asc_on: 'Ascendants déjà présents', asc_hint: 'Parents, grands-parents, oncles et tantes tirés au sort, vivants ou non, sur 4 générations. Ils font de la figuration : on ne peut pas les jouer.',
   inv_hint: 'Tout est à l’envers : la partie commence en 2100 et le temps recule. On arrive au monde entre 80 et 121 ans, déjà à la retraite, puis on rajeunit : métier, études, école… jusqu’à mourir « de naissance », à zéro an. Fin de partie en 1780, et tu peux continuer jusqu’à l’an 1000. Ce mode a ses propres records ; les succès sont coupés.'});
-Object.assign(TX.en, {md_inv: 'Reversed', mt_inv: 'Born old, growing younger', find_btn: 'Search', asc_on: 'Ancestors already there', asc_hint: 'Random parents, grandparents, uncles and aunts, alive or not, up to 4 generations. They are extras: you cannot play them.',
+Object.assign(TX.en, {md_inv: 'Reversed', mt_inv: 'Born old, growing younger', find_btn: 'Search', asc_on: 'Ancestors already there', asc_hint: 'Random parents, grandparents, uncles and aunts, alive or not, over 4 generations. They are extras: you cannot play them.',
   inv_hint: 'Everything runs backwards: the game starts in 2100 and time rewinds. People arrive aged 80 to 121, already retired, then grow younger: job, studies, school… until they die “of birth” at age zero. The game ends in 1780, and you can carry on down to the year 1000. This mode has its own records; achievements are off.'});
 Object.assign(TX.de, {md_inv: 'Umgekehrt', mt_inv: 'Alt geboren, immer jünger', find_btn: 'Suchen', asc_on: 'Vorfahren schon vorhanden'});
 Object.assign(TX.es, {md_inv: 'Invertido', mt_inv: 'Nacer viejo y rejuvenecer', find_btn: 'Buscar', asc_on: 'Antepasados ya presentes'});
@@ -11355,7 +11444,7 @@ function figLife(p, from, day){                          // une vie simulée ann
   }
 }
 function seedAsc(f, day){
-  const G = pick([1, 2, 2, 3, 3, 4]), Y = 365.25, mk = (sex, last, birth, city, o) => addPerson(Object.assign({first: wpick(namePool(yearOf(birth), sex)), last, sex, birth, city, birthCity: city, fig: true}, o));
+  const G = 4, Y = 365.25, mk = (sex, last, birth, city, o) => addPerson(Object.assign({first: wpick(namePool(yearOf(birth), sex)), last, sex, birth, city, birthCity: city, fig: true}, o));
   const done = p => { const ref = p.death ?? day; p.conds = rollConds([], yearOf(p.birth)); p.lastAge = ageAt(p, ref); if(p.lastAge >= 18) setupWork(p, ref); planInterests(p, ref); if(p.death == null) scheduleYear(p, p.lastAge, day); };
   let c = f;
   for(let g = 0; g < G; g++){
@@ -11363,7 +11452,7 @@ function seedAsc(f, day){
     const mB = c.birth - back(aM), aF = Math.max(R.legal + 1, Math.min(60, aM + rnd(-4, 11))), fB = c.birth - back(aF), sn = c.maiden || c.last;
     const dad = mk('M', sn, fB, c.birthCity), mum = mk('F', sn, mB, c.birthCity, {maiden: pickSurname(yearOf(mB)), menoAge: meno});
     const lo = Math.max(mB, fB) + Math.round((R.legal + 1) * Y), hi = Math.min(mB + Math.round(top * Y), day), born = [c.birth], sibs = [];   // la fratrie : oncles, tantes, grands-oncles…
-    for(let k = pick([0, 0, 1, 1, 2, 2, 3, 4, 5]), tries = 0; k > 0 && tries < 40; tries++){ if(hi <= lo) break; const b = rnd(lo, hi); if(born.some(x => Math.abs(x - b) < 400)) continue; born.push(b); k--; sibs.push(b); }
+    for(let k = rnd(0, 9), tries = 0; k > 0 && tries < 400; tries++){ if(hi <= lo) break; const b = rnd(lo, hi); if(born.some(x => Math.abs(x - b) < 400)) continue; born.push(b); k--; sibs.push(b); }
     const first = Math.min(...born), last = Math.max(...born);
     figLife(dad, last, day); figLife(mum, last, day);
     c.parents = [dad.id, mum.id]; used(dad.id, c); used(mum.id, c);
@@ -11381,8 +11470,11 @@ function seedAsc(f, day){
 
 /* ================= 0.3.11a : les animaux de la famille ================= */
 const PETS = [['chien', '🐕', 'Chien', 'Dog', 9, 15, 1500, 8], ['chat', '🐈', 'Chat', 'Cat', 11, 19, 1500, 9], ['lapin', '🐇', 'Lapin', 'Rabbit', 6, 11, 1500, 3], ['cheval', '🐎', 'Cheval', 'Horse', 22, 30, 1500, 2], ['ane', '🫏', 'Âne', 'Donkey', 28, 38, 1500, 1],
-  ['poule', '🐔', 'Poule', 'Hen', 5, 9, 1500, 3], ['chevre', '🐐', 'Chèvre', 'Goat', 12, 18, 1500, 2], ['perroquet', '🦜', 'Perroquet', 'Parrot', 35, 60, 1600, 2], ['tortue', '🐢', 'Tortue', 'Tortoise', 60, 120, 1600, 1], ['poisson', '🐠', 'Poisson', 'Fish', 4, 12, 1750, 3], ['hamster', '🐹', 'Hamster', 'Hamster', 2, 3, 1935, 4]];
+  ['poule', '🐔', 'Poule', 'Hen', 5, 9, 1500, 3], ['chevre', '🐐', 'Chèvre', 'Goat', 12, 18, 1500, 2], ['perroquet', '🦜', 'Perroquet', 'Parrot', 35, 60, 1600, 2], ['tortue', '🐢', 'Tortue', 'Tortoise', 60, 120, 1600, 1], ['poisson', '🐠', 'Poisson', 'Fish', 4, 12, 1750, 3], ['hamster', '🐹', 'Hamster', 'Hamster', 2, 3, 1935, 4],
+  ['dragon', '🐉', 'Dragon', 'Dragon', 400, 2000, 1500, 30]];   // 0.3.11b : réservé aux dresseurs de dragon
 const PET = byId(PETS), PET_N = ['Moustache', 'Caramel', 'Filou', 'Réglisse', 'Biscotte', 'Pompon', 'Noisette', 'Câline', 'Gribouille', 'Tempête', 'Praline', 'Zigzag', 'Ficelle', 'Marguerite', 'Capucine', 'Tonnerre', 'Bandit', 'Cannelle', 'Pistache', 'Flocon', 'Grisette', 'Plume', 'Domino', 'Clochette', 'Tartine', 'Sultan', 'Pépite', 'Mirabelle', 'Boulette', 'Ouragan'];
+const isTamer = p => !!p && [p.work].concat((p.wh || []).map(h => h.w)).some(w => w && (w.job === 'dresseurdragon' || w.leg === 'dresseurdragon'));   // l'a été au moins une fois dans sa vie
+const petOk = (p, r) => yearOf(S.t) >= r[6] && (r[0] !== 'dragon' || isTamer(p));
 const petOn = () => !!(S && SET.pets && !S.fic && !S.headless && !VSH);
 const petsOf = id => petOn() ? (S.pets || []).filter(a => a.o === id && a.b <= S.t && a.d > S.t) : [];
 const petAge = a => { const n = Math.floor((S.inv ? a.d - Math.min(S.t, a.d) : Math.min(S.t, a.d) - a.b) / 365.25); return n < 1 ? FL('moins d’un an', 'under a year') : FL(`${n} an${n > 1 ? 's' : ''}`, `${n} year${n > 1 ? 's' : ''}`); };
@@ -11392,9 +11484,9 @@ function petDay(day){                                      // une fois par mois 
   if(!petOn() || day % 30) return; const L = S.pets || [], ok = p => p && p.death == null && !p.lost && !p.zombie && inFamily(p) && ageAt(p, day) >= 6;
   for(const a of L.slice()){
     const r = PET[a.k], o = P(a.o);
-    if(a.d <= day){ if(!a.x){ a.x = 1; dirty = true; log('sad', 'saga', [`${r[1]} ${a.n} (${lc(r[2])}) s’éteint${S.inv ? ' de naissance' : ` à ${petAge(a)}`}.`, `${r[1]} ${a.n} (${lc(r[3])}) passes away${S.inv ? ' of birth' : `, aged ${petAge(a)}`}.`], day, a.o === S.activeId); } continue; }
+    if(a.d <= day){ if(!a.x){ a.x = 1; dirty = true; petBye(a); log('sad', 'saga', [`${r[1]} ${a.n} (${lc(r[2])}) s’éteint${S.inv ? ' de naissance' : ` à ${petAge(a)}`}.`, `${r[1]} ${a.n} (${lc(r[3])}) passes away${S.inv ? ' of birth' : `, aged ${petAge(a)}`}.`], day, a.o === S.activeId); } continue; }
     if(o && o.death == null && !o.zombie && !o.lost) continue;
-    const near = o ? S.unions.filter(u => u.a === o.id || u.b === o.id).map(u => P(u.a === o.id ? u.b : u.a)).concat(Object.values(S.people).filter(c => c.parents && c.parents.includes(o.id))) : [], q = near.find(ok) || living().find(ok);
+    const near = o ? S.unions.filter(u => u.a === o.id || u.b === o.id).map(u => P(u.a === o.id ? u.b : u.a)).concat(Object.values(S.people).filter(c => c.parents && c.parents.includes(o.id))) : [], room = p => ok(p) && petsOf(p.id).length < 3, q = near.find(room) || living().find(room);   // 3 animaux au plus
     if(!q){ L.splice(L.indexOf(a), 1); continue; }
     a.o = q.id; dirty = true; log('info', 'saga', [`${r[1]} ${q.first} recueille ${a.n} (${lc(r[2])}).`, `${r[1]} ${q.first} takes in ${a.n} (${lc(r[3])}).`], day, false);
   }
@@ -11402,22 +11494,42 @@ function petDay(day){                                      // une fois par mois 
   if(S.creative || !(S.auto || S.familyAuto) || Math.random() > .035) return;
   const adults = living().filter(p => ok(p) && ageAt(p, day) >= 16 && (S.auto || p.id !== S.activeId) && !petsOf(p.id).length), alive = L.filter(a => a.d > day).length;
   if(!adults.length || alive >= Math.max(2, Math.ceil(living().length / 4))) return;
-  const y = yearOf(day), pool = PETS.filter(r => y >= r[6]); let x = Math.random() * pool.reduce((a, r) => a + r[7], 0); const r = pool.find(r => (x -= r[7]) <= 0) || PET.chien;
-  petAdd(r[0], pick(PET_N), pick(adults).id, day);
+  const who = pick(adults), pool = PETS.filter(r => petOk(who, r)); let x = Math.random() * pool.reduce((a, r) => a + r[7], 0); const r = pool.find(r => (x -= r[7]) <= 0) || PET.chien;
+  petAdd(r[0], pick(PET_N), who.id, day);
 }
-const petChip = p => { const l = petsOf(p.id); return l.length ? `<i class="petb" title="${esc(l.map(a => `${a.n}, ${lc(FL(PET[a.k][2], PET[a.k][3]))}`).join(' · '))}">${l.slice(0, 2).map(a => PET[a.k][1]).join('')}</i>` : ''; };
+// 0.3.11b : le signe astrologique, dessiné (un emoji change d'allure d'un appareil à l'autre) ; [premier jour MMJJ, nom, élément, tracé]
+const ZOD = [[120, 'Verseau', 'Aquarius', 'a', 'M3 10l3.6-3 3.4 3 3.6-3 3.4 3L21 7M3 17l3.6-3 3.4 3 3.6-3 3.4 3L21 14'], [219, 'Poissons', 'Pisces', 'e', 'M6 3c4 5 4 13 0 18M18 3c-4 5-4 13 0 18M4 12h16'],
+  [321, 'Bélier', 'Aries', 'f', 'M12 21V9C12 5 10 3 7.5 3S4 5 4 7s1 3 2.5 3M12 9c0-4 2-6 4.5-6S20 5 20 7s-1 3-2.5 3'], [420, 'Taureau', 'Taurus', 't', 'M5 3c1 4 4 6 7 6s6-2 7-6M12 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12z'],
+  [521, 'Gémeaux', 'Gemini', 'a', 'M5 3c4 2.5 10 2.5 14 0M5 21c4-2.5 10-2.5 14 0M9 4.6v14.8M15 4.6v14.8'], [621, 'Cancer', 'Cancer', 'e', 'M7 6.8a2.7 2.7 0 1 0 0 5.4 2.7 2.7 0 0 0 0-5.4zM17 11.8a2.7 2.7 0 1 0 0 5.4 2.7 2.7 0 0 0 0-5.4zM4.3 9C6 5 14 3.5 20 7M19.7 15C18 19 10 20.5 4 17'],
+  [723, 'Lion', 'Leo', 'f', 'M7 11.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM9.6 13C8 9.5 7 8 8 5.5 9.3 2.4 15 2.5 16 6.5c.8 3.5-3 7-3 11 0 3 3 4.5 5.5 2'], [823, 'Vierge', 'Virgo', 't', 'M3 5c2 0 2.5 1 2.5 3v10M5.5 8c0-2 4.5-3.5 4.5 0v10M10 8c0-2 4.5-3.5 4.5 0v8c0 3 2 4.5 4.5 5M14.5 11c2-3 5.5-2 5 1.5-.4 3-3.5 5.5-7 7.5'],
+  [923, 'Balance', 'Libra', 'a', 'M3 20h18M3 15.5h5.5C5 12 6.5 5 12 5s7 7 3.5 10.5H21'], [1023, 'Scorpion', 'Scorpio', 'e', 'M3 5c2 0 2.5 1 2.5 3v10M5.5 8c0-2 4.5-3.5 4.5 0v10M10 8c0-2 4.5-3.5 4.5 0v8.5c0 2.5 2 3.5 6 3M18 17l2.8 2.4L18.5 22'],
+  [1122, 'Sagittaire', 'Sagittarius', 'f', 'M4 20 20 4M12 4h8v8M6.5 11.5l6 6'], [1222, 'Capricorne', 'Capricorn', 't', 'M3 5c2.5 0 3.5 2 3.5 4.5V16M6.5 9c0-3 5.5-5.5 5.5-.5V17c0 2.5-1 4-3 4M12 15c0-3 7-4.5 7 .5 0 4.5-6 4-7 0']];
+const zodOf = d => { const x = toDate(d), k = (x.getUTCMonth() + 1) * 100 + x.getUTCDate(); return ZOD.filter(z => z[0] <= k).pop() || ZOD[11]; };
+const zodIc = p => { if(S.fic || calOn() || p.bShow || p.ageBase) return ''; const z = zodOf(bornD(p)); return `<i class="zod z${z[3]}" title="${FL(z[1], z[2])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${z[4]}"/></svg></i>`; };
+let PTIP = '';                                            // l'animal dont le prénom est affiché (écran tactile)
+const petKey = a => `${a.o}|${a.b}|${a.n}`;
+const PBYE = new Map();                                   // les animaux qui viennent de mourir : clé → départ de l'animation, en secondes
+function petBye(a){ if(reduced || !SET.anim || VSH) return; const k = petKey(a); PBYE.set(k, (performance.now() / 1000 + .3).toFixed(2)); setTimeout(() => { PBYE.delete(k); dirty = true; }, 2600); }
+const petChip = p => { const l = petOn() ? (S.pets || []).filter(a => a.o === p.id && a.b <= S.t && (a.d > S.t || !a.x || PBYE.has(petKey(a)))).slice(0, 3) : []; return l.length ? `<span class="petr">${l.map(a => `<i class="petb${PTIP === petKey(a) ? ' on' : ''}${PBYE.has(petKey(a)) ? `" style="--pb:${PBYE.get(petKey(a))}s" data-bye="1` : ''}" data-act="pettip" data-id="${p.id}" data-k="${esc(petKey(a))}"><span>${PET[a.k][1]}</span><b>${esc(a.n)}</b></i>`).join('')}</span>` : ''; };
+document.addEventListener('pointerover', e => {            // 0.3.11b : la date de naissance complète au-dessus de la bulle survolée
+  if(e.pointerType !== 'mouse' || !S || !e.target.closest) return;
+  const n = e.target.closest('#treeCanvas .node'), old = document.querySelector('#treeCanvas .bday'); if(old){ if(n && old.parentElement === n) return; old.remove(); }
+  const p = n && P(+n.dataset.id), b = p && !p.bShow && !p.ageBase, d = p && p.death != null && !p.zombie && !p.dShow; if(!b && !d) return;
+  const el = document.createElement('em'), rb = n.querySelector('.ribs'); el.className = 'bday' + (rb && rb.offsetHeight > 28 ? ' hi' : ''); el.innerHTML = (b ? `<span>${zodIc(p) || '★'} ${esc(fmt(bornD(p)))}</span>` : '') + (d ? `<span>${p.cause && p.cause.vanished ? '⌛' : '✝'} ${esc(fmt(p.death))}</span>` : ''); n.appendChild(el);
+});
 const petTile = p => { const l = petOn() ? (S.pets || []).filter(a => a.o === p.id && a.b <= S.t).sort((a, b) => b.d - a.d).slice(0, 6) : [];
   return l.length ? `<div class="span2"><dt>${FL('Animaux', 'Pets')}</dt><dd>${l.map(a => `${PET[a.k][1]} ${esc(a.n)} <small>${a.d > S.t ? esc(petAge(a)) : '🕊️'}</small>`).join(' · ')}</dd></div>` : ''; };
 let PDR = {k: 'chien'};
 function openPet(re){
-  const me = active(), y = yearOf(S.t), n = petsOf(me.id).length, keep = $('#petN') ? $('#petN').value : pick(PET_N);
+  const me = active(), n = petsOf(me.id).length; if(!petOk(me, PET[PDR.k])) PDR.k = 'chien';
+  const keep = $('#petN') ? $('#petN').value : pick(PET_N);
   openModal(`<div class="m-head"><div class="eyebrow">🐾 ${FL('Les animaux', 'Pets')}</div><h2>${FL('Adopter un animal', 'Adopt a pet')}</h2><p>${esc(FL(`Il vit avec ${me.first}, puis avec la famille. Chez son maître, le risque de maladie baisse un peu. 3 animaux au plus par personne.`, `It lives with ${me.first}, then with the family. Its owner falls ill a little less often. 3 pets at most per person.`))}</p></div>
-    <div class="petg">${PETS.filter(r => y >= r[6]).map(r => `<button type="button" data-act="petk" data-v="${r[0]}" aria-pressed="${PDR.k === r[0]}"><span>${r[1]}</span><b>${FL(r[2], r[3])}</b><small>${r[4]}–${r[5]} ${FL('ans', 'years')}</small></button>`).join('')}</div>
+    <div class="petg">${PETS.filter(r => petOk(me, r) || r[0] === 'dragon').map(r => { const no = !petOk(me, r); return `<button type="button" data-act="petk" data-v="${r[0]}" aria-pressed="${PDR.k === r[0]}" ${no ? 'disabled' : ''}><span>${r[1]}</span><b>${FL(r[2], r[3])}</b><small>${no ? `🔒 ${FL('Dresseurs de dragon', 'Dragon tamers')}` : `${r[4]}–${r[5]} ${FL('ans', 'years')}`}</small></button>`; }).join('')}</div>
     <form id="petF" class="custom"><input class="inp" id="petN" maxlength="16" value="${esc(keep)}" aria-label="${FL('Son nom', 'Its name')}"><button type="button" class="gel ghost" data-act="petdice" aria-label="${FL('Un autre nom', 'Another name')}"><span>🎲</span></button>
       <button class="gel lime" type="submit" ${n >= 3 ? 'disabled' : ''}><span>${FL('Adopter', 'Adopt')}</span></button></form>`, {sound: !re});
 }
 document.addEventListener('submit', e => { if(!e.target || e.target.id !== 'petF') return; e.preventDefault();
-  const n = cap($('#petN').value.trim().replace(/\s+/g, ' ')).slice(0, 16), me = active(); if(!n){ $('#petN').focus(); return; } if(petsOf(me.id).length >= 3 || !PET[PDR.k]) return;
+  const n = cap($('#petN').value.trim().replace(/\s+/g, ' ')).slice(0, 16), me = active(); if(!n){ $('#petN').focus(); return; } if(petsOf(me.id).length >= 3 || !PET[PDR.k] || !petOk(me, PET[PDR.k])) return;
   petAdd(PDR.k, n, me.id, today()); sfx.sparkle(); closeModal(); render(); save(); });
 
 /* ================= 0.3.11a : les testaments =================
@@ -12690,7 +12802,7 @@ const feastLead = () => REAP_HIT * 365.2425 / 4 * Math.min(S.speed || 1, .5);   
 const feastDue = () => feastOn() && !S.cust.tools.freeze && !document.hidden && tutoI < 0 && S.t >= S.cust.fnext - feastLead();
 function reapPlay(at){
   const c = sfx.ctx(); if(!c || !reapBuf || at >= reapBuf.duration) return; if(REAP.src) try{ REAP.src.stop(); }catch(e){}
-  const s = c.createBufferSource(), g = c.createGain(); s.buffer = reapBuf; g.gain.value = Math.max(SET.volume, SET.music) / 100; s.connect(g); g.connect(c.destination);
+  const s = c.createBufferSource(), g = c.createGain(); s.buffer = reapBuf; g.gain.value = Math.max(SET.volume, SET.music) / 100 * .75; s.connect(g); g.connect(c.destination);
   s.start(c.currentTime + .06, at); REAP.src = s; REAP.g = g; REAP.a0 = c.currentTime + .06 - at + Math.min(.25, c.outputLatency || c.baseLatency || 0);
 }
 function reapNow(){                                        // l'heure de la musique ; sans son, l'horloge de l'ordinateur prend le relais
@@ -12737,13 +12849,13 @@ function reapFrame(now){
   if(t < REAP_HIT){ if(!r.h || now - r.h > 90){ r.h = now; const h = el.querySelector('.reap-h'); h.firstChild.textContent = FL(`La Faucheuse dans ${feastTxt()}`, `The Reaper in ${feastTxt()}`); h.querySelector('.zbar i').style.width = (100 - Math.max(0, r.at - S.t) / 365.2425 / FEAST_Y * 100).toFixed(2) + '%'; h.style.setProperty('--k', (.5 + 1.3 * t / REAP_HIT).toFixed(2)); } }
   else if(r.hit){
     if(!r.shown && t > REAP_HIT + .07){ r.shown = 1; el.classList.add('hit'); render(); reapWave(); }
-    if(!r.ttl && t > 17.25){ r.ttl = 1; const {n, k} = r.hit; el.querySelector('.reap-t').innerHTML = `<b>${esc(FL(...REAP_TTL[r.v]))}</b><span>${esc(n ? FL(`${n} ${n > 1 ? 'condamnés' : 'condamné'}, ${k} ${k > 1 ? 'survivront' : 'survivra'}`, `${n} doomed, ${k} will survive`) : FL('Personne à emporter', 'Nobody to take'))}</span>`; } }
+    if(!r.ttl && t > 17.25){ r.ttl = 1; const {n, k} = r.hit; el.querySelector('.reap-t').innerHTML = `<b>${esc(FL(...REAP_TTL[r.v]))}</b>${REAP_TTL[r.v][2] ? `<small>${esc(FL(REAP_TTL[r.v][2], REAP_TTL[r.v][3]))}</small>` : ''}<span>${esc(n ? FL(`${n} ${n > 1 ? 'condamnés' : 'condamné'}, ${k} ${k > 1 ? 'survivront' : 'survivra'}`, `${n} doomed, ${k} will survive`) : FL('Personne à emporter', 'Nobody to take'))}</span>`; } }
   el.querySelector('.reap-t').style.opacity = Math.max(0, Math.min(1, (REAP_END - t) / .6));
   if(t >= REAP_END){ reapEnd(); return; }
   requestAnimationFrame(reapFrame);
 }
 const REAP_POKES = 10, REAP_GIVEUP = .025, reapSy = () => (performance.now() - REAP.sy.p) / 1000;
-const REAP_TTL = [['La Faucheuse a frappé', 'The Reaper has struck'], ['20 naturel !', 'Natural 20!'], ['Le puits gagne toujours', 'The well always wins'], ['La Faucheuse est vexée', 'The Reaper is offended']];
+const REAP_TTL = [['La Faucheuse a frappé', 'The Reaper has struck'], ['Réussite critique pour la Faucheuse', 'Critical success for the Reaper', 'Puis tu n’as pas le choix non plus…', 'Not that you had a choice anyway…'], ['Le puits gagne toujours', 'The well always wins'], ['La Faucheuse est vexée', 'The Reaper is offended']];
 const REAP_SAY = [                                         // 0.3.10c : sept discours, à égalité ; [français, anglais, geste]
   [['Oh… pardon.', 'Oh… sorry.', 'scratch'], ['Je vois que je tombe mal.', 'I can see this is a bad time.', 'scratch'], ['Toutes mes excuses pour le dérangement.', 'My deepest apologies for the disturbance.', 'heart'], ['Je repasserai dans 20 ans !', 'I’ll come back in 20 years!', 'wave']],
   [['Oups… j’ai missclick.', 'Oops… misclick.', 'scratch'], ['Attends, on est en quelle année, là ?', 'Wait, what year is it?', 'shrug'], ['Mince, je me suis trompée de temporalité.', 'Dang, I got the wrong timeline.', 'scratch'], ['Tu n’as rien vu, hein ?', 'You saw nothing, right?', 'wave']],
@@ -12970,24 +13082,25 @@ function nodeHTML(p, x, y){
   const A = age(p), gone = p.cause && p.cause.vanished, yb = yShow(p, 'b'), yd = p.death != null ? yShow(p, 'd') : '', AT = ageTx(p, A);   // 0.2.6b : années cachées ou inconnues
   const years = p.zombie ? `${yb} – ?` : p.death!=null ? (yb || yd ? `${yb || '…'} – ${yd || '…'}${gone ? ' ?' : ''}` : '') : (yb ? `${yb} –` : '');
   const ageL = p.zombie ? `☣ ${AT}` : p.lost ? `⌛ ${AT}` : gone ? `${t('vanished_short', p)} · ${AT}` : p.death!=null ? `${isBain() ? '✦' : '✝'} ${AT}` : AT;
-  const rib = p.ill && p.ill.dz === 'faucheuse' && p.death == null ? `<em class="rib cnd">☠ ${FL(p.sex === 'F' ? 'Condamnée' : 'Condamné', 'Doomed')}</em>`
+  const rib = reaped(p) && p.death == null ? `<em class="rib cnd">☠ ${FL(p.sex === 'F' ? 'Condamnée' : 'Condamné', 'Doomed')}</em>`
     : p.crim ? `<em class="rib cr${jail ? ' jail' : ''}">${jail ? t('crim_jail', p) : p.crim.declared ? t('crim_now', p) : t('crim_future', p)}</em>`
     : pres ? `<em class="rib pr">${t('pres_rib', p)}</em>`
     : p.wasKing && p.death != null ? `<em class="rib exk">${t('ex_king', p)}</em>`
     : p.star ? `<em class="rib st">${p.star.famous ? t('star') : t('future_star')}</em>`
     : p.immortal && p.death == null ? `<em class="rib imm">∞ ${t('immortal_rib', p)}</em>`
     : p.starKid ? `<em class="rib sk">${t('star_kid')}</em>` : '';
+  const you = p.id === S.activeId && !S.creative ? `<em class="rib you">${t('you')}</em>` : '';
   const cu = S.unions.find(u => u.end==null && (u.a===p.id||u.b===p.id) && u.preg && !u.preg.adopt);
   const sparkles = p.star ? '<i class="tw" style="left:8px;top:46px"></i><i class="tw" style="right:10px;top:30px;animation-delay:calc(var(--t,0s) + .6s)"></i><i class="tw" style="right:22px;bottom:30px;animation-delay:calc(var(--t,0s) + 1.1s)"></i>' : '';
   const flames = p.crim && p.crim.declared && p.death == null && !jail ? `<span class="flames" style="left:${x-12}px;top:${y-50}px"></span>` : '';
   return `${flames}<button class="${cls.join(' ')}" style="left:${x}px;top:${y}px;width:${nodeWidths[p.id] || NW}px;--t:@T@${CL ? corVars(p, CL) : ''}" data-act="fiche" data-id="${p.id}" aria-label="${esc(nm(p))}">${S.fic ? `<i class="frace"></i><i class="frb">${FIC_R[S.fic.race].e}</i>` : ''}
-    ${p.id===S.activeId && !S.creative?`<em class="rib you">${t('you')}</em>`:''}${p.id === S.activeId && !VSH ? accFxHTML() : ''}${rib}${sparkles}${!p.ill && p.death==null && mildOn(p).length ? `<em class="rib sick">${t('sick_rib', p)}</em>` : ''}${dazedOn(p) ? `<em class="rib dazed">${t('dazed_rib', p)}</em>` : ''}${p.race ? `<em class="rib race" title="${esc(p.race)}">🐾 ${esc(p.race)}</em>` : ''}
+    ${you && rib ? `<span class="ribs">${you}${rib}</span>` : you + rib}${p.id === S.activeId && !VSH ? accFxHTML() : ''}${sparkles}${!p.ill && p.death==null && mildOn(p).length ? `<em class="rib sick">${t('sick_rib', p)}</em>` : ''}${dazedOn(p) ? `<em class="rib dazed">${t('dazed_rib', p)}</em>` : ''}${p.race ? `<em class="rib race" title="${esc(p.race)}">🐾 ${esc(p.race)}</em>` : ''}
     ${FEUD_IDS.has(p.id) ? `<i class="feudb" title="${esc(FL('Brouille en cours', 'Ongoing feud'))}">${sgIcon(p.id)}</i>` : ''}${p.sgAt != null && S.t - p.sgAt < 730 ? `<i class="feudb new" title="${esc(FL('Nouvelle branche', 'New branch'))}">🌿</i>` : ''}${isKing || isHeir ? `<i class="crownfx ${isHeir ? 'small' : ''}">${CROWN_SVG}</i>` : ''}
     <span class="n-top"><span class="orbw">${gyroHTML(p)}${orb(p)}${nodeBadges(p)}</span><span class="nt"><b class="${rtt ? 'tt' : ''}"${CL >= 3 ? ` data-g="${esc(p.first||'…')}"` : ''}>${rtt ? `<small class="rtt">${esc(rtt.replace(' consort', ''))}</small>` : ''}${esc(p.first||'…')}</b><span${CL >= 3 ? ` data-g="${esc(p.last)}"` : ''}>${esc(p.last)}</span></span></span>
-    <span class="n-life"><span>${years}</span><b>${ageL}</b></span>
+    <span class="n-life"><span>${years}${years && zodIc(p)}</span><b>${ageL}</b></span>
     <span class="n-city">${icon('pin')}<span>${esc(cityLine(p))}</span></span>
     <span class="n-band${p.work && ((p.work.s === 'job' && LEGS.j.has(p.work.job)) || (p.work.s === 'retired' && p.work.leg)) ? ' lgband' : ''}" title="${esc(bandTxt(p))}">${esc(bandTxt(p))}${p.death == null && (p.trip || (p.work && p.work.s === 'travel')) && FLAGS[(p.trip || p.work).ctry] ? `<span class="bflag">${FLAGS[(p.trip || p.work).ctry]}</span>` : ''}</span>${jail ? '<i class="bars"></i>' : ''}
-    ${petChip(p)}${cu && p.sex==='F' ? `<span class="badge">${ICON_BABY}</span>` : ''}</button>`;
+    ${cu && p.sex==='F' ? `<span class="badge">${ICON_BABY}</span>` : ''}${petChip(p)}</button>`;
 }
 function buildTree(){
   const memo = {}, pos = {}, unionsD = [], links = [];
@@ -15072,10 +15185,6 @@ function openFiche0(id, extra){
       <div class="act"><button class="gel lime wide" data-act="baby" data-id="${p.id}" ${dis?'disabled':''}><span>${t(hetero?'make_baby':'adopt')}</span></button><p class="note">${esc(note)}</p></div>
       <div class="act"><button class="gel gold wide" data-act="marry" data-id="${p.id}" ${u.married||u.noMarry?'disabled':''}><span>${t(u.married?'married_already':u.noMarry?'marry_refused':'marry')}</span></button><p class="note">${esc(u.married ? t('married_on', fmt(u.marriedAt)) : u.noMarry ? t('refused_note', p.first) : hasAtout(me,'charisme') ? t('sure_yes', p.first) : t('may_refuse', p.first))}</p></div>
       <div class="act full"><button class="gel pink wide" data-act="leave" data-id="${p.id}"><span>${esc(t('leave', p.first))}</span></button><p class="note">${t(u.married?'note_divorce':'note_single')}</p></div>
-      <details class="act relocate full"><summary class="lab">${t('relocate_title')}</summary>
-        <div class="reloc-row"><select class="inp" id="relocSel" aria-label="${t('relocate_title')}">${allCities().filter(c => c !== me.city).map(c => `<option value="${esc(c)}">${esc(cityName(c))}</option>`).join('')}</select>
-          <input class="inp" id="relocNew" maxlength="28" autocomplete="off" placeholder="${esc(t('relocate_custom'))}" aria-label="${esc(t('relocate_custom'))}"></div>
-        <button class="gel wide" data-act="relocate"><span>${t('relocate_btn')}</span></button><p class="note">${esc(t('relocate_note', cityName(me.city)))}</p></details>
     </div>`;
   } else if(isMe){
     actions = `<div class="acts" style="margin-top:14px"><button class="gel pink wide" data-act="soulmate" ${a<R.legal+(S.inv?2:0)||u||(jailed(me)||!!me.zombie)?'disabled':''}><span>${t('find')}</span></button></div>`;
@@ -15084,6 +15193,7 @@ function openFiche0(id, extra){
   } else if(p.blood && p.death==null && !p.lost){
     actions = `<div class="acts" style="margin-top:14px"><button class="gel wide" data-act="incarnate" data-id="${p.id}"><span>${esc(t('incarnate', p.first))}</span></button><p class="note">${t('note_incarnate')}</p></div>`;
   }
+  if(isMe && !S.creative && p.death == null && !p.zombie && !p.lost && !jailed(me) && a >= R.legal) actions += `<div class="acts" style="margin-top:10px"><button class="gel move wide" data-act="moveopen"><span>🧳 ${t('relocate_title')}</span></button></div>`;   // 0.3.11b
   if(isMe && p.death == null && !p.zombie && a >= 6 && petOn()) actions += `<div class="acts" style="margin-top:10px"><button class="gel ghost wide" data-act="pets"><span>🐾 ${FL('Adopter un animal', 'Adopt a pet')}</span></button></div>`;   // 0.3.11a
   if(isMe && p.death == null && !p.zombie && a >= R.legal && willOn()) actions += `<div class="acts" style="margin-top:10px"><button class="gel ghost wide" data-act="will"><span>📜 ${p.wl ? FL('Revoir mon testament', 'Review my will') : FL('Écrire mon testament', 'Write my will')}</span></button></div>`;
   if(isMe && cjOn() && cjMax() && p.death == null) actions += `<div class="acts" style="margin-top:10px"><button class="gel ghost wide" data-act="cjopen"><span>🛠️ ${FL('Créer un métier sur mesure', 'Create a custom job')}</span></button></div>`;   // 0.3.7a
@@ -15646,7 +15756,7 @@ function shopUse(d){                                  // 0.2.2b : utiliser un ob
     else if(d.v === 'vaccin'){ const p = P(+d.id); if(!p || p.death != null || p.zombie || zProtected(p)) return; payCyn(it[1]); p.zvacUntil = today() + Math.round(20*365.25); log('cure','vaccin',[p.id], today(), true); sfx.cure(); burst(['#8cff1a','#ffffff','#3fd0ff'], 40); }
     else if(d.v === 'antidote'){ const p = P(+d.id); if(!p || !p.zombie) return; payCyn(it[1]); unzombify(p, today()); sfx.cure(); burst(['#8cff1a','#ffffff','#7fe3ff','#ffd000'], 50); }
     else if(d.v === 'lueur'){ const p = P(+d.id); if(!p || p.death != null || p.noble === 'noble') return; payCyn(it[1]); ennoble(p, today()); sfx.fame(); burst(['#c9a8ff','#ffffff','#ffd23a','#7a2bd6'], 50); }
-    else if(d.v === 'potion'){ const p = P(+d.id); if(!p || p.death != null) return; if(p.ill && p.ill.dz === 'faucheuse'){ sfx.refuse(); toastAcc(FL('💀 Aucune potion ne guérit le baiser de la Faucheuse.', '💀 No potion cures the Reaper’s kiss.')); return; } payCyn(it[1]); cureAll(p); sfx.cure(); burst(['#ff6cc0','#ffffff','#8cff1a','#c3a2ff'], 44); }
+    else if(d.v === 'potion'){ const p = P(+d.id); if(!p || p.death != null) return; if(reaped(p)){ sfx.refuse(); toastAcc(FL('💀 Aucune potion ne guérit un mal donné par la Faucheuse.', '💀 No potion cures an illness given by the Reaper.')); return; } payCyn(it[1]); cureAll(p); sfx.cure(); burst(['#ff6cc0','#ffffff','#8cff1a','#c3a2ff'], 44); }
     else { if(!ATOUT[d.id] || me.atout2) return; payCyn(it[1]); me.atout2 = d.id; log('star','midlife',[me.id, d.id], today(), true); sfx.fame(); burst(['#ffd000','#ffffff','#ff6cc0','#3fd0ff'], 40); }
     dirty = true; save(); render(); return true;
 }
@@ -16050,6 +16160,8 @@ function desktopPresence(){
     state = L3('Mode Argent', 'Money mode', 'Geld-Modus', 'Modo Dinero') + ` (${t('zd_' + (m.diff === 'std' ? 'med' : m.diff))}) · ${mShort(m.bal * c.k)} ${curSym(c.code)} · ` + (m.win ? '🏆 ' + L3('objectif atteint', 'goal reached', 'Ziel erreicht', 'objetivo alcanzado') : `${pct} %`); }
   else if(S.saga) state = L3('Mode Saga', 'Saga mode', 'Saga-Modus', 'Modo Saga') + ` · ${gens} ${gn(gens)}`;   // 0.3.9a
   else if(S.creative) state = L3('Mode libre', 'Free mode', 'Freier Modus', 'Modo libre') + ` · ${gens} ${gn(gens)}`;   // 0.2.6a
+  else if(S.inv) state = L3('Mode Inversé', 'Reversed mode', 'Umgekehrter Modus', 'Modo Invertido') + ` · ${gens} ${gn(gens)}`;   // 0.3.11b
+  else if(S.cust) state = L3('Partie personnalisée', 'Custom game', 'Eigenes Spiel', 'Partida personalizada') + ` · ${gens} ${gn(gens)}`;
   else state = `${gens} ${gn(gens)} · ${fam.length} ${L3('en vie', 'alive', 'am Leben', 'con vida')}`;
   return {details, state};
 }
@@ -16343,7 +16455,7 @@ document.addEventListener('keydown', e => {
   }
   function scene(W, h){                                    // dessinée au carré puis recadrée ; H = l'horizon
     const S = Math.max(W, h), r = rng(7), u = S / 1000, c = mk(S), x = c.getContext('2d'), H = S * (.58 + r() * .06), clouds = [];
-    x.fillStyle = '#000'; x.fillRect(0, 0, S, S);
+    { const g = x.createLinearGradient(0, (S - h) * .45, 0, H); g.addColorStop(0, '#2a0a6e'); g.addColorStop(.45, '#7a1cb4'); g.addColorStop(.8, '#e04cc0'); g.addColorStop(1, '#ffb0a0'); x.fillStyle = g; x.fillRect(0, 0, S, S); }   // 0.3.11b
     for(let i = 0; i < 4; i++){ const gx = r() * S, gy = r() * S * .6, gr = (200 + r() * 300) * u, g = x.createRadialGradient(gx, gy, 0, gx, gy, gr); g.addColorStop(0, hsl(one(r, LIGHTS), 80, 35, .3)); g.addColorStop(1, 'transparent'); x.fillStyle = g; x.fillRect(0, 0, S, S); }
     for(let i = 0; i < S * S / 900; i++){ x.fillStyle = r() < .8 ? '#fff' : hsl(r() * 360, 90, 75); const s = Math.max(1, (r() < .9 ? 1.3 : 2.6) * u); x.fillRect(r() * S, r() * S, s, s); }
     const vis = W < h ? [(1 - W / h) / 2, W / h] : [0, 1];  // téléphone : les éléments restent dans la colonne visible
@@ -16357,7 +16469,7 @@ document.addEventListener('keydown', e => {
     const f = r() * 6, a1 = S * (.02 + r() * .06), c1 = .45 + r() * .15, a2 = S * (.02 + r() * .06), c2 = .45 + r() * .15;
     for(const top of [X => H - S * .02 + S * .015 * Math.sin(X / S * 5 + f), X => H + a1 + S * .5 * (X / S / c1) ** 2.2, X => H + a2 + S * .5 * ((S - X) / S / c2) ** 2.2]){
       const line = () => { for(let X = 0; X <= S; X += 4 * u) x[X ? 'lineTo' : 'moveTo'](X, top(X)); };
-      x.beginPath(); line(); x.lineTo(S, S); x.lineTo(0, S); const g = x.createLinearGradient(0, H, 0, S); g.addColorStop(0, '#0b3008'); g.addColorStop(.35, '#000'); x.fillStyle = g; x.fill(); x.beginPath(); line(); x.strokeStyle = '#62ff3a'; x.lineWidth = 5 * u; x.stroke();
+      x.beginPath(); line(); x.lineTo(S, S); x.lineTo(0, S); const g = x.createLinearGradient(0, H, 0, S); g.addColorStop(0, '#a02ad0'); g.addColorStop(.5, '#4a1290'); g.addColorStop(1, '#2a0a6e'); x.fillStyle = g; x.fill(); x.beginPath(); line(); x.strokeStyle = '#62ff3a'; x.lineWidth = 5 * u; x.stroke();
       for(let i = 0; i < S * 1.2; i++){ const X = r() * S, d = r() ** 2; if(top(X) + d * S * .25 > S) continue; x.fillStyle = r() < .8 ? '#62ff3a' : hsl(one(r, LIGHTS), 100, 65); x.globalAlpha = 1 - d; disc(x, X, top(X) + d * S * .25, 1.3 * u); }
       x.globalAlpha = 1; }
     const R = mk(S), q = R.getContext('2d'), ph = r() * 6, pts = [];
@@ -16408,15 +16520,38 @@ document.addEventListener('keydown', e => {
       for(let x = 0; x < W; x++, p += 4){ const e = Math.round(5 * u * (.35 + .65 * (2 * x / W - 1))); d[p] = src[(up + cl(x + sh + e)) * 4] * dim; d[p + 1] = src[(y * W + cl(x + sh)) * 4 + 1] * dim; d[p + 2] = src[(dn + cl(x + sh - e)) * 4 + 2] * dim; d[p + 3] = 255; } }
     w.putImageData(img, 0, 0); return c;
   }
-  function tile(){                                         // le semis de paillettes posé sur les boutons et les bandeaux
-    const c = mk(96), x = c.getContext('2d'), r = rng(42); for(let i = 0; i < 190; i++){ x.fillStyle = r() < .5 ? `rgba(255,255,255,${(.25 + r() * .6).toFixed(2)})` : hsl(r() * 360, 100, 78, .25 + r() * .45); const s = r() < .9 ? 1 : 2; x.fillRect(r() * 96 | 0, r() * 96 | 0, s, s); }
-    document.documentElement.style.setProperty('--gtile', `url(${c.toDataURL()})`);
+  function tile(){                                         // 0.3.11b : la planche de paillettes (4 images côte à côte) des boutons, cadres et bulles, et la poudre des panneaux
+    const N = 64, c = mk(N * 8, N * 2), x = c.getContext('2d'), r = rng(42), put = (k, v) => document.documentElement.style.setProperty(k, v);
+    for(let i = 0; i < N * N; i++){ const a = r(), ph = r() * TAU, k = r(), hu = r() * 360;
+      for(let f = 0; f < 4; f++){ const w = (.5 + .5 * Math.cos(ph + TAU * f / 4)) ** 2; x.fillStyle = k < .3 ? `rgba(70,0,80,${(.3 * a * (1 - w)).toFixed(2)})` : k < .42 ? hsl(hu, 100, 72, (.75 * w).toFixed(2)) : `rgba(255,255,255,${(a ** 2 * w).toFixed(2)})`; x.fillRect((i % N + f * N) * 2, (i / N | 0) * 2, 2, 2); } }
+    put('--gtile', `url(${c.toDataURL()})`);
+    const d = mk(384), y = d.getContext('2d'); for(let i = 0; i < 300; i++){ y.fillStyle = r() < .5 ? `rgba(255,255,255,${(.12 + r() * .4).toFixed(2)})` : hsl(r() * 360, 100, 78, .15 + r() * .4); const s = r() < .85 ? 2 : 3; y.fillRect(r() * 382, r() * 382, s, s); }
+    put('--gdust', `url(${d.toDataURL()})`);
   }
+  // 0.3.11b : les étoiles qui scintillent au bord des boutons, et la traînée de paillettes de la souris (rien si animations ou décor coupés)
+  const COLS = ['#ff6ad0', '#ffd23f', '#9dfc5a', '#4fdcff', '#b07bff', '#fff'], any = a => a[Math.random() * a.length | 0]; let stars = [], live = 0, last = 0;
+  const on = () => key && SET.anim && SET.deco && !reduced && !REAP && !document.hidden;
+  function put(el){
+    const l = [...document.querySelectorAll(modalOpen ? '#modal, #modal .gel, #modal .facts>div' : '.gel, .node, .glass, .logo, .lcd')], e = on() && any(l), b = e && e.getBoundingClientRect();
+    if(!b || !b.width || b.bottom < 0 || b.top > innerHeight || b.right < 0 || b.left > innerWidth){ el.style.left = '-99px'; return; }
+    const h = Math.random() < b.width / (b.width + b.height), u = Math.random(), v = Math.random() < .5 ? 0 : 1;
+    el.style.left = b.left + b.width * (h ? u : v) + 'px'; el.style.top = b.top + b.height * (h ? v : u) + 'px'; el.style.setProperty('--s', 12 + Math.random() * 22 + 'px'); el.style.setProperty('--c', any(COLS));
+  }
+  function twinkles(go){
+    if(!go){ stars.forEach(e => e.remove()); stars = []; return; } if(stars.length) return;
+    for(let i = 0; i < 18; i++){ const e = document.createElement('i'); e.className = 'glst'; e.style.setProperty('--d', 1.1 + Math.random() * 1.6 + 's'); e.style.animationDelay = -Math.random() * 2 + 's'; e.addEventListener('animationiteration', () => put(e)); put(e); document.body.appendChild(e); stars.push(e); }
+  }
+  function drop(X, Y, far){
+    if(live > 60) return; live++; const e = document.createElement('i'), s = 6 + Math.random() * 11, a = Math.random() * TAU, d = far * Math.random(); e.className = 'gltr'; e.style.cssText = `width:${s}px;height:${s}px;background:${any(COLS)}`; document.body.appendChild(e);
+    e.animate([{transform: `translate(${X}px,${Y}px) scale(1)`, opacity: 1}, {transform: `translate(${X + Math.cos(a) * d}px,${Y + Math.sin(a) * d + 34}px) rotate(200deg) scale(.2)`, opacity: 0}], {duration: 600 + Math.random() * 600, easing: 'ease-out'}).onfinish = () => { live--; e.remove(); };
+  }
+  addEventListener('pointermove', e => { if(e.pointerType !== 'mouse' || e.timeStamp - last < 35 || !on()) return; last = e.timeStamp; drop(e.clientX, e.clientY, 26); }, {passive: true});
+  addEventListener('pointerdown', e => { if(on()) for(let i = 0; i < 12; i++) drop(e.clientX, e.clientY, 80); }, {passive: true});
   const paint = () => { if(fr[n]) out.drawImage(fr[n], 0, 0); };
   function sync(){
-    if(document.documentElement.dataset.skin !== 'glitter'){ if(key){ key = ''; job++; clearInterval(timer); fr = []; } return; }
+    if(document.documentElement.dataset.skin !== 'glitter'){ if(key){ key = ''; job++; clearInterval(timer); fr = []; twinkles(false); } return; }
     const k = Math.max(innerWidth > 700 ? 2 : 1, Math.sqrt(innerWidth * innerHeight / 6e5)), w = Math.ceil(innerWidth / k), h = Math.ceil(innerHeight / k / 90) * 90, move = SET.anim && SET.deco && !reduced;   // hauteur arrondie : la barre d'adresse du téléphone ne fait pas tout recalculer
-    if(key === w + 'x' + h + move) return; key = w + 'x' + h + move; clearInterval(timer); fr = []; n = 0; tile();
+    if(key === w + 'x' + h + move) return; key = w + 'x' + h + move; clearInterval(timer); fr = []; n = 0; tile(); twinkles(move);
     cv.width = w; cv.height = h; cv.style.height = h * k + 'px';
     const id = ++job, u = Math.max(w, h) / 1000, base = scene(w, h), o = grains(w, h, 2), r = rng(52), sp = [], bu = [];
     for(let i = 0; i < 28; i++){ let X, Y; for(let q = 0; q < 30; q++){ X = r() * w | 0; Y = r() * h | 0; const p = (Y * w + X) * 4; if(Math.max(base[p], base[p + 1], base[p + 2]) > 115) break; } sp.push({x: X, y: Y, s: (.5 + r() ** 2) * 70 * u, ph: r(), hue: r() < .6 ? null : r() * 360}); }
@@ -16425,7 +16560,7 @@ document.addEventListener('keydown', e => {
       if(f < F - 1) setTimeout(step, 20); else timer = setInterval(() => { if(document.hidden || REAP) return; n = (n + 1) % F; paint(); }, 100); };
     step();
   }
-  window.gliSync = sync; let wait = 0; addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(sync, 250); });
+  window.gliTile = tile; window.gliSync = sync; let wait = 0; addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(sync, 250); });
 })();
 
 /* ================= 0.2.3d : thème Bain d'étoile ================= */
@@ -17233,7 +17368,8 @@ function exSnapAt(VT){                                  // l'arbre tel qu'il ét
 async function exStyle(skin){                           // les règles du jeu et les polices du thème choisi
   const root = document.documentElement, sk0 = root.dataset.skin; let fam = '';
   setSkin(root, skin); try{ const cs = getComputedStyle(root); fam = cs.getPropertyValue('--font-display') + ',' + cs.getPropertyValue('--font-body'); } finally{ setSkin(root, sk0); }
-  return exCSS() + '\n' + await exFonts(fam) + '\n.xport *,.xport *::before,.xport *::after{animation:none!important;transition:none!important}'
+  let gl = ''; if(skin === 'glitter'){ window.gliTile(); gl = `:root{--gtile:${root.style.getPropertyValue('--gtile')};--gdust:${root.style.getPropertyValue('--gdust')}}\n`; }   // 0.3.11b
+  return gl + exCSS() + '\n' + await exFonts(fam) + '\n.xport *,.xport *::before,.xport *::after{animation:none!important;transition:none!important}'
     + '\nbody.xbare{background:none!important}body.xbare::before,body.xbare::after{display:none!important}'
     + '\n.xport .node.sqx{filter:brightness(.07) saturate(0)!important}.xport .node.sqd{filter:brightness(.42) saturate(.55)!important}';
 }
@@ -20103,6 +20239,7 @@ const ACT = {
     checkConq(me.id);
     closeModal(); render(); save();
   },
+  pettip(d, b){ if(TPICK || !matchMedia('(hover:none)').matches) return ACT.fiche(d, b); PTIP = PTIP === d.k ? '' : d.k; document.querySelectorAll('.petb').forEach(x => x.classList.toggle('on', x.dataset.k === PTIP)); sfx.pop(); },   // 0.3.11b
   fiche(d, b){ if(TPICK){ if(b && b.closest('#treeCanvas')) tpTap(+d.id); return; } openFiche(+d.id); },
   tpok(){ tpOk(); },
   tpcancel(){ tpCancel(); },
@@ -20240,9 +20377,9 @@ const ACT = {
       sfx.sparkle(); dirty = true; save(); render(); openFiche(p.id);
     });
   },
+  moveopen(){ openMove(); }, mvk(d){ $('#mvN').value = d.v; mvPick(); sfx.pop(); },   // 0.3.11b
   relocate(){
-    const me = active(), custom = ($('#relocNew').value || '').trim().replace(/\s+/g, ' ');
-    const city = custom ? cap(custom) : $('#relocSel').value;
+    const me = active(), v = $('#mvN').value.trim().replace(/\s+/g, ' '), city = allCities().find(c => [c, cityName(c)].some(x => x.toLowerCase() === v.toLowerCase())) || cap(v);   // tapée en minuscules, une ville connue reste la même
     if(!city || city === me.city) return;
     if(!CITIES.includes(city)){                                         // ville créée : placée quelque part en France sur la carte
       S.customCities = S.customCities || []; if(!S.customCities.includes(city)) S.customCities.push(city);
