@@ -3600,8 +3600,9 @@ html:root .bkon .node.pl::after{content:"";position:absolute;inset:-5px;left:-5p
 .bug>button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px 9px;border-radius:16px;border:2px solid transparent;background:color-mix(in srgb,var(--ink) 6%,transparent);font:inherit;color:var(--ink);cursor:pointer}
 .bug>button.on{border-color:#6cc42a}.bug>button:disabled{cursor:default}.bug>button:disabled>span:first-child{opacity:.4;filter:grayscale(.7)}
 .bug>button>b{font:800 12.5px/1.2 var(--font-display)}.bug>button>small{font-size:11px;color:var(--ink-soft)}
-.bug .node{position:relative;display:flex;width:104px;height:66px;padding:7px 6px;gap:2px;cursor:inherit;justify-content:center}.bug .node:hover{transform:none}
-.bug .node .nt{align-items:center}.bug .n-band{margin-top:3px;align-self:center;font-size:10px;padding:2px 8px}
+:where(:root[data-skin="glitter"]) .node{--c1:#ffe3f6;--c2:#ff86d6;--c3:#ff45bd}   /* une bulle sans numéro (aperçus) a aussi une couleur */
+.bug .node{position:relative;display:flex;width:108px;height:80px;padding:7px 6px;gap:2px;cursor:inherit;justify-content:center}.bug .node:hover{transform:none}
+.bug .node .nt{align-items:center;flex:none}.bug .node .nt>*{flex:none}.bug .n-band{margin:3px 0 0;flex:none;align-self:center;font-size:10px;padding:2px 8px}
 #btnFind span{display:none}
 
 :root[data-skin="night"] .xport :is(.xtitle,.xsub){color:#eaf3ff!important}
