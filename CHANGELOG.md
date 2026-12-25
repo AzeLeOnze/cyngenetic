@@ -2,6 +2,26 @@
 
 Jouer : https://azeleonze.github.io/cyngenetic/
 
+## v0.3.12b — 25 décembre 2026
+
+- Ascendants générés : les prénoms ne se répètent plus. Chaque ancêtre, oncle ou cousin a le sien, dans le style de son époque.
+- Économie plus juste : un destin choisi au départ ne rapporte plus de Cyn, et une partie personnalisée très généreuse en rapporte moins. Les événements ne donnent plus de Cyn après 2100.
+- Les voyages dans le passé rapportent moitié moins à chaque fois, puis la récompense revient au bout de 40 ans. L’XP d’un objectif personnalisé dépend du temps joué.
+- Réinitialiser les succès ne les paie plus une deuxième fois. Changer l’heure de l’appareil ne redonne plus le bonus du jour ni les défis.
+- Testaments : une même volonté ne se cumule plus pour une personne, et « vivre jusqu’à 80 ans » ne se demande plus à quelqu’un de 65 ans ou plus.
+- Records du plus jeune grand-parent, arrière-grand-parent et arrière-arrière-grand-parent : une seule case par record, avec les majorités à 16, 18 et 21 ans côte à côte et celle de ta partie indiquée. Elle dit aussi à quelle naissance l’âge a été pris.
+- Corrections : une personne n’a plus qu’un seul destin à la fois, un voyageur ne revient plus adepte d’une secte disparue, les effets de la victoire en sport extrême sont de retour, et le jeu ouvert dans deux onglets partage la même bourse.
+
+## v0.3.12a — 25 décembre 2026
+
+- Nouveau destin : le Gourou (1 % des naissances). Entre 25 et 50 ans, il fonde sa secte et recrute ses proches un par un. Sa bulle devient violette, ses adeptes portent un halo et leur fil avec la famille se coupe.
+- La secte divise la famille : les couples où un seul des deux y croit se brisent, les adeptes célibataires se mettent en couple entre eux, et en mode Saga des brouilles éclatent. Une personne en dépression est bien plus facile à recruter.
+- Une fois par an, tu peux tenter de faire sortir un adepte depuis sa fiche. Si la secte veut recruter ton personnage, c’est toi qui décides. Si ton personnage est le gourou, c’est toi qui choisis qui convertir.
+- La secte finit par tomber : arrestation, fuite, mort du gourou… ou un adepte prend sa place.
+- Le Gourou se choisit aussi comme destin de départ et pour un conjoint sur mesure. Le Réveil du destin fonctionne avec lui, et la partie personnalisée a son curseur.
+- Mode Royal : ta maison a maintenant son blason, à composer comme en mode Saga, avec ses ornements à gagner. Il apparaît aussi dans le récap, la biographie, les souvenirs et les images exportées.
+- Mode Royal : chaque bulle porte le blason de sa maison. Il vient du père, et le mariage donne celui du mari (l’inverse en succession matrilinéaire). Le fondateur ou la fondatrice garde et transmet toujours le sien. Les familles des conjoints ont chacune le leur, tiré au hasard.
+
 ## v0.3.11c — 25 décembre 2026
 
 - Nouveau « Mode Tenet », à activer dans les paramètres pendant une partie en mode Normal : un bouton ⏪ apparaît à gauche des vitesses et inverse le cours du temps. Morts, naissances, mariages, déménagements : tout se défait, et l’histoire peut prendre un autre chemin.

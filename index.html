@@ -3432,6 +3432,7 @@ body.no-deco .donfx :is(.dfog,.dsnow){display:none}
 .rc-ban .crest,.bio-head .crest{width:120px;height:auto}
 @media (max-width:640px){ .cr-top{grid-template-columns:minmax(0,1fr)} .cr-pv svg{max-width:150px} .cr-c,.cr-o{width:38px;height:38px} }
 /* ===== 0.3.9b : records */
+.recg{grid-column:1/-1;padding:10px;border-radius:16px;background:color-mix(in srgb,var(--ink) 5%,transparent)}.recg h4{margin:0 4px 8px;font:800 13.5px var(--font-display);color:var(--st-ink,var(--ink))}.recg section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
 .rec-h{margin:12px 0 6px;font:800 15px var(--font-display);color:var(--ink)}
 /* ===== 0.3.9b : souvenirs (documents d'époque) ===== */
 .svnav{top:-22px}.svnav .achchip{cursor:pointer}.svnav .achchip[aria-pressed="true"]{box-shadow:0 0 0 2px #257de0}
@@ -3596,6 +3597,24 @@ html:root .bkon .node.pl::after{content:"";position:absolute;inset:-5px;left:-5p
 .bk-lierre{--bk:radial-gradient(ellipse at 40% 40%,#8ee05a 0 30%,#3a9a2a 55%,#1d6416 68%,transparent 72%) 0 0/11px 9px round,linear-gradient(#4f8a30,#4f8a30)}
 .bk-sucre{--bk:repeating-linear-gradient(45deg,#ff3b50 0 7px,#fff 7px 14px)}
 .bk-braise{--bk:conic-gradient(#ff3a00,#ffd23a,#ff6a00,#c01000,#ffb03a,#ff3a00);--bkg:drop-shadow(0 0 5px rgba(255,90,0,.8))}
+/* ===== 0.3.12a : gourou, secte et blasons du mode Royal ===== */
+.node.guru{background:linear-gradient(160deg,#2a0a52 0%,#571bab 48%,#1c0638 100%)!important;border-color:#c79bff!important;box-shadow:0 0 0 2px #8a3df0,0 0 20px 5px rgba(138,61,240,.5),0 8px 18px rgba(0,0,0,.35)!important}
+.node.guru :is(.nt b,.n-life,.n-life b){color:#fff!important;text-shadow:0 1px 2px #14032c!important}.node.guru :is(.nt span,.n-city){color:#e2ccff!important;text-shadow:0 1px 2px #14032c!important}
+.node.guru .n-band{background:rgba(20,4,46,.6)!important;color:#f0e2ff!important;text-shadow:none!important}
+.node.guru>:is(.n-top,.n-life,.n-city,.n-band){position:relative}
+.node.guru::before{content:"";position:absolute;left:50%;top:50%;width:122px;height:122px;margin:-61px 0 0 -61px;pointer-events:none;opacity:.5;animation:gspin 14s linear var(--t,0s) infinite;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 50c0-5 8-5 8 2s-11 11-18 4-5-23 8-27 30 5 31 22-14 34-34 34S9 68 9 48 26 9 50 9s41 18 41 41' fill='none' stroke='%23b57bff' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+@keyframes gspin{to{transform:rotate(-360deg)}}
+.node.guru.dead::before{animation:none}
+.rib.gu{right:8px;color:#fff;background:linear-gradient(180deg,#b57bff,#7a2be0 50%,#4d10a8 51%,#8a3df0);border:1px solid #3a0a86;text-shadow:0 1px 1px rgba(30,0,70,.7)}
+.node.sectf{box-shadow:0 0 0 3px #9a55ff,0 0 18px 5px rgba(138,61,240,.55)!important}
+.sectb{position:absolute;left:-10px;bottom:4px;z-index:6;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:14px;font-style:normal;background:#2a0a52;box-shadow:0 0 0 2px #c79bff,0 3px 8px rgba(40,0,90,.4)}
+.lnf.cult{filter:none!important}.ln-cult{fill:none;stroke:#9a55ff;stroke-width:3;stroke-dasharray:4 9;stroke-linecap:round;stroke-linejoin:round}
+.facts .sectf{background:linear-gradient(135deg,#ecdcff,#d3b2ff)!important;border-color:#a468f5!important}.facts .sectf :is(dt,dd){color:#32086b!important}
+.armc{position:absolute;left:50%;top:var(--at,-20px);z-index:6;width:28px;height:31px;margin-left:-14px;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(20,10,0,.4))}.armc svg{display:block;width:100%;height:100%;fill:none}
+.node.arm .crownfx{top:calc(var(--at,-20px) - 29px)}.node.arm .crownfx.small{top:calc(var(--at,-20px) - 17px)}.node.armup{--at:-39px}
+.node.arm .bday{bottom:calc(100% - var(--at,-20px) + 4px)}.node.arm.heirn .bday{bottom:calc(100% - var(--at,-20px) + 24px)}.node.arm.king .bday{bottom:calc(100% - var(--at,-20px) + 36px)}
+.armt dd{display:flex;align-items:center;gap:9px}.armt dd i{flex:none}.armt dd svg{display:block;fill:none}.armt dd small{display:block;font-weight:600;opacity:.8}
+:root[data-dark] .node .rtt,.node:is(.guru,.crim) .rtt{color:inherit!important;opacity:.85}
 .bug{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px;margin:6px 0 16px}
 .bug>button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px 9px;border-radius:16px;border:2px solid transparent;background:color-mix(in srgb,var(--ink) 6%,transparent);font:inherit;color:var(--ink);cursor:pointer}
 .bug>button.on{border-color:#6cc42a}.bug>button:disabled{cursor:default}.bug>button:disabled>span:first-child{opacity:.4;filter:grayscale(.7)}
@@ -3874,9 +3893,39 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const BAIN_COLS = ['#3af4ff','#ff4fe0','#ffe84a','#ffffff','#b48cff'];   // 0.2.3d : les couleurs du thème Bain d'étoile
 const isBain = () => document.documentElement.dataset.skin === 'bain';
 let CTRY = 'fr';                                        // pays de la partie : 'fr' ou 'uk' (voir « Pays de la lignée »)
-const APP_VERSION = '0.3.11c';
+const APP_VERSION = '0.3.12b';
 /* Notes de mise à jour (la plus récente en premier) */
 const PATCHNOTES = [
+  {v:'0.3.12b', date:{fr:'25 décembre 2026', en:'December 25, 2026', de:'25. Dezember 2026', es:'25 de diciembre de 2026'},
+   fr:['Ascendants générés : les prénoms ne se répètent plus. Chaque ancêtre, oncle ou cousin a le sien, dans le style de son époque.',
+       'Économie plus juste : un destin choisi au départ ne rapporte plus de Cyn, et une partie personnalisée très généreuse en rapporte moins. Les événements ne donnent plus de Cyn après 2100.',
+       'Les voyages dans le passé rapportent moitié moins à chaque fois, puis la récompense revient au bout de 40 ans. L’XP d’un objectif personnalisé dépend du temps joué.',
+       'Réinitialiser les succès ne les paie plus une deuxième fois. Changer l’heure de l’appareil ne redonne plus le bonus du jour ni les défis.',
+       'Testaments : une même volonté ne se cumule plus pour une personne, et « vivre jusqu’à 80 ans » ne se demande plus à quelqu’un de 65 ans ou plus.',
+       'Records du plus jeune grand-parent, arrière-grand-parent et arrière-arrière-grand-parent : une seule case par record, avec les majorités à 16, 18 et 21 ans côte à côte et celle de ta partie indiquée. Elle dit aussi à quelle naissance l’âge a été pris.',
+       'Corrections : une personne n’a plus qu’un seul destin à la fois, un voyageur ne revient plus adepte d’une secte disparue, les effets de la victoire en sport extrême sont de retour, et le jeu ouvert dans deux onglets partage la même bourse.'],
+   en:['Generated ancestors: first names no longer repeat. Every ancestor, uncle or cousin has their own, in the style of their time.',
+       'Fairer economy: a destiny picked at the start no longer earns Cyn, and a very generous custom game earns less. Events no longer give Cyn after 2100.',
+       'Trips to the past earn half as much each time, then the reward comes back after 40 years. The XP of a custom goal depends on the time played.',
+       'Resetting achievements no longer pays them twice. Changing the device clock no longer gives the daily bonus or challenges again.',
+       'Wills: the same wish no longer stacks for one person, and “live to 80” can no longer be asked of someone aged 65 or over.',
+       'Records for the youngest grandparent, great-grandparent and great-great-grandparent: one card per record, with legal ages 16, 18 and 21 side by side and your game’s own marked. It also says at which birth the age was taken.',
+       'Fixes: a person now has only one destiny at a time, a traveller no longer returns as a follower of a vanished cult, the extreme sports win effects are back, and the game open in two tabs shares the same purse.']},
+  {v:'0.3.12a', date:{fr:'25 décembre 2026', en:'December 25, 2026', de:'25. Dezember 2026', es:'25 de diciembre de 2026'},
+   fr:['Nouveau destin : le Gourou (1 % des naissances). Entre 25 et 50 ans, il fonde sa secte et recrute ses proches un par un. Sa bulle devient violette, ses adeptes portent un halo et leur fil avec la famille se coupe.',
+       'La secte divise la famille : les couples où un seul des deux y croit se brisent, les adeptes célibataires se mettent en couple entre eux, et en mode Saga des brouilles éclatent. Une personne en dépression est bien plus facile à recruter.',
+       'Une fois par an, tu peux tenter de faire sortir un adepte depuis sa fiche. Si la secte veut recruter ton personnage, c’est toi qui décides. Si ton personnage est le gourou, c’est toi qui choisis qui convertir.',
+       'La secte finit par tomber : arrestation, fuite, mort du gourou… ou un adepte prend sa place.',
+       'Le Gourou se choisit aussi comme destin de départ et pour un conjoint sur mesure. Le Réveil du destin fonctionne avec lui, et la partie personnalisée a son curseur.',
+       'Mode Royal : ta maison a maintenant son blason, à composer comme en mode Saga, avec ses ornements à gagner. Il apparaît aussi dans le récap, la biographie, les souvenirs et les images exportées.',
+       'Mode Royal : chaque bulle porte le blason de sa maison. Il vient du père, et le mariage donne celui du mari (l’inverse en succession matrilinéaire). Le fondateur ou la fondatrice garde et transmet toujours le sien. Les familles des conjoints ont chacune le leur, tiré au hasard.'],
+   en:['New destiny: the Guru (1% of births). Between 25 and 50, they found a cult and recruit their relatives one by one. Their bubble turns purple, followers wear a halo and their thread to the family is cut.',
+       'The cult divides the family: couples where only one believes fall apart, single followers pair up with each other, and in Saga mode feuds break out. Someone with depression is much easier to recruit.',
+       'Once a year, you can try to get a follower out from their profile. If the cult wants your character, you decide. If your character is the guru, you choose whom to convert.',
+       'The cult falls in the end: an arrest, an escape, the guru’s death… or a follower takes over.',
+       'The Guru can also be picked as a starting destiny and for a custom partner. Destiny awakening works with it, and custom games have their own slider.',
+       'Royal mode: your house now has a coat of arms, designed as in Saga mode, with ornaments to earn. It also appears in the recap, the biography, the keepsakes and the exported images.',
+       'Royal mode: every bubble wears its house’s coat of arms. It comes from the father, and marriage gives the husband’s (the other way round in matrilineal succession). The founder always keeps and passes on theirs. Spouses’ families each have their own, drawn at random.']},
   {v:'0.3.11c', date:{fr:'25 décembre 2026', en:'December 25, 2026', de:'25. Dezember 2026', es:'25 de diciembre de 2026'},
    fr:['Nouveau « Mode Tenet », à activer dans les paramètres pendant une partie en mode Normal : un bouton ⏪ apparaît à gauche des vitesses et inverse le cours du temps. Morts, naissances, mariages, déménagements : tout se défait, et l’histoire peut prendre un autre chemin.',
        'Mode Tenet : les morts de vieillesse sont inévitables, leur jour est écrit et rien ne le repousse. Une période déjà vécue ne rapporte ni Cyn ni XP, et les succès et records sont coupés pour toute la partie.',
@@ -4034,7 +4083,7 @@ const SET_KEY = 'lignee.settings.v1', RULES_KEY = 'lignee.rules.v1';
 const SET_DEF = {sound:true, volume:70, music:35, skin:'aqua', toasts:true, deco:true, map:false, regnal:false, anim:true, blur:true, ui:100, country:'fr', res:'', events:true, seasons:true, pets:true, txt:0, bs:'', bf:'', bk:''};
 const RESOLUTIONS = [[1280,720],[1366,768],[1440,900],[1600,900],[1920,1080],[2560,1440],[3840,2160]];   // version PC : tailles de fenêtre proposées
 const RULES_DEF = {evoNames:true, ach:true, sameSex:true, legal:18, oldAge:true, diseases:true,
-  boys:50, twins:1.2, triplets:.9, quads:.5, illness:100, conds:7, inherit:13, star:2.5, crim:2, addict:8.8,
+  boys:50, twins:1.2, triplets:.9, quads:.5, illness:100, conds:7, inherit:13, star:2.5, crim:2, addict:8.8, guru:1,
   old:100, maxAge:121, war:100, move:100, pairP:72, pairMin:18, pairMax:35, marry:95, divorce:8, kids:100, space:100, soft:20, hard:35, heir:'proche'};   // 0.3.5a : réglages de la partie personnalisée
 let SET = Object.assign({}, SET_DEF, loadJSON(SET_KEY));
 let R = Object.assign({}, RULES_DEF);   // 0.3.5a : les règles réglables vivent dans la partie personnalisée (S.cust)
@@ -4050,6 +4099,7 @@ function cyn(n, pid){
   if(S && (S.over || S.end2100 >= 1 || S.creative || (n > 0 && reliving()))) return;          // partie terminée (ou mode Créatif) : plus de Cyn
   if(S && S.headless){ S.cynAI = (S.cynAI || 0) + Math.max(1, Math.round(n * VS_DIFF[S.aiDiff].gain)); return; }   // Versus : les Cyn de l'IA
   if(S && S.auto) n = Math.max(1, Math.round(n * .25)); // mode auto : 25 % des gains
+  if(S && S.cust && n > 0) n = Math.floor(n * Math.min(S.cust.cm ?? 1, custCynMul(S.cust)) + Math.random());   // 0.3.12b : des réglages généreux ne rapportent pas plus
   CYN += n; cynPend += n; store.set(CYN_KEY, String(CYN)); if(n > 0){ accEv('cyn', n); if(S && S.rc) S.rc.cyn += n; }
   if(pid != null){ const e = cynFx.get(pid) || {n:0, tries:0}; e.n += n; cynFx.set(pid, e); }
 }
@@ -4899,7 +4949,7 @@ function crown(p, day, silent){
   if(p.noble === 'noble') unlock('r_nobleking');
   if(prev && prev.id !== p.id && (p.parents || []).some(i => { const q = P(i); return q && (q.parents || []).includes(prev.id); })) unlock('r_grandheir');
   S.royal.king = p.id; p.wasKing = true; p.reignStart = day; RH = undefined;
-  if(p.crim && !p.crim.declared) delete p.crim; if(p.star && !p.star.famous) delete p.star; p.fameAt = null;   // un monarque n'a pas d'autre destin
+  if(p.crim && !p.crim.declared) delete p.crim; if(p.star && !p.star.famous) delete p.star; if(p.guru && p.guru.on == null) delete p.guru; p.fameAt = null;   // un monarque n'a pas d'autre destin
   p.work = {s:'royal', act: actPick(ROYAL_ACTS, day)};
   log('star','crowned',[p.id], day, !silent);
   if(!silent){ sfx.fame(); burst(['#ffd000','#ffffff','#7a2bd6','#ffb300'], 60); cyn(100 * (hasAtout(p,'richesse') ? 2 : 1), p.id); }
@@ -5441,7 +5491,7 @@ fr:{
   log_vwave_skin:()=>'🌴 Un fan de vaporwave dans la famille… Le thème Vaporwave est débloqué dans le menu Thèmes.',
   cb_tab:'Carnet des probabilités', cb_hint:'Les vraies chances du jeu, avec les règles de ta partie.',
   cb:v=>[['dna','Naissances',[['Garçon · fille',`${v.boys} · ${v.girls}`],['Jumeaux · triplés · quadruplés',`${v.twins} · ${v.tri} · ${v.quads}`],['… avec l\'atout Fertilité','×10'],['Fausse couche',v.miss],
-      ['Future star',v.star],['… avec l\'atout Chance',v.starLuck],['Futur criminel',v.crim],['… avec l\'atout Égoïsme',v.crimEgo],['Enfant de star',v.starKid],['… qui devient star à son tour',v.starKid2],
+      ['Future star',v.star],['… avec l\'atout Chance',v.starLuck],['Futur criminel',v.crim],['… avec l\'atout Égoïsme',v.crimEgo],['Futur gourou',v.guru],['Enfant de star',v.starKid],['… qui devient star à son tour',v.starKid2],
       ['Particularité',v.conds],['Particularité d\'un parent héritée',v.inherit],['Voyageur du temps',v.tt],['… si un parent l\'est',v.ttPar]]],
     ['user','Vie',[['Un centre d\'intérêt',v.int],['Une addiction à 18 ans',v.addict],['Des études supérieures',v.uni],['Changer de métier, par an',v.job],['Partir à l\'étranger, par an',v.trip],['Déménager, par an',v.move],
       ['Armée : hommes · femmes',`${v.milM} · ${v.milF}`],['Armée avec l\'atout Discipliné',v.disc],['Politique',v.pol],['Politique avec l\'atout Ambition',v.amb]]],
@@ -5581,7 +5631,7 @@ fr:{
   log_retired:p=>`${nm(p)} prend sa retraite.`, log_capflemme:p=>`🛋️ ${nm(p)} décroche son ${trackName('capflemme')}, mention « Peut mieux faire ». Le canapé l'attend.`, log_uni:(p,f)=>`${nm(p)} entre à l'université (${lc(fieldName(f))}).`,
   log_president:p=>`${nm(p)} est ${g(P(p),'élu Président','élue Présidente')} de la République !`, pres_rib:p=>`★ ${g(p,'Président','Présidente')}`,
   f_atout:'Atout', lab_atout:'Atout de départ', lab_destiny:'Destin', atout_none:'Au hasard', dest_none:'Normal', dest_crim:'Criminel', dest_star:'Star',
-  dest_note:'Les succès seront désactivés pour cette partie.',
+  dest_guru:'Gourou', r_guru:'Gourous', r_guru_hint:'Chance qu\'un enfant devienne gourou.', dest_note:'Les succès seront désactivés pour cette partie.',
   log_star:(p,j)=>`${nm(p)} devient une star ! ${g(P(p),'Adulé','Adulée')} dans tout le pays comme ${lc(jobName(j,P(p)))}.`,
   log_incarnate:p=>`Vous incarnez désormais ${nm(p)}.`, log_heir:(p,o)=>`${nm(p)} reprend le flambeau après la disparition de ${fn(o)}.`,
   auto:'Auto', auto_title:'Mode auto : la famille se rencontre, se marie et a des enfants toute seule',
@@ -5965,7 +6015,7 @@ en:{
   log_vwave_skin:()=>'🌴 A vaporwave fan in the family… The Vaporwave theme is now available in the Themes menu.',
   cb_tab:'Probability notebook', cb_hint:'The real odds of the game, with your game rules.',
   cb:v=>[['dna','Births',[['Boy · girl',`${v.boys} · ${v.girls}`],['Twins · triplets · quadruplets',`${v.twins} · ${v.tri} · ${v.quads}`],['… with the Fertility trait','×10'],['Miscarriage',v.miss],
-      ['Future star',v.star],['… with the Luck trait',v.starLuck],['Future criminal',v.crim],['… with the Selfishness trait',v.crimEgo],['Star\'s child',v.starKid],['… who becomes a star too',v.starKid2],
+      ['Future star',v.star],['… with the Luck trait',v.starLuck],['Future criminal',v.crim],['… with the Selfishness trait',v.crimEgo],['Future guru',v.guru],['Star\'s child',v.starKid],['… who becomes a star too',v.starKid2],
       ['Special trait',v.conds],['Inheriting a parent\'s trait',v.inherit],['Time traveller',v.tt],['… if a parent is one',v.ttPar]]],
     ['user','Life',[['Having an interest',v.int],['An addiction at 18',v.addict],['Higher education',v.uni],['Changing jobs, per year',v.job],['Going abroad, per year',v.trip],['Moving house, per year',v.move],
       ['Army: men · women',`${v.milM} · ${v.milF}`],['Army with the Discipline trait',v.disc],['Politics',v.pol],['Politics with the Ambition trait',v.amb]]],
@@ -6103,7 +6153,7 @@ en:{
   log_retired:p=>`${nm(p)} retires.`, log_capflemme:p=>`🛋️ ${nm(p)} earns a Certificate in Professional Slacking, with the comment "could try harder". The sofa awaits.`, log_uni:(p,f)=>`${nm(p)} starts university (${lc(fieldName(f))}).`,
   log_president:p=>`${nm(p)} is elected President of the Republic!`, pres_rib:()=>'★ President',
   f_atout:'Gift', lab_atout:'Starting gift', lab_destiny:'Destiny', atout_none:'Random', dest_none:'Normal', dest_crim:'Criminal', dest_star:'Star',
-  dest_note:'Achievements will be off for this game.',
+  dest_guru:'Guru', r_guru:'Gurus', r_guru_hint:'Chance that a child becomes a guru.', dest_note:'Achievements will be off for this game.',
   log_star:(p,j)=>`${nm(p)} becomes a star! Adored all over the country as ${art(lc(jobName(j,P(p))))}.`,
   log_incarnate:p=>`You are now playing ${nm(p)}.`, log_heir:(p,o)=>`${nm(p)} carries on the family after ${fn(o)}'s passing.`,
   auto:'Auto', auto_title:'Auto mode: the family meets, marries and has children on its own',
@@ -6487,7 +6537,7 @@ TX.de = {
   log_vwave_skin:()=>'🌴 Ein Vaporwave-Fan in der Familie… Das Vaporwave-Design ist jetzt im Design-Menü verfügbar.',
   cb_tab:'Wahrscheinlichkeiten', cb_hint:'Die echten Chancen im Spiel, mit den Regeln deines Spiels.',
   cb:v=>[['dna','Geburten',[['Junge · Mädchen',`${v.boys} · ${v.girls}`],['Zwillinge · Drillinge · Vierlinge',`${v.twins} · ${v.tri} · ${v.quads}`],['… mit dem Talent Fruchtbarkeit','×10'],['Fehlgeburt',v.miss],
-      ['Künftiger Star',v.star],['… mit dem Talent Glück',v.starLuck],['Künftiger Verbrecher',v.crim],['… mit dem Talent Egoismus',v.crimEgo],['Kind eines Stars',v.starKid],['… das selbst ein Star wird',v.starKid2],
+      ['Künftiger Star',v.star],['… mit dem Talent Glück',v.starLuck],['Künftiger Verbrecher',v.crim],['… mit dem Talent Egoismus',v.crimEgo],['Künftiger Guru',v.guru],['Kind eines Stars',v.starKid],['… das selbst ein Star wird',v.starKid2],
       ['Besonderheit',v.conds],['Besonderheit eines Elternteils geerbt',v.inherit],['Zeitreisender',v.tt],['… wenn ein Elternteil einer ist',v.ttPar]]],
     ['user','Leben',[['Ein Hobby',v.int],['Eine Sucht mit 18',v.addict],['Studium',v.uni],['Berufswechsel pro Jahr',v.job],['Reise ins Ausland pro Jahr',v.trip],['Umzug pro Jahr',v.move],
       ['Armee: Männer · Frauen',`${v.milM} · ${v.milF}`],['Armee mit dem Talent Diszipliniert',v.disc],['Politik',v.pol],['Politik mit dem Talent Ehrgeiz',v.amb]]],
@@ -6626,7 +6676,7 @@ TX.de = {
   log_retired:p=>`${nm(p)} geht in den Ruhestand.`, log_capflemme:p=>`🛋️ ${nm(p)} erhält das Faulenzer-Diplom mit dem Vermerk „hätte sich mehr anstrengen können". Das Sofa wartet.`, log_uni:(p,f)=>`${nm(p)} beginnt ein Studium (${fieldName(f)}).`,
   log_president:p=>`${nm(p)} wird ${g(P(p),'zum Präsidenten','zur Präsidentin')} der Republik gewählt!`, pres_rib:p=>`★ ${g(p,'Präsident','Präsidentin')}`,
   f_atout:'Gabe', lab_atout:'Startgabe', lab_destiny:'Schicksal', atout_none:'Zufällig', dest_none:'Normal', dest_crim:'Verbrecher', dest_star:'Star',
-  dest_note:'In diesem Spiel gibt es keine Erfolge.',
+  dest_guru:'Guru', r_guru:'Gurus', r_guru_hint:'Chance, dass ein Kind zum Guru wird.', dest_note:'In diesem Spiel gibt es keine Erfolge.',
   log_star:(p,j)=>`${nm(p)} wird ein Star! Im ganzen Land verehrt als ${jobName(j,P(p))}.`,
   log_incarnate:p=>`Du spielst jetzt ${nm(p)}.`, log_heir:(p,o)=>`${nm(p)} führt die Familie nach dem Tod von ${fn(o)} weiter.`,
   auto:'Auto', auto_title:'Automodus: Die Familie lernt sich kennen, heiratet und bekommt Kinder ganz von allein',
@@ -7012,7 +7062,7 @@ TX.es = {
   log_vwave_skin:()=>'🌴 Un fan del vaporwave en la familia… El tema Vaporwave ya está disponible en el menú Temas.',
   cb_tab:'Cuaderno de probabilidades', cb_hint:'Las verdaderas probabilidades del juego, con las reglas de tu partida.',
   cb:v=>[['dna','Nacimientos',[['Niño · niña',`${v.boys} · ${v.girls}`],['Gemelos · trillizos · cuatrillizos',`${v.twins} · ${v.tri} · ${v.quads}`],['… con la virtud Fertilidad','×10'],['Aborto espontáneo',v.miss],
-      ['Futura estrella',v.star],['… con la virtud Suerte',v.starLuck],['Futuro criminal',v.crim],['… con la virtud Egoísmo',v.crimEgo],['Hijo de estrella',v.starKid],['… que se vuelve estrella',v.starKid2],
+      ['Futura estrella',v.star],['… con la virtud Suerte',v.starLuck],['Futuro criminal',v.crim],['… con la virtud Egoísmo',v.crimEgo],['Futuro gurú',v.guru],['Hijo de estrella',v.starKid],['… que se vuelve estrella',v.starKid2],
       ['Particularidad',v.conds],['Heredar la de un padre',v.inherit],['Viajero del tiempo',v.tt],['… si un padre lo es',v.ttPar]]],
     ['user','Vida',[['Una afición',v.int],['Una adicción a los 18',v.addict],['Estudios superiores',v.uni],['Cambiar de oficio, al año',v.job],['Viajar al extranjero, al año',v.trip],['Mudarse, al año',v.move],
       ['Ejército: hombres · mujeres',`${v.milM} · ${v.milF}`],['Ejército con la virtud Disciplina',v.disc],['Política',v.pol],['Política con la virtud Ambición',v.amb]]],
@@ -7150,7 +7200,7 @@ TX.es = {
   log_retired:p=>`${nm(p)} se jubila.`, log_capflemme:p=>`🛋️ ${nm(p)} obtiene un Diploma de la Pereza, con la nota «puede hacerlo mejor». El sofá le espera.`, log_uni:(p,f)=>`${nm(p)} empieza la universidad (${lc(fieldName(f))}).`,
   log_president:p=>`¡${nm(p)} es ${gs(P(p),'elegido presidente','elegida presidenta')} de la República!`, pres_rib:p=>`★ ${gs(p,'Presidente','Presidenta')}`,
   f_atout:'Don', lab_atout:'Don de partida', lab_destiny:'Destino', atout_none:'Al azar', dest_none:'Normal', dest_crim:'Criminal', dest_star:'Estrella',
-  dest_note:'Los logros estarán desactivados en esta partida.',
+  dest_guru:'Gurú', r_guru:'Gurús', r_guru_hint:'Probabilidad de que un niño se convierta en gurú.', dest_note:'Los logros estarán desactivados en esta partida.',
   log_star:(p,j)=>`¡${nm(p)} se convierte en una estrella! ${gs(P(p),'Adorado','Adorada')} en todo el país como ${lc(jobName(j,P(p)))}.`,
   log_incarnate:p=>`Ahora juegas con ${nm(p)}.`, log_heir:(p,o)=>`${nm(p)} continúa la familia tras la muerte de ${fn(o)}.`,
   auto:'Auto', auto_title:'Modo auto: la familia se conoce, se casa y tiene hijos por sí sola',
@@ -7995,6 +8045,7 @@ ACH_CATS.splice(ACH_CATS.findIndex(c => c[0] === 'legend'), 0, ['fic','sparkle',
 const goldUnlocked = () => ACH_CATS.some(c => ACHS.filter(a => a[1]===c[0]).every(a => ACH[a[0]]));
 const ACH_KEY = 'lignee.ach.v1';
 let ACH = {}; try{ ACH = JSON.parse(store.get(ACH_KEY)) || {}; }catch(e){ ACH = {}; }
+const ACHP_KEY = 'lignee.achpaid.v1'; let ACHP = loadJSON(ACHP_KEY);   // 0.3.12b : les succès déjà payés, même après une remise à zéro
 const achTitle = id => LANG==='fr' ? ACHV[id][3] : XL() && XD.ach[id] ? XD.ach[id][0] : ACHV[id][5];
 const achDesc = id => LANG==='fr' ? ACHV[id][4] : XL() && XD.ach[id] ? XD.ach[id][1] : ACHV[id][6];
 const medal = (id, cls='') => `<span class="medal t-${ACHV[id][2]} ${cls}">${icon(ACH_CATS.find(c => c[0]===ACHV[id][1])[1])}</span>`;
@@ -8004,9 +8055,9 @@ function unlock(id){
   if(VSH || !R.ach || rulesTweaked() || (!vsA && !fxA && S && (S.vs || S.noAch || S.over || S.end2100 >= 1)) || ACH[id] || !ACHV[id]) return;
   const hadGold = goldUnlocked();
   ACH[id] = {y: S ? yearOf(S.t) : null, f: S ? familyName(P(S.founderId)) : ''}; if(S && S.rc) S.rc.ach.push(id);
-  const rw = ACH_CYN[ACHV[id][2]] || 0; if(rw) setTimeout(() => payCyn(-rw), 0);
+  const paid = ACHP[id], rw = paid ? 0 : ACH_CYN[ACHV[id][2]] || 0; if(rw) setTimeout(() => payCyn(-rw), 0);
   if(!hadGold && goldUnlocked()) setTimeout(() => { toast({d: S ? today() : 0, kind:'star', k:'gold', a:[]}); sfx.fame(); }, 3600);
-  store.set(ACH_KEY, JSON.stringify(ACH)); accEv('ach', ACHV[id][2]);   // 0.3.4a : XP de compte
+  store.set(ACH_KEY, JSON.stringify(ACH)); if(!paid) accEv('ach', ACHV[id][2]);   // 0.3.4a : XP de compte
   if(S) log('ach','ach',[id], undefined, false);
   achQueue.push(id); if(!achBusy) nextAch();
   if(/^vs_[nrz]_/.test(id) && ACHS.filter(a => /^vs_[nrz]_/.test(a[0])).every(a => ACH[a[0]])) unlock('vs_all');   // Maître du duel : les 12 victoires Versus
@@ -8029,7 +8080,7 @@ function nextAch(){
   }
   const el = $('#achPop'), tier = ACHV[id][2];
   el.className = 'achpop glass t-' + tier;
-  el.innerHTML = `${medal(id)}<div><div class="eyebrow">${t('ach_unlocked')} · ${t('tier_' + tier)}</div><b>${esc(achTitle(id))}</b><small>${esc(achDesc(id))}</small><em class="achrw">+${ACH_CYN[tier] || 0} ${icon('dna')}</em></div>`;
+  el.innerHTML = `${medal(id)}<div><div class="eyebrow">${t('ach_unlocked')} · ${t('tier_' + tier)}</div><b>${esc(achTitle(id))}</b><small>${esc(achDesc(id))}</small>${ACHP[id] ? '' : `<em class="achrw">+${ACH_CYN[tier] || 0} ${icon('dna')}</em>`}</div>`;
   el.hidden = false;
   sfx.ach();
   const colors = {bronze:['#e7a35c','#ffffff','#8a4b14'], silver:['#e9eef3','#ffffff','#8a96a3'], gold:['#ffe066','#ffffff','#ffb300'], platinum:['#dff9ff','#ffffff','#5fb8d6','#c3a2ff'], special:['#c3a2ff','#ffffff','#5a2ee0'],
@@ -9077,7 +9128,7 @@ function autoPair(p, day){
   const sex = (!R.sameSex || Math.random() < .96) ? (p.sex==='M' ? 'F' : 'M') : p.sex;
   const c = genCandidate(p, sex, day);
   const q = addPerson(Object.assign({}, c, {blood:false, city:p.city}));
-  q.lastAge = ageAt(q, day); scheduleYear(q, q.lastAge, day);
+  q.lastAge = ageAt(q, day); scheduleYear(q, q.lastAge, day); if(S.sect && sectIn(p)) q.sect = {at: day, n: S.sect.n, f: 0};   // 0.3.12a : rencontré dans la secte
   S.unions.push({id:S.nextId++, a:p.id, b:q.id, start:day, married:false, marriedAt:null, end:null, endReason:null, preg:null, plan:newUnionPlan(day)});
   log('love','couple',[p.id, q.id], day, p.id===S.activeId);
   checkConq(p.id);
@@ -9211,7 +9262,7 @@ function polTick(p, day){
   }
   if(p.presAt != null && day >= p.presAt){
     p.presAt = null;
-    if(jailed(p) || (p.star && p.star.famous) || ageAt(p, day) >= 80) return;
+    if(jailed(p) || guruOn(p) || (p.star && p.star.famous) || ageAt(p, day) >= 80) return;
     const y = yearOf(day), j = y >= 1848 ? 'president' : y >= 1815 ? 'premierministre' : 'ministre';
     p.work = {s:'job', job:j};
     if(j === 'president'){
@@ -9224,7 +9275,7 @@ function becomeStar(p, day, hint){
   const y = yearOf(day), h = hint && STARJOBS.find(r => r[0] === hint && y >= r[5] && y <= r[6]);
   const j = h ? h[0] : pickStarJob(y);
   S.nStars = (S.nStars || 0) + 1;                      // Versus : nombre de stars
-  p.star.famous = true; p.star.at = day; p.star.job = j; p.work = {s:'star', job:j}; cyn(200 * (hasAtout(p,'richesse') ? 2 : 1), p.id);
+  p.star.famous = true; p.star.at = day; p.star.job = j; p.work = {s:'star', job:j}; if(!p.star.free) cyn(200 * (hasAtout(p,'richesse') ? 2 : 1), p.id);
   log('star','star',[p.id, j], day); sfx.fame(); burst(['#ffd000','#ffffff','#ffb300','#fff3a0'], 40);
   const ns = Object.values(S.people).filter(q => q.star && q.star.famous).length;            // 0.1.2a : exigences ×2
   [[2,'star1'],[4,'star2'],[8,'star4'],[12,'star6']].forEach(([n, id]) => { if(ns >= n) unlock(id); });
@@ -9232,7 +9283,7 @@ function becomeStar(p, day, hint){
 /* Criminels : après 18 ans, ils se révèlent ; parents, frères et sœurs, conjoint et enfants ont 60 % de risque d'être assassinés dans les 10 ans.
    Après leur premier crime, 40 % finissent en prison dans les 10 ans (jusqu'à leur mort) ; les autres disparaissent ou se suicident au bout de 10 ans. */
 function declareCrim(p, day){
-  p.crim.declared = true; p.crim.at = day; cyn(100 * (hasAtout(p,'richesse') ? 2 : 1), p.id);
+  p.crim.declared = true; p.crim.at = day; if(!p.crim.free) cyn(100 * (hasAtout(p,'richesse') ? 2 : 1), p.id);
   const mates = S.unions.filter(u => u.end == null && (u.a === p.id || u.b === p.id)).map(u => u.a === p.id ? u.b : u.a);
   const close = living().filter(q => q.id !== p.id && ((p.parents && p.parents.includes(q.id)) || (p.parents && q.parents && q.parents.some(i => p.parents.includes(i)))
     || mates.includes(q.id) || (q.parents && q.parents.includes(p.id))) && !hasAtout(q,'courage'));
@@ -9254,18 +9305,21 @@ function crimEnd(p, day){                   // 0.2.2c : un criminel immortel ran
   p.exCrim = {at: p.crim.at, end: day}; delete p.crim; RH = undefined; dirty = true;
   log('crime','crim_end',[p.id], day, true); sfx.sparkle();
 }
-const jailed = p => !!(p && p.crim && p.crim.fate === 'prison' && p.death == null);
+const jailed = p => !!(p && p.death == null && ((p.crim && p.crim.fate === 'prison') || (p.guru && p.guru.fate === 'prison')));
 function jailCrim(p, day){                   // prison à vie : plus de couple, plus d'enfants, plus de victimes
-  p.crim.fate = 'prison'; p.crim.jailAt = null; p.work = {s:'prison'};
+  p.crim.fate = 'prison'; p.crim.jailAt = null; jailPut(p, day);
+  for(const q of living()) if(q.murderBy === p.id){ q.murderAt = null; q.murderBy = null; }
+  dirty = true; if(p.crim.cop && P(p.crim.cop.id)){ sagaArrest(p, day); return; }   // 0.3.10a : arrêté par sa propre famille
+  log('crime','crim_prison',[p.id], day, true); sfx.refuse();
+}
+function jailPut(p, day){                    // 0.3.12a : partagé avec le gourou
+  p.work = {s:'prison'}; dirty = true;
   RH = undefined; if(royalOn() && p.id === S.royal.king){ p.reignEnd = day; crownNext(day); }         // un roi en prison perd sa couronne
   for(const u of S.unions) if(u.end == null && (u.a === p.id || u.b === p.id)){
     u.end = day; u.endReason = 'prison';
     const o = P(u.a === p.id ? u.b : u.a);
     if(o && o.blood && o.death == null) o.plan = {will: Math.random() < PAIR_P, at: day + rnd(1,8)*365};
   }
-  for(const q of living()) if(q.murderBy === p.id){ q.murderAt = null; q.murderBy = null; }
-  dirty = true; if(p.crim.cop && P(p.crim.cop.id)){ sagaArrest(p, day); return; }   // 0.3.10a : arrêté par sa propre famille
-  log('crime','crim_prison',[p.id], day, true); sfx.refuse();
 }
 function checkParentAch(par){
   const kids = Object.values(S.people).filter(k => k.parents && k.parents.includes(par.id));
@@ -9431,6 +9485,7 @@ function openEvent(){
       <div class="evpair">${orb(p, 'xl')}<i class="evbig">${ITEMS[e.item]}</i></div>
       <p class="evtxt">${esc(t('ev_tf_1', p, placeTxt(e.c)))}</p>
       <div class="acts tt-acts"><button class="gel gold wide" data-act="evdo" data-v="take"><span>${esc(t('ev_tf_take', t('it_' + e.item)))}</span></button></div>`, {locked:true});
+  } else if(e.k === 'sect'){ if(!sectAsk(e, p, day)) S.evQ.shift();
   } else if(!(S.saga && SG_EV.includes(e.k) && sagaOpen(e, p, day))) S.evQ.shift();   // 0.3.9a
 }
 function tripFam(p, day){                               // 0.2.3a : la personne, son conjoint, ses enfants mineurs (vivants, à la maison)
@@ -9449,10 +9504,12 @@ function tripEnd(p, day){                                // retour du long voyag
 const ALPACAS = ['Gérard','Bernadette','Pistache','Caramel','Alpacino','Biscotte','Pompon','Lama Del Rey','Gaston','Noisette'];
 function evResolve(v, extra){                          // le choix du joueur (ou du mode auto)
   const e = S.evQ.shift(), p = P(e.id), day = today(); if(!p) return;
-  if(S.saga && SG_EV.includes(e.k)) sagaResolve(e, p, v, day);   // 0.3.9a
+  if(e.k === 'sect') sectAnswer(p, v, day);                // 0.3.12a
+  else if(S.saga && SG_EV.includes(e.k)) sagaResolve(e, p, v, day);   // 0.3.9a
   else if(e.k === 'couple'){
     const q = P(e.pid), u = currentUnion(e.a);
     if(v === 'stay'){                                  // 1 à 5 ans plus tard : il ou elle devient criminel et vise d'abord son conjoint
+      p.star = null; delete p.guru;                      // 0.3.12b : un seul destin à la fois
       p.crim = {day: day + rnd(1, 5) * 365 + rnd(0, 364), declared:false, fate:null, target: q ? q.id : null};
       log('sad','ev_c_stayed',[p.id, e.pid], day, false);
     } else if(u){ endUnion(u, day, true); sfx.breakup(); }
@@ -9471,11 +9528,11 @@ function evResolve(v, extra){                          // le choix du joueur (ou
       if(Math.random() < .5){ die(p, day, {dz:'sportx'}); sfx.death(); }          // une mort inédite
       else {                                             // devient Courageux / Courageuse, et gagne 50 Cyn
         if(!hasAtout(p, 'courage')) p.atout3 = 'courage';
-        payCyn(-50); log('star','ev_x_win',[p.id], day, true);   // 50 Cyn pleins, même en mode auto sfx.fame(); burst(['#ff9a2e','#ffffff','#3fa9ff','#ffd000'], 50);
+        evGain(50); log('star','ev_x_win',[p.id], day, true); sfx.fame(); burst(['#ff9a2e','#ffffff','#3fa9ff','#ffd000'], 50);   // 50 Cyn pleins, même en mode auto
       }
     } else { catchMild(p, 'deprbenigne', day, ['sports extrêmes abandonnés', 'gave up on extreme sports']); log('sad','ev_x_no_log',[p.id], day, false); }
   } else if(e.k === 'alpaca'){
-    if(v === 'yes'){ p.alpaca = pick(ALPACAS); payCyn(-30); log('star','ev_al_yes_log',[p.id, p.alpaca], day, true); sfx.sparkle(); burst(['#fff4d6','#ffffff','#c9a27a','#8cff1a'], 36); }
+    if(v === 'yes'){ p.alpaca = pick(ALPACAS); evGain(30); log('star','ev_al_yes_log',[p.id, p.alpaca], day, true); sfx.sparkle(); burst(['#fff4d6','#ffffff','#c9a27a','#8cff1a'], 36); }
     else log('info','ev_al_no_log',[p.id], day, false);
   } else if(e.k === 'trip'){
     const fam = tripFam(p, day);
@@ -9516,7 +9573,7 @@ function evYear(p, A, day){                            // à chaque anniversaire
   // une relation de plus de 20 ans à bout de souffle : 0,9 % par an et par couple
   const u = currentUnion(p.id);
   if(u && day - u.start >= 20 * 365.25 && Math.random() < .009){
-    const b = P(u.b), pool = [p, b].filter(x => x && x.death == null && !x.lost && !x.zombie && !x.crim && !(x.star && x.star.famous) && !jailed(x) && !royalImmune(x));
+    const b = P(u.b), pool = [p, b].filter(x => x && x.death == null && !x.lost && !x.zombie && !x.crim && !guruOn(x) && !(x.star && x.star.famous) && !jailed(x) && !royalImmune(x));
     if(pool.length && b && b.death == null && !b.lost){ const c = pick(pool), q = c === p ? b : p;
       evPush({k:'couple', id:c.id, pid:q.id, a:p.id}); }
   }
@@ -9596,9 +9653,10 @@ function birthChild(u, day){
     if(buy) S.nextFate = null;
     if(buy === 'star' || (!buy && fate < pStar)) c.star = {day: day + rnd(16,40)*365 + rnd(0,364), famous:false};      // 2,5 % : une future star
     else if(buy === 'crim' || (!buy && fate < pStar + pCrim)) c.crim = {day: day + rnd(18,60)*365 + rnd(0,364), declared:false, fate:null};  // 2 % : un futur criminel
+    else if(!buy && !S.vs && !VSH && fate < pStar + pCrim + R.guru) c.guru = {day: day + rnd(25, 50)*365 + rnd(0, 364)};   // 0.3.12a : 1 %, un futur gourou
     if([A,B].some(q => q.star && q.star.famous) && Math.random() < .9) c.starKid = true;     // 90 % : enfant de star
     cyn((c.starKid ? 25 : 10) * ([A,B].some(x => hasAtout(x,'richesse')) ? 2 : 1), c.id);   // atout Richesse : ×2                                                                // Cyn : 10 par naissance, 25 pour un enfant de star
-    if(c.starKid && !c.star && !c.crim && Math.random() < .12) c.fameAt = day + rnd(18, 60)*365 + rnd(0, 364);   // 12 % : star à son tour
+    if(c.starKid && !c.star && !c.crim && !c.guru && Math.random() < .12) c.fameAt = day + rnd(18, 60)*365 + rnd(0, 364);   // 12 % : star à son tour
     c.lastAge = ageAt(c, day); if(S.inv) setupWork(c, day);
     scheduleYear(c, c.lastAge, day);
     ids.push(c.id);
@@ -9640,7 +9698,7 @@ function zombify(p, day){                             // devient zombie (même s
   if(wasDead){ p.death = null; p.cause = null; }
   p.ill = null; p.onset = null; p.deathAt = null; p.murderAt = null; p.mild = []; p.fameAt = null;
   if(p.crim) for(const q of living()) if(q.murderBy === p.id){ q.murderAt = null; q.murderBy = null; }
-  p.star = null; p.crim = null; p.starKid = false;            // un zombie n'est plus ni star ni criminel
+  p.star = null; p.crim = null; p.starKid = false; delete p.sect;            // un zombie n'est plus ni star ni criminel
   p.work = {s:'zombie'}; sfx.growl();                   // grognement à chaque nouvelle infection
   for(const u of S.unions) if(u.end == null && (u.a === p.id || u.b === p.id)) u.preg = null;   // plus d'enfant
   log('crime', wasDead ? 'zombie_rise' : 'zombie_bite', [p.id], day, false); dirty = true;
@@ -9686,6 +9744,7 @@ function ttGo(p, day, years){                         // départ : la personne d
 function ttBack(p, day){                              // retour : même âge qu'au départ, le monde a changé
   const L = p.lost; if(!L) return;
   const D = day - L.at;
+  if(!S.sect) delete p.sect;                               // 0.3.12b : sa secte a disparu pendant son absence
   p.lost = null; S.ttLost = (S.ttLost || []).filter(i => i !== p.id);
   p.birth += D;                                       // l'âge ne bouge pas : la date de naissance « glisse »
   if(p.star && !p.star.famous) p.star.day += D;
@@ -9823,7 +9882,9 @@ function pastPeople(T, me){                             // les membres de la fam
   if(bornD(me) <= T.to - 365) list.unshift({q: me, self: true, g: 0, A: Math.floor((T.to - bornD(me)) / 365.25)});   // son propre jeune soi
   return list;
 }
-const pastRew = x => x.self ? 150 : x.g ? Math.min(400, 40 * x.g) : 30;
+const PAST_Y = 40, pastCut = n => { const k = (S.ttPays || []).filter(d => S.t - d < PAST_Y * 365.25 && d <= S.t).length; return Math.max(5, Math.round(n / 2 ** k / 5) * 5); };   // 0.3.12b : chaque voyage payé divise par deux les suivants, pendant 40 ans
+const pastPaid = () => { S.ttPays = (S.ttPays || []).slice(-9).concat(Math.floor(S.t)); };
+const pastRew = x => pastCut(x.self ? 150 : x.g ? Math.min(400, 40 * x.g) : 30);
 const pastLab = x => x.self ? t('past_self', x.A) : x.g ? t('anc_lab', x.q, x.g) : t('past_rel');
 function pastEvent(T){                                  // l'événement historique le plus proche (4 ans maximum)
   let best = -1, bd = 4 * 365.25;
@@ -9950,6 +10011,7 @@ function timeKill(me, k, T){
   if(kA < 18) k.work = null;
   if(k.star && !(k.star.famous && k.star.at <= T.to)) k.star = null;
   if(k.crim && !(k.crim.declared && k.crim.at <= T.to)) delete k.crim;
+  if(k.guru && !(k.guru.on <= T.to)) delete k.guru; if(k.sect && k.sect.at > T.to) delete k.sect; if(S.sect && !P(S.sect.g)){ sectOf().forEach(c => { delete c.sect; }); S.sect = null; }   // 0.3.12a
   for(const q of Object.values(S.people)) if(q.murderBy === k.id){ q.murderAt = null; q.murderBy = null; }
   if(S.ttLost) S.ttLost = S.ttLost.filter(i => i !== k.id);
   if(S.ttAsk && S.ttAsk.id === k.id) S.ttAsk = null;
@@ -10480,12 +10542,16 @@ function custXpMul(c){                                     // l'XP du compte sui
   if(c.tools.freeze) return 0;
   let m = 1; const r = custRules(c);
   for(const x of CUST_MUT) if(c.mut[x[0]]) m *= x[6] === 'easy' ? (x[0] === 'immortal' ? .6 : .8) : x[6] === 'hard' ? 1.15 : 1;
-  if(c.tools.edit) m *= .3;
+  if(c.tools.edit || c.edU) m *= .3;                        // edU : les outils ont servi dans cette partie
   if(!r.diseases) m *= .7;
   if(!r.oldAge) m *= .7;
   const f = (v, d, lo, hi) => v > d * 1.5 ? hi : v < d * .5 ? lo : 1;
   m *= f(r.illness, 100, .85, 1.1) * f(r.old, 100, .85, 1.1) * f(r.kids, 100, 1.05, .9) * f(r.war, 100, .95, 1.05);
   return Math.max(0, Math.min(1.5, Math.round(m * 20) / 20));
+}
+function custCynMul(c){                                    // 0.3.12b : les Cyn de la partie personnalisée, 100 % au plus. On compare ce que rapporte une naissance à ce qu'elle rapporte normalement.
+  const r = custRules(c), x = c.mut.destiny ? 80 : 0, gain = 10 + 2 * r.star + r.crim + r.guru + x, n = 1 + (r.twins + 2 * r.triplets + 3 * r.quads) / 100;
+  return Math.min(1, custXpMul(c)) * Math.min(1, 18 / gain) * Math.min(1, 1.045 / n) * Math.sqrt(Math.min(1, 100 / Math.max(1, r.kids)));
 }
 const custPct = v => Math.round(v * 100) + (LANG === 'en' ? '%' : ' %');
 const custGoalTxt = g => { const x = CUST_GOALS.find(z => z[0] === (g && g.k)) || CUST_GOALS[0]; return FL(x[2], x[3]).replace('{n}', g && g.k === 'year' ? String(g.n) : cynFmt((g && g.n) || 0)); };
@@ -10493,7 +10559,8 @@ const custGoalTxt = g => { const x = CUST_GOALS.find(z => z[0] === (g && g.k)) |
 /* ---------- pendant la partie : la Faucheuse, l'objectif, le chrono ---------- */
 function custDay(day){
   if(feastOn() && !REAP && day >= S.cust.fnext) feastStrike(day);   // 0.3.10a : sans l'animation (voyage dans le temps)
-  const c = S.cust, y = yearOf(day); if(c.ly === y) return; const first = c.ly == null; c.ly = y; if(first) return;
+  const c = S.cust, y = yearOf(day); c.cm = Math.min(c.cm ?? 1, custCynMul(c));   // le réglage le plus généreux de la partie compte jusqu'au bout
+  if(c.ly === y) return; const first = c.ly == null; c.ly = y; if(first) return;
   if(c.mut.reaper && y % 10 === 0){
     const ok = living().filter(p => p.blood && inFamily(p) && p.id !== S.activeId && !p.immortal && !p.zombie && !p.lost);
     if(ok.length){ const v = pick(ok); die(v, day, {custom: FL('emporté par la Faucheuse', 'taken by the Reaper')}); log('crime', 'cust_reaper', [v.id], day, true); }
@@ -10549,7 +10616,8 @@ function openCustWin(){
   const c = S.cust; S.custWin = 2; const pl = (c.won && c.won.play) || c.play || 0;
   const gens = custGoalVal('gens'), n = Object.keys(S.people).length;
   log('star', 'cust_goal', [custGoalTxt(c.goal)], Math.floor(S.t), true);
-  if(typeof accGain === 'function') accGain(250);
+  const gy = c.gy ?? S.startYear, gx = Math.min(250, Math.round(Math.abs(yearOf(S.t) - gy) * 2.5)); c.gy = yearOf(S.t);   // 0.3.12b : 250 XP pour 100 ans d'efforts, au prorata
+  if(gx) accGain(gx);
   sfx.fame(); setTimeout(() => sfx.multi(), 500); burst(['#ffd000', '#ffffff', '#7dff3a', '#3fd0ff', '#ff8fd0'], 90);
   endModal(`<div class="pre-eu" style="--ec:#ffc400"><div class="pre-rays"></div><div class="pre-big">🏆</div></div>
     <div class="m-head" style="text-align:center"><div class="eyebrow">🎯 ${FL('Objectif atteint', 'Goal reached')} · ${esc(fmt(S.t))}</div><h2>${esc(custGoalTxt(c.goal))}</h2>
@@ -10560,7 +10628,7 @@ function openCustWin(){
 }
 function custBirth(id){                                    // mutateur « Destin aléatoire »
   if(!S || !S.cust || !S.cust.mut.destiny) return; const c = P(id); if(!c || !c.blood || c.destiny) return;
-  c.destiny = 1; const adult = a => c.birth + Math.round(a * 365.25), r = Math.random();
+  c.destiny = 1; delete c.guru; const adult = a => c.birth + Math.round(a * 365.25), r = Math.random();
   if(r < .3){ if(!c.star && !c.crim) c.star = {day: adult(rnd(18, 30)), famous: false}; }
   else if(r < .5){ if(!c.star && !c.crim) c.crim = {day: adult(rnd(18, 35)), declared: false, fate: null}; }
   else c.atout = r < .75 ? 'longevite' : r < .9 ? 'crea' : 'charisme';
@@ -10633,7 +10701,7 @@ function openCustOpts(tab, re){
       <div class="custmuts">${CUST_MUT.map(x => { const on = !!c.mut[x[0]], tag = x[6] === 'easy' ? `<em class="cm-tag easy">${FL('plus facile', 'easier')} · XP −</em>` : x[6] === 'hard' ? `<em class="cm-tag hard">${FL('plus dur', 'harder')} · XP +</em>` : `<em class="cm-tag fun">${FL('pour le fun', 'just for fun')}</em>`;
         return `<button type="button" class="cmut ${on ? 'on' : ''}" data-act="custmut" data-v="${x[0]}" aria-pressed="${on}"><span class="cm-e">${x[1]}</span><b>${esc(FL(x[2], x[3]))}</b><small>${esc(FL(x[4], x[5]))}</small>${tag}<i class="cm-chk">✔</i></button>`; }).join('')}</div>`;
   } else if(CUST_TAB === 'world'){
-    body = sect(`💀 ${FL('Vie et mort', 'Life and death')}`, ['old', 'maxAge', 'illness', 'war']) + sect(`🎭 ${FL('Société', 'Society')}`, ['star', 'crim', 'addict', 'move'])
+    body = sect(`💀 ${FL('Vie et mort', 'Life and death')}`, ['old', 'maxAge', 'illness', 'war']) + sect(`🎭 ${FL('Société', 'Society')}`, ['star', 'crim', 'guru', 'addict', 'move'])
       + sect(`👶 ${FL('Naissances', 'Births')}`, ['boys', 'twins', 'triplets', 'quads', 'conds', 'inherit']);
   } else if(CUST_TAB === 'fam'){
     const heirs = [['proche', FL('Le plus proche', 'The closest')], ['jeune', FL('Le plus jeune adulte', 'Youngest adult')], ['aine', FL('L’aîné', 'The eldest')], ['hasard', FL('Au hasard', 'At random')]];
@@ -10903,6 +10971,7 @@ function bioPerson(p){
   if(!S.fic){ try{ const ii = interestsOf(p)[0]; if(ii){ const n = lc(intName(ii, p)); s.push(FL(`${he ? 'Elle' : 'Il'} est aussi ${n} à ses heures.`, `${he ? 'She' : 'He'} is also ${/^[aeiou]/i.test(n) ? 'an' : 'a'} ${n} in ${he ? 'her' : 'his'} spare time.`)); } }catch(e){} }
   if(p.star && p.star.famous) s.push(FL(`${rng(4, ['La gloire l’attend', 'Le public l’adore', 'Son nom fait la une'])} : ${he ? 'elle' : 'il'} devient une star.`, `${rng(4, ['Fame awaits', 'The public adores ' + (he ? 'her' : 'him'), 'Their name makes headlines'])}: ${he ? 'she' : 'he'} becomes a star.`));
   if(p.crim && p.crim.declared) s.push(FL(`Mais ${p.first} bascule dans le crime${p.crim.fate === 'prison' ? ', et finit derrière les barreaux' : ''}.`, `But ${p.first} turns to crime${p.crim.fate === 'prison' ? ' and ends up behind bars' : ''}.`));
+  if(guruOn(p)) s.push(FL(`Un jour, ${he ? 'elle' : 'il'} entend une voix et fonde « ${p.guru.n[0]} ».${p.guru.fate === 'prison' ? ' La police met fin à l’aventure.' : ''}`, `One day, ${he ? 'she' : 'he'} hears a voice and founds “${p.guru.n[1]}”.${p.guru.fate === 'prison' ? ' The police put an end to it.' : ''}`));   // 0.3.12a
   if(onMars(p)) s.push(FL(`${he ? 'Elle' : 'Il'} part vivre sur Mars, à ${city(p.city)}.`, `${he ? 'She' : 'He'} moves to Mars, to ${city(p.city)}.`));
   const us = S.unions.filter(u => u.a === p.id || u.b === p.id).sort((a, b) => a.start - b.start);
   us.forEach((u, k) => { const q = P(u.a === p.id ? u.b : u.a); if(!q) return;
@@ -10934,7 +11003,7 @@ function bioHTML(){
   const D = {gens: gens.length, alive: fam.filter(p => p.death == null).length};
   const pro = FL(`Voici l’histoire de la famille ${name}. Tout commence avec ${f.first} ${f.last}${f.birthCity ? ', ' + (f.sex === 'F' ? 'née' : 'né') + ' à ' + cityName(f.birthCity) : ''}. ${fam.length > 1 ? `Au fil de ${D.gens > 1 ? D.gens + ' générations' : 'cette première génération'}, ${fam.length} personnes ont porté son sang. ${D.alive ? `Aujourd’hui, ${D.alive > 1 ? D.alive + ' sont toujours en vie' : 'une seule est toujours en vie'}.` : 'Aujourd’hui, la lignée s’est éteinte.'}` : `Pour l’instant, la famille tient en une seule personne : tout reste à écrire.`}`,
     `This is the story of the ${name} family. It all begins with ${f.first} ${f.last}${f.birthCity ? ', born in ' + cityName(f.birthCity) : ''}. ${fam.length > 1 ? `Over ${D.gens > 1 ? D.gens + ' generations' : 'this first generation'}, ${fam.length} people have carried its blood. ${D.alive ? `Today, ${D.alive > 1 ? D.alive + ' are' : 'only one is'} still alive.` : 'Today, the line has died out.'}` : `For now, the family is just one person: everything is still to be written.`}`);
-  return `<article class="bio" id="bioText"><header class="bio-head">${S.saga ? crestSVG(S.saga.crest, S.saga.orn) : '<span>📖</span>'}<h3>${esc(FL(`La saga des ${name}`, `The ${name} saga`))}</h3><p>${esc(pro)}</p></header>${chapters}${n > cap0 ? `<p class="hint">${esc(FL(`… et ${n - cap0} autres membres de la famille.`, `… and ${n - cap0} more family members.`))}</p>` : ''}<p class="bio-end">— ${esc(FL('Fin provisoire. L’histoire continue…', 'To be continued…'))}</p></article>`;
+  return `<article class="bio" id="bioText"><header class="bio-head">${cG() ? crestSVG(cG().crest, cG().orn) : '<span>📖</span>'}<h3>${esc(FL(`La saga des ${name}`, `The ${name} saga`))}</h3><p>${esc(pro)}</p></header>${chapters}${n > cap0 ? `<p class="hint">${esc(FL(`… et ${n - cap0} autres membres de la famille.`, `… and ${n - cap0} more family members.`))}</p>` : ''}<p class="bio-end">— ${esc(FL('Fin provisoire. L’histoire continue…', 'To be continued…'))}</p></article>`;
 }
 function bioText(){ const el = document.createElement('div'); el.innerHTML = bioHTML(); return [...el.querySelectorAll('h3,p')].map(x => x.textContent.trim()).join('\n\n'); }
 async function bioDownload(){
@@ -11049,7 +11118,7 @@ function recapHTML(res){
     D.stars && [`⭐ ${FL('Stars', 'Stars')}`, D.stars], D.crims && [`🔪 ${FL('Criminels', 'Criminals')}`, D.crims],
     D.causes[0] && [`🕯️ ${FL('Première cause de décès', 'Top cause of death')}`, `${esc(D.causes[0][0])} · ${D.causes[0][1]}`]].filter(Boolean);
   const achs = rc ? rc.ach.filter(id => ACHV[id]) : [];
-  return `<div class="rc-ban" style="--rcc:${B[2]}">${S.saga ? crestSVG(S.saga.crest, S.saga.orn) : ''}<span>${B[0]}</span><b>${B[1]}</b><small>${esc(t('family', familyName(P(S.founderId))))} · ${esc(fmt(S.t))}</small></div>
+  return `<div class="rc-ban" style="--rcc:${B[2]}">${cG() ? crestSVG(cG().crest, cG().orn) : ''}<span>${B[0]}</span><b>${B[1]}</b><small>${esc(t('family', familyName(P(S.founderId))))} · ${esc(fmt(S.t))}</small></div>
     <div class="st-tiles">${tiles}</div>
     ${heroes.length ? `<div class="rc-heroes">${heroes.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>` : ''}
     ${S.tenet ? `<p class="hint">⏪ ${esc(FL('Mode Tenet : succès et records désactivés pour cette partie.', 'Tenet mode: achievements and records were off for this game.'))}</p>` : ''}${rNow ? `<div class="eyebrow sect">🏅 ${FL('Les records', 'Records')}</div>${recRows(recCat(), rNow)}` : ''}
@@ -11090,7 +11159,7 @@ const ymdGap = (a, b) => { const x = toDate(a), y = toDate(b); let Y = y.getUTCF
 const ymdTxt = ([Y, M, D]) => { const l = [Y && FL(`${cynFmt(Y)} ${Y > 1 ? 'ans' : 'an'}`, `${cynFmt(Y)} year${Y > 1 ? 's' : ''}`), M && FL(`${M} mois`, `${M} month${M > 1 ? 's' : ''}`), D && FL(`${D} ${D > 1 ? 'jours' : 'jour'}`, `${D} day${D > 1 ? 's' : ''}`)].filter(Boolean);
   return l.length > 1 ? l.slice(0, -1).join(', ') + FL(' et ', ' and ') + l[l.length - 1] : l[0] || FL('0 jour', '0 days'); };
 const recKey = k => k.replace(/\d+$/, ''), recMin = k => /^g+p\d/.test(k);   // gp18 : grand-parent, majorité à 18 ans ; ici, le plus petit gagne
-const recList = R0 => REC_ROWS.flatMap(r => r[5] === 'min' ? [16, 18, 21].filter(L => R0[r[0] + L] || L === (S && S.people && !S.fic ? R.legal : 18)).map(L => [r[0] + L, r[1], `${r[2]} (majorité à ${L} ans)`, `${r[3]} (legal age ${L})`, r[4], r[5]]) : [r]);
+const recList = R0 => REC_ROWS.flatMap(r => r[5] === 'min' ? [16, 18, 21].map(L => [r[0] + L, r[1], `${r[2]} (majorité à ${L} ans)`, `${r[3]} (legal age ${L})`, r[4], r[5]]) : [r]);
 function recNow(){                                         // les valeurs de la partie en cours
   const all = Object.values(S.people).filter(p => !p.lost && !p.fig), yr = d => S.fic ? yearOf(d) : yearOf(d), out = {}, kids = new Map(), mates = new Map(), came = new Map(), fam = all.filter(p => inFamily(p));
   for(const c of all) for(const i of c.parents || []) if(i != null){ if(!kids.has(i)) kids.set(i, []); kids.get(i).push(c); }
@@ -11102,12 +11171,12 @@ function recNow(){                                         // les valeurs de la 
   best('oldpar', p => p.zombie ? 0 : (kids.get(p.id) || []).reduce((m, c) => c.adopted ? m : Math.max(m, ageAt(p, bornD(c))), 0), fam, p => lastB(kids.get(p.id).filter(c => !c.adopted)));
   if(!S.fic) best('jobs', p => new Set((p.wh || []).map(h => h.w && h.w.job).filter(Boolean)).size, null, p => firsts(p.wh.filter(h => h.w && h.w.job).map(h => [h.w.job, h.at]))); if(S.royal) best('reign', p => p.reignStart == null ? 0 : Math.floor(((p.reignEnd ?? p.death ?? S.t) - p.reignStart) / 365.25), all, (p, v) => yr(p.reignStart) + v);
   if(!S.fic){                                              // 0.3.10a : la naissance du premier petit-enfant, arrière-petit-enfant, arrière-arrière-petit-enfant
-    let lv = new Map(all.map(p => [p.id, bornD(p)]));
+    let lv = new Map(all.map(p => [p.id, p]));               // pour chacun, son premier descendant né à ce niveau
     ['', 'gp', 'ggp', 'gggp'].forEach(k => {
       const nx = new Map(); let m = null, top = Infinity;
-      for(const p of all){ let b = Infinity; for(const c of kids.get(p.id) || []) if(!c.adopted && !c.paraLink && lv.has(c.id)) b = Math.min(b, lv.get(c.id)); if(b === Infinity) continue; nx.set(p.id, b);
-        const v = b - bornD(p); if(k && v > 0 && v < top && inFamily(p) && (p.death == null || p.death >= b)){ top = v; m = p; } }
-      if(m) out[k + R.legal] = Object.assign(who(m, top), {x: ymdGap(bornD(m), nx.get(m.id)), at: yr(nx.get(m.id))}); lv = nx;
+      for(const p of all){ let q = null; for(const c of kids.get(p.id) || []) if(!c.adopted && !c.paraLink && lv.has(c.id) && (!q || bornD(lv.get(c.id)) < bornD(q))) q = lv.get(c.id); if(!q) continue; nx.set(p.id, q);
+        const b = bornD(q), v = b - bornD(p); if(k && v > 0 && v < top && inFamily(p) && (p.death == null || p.death >= b)){ top = v; m = p; } }
+      if(m){ const q = nx.get(m.id); out[k + R.legal] = Object.assign(who(m, top), {x: ymdGap(bornD(m), bornD(q)), at: yr(bornD(q)), kid: q.first || '…'}); } lv = nx;
     });
   }
   { let g = null; const sibs = new Map(); for(const c of fam) if(c.parents && c.blood && !c.adopted && !c.paraLink) for(const i of c.parents) if(i != null){ const a = sibs.get(i) || [c, c]; if(bornD(c) < bornD(a[0])) a[0] = c; if(bornD(c) > bornD(a[1])) a[1] = c; sibs.set(i, [a[0], a[1]]); }
@@ -11139,14 +11208,23 @@ function recUpdate(){                                      // appelé toutes les
 function recRow(r0, r, now){                               // un record ; now : le score de la partie en cours
   const [k, ic, fr, en, , un] = r0, ys = e => e.x ? ymdTxt(e.x) : un === 'dur2' ? rcDur(e.v) : un === 'y' ? FL(`${cynFmt(e.v)} ans`, `${cynFmt(e.v)} years`) : cynFmt(e.v); if(!r) return `<div><span>${ic} ${esc(FL(fr, en))}</span><b>—</b></div>`;
   const mine = now && r.g === S.gid, at = r.at ?? (r0[0] === 'old' || r0[0] === 'love' ? r.b + r.v : null);   // 0.3.10b : partie finie, abandonnée ou remplacée → l'année du record, plus « toujours en vie »
-  const life = r.n && !r.g2 && r.d == null && !(mine && !S.over) ? (at != null ? FL(`record obtenu en ${at}`, `record set in ${at}`) : '') : r.g2 ? FL(`nés en ${r.b} et ${r.d}`, `born in ${r.b} and ${r.d}`) : r.n ? `${r.b} – ${r.d != null ? r.d : r.c ? FL('toujours ensemble', 'still together') : FL('toujours en vie', 'still alive')}` : r.y != null ? FL(`en ${r.y}`, `in ${r.y}`) : '';
-  return `<div class="${mine ? 'mine' : ''}"><span>${ic} ${esc(FL(fr, en))}</span><b>${ys(r)}${r.n ? ` · ${esc(r.n)}` : ''}</b><small>${life ? esc(life) + ' · ' : ''}${esc(t('family', r.f))}</small>${mine ? `<em>🏅 ${FL('Record de cette partie !', 'Set in this game!')}</em>` : now && now[k] ? `<small>${FL('Cette partie', 'This game')} : ${ys(now[k])}</small>` : ''}</div>`;
+  const life = r.n && !r.g2 && r.d == null && !(mine && !S.over) ? (at != null && !r.kid ? FL(`record obtenu en ${at}`, `record set in ${at}`) : '') : r.g2 ? FL(`nés en ${r.b} et ${r.d}`, `born in ${r.b} and ${r.d}`) : r.n ? `${r.b} – ${r.d != null ? r.d : r.c ? FL('toujours ensemble', 'still together') : FL('toujours en vie', 'still alive')}` : r.y != null ? FL(`en ${r.y}`, `in ${r.y}`) : '';
+  return `<div class="${mine ? 'mine' : ''}"><span>${ic} ${esc(FL(fr, en))}</span><b>${ys(r)}${r.n ? ` · ${esc(r.n)}` : ''}</b>${r.kid ? `<small>👶 ${esc(FL(`le jour de la naissance ${bioDe(r.kid)}, en ${r.at}`, `on the day ${r.kid} was born, in ${r.at}`))}</small>` : ''}<small>${life ? esc(life) + ' · ' : ''}${esc(t('family', r.f))}</small>${mine ? `<em>🏅 ${FL('Record de cette partie !', 'Set in this game!')}</em>` : now && now[k] ? `<small>${FL('Cette partie', 'This game')} : ${ys(now[k])}</small>` : ''}</div>`;
 }
 function recRows(cat, now){                                // le récap : les quatre principaux, plus ceux battus dans cette partie
   const R0 = REC[cat] || {}; return `<div class="rc-heroes recs">${recList(R0).filter(r => (cat === 'inv' ? ['back', 'play', 'kids', 'alive'] : REC_MAIN).includes(r[0]) || (R0[r[0]] && R0[r[0]].g === S.gid)).map(r => recRow(r, R0[r[0]], now)).join('')}</div>`;
 }
+function recCards(rows, R0, nw){                          // 0.3.12b : les records par âge légal sont rangés dans une même case
+  const out = [], seen = new Set();
+  for(const r of rows){
+    if(!recMin(r[0])){ out.push(recRow(r, R0[r[0]], nw)); continue; }
+    const k = recKey(r[0]); if(seen.has(k)) continue; seen.add(k); const [, ic, fr, en] = REC_ROWS.find(x => x[0] === k);
+    out.push(`<section class="recg"><h4>${ic} ${esc(FL(fr, en))}</h4><section>${rows.filter(x => recMin(x[0]) && recKey(x[0]) === k).map(x => { const L = +x[0].match(/\d+$/)[0], me = nw && L === R.legal; return recRow([x[0], '⚖️', `Majorité à ${L} ans${me ? ' (ta partie)' : ''}`, `Legal age ${L}${me ? ' (your game)' : ''}`, x[4], x[5]], R0[x[0]], nw); }).join('')}</section></section>`);
+  }
+  return out.join('');
+}
 const recAll = now => REC_CATS.filter(c => c[0] === 'hum' || REC[c[0]]).map(([k, ic, fr, en]) => { const R0 = REC[k] || {}, nw = now && k === recCat() ? now : null;
-  return `<div class="eyebrow sect">${ic} ${esc(FL(fr, en))}</div>` + Object.keys(REC_GR).map(g => { const rows = recList(R0).filter(r => r[4] === g && (R0[r[0]] || (k === 'hum' && r[0] !== 'reign' && !REC_INV.includes(r[0])))); return rows.length ? `<h3 class="rec-h">${esc(FL(...REC_GR[g]))}</h3><div class="rc-heroes recs">${rows.map(r => recRow(r, R0[r[0]], nw)).join('')}</div>` : ''; }).join(''); }).join('')
+  return `<div class="eyebrow sect">${ic} ${esc(FL(fr, en))}</div>` + Object.keys(REC_GR).map(g => { const rows = recList(R0).filter(r => r[4] === g && (R0[r[0]] || (k === 'hum' && r[0] !== 'reign' && !REC_INV.includes(r[0])))); return rows.length ? `<h3 class="rec-h">${esc(FL(...REC_GR[g]))}</h3><div class="rc-heroes recs">${recCards(rows, R0, nw)}</div>` : ''; }).join(''); }).join('')
   + `<p class="hint">${esc(FL('Les records restent d’une partie à l’autre. Les modes Normal, Saga, Royal, Zombie, Argent et Versus partagent le même tableau ; les modes Fictif et Inversé ont chacun le leur. La partie personnalisée et le mode libre ne comptent pas.', 'Records are kept from game to game. Normal, Saga, Royal, Zombie, Money and Versus share the same board; Fictional and Reversed modes have their own. Custom games and free mode do not count.'))}</p>`;
 const achTabs = v => `<div class="ficalbtabs sttabs"><button type="button" data-act="achs" aria-pressed="${v === 'ach'}">🏆<small>${esc(t('ach_title'))}</small></button><button type="button" data-act="records" aria-pressed="${v === 'rec'}">🏅<small>${FL('Records', 'Records')}</small></button></div>`;   // 0.3.9b : les records dans les succès
 function openRecords(){
@@ -11172,7 +11250,7 @@ function sagaNew(day, name){
     crest: {sh: at(Object.keys(CR_S), 5), pa: at(Object.keys(CR_P), 23), em: at(CR_E, 41)[0], c1, c2, c3, mo: ''}};
 }
 const sagaLog = (kind, fr, en, day, tst) => log(kind, 'saga', [fr, en], day, tst);
-const sagaFeuds = () => S.saga ? S.saga.feud.filter(f => f.at <= S.t && (f.end == null || f.end > S.t) && P(f.a) && P(f.b)) : [];   // à la date affichée (vidéo comprise)
+const sagaFeuds = () => S && S.saga ? S.saga.feud.filter(f => f.at <= S.t && (f.end == null || f.end > S.t) && P(f.a) && P(f.b)) : [];   // à la date affichée (vidéo comprise)
 const sgIcon = id => { const f = sagaFeuds().find(x => x.a === id || x.b === id); return f && f.lv ? sgLv(f)[0] : '💢'; };
 let FEUD_IDS = new Set();                                   // les brouillés, recalculés à chaque dessin de l'arbre
 function sagaFeud(a, b, day, why){
@@ -11327,7 +11405,7 @@ function sagaResolve(e, p, v, day){
     if(Math.random() < (v === 'calm' ? .55 : .2)) sagaLog('love', `🕊️ ${sgN(p)} et ${sgN(q)} se calment. La famille respire.`, `🕊️ ${sgN(p)} and ${sgN(q)} calm down. The family can breathe.`, day, true);
     else { sagaFeud(p, q, day, e.why); sfx.breakup(); } return; }
   if(e.k === 'truce'){ const q = P(e.pid), f = G.feud.find(x => x.end == null && x.a === e.id && x.b === e.pid); if(!q || !f) return;
-    if(v === 'hand' && Math.random() < .75 - .13 * (f.lv || 0)){ sagaPeace(f, day); payCyn(-25); sfx.sparkle(); burst(['#ffffff', '#8cff1a', '#ff9cc8', '#3fd0ff'], 40); }
+    if(v === 'hand' && Math.random() < .75 - .13 * (f.lv || 0)){ sagaPeace(f, day); evGain(25); sfx.sparkle(); burst(['#ffffff', '#8cff1a', '#ff9cc8', '#3fd0ff'], 40); }
     else { sagaLog('sad', v === 'hand' ? `💢 ${q.first} refuse la main tendue de ${p.first}.` : `💢 ${p.first} et ${q.first} s’évitent toute la journée.`, v === 'hand' ? `💢 ${q.first} turns down ${p.first}’s hand.` : `💢 ${p.first} and ${q.first} avoid each other all day.`, day, true); sfx.sad(); } return; }
   const s = G.sec.find(x => x.sid === e.sid), q = s && P(s.id); if(!s || !q) return;
   if(v === 'hush'){                                         // 6 fois sur 10, il ressortira, et plus personne n'aura le choix
@@ -11336,11 +11414,11 @@ function sagaResolve(e, p, v, day){
   G.sec = G.sec.filter(x => x !== s);
   if(s.k === 'loot'){
     const y0 = yearOf(s.at), sib = living().find(x => sgOk(x) && sgSib(x, p) && ageAt(x, day) >= R.legal);
-    if(v === 'back'){ G.orn.dove = G.orn.dove || day; note('loot', [q.id, p.id], `En ${y0}, ${sgN(q)} avait volé une fortune ; ${sgN(p)} la rend en ${yearOf(day)}.`, `In ${y0}, ${sgN(q)} stole a fortune; ${sgN(p)} gives it back in ${yearOf(day)}.`); payCyn(-20); sfx.sparkle(); burst(gay, 36); }
-    else { note('loot', [q.id, p.id], `En ${y0}, ${sgN(q)} avait volé une fortune ; ${sgN(p)} la garde en ${yearOf(day)}.`, `In ${y0}, ${sgN(q)} stole a fortune; ${sgN(p)} keeps it in ${yearOf(day)}.`); payCyn(-80); sfx.pop(); if(sib && Math.random() < .7) sagaFeud(p, sib, day, 10); }
+    if(v === 'back'){ G.orn.dove = G.orn.dove || day; note('loot', [q.id, p.id], `En ${y0}, ${sgN(q)} avait volé une fortune ; ${sgN(p)} la rend en ${yearOf(day)}.`, `In ${y0}, ${sgN(q)} stole a fortune; ${sgN(p)} gives it back in ${yearOf(day)}.`); evGain(20); sfx.sparkle(); burst(gay, 36); }
+    else { note('loot', [q.id, p.id], `En ${y0}, ${sgN(q)} avait volé une fortune ; ${sgN(p)} la garde en ${yearOf(day)}.`, `In ${y0}, ${sgN(q)} stole a fortune; ${sgN(p)} keeps it in ${yearOf(day)}.`); evGain(80); sfx.pop(); if(sib && Math.random() < .7) sagaFeud(p, sib, day, 10); }
   } else if(s.k === 'hero' || s.k === 'muse'){
     const y0 = yearOf(s.at); note(s.k, [q.id], s.k === 'hero' ? `En ${y0}, ${sgN(q)} a sauvé tout un quartier des flammes, sans jamais le dire.` : `La chanson que tout le monde fredonne depuis ${y0} a été écrite par ${sgN(q)}.`, s.k === 'hero' ? `In ${y0}, ${sgN(q)} saved a whole street from a fire and never told anyone.` : `The tune everyone has hummed since ${y0} was written by ${sgN(q)}.`);
-    const d = G.done[G.done.length - 1]; sagaLog('star', (s.k === 'hero' ? '🦸 ' : '🎼 ') + d.fr, (s.k === 'hero' ? '🦸 ' : '🎼 ') + d.en, day, true); payCyn(-60); sfx.fame(); burst(gay, 50); sagaFlash(day, 'hero');
+    const d = G.done[G.done.length - 1]; sagaLog('star', (s.k === 'hero' ? '🦸 ' : '🎼 ') + d.fr, (s.k === 'hero' ? '🦸 ' : '🎼 ') + d.en, day, true); evGain(60); sfx.fame(); burst(gay, 50); sagaFlash(day, 'hero');
   } else if(s.k === 'ident'){
     const old = sgN(q), y = yearOf(bornD(q)), nl = pickSurname(y); q.first = wpick(namePool(y, q.sex)); q.base = null; if(q.maiden) q.maiden = nl; else q.last = nl; q.sgo = old;
     const fr = `${old} s’appelle en réalité ${q.first} ${nl}.`, en = `${old} is really called ${q.first} ${nl}.`; note('ident', [q.id], fr, en); sagaLog('star', '🎭 ' + fr, '🎭 ' + en, day, true); sfx.sparkle();
@@ -11368,8 +11446,8 @@ const CR_E = [['tree', 'Arbre', 'Tree'], ['leaf', 'Feuille', 'Leaf'], ['paw', 'P
   ['book', 'Livre', 'Book'], ['heart', 'Cœur', 'Heart'], ['music', 'Note', 'Note'], ['bolt', 'Éclair', 'Lightning'], ['wave', 'Vague', 'Wave'], ['skull', 'Crâne', 'Skull'], ['rocket', 'Fusée', 'Rocket']];
 const CR_O = [['crown', '👑', 'Couronne', 'Crown', '10 générations', '10 generations'], ['stars', '⭐', 'Étoiles', 'Stars', 'une star dans la famille', 'a star in the family'], ['swords', '⚔️', 'Épées croisées', 'Crossed swords', 'un officier dans l’armée', 'an army officer'],
   ['laurel', '🌿', 'Lauriers', 'Laurels', 'une personne centenaire', 'someone reaching 100'], ['heart', '🤝', 'Cœur', 'Heart', 'une réconciliation', 'a reconciliation'], ['dove', '🕊️', 'Colombes', 'Doves', 'une fortune volée rendue', 'a stolen fortune given back']];
-function crestSVG(c, orn, mini){                            // mini : l'écu seul (bouton, titre des images)
-  const o = orn || {}, id = 'cr' + (mini ? 'm' : 'b'), col = k => (CR_T[k] || CR_T.or)[0], ic = (k, x, y, s, f, ex) => `<g transform="translate(${x} ${y}) ${ex || ''}scale(${s})" fill="${f}" color="${f}" stroke="rgba(20,14,8,.55)" stroke-width="${(1.6 / s).toFixed(2)}" stroke-linejoin="round" style="paint-order:stroke">${ICONS[k] || ICONS.tree}</g>`;
+function crestSVG(c, orn, mini, cid){                            // mini : l'écu seul (bouton, titre des images)
+  const o = orn || {}, id = cid || 'cr' + (mini ? 'm' : 'b'), col = k => (CR_T[k] || CR_T.or)[0], ic = (k, x, y, s, f, ex) => `<g transform="translate(${x} ${y}) ${ex || ''}scale(${s})" fill="${f}" color="${f}" stroke="rgba(20,14,8,.55)" stroke-width="${(1.6 / s).toFixed(2)}" stroke-linejoin="round" style="paint-order:stroke">${ICONS[k] || ICONS.tree}</g>`;
   const sh = CR_S[c.sh] || CR_S.fr, gold = '#f2c14e';
   const shield = `<clipPath id="${id}"><path d="${sh}"/></clipPath><g clip-path="url(#${id})"><rect width="100" height="114" fill="${col(c.c1)}"/>${CR_P[c.pa] ? `<path d="${CR_P[c.pa]}" fill="${col(c.c2)}"/>` : ''}<path d="M0 0H100V50Q50 62 0 50Z" fill="#fff" opacity=".12"/></g>${ic(c.em, 25, 27, 50 / 24, col(c.c3))}<path d="${sh}" fill="none" stroke="#2a2016" stroke-width="5" stroke-linejoin="round"/><path d="${sh}" fill="none" stroke="${gold}" stroke-width="2" stroke-linejoin="round"/>`;
   if(mini) return `<svg class="crest mini" viewBox="0 0 100 112" width="34" height="38" aria-hidden="true">${shield}</svg>`;
@@ -11383,32 +11461,38 @@ function crestSVG(c, orn, mini){                            // mini : l'écu seu
     ${mo ? `<path d="M2 166l14-4v18l-14 4 6-9zM158 166l-14-4v18l14 4-6-9z" fill="#c9a24a" stroke="#2a2016"/><path d="M12 160Q80 172 148 160V178Q80 190 12 178Z" fill="#f6e9c8" stroke="#2a2016" stroke-width="1.2"/><text x="80" y="179" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="${Math.min(11, 228 / Math.max(1, mo.length)).toFixed(1)}" fill="#3a2811">${esc(mo)}</text>` : ''}</svg>`;
 }
 function sagaOrn(day){                                      // les ornements gagnés par la famille (gardés pour toujours)
-  const o = S.saga.orn, fam = Object.values(S.people).filter(p => inFamily(p) && !p.lost), add = (k, ok) => { if(o[k] || !ok) return; o[k] = day; const r = CR_O.find(x => x[0] === k); dirty = true;
-    sagaLog('star', `🛡️ Le blason gagne un ornement : ${r[2].toLowerCase()} (${r[4]}).`, `🛡️ The coat of arms gains an ornament: ${r[3].toLowerCase()} (${r[5]}).`, day, true); if(!S.auto) sgShow('big orn', `<span>${crestSVG(S.saga.crest, o)}</span><small>${esc(FL('Le blason s’enrichit', 'The coat of arms grows'))}</small><b>${r[1]} ${esc(FL(r[2], r[3]))}</b>`, 4200, () => openSaga()); };
+  const o = cG().orn, fam = Object.values(S.people).filter(p => inFamily(p) && !p.lost), add = (k, ok) => { if(o[k] || !ok) return; o[k] = day; const r = crO(CR_O.find(x => x[0] === k)); dirty = true;
+    sagaLog('star', `🛡️ Le blason gagne un ornement : ${r[2].toLowerCase()} (${r[4]}).`, `🛡️ The coat of arms gains an ornament: ${r[3].toLowerCase()} (${r[5]}).`, day, true); if(!S.auto) sgShow('big orn', `<span>${crestSVG(cG().crest, o)}</span><small>${esc(FL('Le blason s’enrichit', 'The coat of arms grows'))}</small><b>${r[1]} ${esc(FL(r[2], r[3]))}</b>`, 4200, () => openSaga()); };
   if(!o.crown) add('crown', fam.some(p => p.crowned || (p.blood && genOf(p) >= 10)));
   add('stars', fam.some(p => p.star && p.star.famous)); add('swords', fam.some(p => (p.work && p.work.s === 'mil' && p.work.rank >= 7) || (p.milPast && p.milPast.rank >= 7)));
-  add('laurel', fam.some(p => !p.zombie && age(p) >= 100)); add('heart', S.saga.feud.some(f => f.how === 'ok'));
+  add('laurel', fam.some(p => !p.zombie && age(p) >= 100)); add('heart', S.saga ? S.saga.feud.some(f => f.how === 'ok') : S.unions.some(u => u.married && (u.end ?? day) - u.marriedAt >= 50 * 365.25));
+  if(!S.saga) add('dove', fam.some(p => p.reignStart != null && (p.reignEnd ?? p.death ?? day) - p.reignStart >= 40 * 365.25));
 }
 function sagaBtn(){                                         // le bouton « Blason » au-dessus de l'arbre
-  const b = $('#btnSaga'); if(!b) return; b.hidden = !S.saga; const pb = $('#btnPro'), q = S.saga && S.saga.pro; pb.hidden = !q;
+  const b = $('#btnSaga'); if(!b) return; b.hidden = !cG(); const pb = $('#btnPro'), q = S.saga && S.saga.pro; pb.hidden = !q;
   if(q){ const h = `<b>🔮 ${SG_PRO[q.k][0]} ${Math.min(q.n, proVal(q))}/${q.n}</b>`; if(pb._h !== h){ pb._h = h; pb.innerHTML = h; pb.title = svUp(proTxt(q)); pb.setAttribute('aria-label', svUp(proTxt(q))); } }
-  if(!S.saga) return;
-  const h = crestSVG(S.saga.crest, null, true) + `<span>${FL('Blason', 'Crest')}</span>`; if(b._h !== h){ b._h = h; b.innerHTML = h; b.title = FL('Blason, secrets et brouilles', 'Crest, secrets and feuds'); }
+  if(!cG()) return;
+  const h = crestSVG(cG().crest, null, true) + `<span>${FL('Blason', 'Crest')}</span>`; if(b._h !== h){ b._h = h; b.innerHTML = h; b.title = S.saga ? FL('Blason, secrets et brouilles', 'Crest, secrets and feuds') : FL('Le blason de la maison', 'The house’s coat of arms'); }
 }
-function openSaga(re){
-  if(!S || !S.saga) return; const G = sagaFix(Math.floor(S.t)), c = G.crest, keep = re ? ($('#modal') || {}).scrollTop : 0, day = today();
+function crEd(G){                                           // 0.3.12a : l'éditeur du blason, partagé par la Saga et le mode Royal
+  const c = G.crest;
   const sw = (k, lab) => `<div class="cr-row"><span class="lab">${lab}</span><div class="cr-opts" role="group">${Object.entries(CR_T).map(([v, x]) => `<button type="button" class="cr-c" data-act="crset" data-k="${k}" data-v="${v}" aria-pressed="${c[k] === v}" style="--cc:${x[0]}" title="${esc(FL(x[1], x[2]))}" aria-label="${esc(FL(x[1], x[2]))}"></button>`).join('')}</div></div>`;
   const pic = (k, list, lab, draw) => `<div class="cr-row"><span class="lab">${lab}</span><div class="cr-opts" role="group">${list.map(([v, n]) => `<button type="button" class="cr-o" data-act="crset" data-k="${k}" data-v="${v}" aria-pressed="${c[k] === v}" ${n ? `title="${esc(n)}"` : ''} aria-label="${esc(n || v)}">${draw(v)}</button>`).join('')}</div></div>`;
+  return `<div class="cr-top"><div class="cr-pv" id="crPv">${crestSVG(c, G.orn)}</div><div class="cr-ed">
+      ${pic('sh', Object.keys(CR_S).map(v => [v]), FL('Forme', 'Shape'), v => `<svg viewBox="0 0 100 112"><path d="${CR_S[v]}"/></svg>`)}${pic('pa', Object.keys(CR_P).map(v => [v]), FL('Découpe', 'Pattern'), v => `<svg viewBox="0 0 100 112"><path d="M4 4H96V108H4Z" class="b"/><path d="${CR_P[v] || 'M0 0'}"/></svg>`)}
+      ${sw('c1', FL('Fond', 'Field'))}${CR_P[c.pa] ? sw('c2', FL('Découpe : couleur', 'Pattern colour')) : ''}${pic('em', CR_E.map(e => [e[0], FL(e[1], e[2])]), FL('Emblème', 'Emblem'), icon)}${sw('c3', FL('Emblème : couleur', 'Emblem colour'))}
+      <label class="cr-row"><span class="lab">${FL('Devise', 'Motto')}</span><input class="inp" id="crMo" maxlength="36" autocomplete="off" value="${esc(c.mo)}" placeholder="${esc(FL('Ex. : Rien ne se perd', 'E.g.: Nothing is lost'))}"></label></div></div>
+    <div class="cr-orn">${CR_O.map(crO).map(([k, e, fr, en, wf, we]) => `<span class="${G.orn[k] ? 'on' : ''}"><i>${e}</i><b>${esc(FL(fr, en))}</b><small>${G.orn[k] ? '✓ ' + yearOf(G.orn[k]) : esc(FL(wf, we))}</small></span>`).join('')}</div>`;
+}
+function openSaga(re){
+  if(S && S.royal && !S.saga){ openArms(re); return; }
+  if(!S || !S.saga) return; const G = sagaFix(Math.floor(S.t)), keep = re ? ($('#modal') || {}).scrollTop : 0, day = today();
   const live = S.saga.feud.filter(f => f.end == null && P(f.a) && P(f.b)), old = S.saga.feud.filter(f => f.end != null && P(f.a) && P(f.b)).slice(-8).reverse(), li = x => `<li>${x}</li>`;
   openModal(`<div class="m-head"><div class="eyebrow">${esc(fmt(day))}</div><h2>${esc(FL(`La saga des ${familyName(P(S.founderId))}`, `The ${familyName(P(S.founderId))} saga`))}</h2></div>
     ${G.pro ? `<div class="sg-prop">🔮 <b>${esc(svUp(proTxt(G.pro)))}</b> · ${Math.min(G.pro.n, proVal(G.pro))} / ${G.pro.n}<i><u style="width:${Math.min(100, proVal(G.pro) / G.pro.n * 100).toFixed(0)}%"></u></i></div>` : ''}
     <div class="eyebrow sect">📖 ${FL('Les chapitres', 'Chapters')}</div><ol class="sg-ch">${G.ch.map((x, i) => `<li><b>${roman(i + 1)}.</b> ${esc(FL(x.fr, x.en))} <small>${yearOf(x.at)}</small></li>`).join('')}</ol>
     <div class="eyebrow sect">🛡️ ${FL('Le blason', 'The coat of arms')}</div>
-    <div class="cr-top"><div class="cr-pv" id="crPv">${crestSVG(c, G.orn)}</div><div class="cr-ed">
-      ${pic('sh', Object.keys(CR_S).map(v => [v]), FL('Forme', 'Shape'), v => `<svg viewBox="0 0 100 112"><path d="${CR_S[v]}"/></svg>`)}${pic('pa', Object.keys(CR_P).map(v => [v]), FL('Découpe', 'Pattern'), v => `<svg viewBox="0 0 100 112"><path d="M4 4H96V108H4Z" class="b"/><path d="${CR_P[v] || 'M0 0'}"/></svg>`)}
-      ${sw('c1', FL('Fond', 'Field'))}${CR_P[c.pa] ? sw('c2', FL('Découpe : couleur', 'Pattern colour')) : ''}${pic('em', CR_E.map(e => [e[0], FL(e[1], e[2])]), FL('Emblème', 'Emblem'), icon)}${sw('c3', FL('Emblème : couleur', 'Emblem colour'))}
-      <label class="cr-row"><span class="lab">${FL('Devise', 'Motto')}</span><input class="inp" id="crMo" maxlength="36" autocomplete="off" value="${esc(c.mo)}" placeholder="${esc(FL('Ex. : Rien ne se perd', 'E.g.: Nothing is lost'))}"></label></div></div>
-    <div class="cr-orn">${CR_O.map(([k, e, fr, en, wf, we]) => `<span class="${G.orn[k] ? 'on' : ''}"><i>${e}</i><b>${esc(FL(fr, en))}</b><small>${G.orn[k] ? '✓ ' + yearOf(G.orn[k]) : esc(FL(wf, we))}</small></span>`).join('')}</div>
+    ${crEd(G)}
     ${SET.events ? '' : `<p class="hint">⚠️ ${esc(FL('Les événements sont coupés dans les Paramètres : ni secrets, ni brouilles.', 'Events are turned off in Settings: no secrets, no feuds.'))}</p>`}
     <div class="eyebrow sect">💢 ${FL('Les brouilles', 'Feuds')}</div>${live.length || old.length ? `<ul class="ulist">${live.map(f => li(`<b>${esc(sgN(P(f.a)))} ${FL('et', 'and')} ${esc(sgN(P(f.b)))}</b> · ${FL('depuis', 'since')} ${yearOf(f.at)} · ${esc(FL(...SG_WHY[f.why]))} · ${sgLv(f)[0]} ${esc(FL(sgLv(f)[1], sgLv(f)[2]))}`)).join('')}${old.map(f => li(`${esc(sgN(P(f.a)))} ${FL('et', 'and')} ${esc(sgN(P(f.b)))} · ${yearOf(f.at)} – ${yearOf(f.end)} · ${f.how === 'ok' ? '🤝 ' + FL('réconciliés', 'made up') : '🕯️ ' + FL('jamais réconciliés', 'never made up')}`)).join('')}</ul>` : `<p class="hint">${FL('Tout le monde s’entend bien. Pour l’instant.', 'Everyone gets along. For now.')}</p>`}
     ${G.pros.length ? `<div class="eyebrow sect">🔮 ${FL('Les prophéties', 'Prophecies')}</div><ul class="ulist">${G.pros.slice(-8).reverse().map(x => li(`${x.ok ? '✅' : '❌'} ${yearOf(x.at)} · ${esc(svUp(FL(x.fr, x.en)))}`)).join('')}</ul>` : ''}
@@ -11417,7 +11501,7 @@ function openSaga(re){
     <div class="m-actions"><button class="gel ghost" data-act="crrand"><span>🎲 ${FL('Blason au hasard', 'Random crest')}</span></button><button class="gel lime" data-act="close"><span>${FL('Fermer', 'Close')}</span></button></div>`, {sound: !re});
   $('#modal').classList.add('wide', 'sgm'); if(re) $('#modal').scrollTop = keep;
 }
-document.addEventListener('input', e => { if(e.target.id !== 'crMo' || !S || !S.saga) return; S.saga.crest.mo = e.target.value.slice(0, 36); $('#crPv').innerHTML = crestSVG(S.saga.crest, S.saga.orn); saveSoon(); });
+document.addEventListener('input', e => { if(e.target.id !== 'crMo' || !cG()) return; cG().crest.mo = e.target.value.slice(0, 36); $('#crPv').innerHTML = crestSVG(cG().crest, cG().orn); saveSoon(); });
 function sagaTile(p){                                       // dans la fiche : ses brouilles et son secret
   if(!S.saga) return ''; const f = S.saga.feud.filter(x => (x.a === p.id || x.b === p.id) && x.end == null && P(x.a) && P(x.b)), d = S.saga.done.filter(x => x.ids.includes(p.id));
   return (f.length ? `<div class="span2 crf"><dt>💢 ${FL('Brouille', 'Feud')}</dt><dd>${f.map(x => esc(FL(`avec ${sgN(P(x.a === p.id ? x.b : x.a))}, depuis ${yearOf(x.at)} : ${SG_WHY[x.why][0]}`, `with ${sgN(P(x.a === p.id ? x.b : x.a))}, since ${yearOf(x.at)}: ${SG_WHY[x.why][1]}`))).join('<br>')}</dd></div>` : '')
@@ -11485,7 +11569,13 @@ function figLife(p, from, day){                          // une vie simulée ann
   }
 }
 function seedAsc(f, day){
-  const G = 4, Y = 365.25, mk = (sex, last, birth, city, o) => addPerson(Object.assign({first: wpick(namePool(yearOf(birth), sex)), last, sex, birth, city, birthCity: city, fig: true}, o));
+  const G = 4, Y = 365.25, seen = new Set([f.base || f.first]);
+  const name = (y, sex) => {                               // 0.3.12b : jamais deux fois le même prénom ; à court d'idées, on prend dans l'époque la plus proche
+    let n = namePicks(y, sex, seen, 1)[0];
+    if(!n) for(const r of NAMES.slice().sort((a, b) => Math.abs(a[0] - y) - Math.abs(b[0] - y))){ const l = r[sex === 'F' ? 2 : 1].filter(x => !seen.has(x)); if(l.length){ n = pick(l); break; } }
+    seen.add(n = n || wpick(namePool(y, sex))); return n;
+  };
+  const mk = (sex, last, birth, city, o) => addPerson(Object.assign({first: name(yearOf(birth), sex), last, sex, birth, city, birthCity: city, fig: true}, o));
   const done = p => { const ref = p.death ?? day; p.conds = rollConds([], yearOf(p.birth)); p.lastAge = ageAt(p, ref); if(p.lastAge >= 18) setupWork(p, ref); planInterests(p, ref); if(p.death == null) scheduleYear(p, p.lastAge, day); };
   let c = f;
   for(let g = 0; g < G; g++){
@@ -11496,16 +11586,12 @@ function seedAsc(f, day){
     for(let k = rnd(0, 9), tries = 0; k > 0 && tries < 400; tries++){ if(hi <= lo) break; const b = rnd(lo, hi); if(born.some(x => Math.abs(x - b) < 400)) continue; born.push(b); k--; sibs.push(b); }
     const first = Math.min(...born), last = Math.max(...born);
     figLife(dad, last, day); figLife(mum, last, day);
-    c.parents = [dad.id, mum.id]; used(dad.id, c); used(mum.id, c);
-    sibs.forEach(b => { const s = mk(Math.random() < .5 ? 'M' : 'F', sn, b, c.birthCity, {parents: [dad.id, mum.id]}); used(dad.id, s); figLife(s, b, day); done(s); });
+    c.parents = [dad.id, mum.id];
+    sibs.forEach(b => { const s = mk(Math.random() < .5 ? 'M' : 'F', sn, b, c.birthCity, {parents: [dad.id, mum.id]}); figLife(s, b, day); done(s); });
     done(dad); done(mum);
     const st = first - rnd(280, 330), e = Math.min(dad.death ?? Infinity, mum.death ?? Infinity), gone = e !== Infinity;
     S.unions.push({id: S.nextId++, a: dad.id, b: mum.id, start: st, married: true, marriedAt: st + rnd(0, 20), end: gone ? e : null, endReason: gone ? 'décès' : null, preg: null, plan: {target: 0, next: 9e9, leaveAt: null, marryAt: null}});
     S.root = dad.id; c = dad;
-  }
-  function used(pid, k){                                  // pas deux fois le même prénom dans une fratrie
-    const sib = Object.values(S.people).filter(x => x.id !== k.id && x.parents && x.parents.includes(pid) && x.sex === k.sex).map(x => x.first);
-    if(k.fig && sib.includes(k.first)) k.first = wpick(namePool(yearOf(k.birth), k.sex), new Set(sib));
   }
 }
 
@@ -11580,6 +11666,7 @@ document.addEventListener('submit', e => { if(!e.target || e.target.id !== 'petF
    p.wl = {to, k: 'atout' | 'int' | 'job', w: dernière volonté}. Exécuté dans die() ; S.vows = les dernières volontés à tenir. */
 SG_WHY.push(['un testament jugé injuste', 'a will deemed unfair', 1e9, 1e9]);   // jamais tiré au hasard
 const WISH = {baby: ['👶', 'Avoir un enfant', 'Have a child', 150], wed: ['💍', 'Se marier', 'Get married', 150], name: ['✒️', 'Donner mon prénom à un enfant', 'Name a child after me', 250], eighty: ['🎂', 'Vivre jusqu’à 80 ans', 'Live to 80', 200]};
+const WISH_OLD = 65;                                       // 0.3.12b : « vivre jusqu'à 80 ans » ne se demande plus à quelqu'un qui y est presque
 const willOn = () => !!(S && !S.fic && !S.creative && !S.headless && !VSH && !S.vs);
 const lastJob = p => p.work && p.work.s === 'job' ? p.work.job : ((p.wh || []).filter(h => h.w && h.w.s === 'job').pop() || {w: {}}).w.job || null;
 const wlJob = (p, day) => { const j = lastJob(p); return j && j !== 'president' && JOB[j] && inRange(JOB[j], dataYear(yearOf(day))) ? j : null; };
@@ -11594,7 +11681,7 @@ function willRun(p, day){
   else { const j = wlJob(p, day); if(ageAt(q, day) >= 18 && (!q.work || ['job', 'odd', 'unemp', 'uni'].includes(q.work.s))) q.work = {s: 'job', job: j}; else if(ageAt(q, day) < 18) q.wJob = j; else return; recWork(q, day); }
   W.done = day; const L = {atout: ['l’atout', 'the trait'], int: ['la passion', 'the passion'], job: ['le métier', 'the job']}[W.k];
   log('star', 'saga', [`📜 Testament ${bioDe(nm(p))} : ${q.first} reçoit ${L[0]} « ${what} ».`, `📜 ${nm(p)}’s will: ${q.first} receives ${L[1]} “${what}”.`], day, p.id === S.activeId || q.id === S.activeId);
-  if(W.w && WISH[W.w]){ S.vows = S.vows || []; S.vows.push({by: p.id, to: q.id, w: W.w, at: day, n: Object.values(S.people).filter(c => c.parents && c.parents.includes(q.id)).length}); }
+  if(W.w && WISH[W.w] && !(W.w === 'eighty' && ageAt(q, day) >= WISH_OLD) && !(S.vows || []).some(v => v.to === q.id && v.w === W.w)){ S.vows = S.vows || []; S.vows.push({by: p.id, to: q.id, w: W.w, at: day, n: Object.values(S.people).filter(c => c.parents && c.parents.includes(q.id)).length}); }
   if(S.saga){ const j = Object.values(S.people).filter(c => c.id !== q.id && c.parents && q.parents && c.parents.some(i => i != null && q.parents.includes(i)) && sgOk(c) && !c.fig && ageAt(c, day) >= 16); if(j.length && ageAt(q, day) >= 16 && Math.random() < .3) sagaFeud(pick(j), q, day, SG_WHY.length - 1); }
 }
 function vowDay(day){                                      // une fois par mois : les dernières volontés sont-elles tenues ?
@@ -11610,15 +11697,16 @@ let WDR = null;
 function openWill(re){
   const me = active(), day = today(), rel = living().filter(q => q.id !== me.id && !q.fig && !q.zombie && inFamily(q)).map(q => [q, relation(q, me)]).sort((a, b) => a[1][0] - b[1][0] || a[0].birth - b[0].birth).slice(0, 80);
   if(!re) WDR = Object.assign({to: rel.length ? rel[0][0].id : null, k: 'atout', w: ''}, me.wl || {}); if(!rel.some(r => r[0].id === WDR.to)) WDR.to = rel.length ? rel[0][0].id : null;
+  const old = P(WDR.to) && ageAt(P(WDR.to), day) >= WISH_OLD; if(old && WDR.w === 'eighty') WDR.w = '';
   const kb = (k, e, fr, en) => { const v = wlTxt(me, k, day); return `<button type="button" data-act="willset" data-k="k" data-v="${k}" aria-pressed="${WDR.k === k}" ${v ? '' : 'disabled'}><span>${e}</span><b>${FL(fr, en)}</b><small>${esc(v || FL('rien à transmettre', 'nothing to pass on'))}</small></button>`; };
   openModal(`<div class="m-head"><div class="eyebrow">📜 ${FL('Le testament', 'The will')}</div><h2>${esc(FL(`Les volontés ${bioDe(me.first)}`, `${me.first}’s will`))}</h2><p>${esc(FL('Il s’ouvre à ta mort. La personne choisie reçoit ton legs et passe en tête des héritiers. Si elle tient ta dernière volonté, tu gagnes des Cyn.', 'It is opened when you die. The person you choose gets your legacy and moves to the top of your heirs. If they fulfil your last wish, you earn Cyn.'))}</p></div>
     ${rel.length ? `<label class="field"><span class="lab">${FL('À qui ?', 'To whom?')}</span><select class="inp" id="willTo">${rel.map(([q, r]) => `<option value="${q.id}" ${q.id === WDR.to ? 'selected' : ''}>${esc(`${nm(q)} · ${r[1]} · ${tA(age(q))}`)}</option>`).join('')}</select></label>
     <span class="lab">${FL('Le legs', 'The legacy')}</span><div class="wlg">${kb('atout', '✨', 'Mon atout', 'My trait')}${kb('int', '🎨', 'Ma passion', 'My passion')}${kb('job', '🧰', 'Mon métier', 'My job')}</div>
-    <span class="lab">${FL('Ma dernière volonté', 'My last wish')}</span><div class="wlg"><button type="button" data-act="willset" data-k="w" data-v="" aria-pressed="${!WDR.w}"><span>🕊️</span><b>${FL('Aucune', 'None')}</b></button>${Object.entries(WISH).filter(([k]) => !(S.inv && k === 'eighty')).map(([k, w]) => `<button type="button" data-act="willset" data-k="w" data-v="${k}" aria-pressed="${WDR.w === k}"><span>${w[0]}</span><b>${esc(FL(w[1], w[2]))}</b><small>+${w[3]} Cyn</small></button>`).join('')}</div>
+    <span class="lab">${FL('Ma dernière volonté', 'My last wish')}</span><div class="wlg"><button type="button" data-act="willset" data-k="w" data-v="" aria-pressed="${!WDR.w}"><span>🕊️</span><b>${FL('Aucune', 'None')}</b></button>${Object.entries(WISH).filter(([k]) => !((S.inv || old) && k === 'eighty')).map(([k, w]) => `<button type="button" data-act="willset" data-k="w" data-v="${k}" aria-pressed="${WDR.w === k}"><span>${w[0]}</span><b>${esc(FL(w[1], w[2]))}</b><small>+${w[3]} Cyn</small></button>`).join('')}</div>
     <div class="m-actions"><button class="gel lime big" data-act="willok"><span>${FL('Signer', 'Sign')}</span></button>${me.wl ? `<button class="gel ghost big" data-act="willdel"><span>${FL('Déchirer', 'Tear up')}</span></button>` : ''}</div>`
     : `<p class="hint">${esc(FL('Il n’y a encore personne à qui léguer quoi que ce soit.', 'There is nobody to leave anything to yet.'))}</p>`}`, {sound: !re});
 }
-document.addEventListener('change', e => { if(e.target.id === 'willTo' && WDR) WDR.to = +e.target.value; });
+document.addEventListener('change', e => { if(e.target.id === 'willTo' && WDR){ WDR.to = +e.target.value; openWill(true); const s = $('#willTo'); if(s) s.focus(); } });
 
 /* ================= 0.3.11a : la loupe ================= */
 function findRows(q){
@@ -11769,7 +11857,7 @@ function svNews(e, y, era){
     <aside>${w ? `<div><b>${esc(FL('La guerre', 'The war'))}</b><p>${esc(warName(warIndexAt(Math.floor(e.d))))}.</p></div>` : ''}<div><b>${esc(FL('En bref', 'In short'))}</b><p>${esc(FL(...svPick(e, SV_BR[era], 1)))}</p></div><div class="d-ad"><b>${esc(FL('Réclame', 'Advert'))}</b><p>${esc(FL(...svPick(e, SV_AD[era], 2)))}</p></div>${row && LANG === 'fr' && !w ? `<div><b>L’époque</b><p>${esc(row[3])}.</p></div>` : ''}</aside></div></article>`;
 }
 function svDoc(e){
-  const y = yearOf(Math.floor(e.d)), era = svEra(y), p = e.p, g = (m, f) => sgE(p, m, f), D = fmt(Math.floor(e.d)), ln = x => `<p>${x}</p>`, cr = S.saga && era < 3 ? `<div class="d-crest">${crestSVG(S.saga.crest, null, true)}</div>` : '';
+  const y = yearOf(Math.floor(e.d)), era = svEra(y), p = e.p, g = (m, f) => sgE(p, m, f), D = fmt(Math.floor(e.d)), ln = x => `<p>${x}</p>`, cr = cG() && era < 3 ? `<div class="d-crest">${crestSVG(cG().crest, null, true)}</div>` : '';
   if(e.k === 'news') return svNews(e, y, era);
   if(e.k === 'birth'){
     const sib = p.multi ? Object.values(S.people).filter(c => c.multi && c.multi.first === p.multi.first).sort((a, b) => a.id - b.id) : [p], names = sib.map(c => c.first), nl = names.length > 1 ? names.slice(0, -1).join(', ') + FL(' et ', ' and ') + names[names.length - 1] : names[0], par = svPar(p), pn = par.map(sgN), city = p.birthCity || p.city, many = names.length > 1, kg = (2.4 + (p.id * 37 % 21) / 10).toFixed(1).replace('.', LANG === 'en' ? '.' : ','), cm = 46 + p.id % 8;
@@ -11835,11 +11923,11 @@ function svFiche(p){                                        // dans la fiche : s
 /* ================= 0.3.9b : LES GRANDS MOMENTS DE LA SAGA (annonces animées) ================= */
 let SGQ = [], sgBusy = false;
 function sgShow(cls, html, ms, go){                         // une annonce à la fois, sans bloquer le jeu ; un clic l'ouvre
-  if(!S || !S.saga || VSH || S.headless || S.ttFF || document.hidden || !SET.toasts) return;
+  if(!cG() || VSH || S.headless || S.ttFF || document.hidden || !SET.toasts) return;
   if(SGQ.length < 4) SGQ.push({cls, html, ms, go, s: S.gid || (S.gid = Date.now().toString(36) + rnd(0, 999))}); sgNext();
 }
 function sgNext(){
-  if(sgBusy || !SGQ.length) return; if(!S || !S.saga || $('#game').hidden || S.gid !== SGQ[0].s){ SGQ = []; return; }
+  if(sgBusy || !SGQ.length) return; if(!cG() || $('#game').hidden || S.gid !== SGQ[0].s){ SGQ = []; return; }
   if(modalOpen || evAnim){ sgBusy = true; setTimeout(() => { sgBusy = false; sgNext(); }, 500); return; }
   sgBusy = true; const q = SGQ.shift(), el = document.createElement(q.go ? 'button' : 'div'); el.className = 'sgshow ' + q.cls; el.innerHTML = q.html; if(!q.go) el.setAttribute('role', 'status'); document.body.appendChild(el);
   let done = false; const end = () => { if(done) return; done = true; el.classList.add('out'); setTimeout(() => { el.remove(); sgBusy = false; sgNext(); }, 450); };
@@ -11888,7 +11976,7 @@ const proTxt = q => FL(...SG_PRO[q.k][2](q.n, yearOf(q.end)));
 function sagaPro(day){                                      // une prophétie en cours : accomplie, ou ratée
   const G = S.saga, q = G.pro; if(!q) return; const v = proVal(q); if(v < q.n && day < q.end) return; const ok = v >= q.n, [f, e] = SG_PRO[q.k][2](q.n, yearOf(q.end));
   G.pro = null; G.pros.push({at: day, fr: f, en: e, ok}); G.nextPro = day + Math.round(rnd(8, 20) * SG_Y); dirty = true;
-  if(ok){ payCyn(-90); sagaLog('star', `🔮 La prophétie s’accomplit : ${f} ! (+90 Cyn)`, `🔮 The prophecy comes true: ${e}! (+90 Cyn)`, day, true); sagaBig('pro', '🔮', FL('Prophétie accomplie', 'Prophecy fulfilled'), svUp(FL(f, e))); sfx.fame(); burst(['#c9a8ff', '#ffffff', '#ffd000', '#7a5cff'], 50); }
+  if(ok){ const got = evGain(90), gt = got ? ` (+${got} Cyn)` : ''; sagaLog('star', `🔮 La prophétie s’accomplit : ${f} !${gt}`, `🔮 The prophecy comes true: ${e}!${gt}`, day, true); sagaBig('pro', '🔮', FL('Prophétie accomplie', 'Prophecy fulfilled'), svUp(FL(f, e))); sfx.fame(); burst(['#c9a8ff', '#ffffff', '#ffd000', '#7a5cff'], 50); }
   else sagaLog('info', `🔮 La voyante s’était trompée : ${f}, ce sera pour une autre fois.`, `🔮 The fortune teller was wrong: ${e}, maybe another time.`, day, true);
 }
 
@@ -11929,12 +12017,12 @@ function sagaResolve2(e, p, v, day){
     else sagaLog('info', `😶 ${p.first} ne répond pas à ${q.first}. Pour cette fois.`, `😶 ${p.first} does not answer ${q.first}. This time.`, day, false); dirty = true; return; }
   const ad = living().filter(x => x.blood && sgOk(x) && ageAt(x, day) >= R.legal), r = {at: day, id: p.id, k: v, n: e.n}, live = G.feud.filter(f => f.end == null && sgOk(P(f.a)) && sgOk(P(f.b))), say = (f, en) => { r.fr = f; r.en = en; sagaLog('love', '🎪 ' + f, '🎪 ' + en, day, true); };
   const two = () => { const pr = shuffle(ad.slice()); for(const a of pr) for(const b of pr) if(a.id !== b.id && !FEUD_IDS.has(a.id) && !FEUD_IDS.has(b.id)) return [a, b]; return null; };
-  if(v === 'games'){ const w = pick(ad), g = pick([['au jeu de quilles', 'at skittles'], ['à la course en sac', 'in the sack race'], ['au tir à la corde', 'at tug of war'], ['au concours de grimaces', 'in the funny face contest'], ['à la pétanque', 'at pétanque'], ['au quiz de la famille', 'in the family quiz']]); w.sgw = (w.sgw || 0) + 1; payCyn(-40); say(`${sgN(w)} l’emporte ${g[0]}.`, `${sgN(w)} wins ${g[1]}.`);
+  if(v === 'games'){ const w = pick(ad), g = pick([['au jeu de quilles', 'at skittles'], ['à la course en sac', 'in the sack race'], ['au tir à la corde', 'at tug of war'], ['au concours de grimaces', 'in the funny face contest'], ['à la pétanque', 'at pétanque'], ['au quiz de la famille', 'in the family quiz']]); w.sgw = (w.sgw || 0) + 1; evGain(40); say(`${sgN(w)} l’emporte ${g[0]}.`, `${sgN(w)} wins ${g[1]}.`);
     const l = ad.find(x => x.id !== w.id && !FEUD_IDS.has(x.id)); if(l && !FEUD_IDS.has(w.id) && Math.random() < .3) sagaFeud(l, w, day, SG_CHEAT); sfx.fame(); }
   else if(v === 'mem' && G.sec.length){ const s = G.sec.reduce((a, b) => a.due < b.due ? a : b); s.due = day; say('Au fond d’un carton, une enveloppe jamais ouverte…', 'At the bottom of a box, an envelope never opened…'); }
-  else if(v === 'mem'){ payCyn(-25); say('On rit, on pleure, on retrouve la recette perdue de la tarte.', 'Laughter, tears, and the lost tart recipe is found.'); sfx.sparkle(); }
+  else if(v === 'mem'){ evGain(25); say('On rit, on pleure, on retrouve la recette perdue de la tarte.', 'Laughter, tears, and the lost tart recipe is found.'); sfx.sparkle(); }
   else { const f = live[0]; if(f && Math.random() < .65){ say(`Entre le fromage et le dessert, ${P(f.a).first} passe le sel à ${P(f.b).first}. Tout le monde a vu.`, `Between cheese and dessert, ${P(f.a).first} passes ${P(f.b).first} the salt. Everyone saw.`); sagaPeace(f, day); }
-    else { const t2 = Math.random() < .2 ? two() : null; payCyn(-30); say('On chante faux, on mange trop, on promet de recommencer.', 'They sing off-key, eat too much and promise to do it again.'); if(t2) sagaFeud(t2[0], t2[1], day, SG_CORNER); } sfx.heart && sfx.heart(); }
+    else { const t2 = Math.random() < .2 ? two() : null; evGain(30); say('On chante faux, on mange trop, on promet de recommencer.', 'They sing off-key, eat too much and promise to do it again.'); if(t2) sagaFeud(t2[0], t2[1], day, SG_CORNER); } sfx.heart && sfx.heart(); }
   G.reu.push(r); burst(['#ffd000', '#ff9cc8', '#8cff1a', '#3fd0ff', '#ffffff'], 44); dirty = true;
 }
 
@@ -11942,6 +12030,7 @@ function processDay(day){
   petDay(day); vowDay(day);                              // 0.3.11a
   if(S.creative || (S.cust && S.cust.tools.freeze)){ freeDay(day); return; }   // 0.2.6b : mode libre (0.3.5a : ou monde figé)
   if(S.cust) custDay(day);
+  if(S.royal && !S.saga && !VSH && !S.headless && day % 365 === 0) sagaOrn(day);   // 0.3.12a : les ornements du blason royal
   if(S.saga && !VSH && day % 365 === 0) sagaYear(day);   // 0.3.9a
   if(S.money) moneyDay(day);                             // 0.2.4a
   if(!VSH && !S.vs) catDay(day);                         // 0.2.3c : le chat de l'arbre
@@ -12000,10 +12089,11 @@ function processDay(day){
         else if(p.crim.jailAt == null && day >= p.crim.at + 3650 && crimFate(p, day)) continue;
       }
     }
+    if(p.guru && p.guru.on == null && day >= p.guru.day) guruRise(p, day);   // 0.3.12a
     if(p.star && !p.star.famous && day >= p.star.day){ if(royalImmune(p)) delete p.star; else becomeStar(p, day); }
     if(p.fameAt != null && day >= p.fameAt){                 // célébrité tardive (enfant de star, streameur, joueur e-sport)
       const hint = p.fameJob; p.fameAt = null; p.fameJob = null;
-      if(!p.star && !p.crim && !royalImmune(p)){ p.star = {day, famous:false}; becomeStar(p, day, hint); }
+      if(!p.star && !p.crim && !guruOn(p) && !royalImmune(p)){ p.star = {day, famous:false}; becomeStar(p, day, hint); }
     }
     if(!p.star && !p.crim && p.fameAt == null && !royalImmune(p) && !(p.work && p.work.s === 'mil')) fameTick(p, day);
     if(hasAtout(p,'crea') && !p.star && !p.crim && !royalImmune(p) && p.work && p.work.s === 'job' && p.work.job in ARTJOBS){   // atout Créativité
@@ -12012,6 +12102,7 @@ function processDay(day){
     polTick(p, day);
     workTick(p, day);
   }
+  if(S.sect) sectDay(day);
   for(const u of S.unions){
     const pr = u.preg; if(!pr) continue;
     if(pr.miss != null && day >= pr.miss){
@@ -13228,7 +13319,7 @@ const ageVal = (p, A) => { if(!p.ageBase) return A; const ref = p.death != null 
 const yShow = (p, k) => { const v = k === 'b' ? p.bShow : p.dShow; return v === 'unk' ? '?' : v === 'hide' ? '' : String(k === 'b' && p.ageBase ? bigN((calOn() ? calOf(p.ageBase.at).y : yearOf(p.ageBase.at)) - p.ageBase.a) : yD(k === 'b' ? bornD(p) : p.death)); };
 const ageTx = (p, A) => p.bShow === 'unk' || (p.death != null && p.dShow === 'unk') ? '?' : tA(bigN(ageVal(p, A)));
 const bornLine = p => p.ageBase && p.bShow !== 'unk' ? t('born_age', p, cityName(p.birthCity), bigN(yearOf(p.ageBase.at) - p.ageBase.a)) : p.bShow === 'unk' ? t('born_unk', p, cityName(p.birthCity)) : t('born_in', p, fmt(bornD(p)), cityName(p.birthCity));
-const NOPL = new Set(['star','crim','starkid','pol','mil','king','heirn','titled','noble','dechu','ill','zombie','cor','tlost','paranode']);
+const NOPL = new Set(['guru','star','crim','starkid','pol','mil','king','heirn','titled','noble','dechu','ill','zombie','cor','tlost','paranode']);
 function nodeHTML(p, x, y){
   const cls = ['node'];
   if(p.death!=null) cls.push('dead');
@@ -13246,6 +13337,7 @@ function nodeHTML(p, x, y){
   if(p.ill && p.death==null) cls.push('ill');
   else if(p.death==null && mildOn(p).length) cls.push('mild');
   if(p.crim){ cls.push('crim'); if(p.crim.declared){ cls.push('declared'); if(p.death==null && S.t - p.crim.at < 200) cls.push('fresh'); } }
+  if(p.guru) cls.push('guru'); else if(p.sect && p.death == null) cls.push('sectf');   // 0.3.12a
   if(p.starKid && !p.star && !p.crim) cls.push('starkid');
   const jail = jailed(p); if(jail) cls.push('jailed');
   const pol = !p.star && !p.crim && p.work && p.work.s === 'job' && isPol(p.work.job), pres = pol && p.work.job === 'president';
@@ -13256,24 +13348,27 @@ function nodeHTML(p, x, y){
   if(rtt) cls.push('titled');
   else if(royalOn() && p.blood && p.death == null){ const nr = nobleRank(p); if(nr === 'dechu') cls.push('dechu'); else if(nr) cls.push('noble'); }
   if(p.fig) cls.push('fig');
+  if(S.royal && !p.lost) cls.push('arm');
   if(!cls.some(c => NOPL.has(c))) cls.push('pl');       // 0.3.11a : bulle ordinaire, elle prend le style choisi
   const A = age(p), gone = p.cause && p.cause.vanished, yb = yShow(p, 'b'), yd = p.death != null ? yShow(p, 'd') : '', AT = ageTx(p, A);   // 0.2.6b : années cachées ou inconnues
   const years = p.zombie ? `${yb} – ?` : p.death!=null ? (yb || yd ? `${yb || '…'} – ${yd || '…'}${gone ? ' ?' : ''}` : '') : (yb ? `${yb} –` : '');
   const ageL = p.zombie ? `☣ ${AT}` : p.lost ? `⌛ ${AT}` : gone ? `${t('vanished_short', p)} · ${AT}` : p.death!=null ? `${isBain() ? '✦' : '✝'} ${AT}` : AT;
   const rib = reaped(p) && p.death == null ? `<em class="rib cnd">☠ ${FL(p.sex === 'F' ? 'Condamnée' : 'Condamné', 'Doomed')}</em>`
     : p.crim ? `<em class="rib cr${jail ? ' jail' : ''}">${jail ? t('crim_jail', p) : p.crim.declared ? t('crim_now', p) : t('crim_future', p)}</em>`
+    : p.guru ? `<em class="rib gu">${jail ? '⛓ ' + FL('En prison', 'In prison') : p.guru.on == null ? FL('Futur gourou'.replace('Futur', sgE(p, 'Futur', 'Future')), 'Future guru') : '🌀 ' + FL('Gourou', 'Guru')}</em>`
     : pres ? `<em class="rib pr">${t('pres_rib', p)}</em>`
     : p.wasKing && p.death != null ? `<em class="rib exk">${t('ex_king', p)}</em>`
     : p.star ? `<em class="rib st">${p.star.famous ? t('star') : t('future_star')}</em>`
     : p.immortal && p.death == null ? `<em class="rib imm">∞ ${t('immortal_rib', p)}</em>`
     : p.starKid ? `<em class="rib sk">${t('star_kid')}</em>` : '';
+  if(rib && S.royal) cls.push('armup');                 // 0.3.12a : une étiquette large, le blason passe au-dessus
   const you = p.id === S.activeId && !S.creative ? `<em class="rib you">${t('you')}</em>` : '';
   const cu = S.unions.find(u => u.end==null && (u.a===p.id||u.b===p.id) && u.preg && !u.preg.adopt);
   const sparkles = p.star ? '<i class="tw" style="left:8px;top:46px"></i><i class="tw" style="right:10px;top:30px;animation-delay:calc(var(--t,0s) + .6s)"></i><i class="tw" style="right:22px;bottom:30px;animation-delay:calc(var(--t,0s) + 1.1s)"></i>' : '';
   const flames = p.crim && p.crim.declared && p.death == null && !jail ? `<span class="flames" style="left:${x-12}px;top:${y-50}px"></span>` : '';
   return `${flames}<button class="${cls.join(' ')}" style="left:${x}px;top:${y}px;width:${nodeWidths[p.id] || NW}px;--t:@T@${CL ? corVars(p, CL) : ''}" data-act="fiche" data-id="${p.id}" aria-label="${esc(nm(p))}">${S.fic ? `<i class="frace"></i><i class="frb">${FIC_R[S.fic.race].e}</i>` : ''}
     ${you && rib ? `<span class="ribs">${you}${rib}</span>` : you + rib}${p.id === S.activeId && !VSH ? accFxHTML() : ''}${sparkles}${!p.ill && p.death==null && mildOn(p).length ? `<em class="rib sick">${t('sick_rib', p)}</em>` : ''}${dazedOn(p) ? `<em class="rib dazed">${t('dazed_rib', p)}</em>` : ''}${p.race ? `<em class="rib race" title="${esc(p.race)}">🐾 ${esc(p.race)}</em>` : ''}
-    ${FEUD_IDS.has(p.id) ? `<i class="feudb" title="${esc(FL('Brouille en cours', 'Ongoing feud'))}">${sgIcon(p.id)}</i>` : ''}${p.sgAt != null && S.t - p.sgAt < 730 ? `<i class="feudb new" title="${esc(FL('Nouvelle branche', 'New branch'))}">🌿</i>` : ''}${isKing || isHeir ? `<i class="crownfx ${isHeir ? 'small' : ''}">${CROWN_SVG}</i>` : ''}
+    ${FEUD_IDS.has(p.id) ? `<i class="feudb" title="${esc(FL('Brouille en cours', 'Ongoing feud'))}">${sgIcon(p.id)}</i>` : ''}${p.sgAt != null && S.t - p.sgAt < 730 ? `<i class="feudb new" title="${esc(FL('Nouvelle branche', 'New branch'))}">🌿</i>` : ''}${p.sect && p.death == null ? `<i class="sectb" title="${esc(sectN(p.sect.n))}">🌀</i>` : ''}${armNode(p)}${isKing || isHeir ? `<i class="crownfx ${isHeir ? 'small' : ''}">${CROWN_SVG}</i>` : ''}
     <span class="n-top"><span class="orbw">${gyroHTML(p)}${orb(p)}${nodeBadges(p)}</span><span class="nt"><b class="${rtt ? 'tt' : ''}"${CL >= 3 ? ` data-g="${esc(p.first||'…')}"` : ''}>${rtt ? `<small class="rtt">${esc(rtt.replace(' consort', ''))}</small>` : ''}${esc(p.first||'…')}</b><span${CL >= 3 ? ` data-g="${esc(p.last)}"` : ''}>${esc(p.last)}</span></span></span>
     <span class="n-life"><span>${years}</span><b>${ageL}</b></span>
     <span class="n-city">${icon('pin')}<span>${esc(cityLine(p))}</span></span>
@@ -13363,7 +13458,8 @@ function buildTree(){
   for(const l of links){ const d = `M${l.mx} ${l.y1}V${l.bus}H${l.kx}V${l.ky}`;   // 0.2.6e : chaque famille a sa nuance (légère) de fil
     const hd = l.fk != null ? (((Math.abs(l.fk) * 37 + (l.fi || 0) * 89) % 11) - 5) * 9 : 0;
     const my = (l.bus + l.ky) / 2, zz = `M${l.kx - 7} ${my - 13}l11 9-9 7 11 10`;
-    svg += l.para ? `<path class="ln-para" d="${d}"/>` : FEUD_IDS.has(l.kid) ? `<g class="lnf feud"><path class="ln-wire-under" d="${d}"/><path class="ln-feud" d="${d}"/><path class="ln-crack" d="${zz}"/><path class="ln-crack in" d="${zz}"/></g>` : `<g class="lnf" style="filter:hue-rotate(${hd}deg)"><path class="ln-wire-under" d="${d}"/><path class="ln-wire" d="${d}"/></g>`; }
+    const ck = P(l.kid), cut = !l.para && ck && ck.death == null && sectIn(ck) && guruOn(ck) !== true && !(ck.parents || []).some(i => { const o = P(i); return o && o.death == null && sectIn(o); });   // 0.3.12a : un adepte coupe les ponts
+    svg += l.para ? `<path class="ln-para" d="${d}"/>` : cut ? `<g class="lnf cult"><path class="ln-wire-under" d="${d}"/><path class="ln-cult" d="${d}"/></g>` : FEUD_IDS.has(l.kid) ? `<g class="lnf feud"><path class="ln-wire-under" d="${d}"/><path class="ln-feud" d="${d}"/><path class="ln-crack" d="${zz}"/><path class="ln-crack in" d="${zz}"/></g>` : `<g class="lnf" style="filter:hue-rotate(${hd}deg)"><path class="ln-wire-under" d="${d}"/><path class="ln-wire" d="${d}"/></g>`; }
   for(const u of unionsD){
     svg += `<path class="ln-u ${u.st}" d="M${u.x1} ${u.y0}V${u.by}H${u.x2}V${u.y0}"/>`;
     if(u.st==='married') svg += `<g transform="translate(${u.mx} ${u.by})"><circle cx="-4" r="5.5" fill="none" stroke="#ffb300" stroke-width="2.6"/><circle cx="4" r="5.5" fill="none" stroke="#ff8a00" stroke-width="2.6"/></g>`;
@@ -15390,12 +15486,12 @@ function openFiche0(id, extra){
       ${p.death!=null ? `<div><dt>${t('f_status')}</dt><dd>${p.cause && p.cause.vanished ? t('vanished_short', p) : t('deceased', p)}</dd></div>` : riskTile(p, true) + mildTile(p) + tnFact(p)}
       <div class="span2 ${p.star?'goldf':''}"><dt>${t('f_activity')}</dt><dd>${esc(activity(p, true))}</dd></div>
       ${petTile(p)}${vowTile(p)}${sagaTile(p)}${raceTile(p)}${eggTile(p)}${moneyTile(p)}${milTile(p)}${legTile(p)}${dazeTile(p)}${condTile(p)}${intTile(p)}${atoutTile(p)}${atoutTile2(p)}${atoutTile3(p)}${immTile(p)}${reignTile(p)}${S.zombie && !p.zombie && p.death == null && zProtected(p) ? `<div class="span2 imf"><dt>${t('f_vaccin')}</dt><dd>${icon('pill')}<span>${esc(zProtTxt(p))}</span></dd></div>` : ''}
-      ${fame}${crime}${deadCity}
+      ${fame}${crime}${sectTile(p)}${armTile(p)}${deadCity}
       ${par ? `<div class="span2"><dt>${p.adopted ? t('f_adopted', p) : t('f_parents')}</dt><dd>${par.filter(Boolean).map(x => esc(nm(x))).join(' &amp; ')}</dd></div>` : ''}
     </dl>
     ${unionLines ? `<div class="eyebrow sect">${t('couple_life')}</div><ul class="ulist">${unionLines}</ul>` : ''}
     ${kids.length ? `<div class="eyebrow sect">${t('children_n', kids.length)}</div>${chips(kids)}` : ''}
-    ${svFiche(p)}${actions}`);
+    ${svFiche(p)}${actions}${sectActs(p)}`);
 }
 
 function causeText(p){
@@ -15653,7 +15749,7 @@ let albCat = 'i';
 const cbP = v => { const s = String(+(+v).toFixed(2)); return LANG === 'en' ? s + '%' : s.replace('.', ',') + ' %'; };
 function cbVals(){                                     // 0.2.3a : les vraies valeurs du jeu (règles de la partie comprises)
   return {boys: cbP(R.boys), girls: cbP(100 - R.boys), twins: cbP(R.twins), tri: cbP(R.triplets), quads: cbP(R.quads), miss: cbP(8), star: cbP(R.star), starLuck: cbP(Math.max(12, R.star)),
-    crim: cbP(R.crim), crimEgo: cbP(Math.max(12, R.crim)), starKid: cbP(90), starKid2: cbP(12), conds: cbP(R.conds), inherit: cbP(R.inherit), tt: cbP(.5), ttPar: cbP(20), int: cbP(70),
+    crim: cbP(R.crim), guru: cbP(R.guru), crimEgo: cbP(Math.max(12, R.crim)), starKid: cbP(90), starKid2: cbP(12), conds: cbP(R.conds), inherit: cbP(R.inherit), tt: cbP(.5), ttPar: cbP(20), int: cbP(70),
     addict: cbP(R.addict), uni: `${cbP(5)} – ${cbP(15)}`, job: cbP(3.5), trip: cbP(1.2), move: `${cbP(.4)} – ${cbP(1.9)}`, milM: cbP(6), milF: cbP(2), disc: cbP(60), pol: cbP(1.4), amb: cbP(30),
     refuse: cbP(5), marry: cbP(60), leave: cbP(LEAVE_P * 100), pair: cbP(PAIR_P * 100), kids: KIDS_P.map(x => cbP(x * 100)), kid1950: cbP(30), war: '+' + cbP(35),
     ill: cbP(Math.round(600 / 1.29 * R.illness / 100) / 100), covid: cbP(8), found: cbP(20), ast: cbP(.05), jail: cbP(40), vanish: cbP(50), suic: cbP(50), target: cbP(60),
@@ -15745,8 +15841,8 @@ const SHOP_THEMES = ['pastel','orange','xp','coral','dark','bain'];
 let cynInfoOpen = false;
 const decrimList = () => S ? living().filter(p => p.crim && inFamily(p)) : [];
 // Réveil du destin : une future star ou un futur criminel de la famille, ayant l'âge légal, se révèle tout de suite
-const reveilList = () => S ? living().filter(p => inFamily(p) && !p.zombie && ageAt(p, S.t) >= R.legal && !royalImmune(p) && ((p.star && !p.star.famous) || (p.crim && !p.crim.declared))) : [];
-function reveil(p, day){ if(p.star && !p.star.famous){ p.star.day = day; becomeStar(p, day); } else if(p.crim && !p.crim.declared){ p.crim.day = day; declareCrim(p, day); } dirty = true; }
+const reveilList = () => S ? living().filter(p => inFamily(p) && !p.zombie && ageAt(p, S.t) >= R.legal && !royalImmune(p) && ((p.star && !p.star.famous) || (p.crim && !p.crim.declared) || (p.guru && p.guru.on == null && !S.sect))) : [];
+function reveil(p, day){ if(p.guru && p.guru.on == null && !S.sect){ p.guru.day = day; guruRise(p, day); } else if(p.star && !p.star.famous){ p.star.day = day; becomeStar(p, day); } else if(p.crim && !p.crim.declared){ p.crim.day = day; declareCrim(p, day); } dirty = true; }
 const SHOP_ROYAL = ['lueur'];                       // achats qui n'existent qu'en mode Royal
 const SHOP_ZOMBIE = ['vaccin','antidote'];          // … ou qu'en mode Zombie
 const vaccinList = () => S && S.zombie ? living().filter(p => inFamily(p) && !p.zombie && !zProtected(p)) : [];
@@ -15826,6 +15922,10 @@ const INV_KEY = 'lignee.inv.v1', DAILY_KEY = 'lignee.daily.v1';
 const BAG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2.5 10V8.6A4.6 4.6 0 0 1 7.1 4h9.8a4.6 4.6 0 0 1 4.6 4.6V10zM6.4 5.5v4.5h1.7V5.3zm9.5-.2v4.7h1.7V5.5zM2.5 11.6h7.6v2.2a1.9 1.9 0 0 0 3.8 0v-2.2h7.6V19a3 3 0 0 1-3 3h-13a3 3 0 0 1-3-3zm3.9 1.6V20.4h1.7v-7.2zm9.5 0v7.2h1.7v-7.2zM10.6 10h2.8v3.5a1.4 1.4 0 0 1-2.8 0z"/></svg>';
 let INV = loadJSON(INV_KEY) || {}, INVUSE = null;
 const invSave = () => store.set(INV_KEY, JSON.stringify(INV));
+addEventListener('storage', e => {                          // 0.3.12b : le jeu ouvert dans deux onglets, une seule bourse et un seul sac
+  if(e.key === CYN_KEY){ CYN = Math.max(0, +e.newValue || 0); cynShow(); } else if(e.key === INV_KEY) INV = loadJSON(INV_KEY);
+  else if(e.key === ACH_KEY) ACH = loadJSON(ACH_KEY); else if(e.key === UNL_KEY) UNL = loadJSON(UNL_KEY); else if(e.key === ACC_KEY && e.newValue) ACC = loadJSON(ACC_KEY);
+});
 const invAdd = (id, n = 1) => { INV[id] = (INV[id] || 0) + n; invSave(); };
 const invTake = id => { if(INV[id] > 0){ INV[id]--; if(!INV[id]) delete INV[id]; invSave(); } };
 const invCount = () => Object.values(INV).reduce((a, n) => a + n, 0);
@@ -15837,8 +15937,8 @@ const normalMode = () => !royalOn() && !S.zombie && !S.vs;
 const legalDay = p => bornD(p) + Math.round(R.legal * 365.25) + rnd(0, 900);
 function itemList(id){
   const L = living().filter(p => inFamily(p) && !p.zombie && !p.lost), day = today();
-  if(id === 'etoile') return L.filter(p => !p.star && !p.crim && !royalImmune(p) && !jailed(p));
-  if(id === 'couteau') return L.filter(p => !p.crim && !(p.star && p.star.famous) && !royalImmune(p) && !p.crowned);
+  if(id === 'etoile') return L.filter(p => !guruOn(p) && !p.star && !p.crim && !royalImmune(p) && !jailed(p));
+  if(id === 'couteau') return L.filter(p => !guruOn(p) && !p.crim && !(p.star && p.star.famous) && !royalImmune(p) && !p.crowned);
   if(id === 'couronne') return L.filter(p => p.blood && !p.crowned && !jailed(p));
   if(id === 'medaille') return L.filter(p => { const A = ageAt(p, day); return A >= 16 && A <= 24 && !(p.work && p.work.s === 'mil') && !jailed(p) && !(p.star && p.star.famous) && !(p.crim && p.crim.declared) && !royalImmune(p); });
   if(id === 'lunettes') return L.filter(p => !p.glasses);
@@ -15950,6 +16050,7 @@ function crownPass(p, day){                            // la couronne (hors mode
   log('info','it_crown_lost',[p.id], day, false);
 }
 function itemApply(id, p, day){
+  if(id === 'etoile' || id === 'couteau') delete p.guru;
   if(id === 'etoile'){ if(p.crim && !p.crim.declared) delete p.crim;
     if(ageAt(p, day) >= R.legal){ p.star = {day, famous:false}; becomeStar(p, day); } else { p.star = {day: legalDay(p), famous:false}; log('star','it_star_future',[p.id], day, true); sfx.fame(); } }
   else if(id === 'couteau'){ if(p.star && !p.star.famous) delete p.star;
@@ -16005,6 +16106,7 @@ const dshift = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n
 let DEV_GRACE = false;
 function dailyState(now = new Date()){
   const D = loadJSON(DAILY_KEY) || {}, today0 = dkey(now), yest = dkey(dshift(now, -1)), dby = dkey(dshift(now, -2));
+  if(D.last > today0){ D.last = today0; store.set(DAILY_KEY, JSON.stringify(D)); }   // 0.3.12b : horloge reculée, le bonus du jour est déjà pris
   if(D.last === today0) return {avail:false, D, day: D.streak || 0};
   if(!D.last) return {avail:true, D, day:1, forDate: today0};
   if(D.last === yest) return {avail:true, D, day:(D.streak || 0) + 1, forDate: today0};
@@ -16067,7 +16169,7 @@ function openPick(id){                                // décriminalisation / cr
     : id === 'potion'
     ? sickList().map(p => `<button class="pickrow" data-act="pickdo" data-v="potion" data-id="${p.id}">${orb(p)}<span><b>${esc(nm(p))}</b><small>${esc(sickTxt(p))}</small></span><em>${t('shop_pick')}</em></button>`)
     : id === 'reveil'
-    ? reveilList().map(p => `<button class="pickrow" data-act="pickdo" data-v="reveil" data-id="${p.id}">${orb(p)}<span><b>${esc(nm(p))}</b><small>${esc((p.star ? t('future_star') : t('crim_future', p)) + ' · ' + tA(age(p)))}</small></span><em>${t('shop_pick')}</em></button>`)
+    ? reveilList().map(p => `<button class="pickrow" data-act="pickdo" data-v="reveil" data-id="${p.id}">${orb(p)}<span><b>${esc(nm(p))}</b><small>${esc((p.star ? t('future_star') : p.crim ? t('crim_future', p) : '🌀 ' + FL('Futur gourou', 'Future guru')) + ' · ' + tA(age(p)))}</small></span><em>${t('shop_pick')}</em></button>`)
     : id === 'decrim'
     ? decrimList().map(p => `<button class="pickrow" data-act="pickdo" data-v="decrim" data-id="${p.id}">${orb(p)}<span><b>${esc(nm(p))}</b><small>${esc(jailed(p) ? t('crim_jail', p) : p.crim.declared ? t('crim_now', p) : t('crim_future', p))}</small></span><em>${t('shop_pick')}</em></button>`)
     : ATOUTS.filter(a => a[0] !== me.atout).map(a => `<button class="pickrow" data-act="pickdo" data-v="midlife" data-id="${a[0]}"><i class="pickic">${icon(a[4])}</i><span><b>${esc(atoutName(a[0], me))}</b><small>${esc(atoutDesc(a[0]))}</small></span><em>${t('shop_pick')}</em></button>`);
@@ -16099,7 +16201,7 @@ function openSpouseForm(){                            // conjoint(e) entièremen
       <div class="row2"><label class="field"><span class="lab">${t('sp_int')}</span><select class="inp" id="spInt">${opt('', t('sp_none'))}${ints.map(([l, v]) => opt(v, l)).join('')}</select></label>
         <label class="field"><span class="lab">${t('sp_add')}</span><select class="inp" id="spAdd">${opt('', t('sp_none_f'))}${adds.map(([l, v]) => opt(v, l)).join('')}</select></label></div>
       <div class="row2"><label class="field"><span class="lab">${t('sp_cond')}</span><select class="inp" id="spCond">${opt('', t('sp_none_f'))}${conds.map(([l, v]) => opt(v, l)).join('')}</select></label>
-        <label class="field"><span class="lab">${t('lab_destiny')}</span><select class="inp" id="spDest">${[['none','dest_none'],['crim','dest_crim'],['star','dest_star']].map(([v, k]) => opt(v, t(k))).join('')}</select></label></div>
+        <label class="field"><span class="lab">${t('lab_destiny')}</span><select class="inp" id="spDest">${[['none','dest_none'],['crim','dest_crim'],['star','dest_star'],['guru','dest_guru']].map(([v, k]) => opt(v, t(k))).join('')}</select></label></div>
       <label class="field"><span class="lab">${t('lab_city')}</span><select class="inp" id="spCity">${allCities().map(c => opt(c, cityName(c), c === me.city)).join('')}</select></label>
       <p class="err" id="spErr" hidden></p>
       <div class="m-actions"><button type="button" class="gel ghost" data-act="inv"><span>${t('inv_back')}</span></button>
@@ -16133,6 +16235,7 @@ function openSpouseForm(){                            // conjoint(e) entièremen
     const dest = $('#spDest').value;
     if(dest === 'crim') p.crim = {day: day + rnd(30, 720), declared:false, fate:null};
     if(dest === 'star') p.star = {day: day + rnd(30, 720), famous:false};
+    if(dest === 'guru') p.guru = {day: day + rnd(30, 720)};
     p.lastAge = ageAt(p, day); scheduleYear(p, p.lastAge, day);
     S.unions.push({id:S.nextId++, a:me.id, b:p.id, start:day, married:false, marriedAt:null, end:null, endReason:null, preg:null});
     log('love','couple',[me.id, p.id]);
@@ -16172,6 +16275,11 @@ function decrim(p){                                   // redevient une personne 
   delete p.crim; if(wasJailed) p.work = {s:'unemp'};
   log('crime','decrim',[p.id], today(), true);
 }
+const evGain = n => {                                       // 0.3.12b : les Cyn d'un événement, avec les mêmes limites que les autres (rien après 2100, en mode Créatif ou dans du temps déjà vécu)
+  if(S && (S.over || S.end2100 >= 1 || S.creative || reliving())) return 0;
+  if(S && S.cust) n = Math.floor(n * Math.min(S.cust.cm ?? 1, custCynMul(S.cust)) + Math.random());
+  if(n) payCyn(-n); return n;
+};
 const payCyn = n => { CYN -= n; store.set(CYN_KEY, String(CYN)); cynShow(); };
 function wipeAll(){                                   // remise à zéro totale : fondu au noir, tout est effacé, retour à l'écran de départ
   if(window.__wiping) return; window.__wiping = true;
@@ -16238,7 +16346,7 @@ function openSettings(re){
   if(re) $('#modal').scrollTop = keep;
 }
 const SLIDERS = [['boys',0,100,1,'%','user'],['twins',0,50,.1,'%','heart'],['triplets',0,50,.1,'%','heart'],['quads',0,50,.1,'%','sparkle'],['illness',0,1000,5,'%','pill'],
-  ['conds',0,100,.5,'%','puzzle'],['inherit',0,100,1,'%','dna'],['addict',0,100,.2,'%','cig'],['star',0,100,.5,'%','disco'],['crim',0,100,.5,'%','skull']];   // 0.2.1a : bien plus de liberté
+  ['conds',0,100,.5,'%','puzzle'],['inherit',0,100,1,'%','dna'],['addict',0,100,.2,'%','cig'],['star',0,100,.5,'%','disco'],['crim',0,100,.5,'%','skull'],['guru',0,100,.5,'%','eyeoff']];   // 0.2.1a : bien plus de liberté
 /* Toucher aux curseurs, aux maladies ou à la vieillesse coupe les succès ; tout remettre par défaut les rallume */
 const rulesTweaked = () => calOn() || R.oldAge !== RULES_DEF.oldAge || R.diseases !== RULES_DEF.diseases || SLIDERS.some(([k]) => Math.abs(R[k] - RULES_DEF[k]) > 1e-9);
 function syncAchRule(){
@@ -16374,7 +16482,7 @@ function openDev(){
       <div class="devrow">${btn('skip1', '+1 an')}${btn('skip10', '+10 ans')}${btn('skip50', '+50 ans')}</div>
       <div class="devrow">${btn('tt', 'Devenir voyageur du temps')}${btn('rift', 'Ouvrir une faille')}${btn('cool', 'Recharger la montre')}</div>
       <div class="devrow">${btn('cat', 'Faire venir le chat')}</div>
-      <div class="devrow">${btn('star', 'Devenir une star', 'gold')}${btn('crim', 'Devenir criminel', 'pink')}${btn('heal', 'Soigner la famille', 'lime')}</div>
+      <div class="devrow">${btn('star', 'Devenir une star', 'gold')}${btn('crim', 'Devenir criminel', 'pink')}${btn('guru', 'Devenir gourou')}${btn('heal', 'Soigner la famille', 'lime')}</div>
       <div class="devrow">${btn('quads', 'Quadruplés au prochain bébé')}${btn('kill', 'Mourir (tester l\u2019héritier)', 'pink')}</div>
       <div class="devrow"><select class="inp" id="devLeg" aria-label="Légendaire">${legOpts}</select>${btn('leg', 'Donner', 'gold')}</div>
       <p class="note">Les morts légendaires tuent le personnage.</p></div>` : `<p class="note">Lance une partie pour avoir les commandes de partie.</p>`}`);
@@ -16421,6 +16529,7 @@ function devDo(v){
     case 'rift': { if(!isTT(me)) me.conds = (me.conds || []).concat('voyageur'); const y = Math.min(8 + Math.floor(Math.random() * 40), ttMax(day));
       if(y < 5 || !ttCan(me, day)) return 'Faille impossible (mode, âge, maladie, couple enceint…)'; S.ttAsk = {id: me.id, y}; closeModal(true); return null; }
     case 'star': if(me.star && me.star.famous) return 'Déjà une star'; delete me.crim; me.star = {day, famous:false}; becomeStar(me, day); return `${me.first} est une star`;
+    case 'guru': if(S.sect) return 'Il y a déjà une secte'; delete me.star; delete me.crim; me.guru = {day}; return guruRise(me, day) ? `${me.first} est gourou` : 'Impossible';
     case 'crim': if(me.crim && me.crim.declared) return 'Déjà criminel'; delete me.star; me.crim = {day, declared:false, fate:null}; declareCrim(me, day); return `${me.first} est criminel`;
     case 'heal': living().filter(p => inFamily(p)).forEach(p => { p.ill = null; p.onset = null; p.deathAt = null; p.mild = []; }); return 'Famille soignée';
     case 'quads': S.devQuads = true; return 'Le prochain bébé du personnage sera des quadruplés';
@@ -17111,6 +17220,7 @@ function ceCity(v){                                    // nom affiché → ville
   const nc = cap(v).slice(0, 28); S.customCities = S.customCities || []; if(!S.customCities.includes(nc)) S.customCities.push(nc); return nc;
 }
 function ceSave(){
+  if(custEdit()) S.cust.edU = 1;                           // 0.3.12b
   const err = $('#ceErr'), fail = m => { err.textContent = m; err.hidden = false; sfx.refuse(); err.scrollIntoView({block:'nearest'}); };
   const ed = CE.id != null ? P(CE.id) : null, q = CE.of != null ? P(CE.of) : null, k = CE.k, day = today();
   if(!ed && !q) return;
@@ -17194,6 +17304,7 @@ function ceSave(){
     p.death = death; p.deathCity = ceCity($('#ceDCity').value) || p.city;
     Object.assign(p, {ill:null, onset:null, deathAt:null, murderAt:null, murderBy:null, triDeath:null, doomAt:null, trip:null});
   } else if(wasDead){
+    if(!S.sect) delete p.sect;
     p.death = null; p.cause = null; p.deathCity = null;                // résurrection : ses couples interrompus par sa mort reprennent
     for(const u of S.unions) if(u.endReason === 'décès' && u.end === oldDeath && (u.a === p.id || u.b === p.id)){
       const o = P(u.a === p.id ? u.b : u.a); if(o && o.death == null && !S.unions.some(x => x !== u && x.a === u.a && x.end == null)){ u.end = null; u.endReason = null; } }
@@ -17282,6 +17393,7 @@ function cShadow(VT){
     if(p.lost && p.lost.at > VT) m.lost = null;
     if(p.zombie && p.zombie.at > VT) m.zombie = null;
     if(p.star && p.star.famous && (p.star.at ?? p.star.day ?? 0) > VT){ m.star = null; if(p.work && p.work.s === 'star') m.work = null; }   // pas encore célèbre
+    if(p.guru && p.guru.on > VT) m.guru = null; else if(p.guru && p.guru.fate === 'prison' && p.guru.prisonAt > VT) m.guru = Object.assign({}, p.guru, {fate: null}); if(p.sect && p.sect.at > VT) m.sect = null;   // 0.3.12a
     if(p.crim && p.crim.declared){
       if((p.crim.at ?? p.crim.day ?? 0) > VT){ m.crim = null; if(p.work && p.work.s === 'prison') m.work = null; }                       // pas encore criminel
       else if(p.crim.fate === 'prison'){
@@ -17556,9 +17668,9 @@ async function exStyle(skin){                           // les règles du jeu et
 }
 function exInner(sn, o){                                 // la scène : fond, titre, arbre, petit logo
   const wm = Math.round(Math.max(18, Math.min(56, Math.min(o.w, o.h) * .035))), bigS = Math.round(Math.max(40, Math.min(o.w, o.h) * .085)), box = document.createElement('div');
-  const tr = o.left != null, cr = o.title && S && S.saga ? 64 : 0;   // 0.3.9a : le blason à gauche du titre
+  const tr = o.left != null, cr = o.title && cG() ? 64 : 0;   // 0.3.9a : le blason à gauche du titre
   box.innerHTML = `${tr ? `<div class="tree-scroll" style="position:absolute;left:0;top:0;width:${o.w}px;height:${o.h}px;overflow:visible;border:0;cursor:default"></div>` : ''}
-    ${cr ? `<div class="xcrest" style="position:absolute;left:${EX_M}px;top:${Math.round(EX_M * .7 - 8)}px">${crestSVG(S.saga.crest, null, true).replace('width="34" height="38"', 'width="50" height="56"')}</div>` : ''}
+    ${cr ? `<div class="xcrest" style="position:absolute;left:${EX_M}px;top:${Math.round(EX_M * .7 - 8)}px">${crestSVG(cG().crest, null, true).replace('width="34" height="38"', 'width="50" height="56"')}</div>` : ''}
     ${o.title ? `<div class="xtitle" style="position:absolute;left:${EX_M + cr}px;right:${o.big ? Math.round(EX_M + bigS * 4) : EX_M}px;top:${Math.round(EX_M * .7)}px;font:800 30px/1.25 var(--font-display);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(sn.title)}${o.big ? '' : `<span style="font-weight:600;font-size:18px;opacity:.65"> · ${esc(o.dateTxt)}</span>`}</div>` : ''}
     ${o.title && o.sub ? `<div class="xsub" style="position:absolute;left:${EX_M + cr}px;top:${Math.round(EX_M * .7 + 44)}px;font:700 20px/1.2 var(--font-display);color:var(--ink);opacity:.72;white-space:nowrap">${esc(o.sub)}</div>` : ''}
     ${o.big ? `<div class="xdate" style="position:absolute;right:${EX_M}px;top:${Math.round(EX_M * .55)}px;padding:${Math.round(bigS * .16)}px ${Math.round(bigS * .45)}px;border-radius:${Math.round(bigS * .4)}px;font:800 ${bigS}px/1 var(--font-display);color:#fff;letter-spacing:-.01em;background:rgba(0,22,60,.62);box-shadow:0 ${Math.round(bigS * .1)}px ${Math.round(bigS * .4)}px rgba(0,10,40,.35);text-shadow:0 2px 6px rgba(0,0,0,.35)">${esc(o.dateTxt)}</div>` : ''}
@@ -19778,14 +19890,15 @@ function accBirth(id){                                      // une naissance dan
 /* ---------- les défis du jour ---------- */
 const accToday = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
 function accDayList(){
-  const k = accToday();
+  const k = accToday(), kn = +dkey(new Date()).replace(/-/g, '');
+  if(ACC.day && ACC.day.n > kn){ ACC.day.d = k; ACC.day.n = kn; }   // 0.3.12b : horloge reculée, on garde les défis déjà faits
   if(!ACC.day || ACC.day.d !== k || ACC.day.ids.some(i => !ACC_DAY.some(x => x[0] === i))){
     let h = 0; for(const ch of k) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
     const rnd0 = () => (h = (h * 1103515245 + 12345) >>> 0) / 4294967296;
     const g0 = ACC_DAY.filter(x => !x[5]), g1 = ACC_DAY.filter(x => x[5]), ids = [];
     const take = pool => { const c = pool.filter(x => !ids.includes(x[0])); ids.push(c[Math.floor(rnd0() * c.length)][0]); };
     take(g0); take(g1); take(ACC_DAY);
-    ACC.day = {d: k, ids, p: {}, done: {}, all: 0}; accSave();
+    ACC.day = {d: k, n: kn, ids, p: {}, done: {}, all: 0}; accSave();
   }
   return ACC.day;
 }
@@ -20223,7 +20336,134 @@ Object.assign(TX.en, {
 
 const ficDeathTxt = p => FL(`${nm(p)} est ${gx(p, 'mort', 'morte')} ${lc(p.cause && p.cause.custom || '')}, à ${tA(age(p))}.`, `${nm(p)} died ${lc(p.cause && p.cause.custom || '')}, aged ${age(p)}.`);
 
+/* ================= 0.3.12a : LE GOUROU =================
+   p.guru = {day, on: révélé le, n: secte [fr, en], fate: null | 'prison' | 'gone' | 'end'} ; p.sect = {at, n, tr: dernière tentative de sauvetage, f: échecs} ; p.sectOut = jour de sortie
+   S.sect = {g: gourou, n, at, next: prochain recrutement, last: dernière conversion choisie par le joueur}. Une seule secte à la fois. */
+const SECTS = [['Les Enfants de l’Aube', 'The Children of Dawn'], ['Le Cercle du Grand Silence', 'The Circle of Great Silence'], ['La Spirale Violette', 'The Purple Spiral'], ['L’Ordre de la Théière Sacrée', 'The Order of the Sacred Teapot'], ['La Fraternité du Caillou', 'The Brotherhood of the Pebble'],
+  ['Les Amis du Nuage', 'The Friends of the Cloud'], ['Le Temple de l’Escargot', 'The Temple of the Snail'], ['La Lumière d’En-Bas', 'The Light from Below'], ['Les Écouteurs de l’Arbre', 'The Listeners of the Tree'], ['L’Assemblée du Dernier Été', 'The Assembly of the Last Summer'],
+  ['Les Dormeurs Éveillés', 'The Waking Sleepers'], ['La Maison des Sept Portes', 'The House of Seven Doors'], ['Le Chœur de la Lune Pâle', 'The Choir of the Pale Moon'], ['Les Gardiens de la Soupe', 'The Keepers of the Soup']];
+SG_WHY.push(['la secte', 'the cult', 1e9, 1e9]); const SG_SECT = SG_WHY.length - 1;   // jamais tiré au hasard
+const guruOn = p => !!(p && p.guru && p.guru.on != null), sectIn = p => !!(p && (p.sect || (guruOn(p) && !p.guru.fate))), sectN = n => FL(n[0], n[1]);
+const guruCap = () => Math.max(1, Math.floor(living().filter(inFamily).length / 3));
+const sectOf = () => living().filter(p => p.sect);
+const sectLog = (k, fr, en, day, tst) => log(k, 'saga', [`🌀 ${fr}`, `🌀 ${en}`], day, tst);
+const sectSad = (p, day) => R.diseases && !p.zombie && mildOn(p, day).some(m => m.dz === 'deprbenigne');
+const sectNear = p => { const me = active(); return !!me && sgClose(me, p); };
+function guruRise(p, day, n){                               // la révélation (n : le nom de la secte, s'il en reprend une)
+  if(royalImmune(p) || p.crim || (p.star && p.star.famous) || jailed(p) || p.zombie || ageAt(p, day) < R.legal){ delete p.guru; return false; }
+  if(S.sect){ p.guru.day = day + rnd(700, 1800); return false; }   // une secte à la fois : il attend son heure
+  const N = n || pick(SECTS); p.star = null; p.fameAt = null; delete p.sect; const free = p.guru && p.guru.free; p.guru = {day, on: day, n: N, fate: null};
+  S.sect = {g: p.id, n: N, at: day, next: day + rnd(200, 400), last: 0}; if(!n && !free) cyn(100 * (hasAtout(p, 'richesse') ? 2 : 1), p.id);
+  if(!n) sectLog('crime', `${sgN(p)} a entendu une voix et fonde sa secte : « ${N[0]} ».`, `${sgN(p)} heard a voice and founds a cult: “${N[1]}”.`, day, true);
+  sfx.stars(); burst(['#8a3df0', '#2a0a52', '#d9b3ff', '#ffffff', '#5a1fb0'], 50); dirty = true; return true;
+}
+const sectCan = (c, day) => !c.fig && !c.zombie && !c.sect && !c.guru && !jailed(c) && !royalImmune(c) && inFamily(c) && ageAt(c, day) >= R.legal && !(c.sectOut != null && day - c.sectOut < 15 * 365.25);
+const sectOdds = (c, day) => Math.min(.95, (sectSad(c, day) ? .85 : hasAtout(c, 'intel') ? .1 : .45) * (hasAtout(P(S.sect.g), 'charisme') ? 1.4 : 1));
+function sectJoin(c, day, tst){
+  c.sect = {at: day, n: S.sect.n, f: 0}; dirty = true;
+  sectLog('sad', `${sgN(c)} rejoint « ${S.sect.n[0]} » et coupe les ponts avec la famille.`, `${sgN(c)} joins “${S.sect.n[1]}” and cuts ties with the family.`, day, tst || sectNear(c));
+  if(S.saga && Math.random() < .5){ const o = living().find(q => !sectIn(q) && sgOk(q) && ageAt(q, day) >= R.legal && sgOk(c) && sgClose(q, c)); if(o) sagaFeud(o, c, day, SG_SECT); }
+}
+function sectQuit(c, day){ delete c.sect; c.sectOut = day; dirty = true; }
+function sectFall(day, how){                                 // la fin : 'prison', 'gone' (fuite), 'dead' ou 'end' (dissoute)
+  const Z = S.sect, G = P(Z.g), F = sectOf(), [nf, ne] = Z.n; S.sect = null; dirty = true;
+  if(how === 'dead'){                                        // à sa mort, un adepte peut reprendre la place
+    const h = F.filter(p => p.id !== S.activeId && !jailed(p) && !p.crim && !(p.star && p.star.famous) && !royalImmune(p));
+    if(h.length && Math.random() < .5){ const q = pick(h); q.guru = {day}; if(guruRise(q, day, Z.n)){ sectLog('crime', `${sgN(q)} prend la tête de « ${nf} » après ${sgN(G)}.`, `${sgN(q)} takes over “${ne}” after ${sgN(G)}.`, day, true); return; } }
+    if(G.death == null && G.guru) G.guru.fate = 'end';
+  } else G.guru.fate = how;
+  const sad = []; for(const c of F){ sectQuit(c, day); if(how !== 'end' && R.diseases && !sectSad(c, day) && Math.random() < .35){ catchMild(c, 'deprbenigne', day, [`fin de « ${nf} »`, `the end of “${ne}”`]); sad.push(c); } }
+  const n = F.length, tf = n ? ` ${n > 1 ? `Ses ${n} adeptes se réveillent` : 'Son seul adepte se réveille'}${sad.length ? `, ${sad.length > 1 ? sad.length + ' sombrent' : 'non sans mal : une personne sombre'} dans la dépression` : ''}.` : '', te = n ? ` ${n > 1 ? `The ${n} followers wake up` : 'The only follower wakes up'}${sad.length ? `, ${sad.length} of them depressed` : ''}.` : '';
+  const T = {prison: [`${sgN(G)} est ${sgE(G, 'arrêté', 'arrêtée')} : « ${nf} », c’est fini.`, `${sgN(G)} is arrested: “${ne}” is over.`], gone: [`${sgN(G)} s’enfuit en pleine nuit et abandonne « ${nf} ».`, `${sgN(G)} flees in the night and abandons “${ne}”.`], dead: [`« ${nf} » s’éteint avec ${sgN(G)}.`, `“${ne}” dies with ${sgN(G)}.`], end: [`« ${nf} » est dissoute.`, `“${ne}” is dissolved.`]}[how];
+  sectLog('crime', T[0] + tf, T[1] + te, day, true);
+}
+function sectDay(day){
+  const Z = S.sect, G = P(Z.g); if(!G || G.death != null || G.lost || G.zombie){ if(G) sectFall(day, 'dead'); else S.sect = null; return; }
+  if(jailed(G)){ sectFall(day, 'prison'); return; }
+  if(day < Z.next) return; Z.next = day + rnd(240, 420); const F = sectOf();
+  if(day - Z.at > 3 * 365.25){                               // plus la secte grandit, plus elle attire l'attention
+    const r = Math.random(), a = .015 + .012 * F.length;
+    if(r < a){ G.guru.prisonAt = day; sectFall(day, 'prison'); jailPut(G, day); sfx.refuse(); return; }
+    if(r < a + .015 && !G.immortal){ sectFall(day, 'gone'); die(G, day, {vanished: true}); return; }
+  }
+  for(const u of S.unions){ if(u.end != null) continue; const a = P(u.a), b = P(u.b), x = a.sect ? a : b.sect ? b : null, o = x === a ? b : a;   // un couple dont un seul membre y croit ne tient pas longtemps
+    if(!x || sectIn(o) || day - x.sect.at < 365 || Math.random() > .14) continue;
+    sectLog('sad', `« ${Z.n[0]} » a brisé le couple de ${sgN(x)} et ${sgN(o)}.`, `“${Z.n[1]}” tore ${sgN(x)} and ${sgN(o)} apart.`, day, sectNear(x)); endUnion(u, day, false); }
+  if(F.length >= guruCap()) return;
+  const me = S.activeId, ask = !S.auto && SET.events && !S.headless && !royalOn() && !S.zombie;
+  if(!S.auto && G.id === me) return;                          // le joueur est le gourou : c'est lui qui choisit
+  const L = living().filter(c => sectCan(c, day) && (S.auto || c.id !== me || (ask && !(c.sectNo != null && day - c.sectNo < 5 * 365.25))) && [G, ...F].some(q => sgClose(q, c))); if(!L.length) return;
+  const c = pick(L.flatMap(q => sectSad(q, day) ? [q, q, q] : [q]));
+  if(!S.auto && c.id === me){ const by = [G, ...F].find(q => sgClose(q, c)); evPush({k: 'sect', id: me, pid: by.id}); return; }
+  if(Math.random() < sectOdds(c, day)) sectJoin(c, day);
+}
+function sectAsk(e, p, day){                                 // on veut recruter le personnage joué : c'est toujours lui qui décide
+  const q = P(e.pid); if(!S.sect || !q || q.death != null || !sectCan(p, day)) return false;
+  openModal(`<div class="m-head"><div class="eyebrow">${t('ev_eye')} · ${fmt(day)}</div><h2>${FL('Une étrange invitation', 'A strange invitation')}</h2></div><div class="evpair">${orb(q, 'xl')}<i class="evbig">🌀</i>${orb(p, 'xl')}</div>
+    <p class="evtxt">${esc(FL(`${sgN(q)} ne parle plus que de « ${S.sect.n[0]} » et insiste : « Viens à une réunion, ${p.first}. Une seule. »`, `${sgN(q)} talks of nothing but “${S.sect.n[1]}” and insists: “Come to one meeting, ${p.first}. Just one.”`))}</p>
+    <div class="acts tt-acts"><button class="gel lime wide" data-act="evdo" data-v="no"><span>${FL('Refuser', 'Refuse')}</span></button><p class="note">${FL('Tranquille pendant cinq ans.', 'Left in peace for five years.')}</p>
+      <button class="gel wide" data-act="evdo" data-v="yes"><span>${FL('Rejoindre la secte', 'Join the cult')}</span></button><p class="note">${FL('Tu pourras tenter d’en sortir depuis ta fiche.', 'You can try to leave from your profile.')}</p></div>`, {locked: true}); return true;
+}
+function sectAnswer(p, v, day){
+  if(v === 'yes' && S.sect && sectCan(p, day)) sectJoin(p, day, true); else { p.sectNo = day; sectLog('info', `${sgN(p)} refuse de rejoindre la secte.`, `${sgN(p)} refuses to join the cult.`, day, false); }
+}
+const sectWait = (at, day) => at != null && day - at < 365;
+const sectHelp = c => Math.max(.1, (c.id === S.activeId ? .5 : sectNear(c) ? .5 : .3) - .08 * (c.sect.f || 0));   // les proches sont mieux écoutés ; chaque échec braque un peu plus
+function sectActs(p){                                        // les boutons de la fiche
+  if(!S.sect || S.creative || S.auto || p.death != null || p.lost || needHeir()) return ''; const me = active(), day = today(), pc = x => cbP(Math.round(x * 100));
+  const b = (act, cls, txt, note, no) => `<div class="acts" style="margin-top:10px"><button class="gel ${cls} wide" data-act="${act}" data-id="${p.id}" ${no ? 'disabled' : ''}><span>🌀 ${esc(txt)}</span></button><p class="note">${esc(no === true ? FL('Une tentative par an.', 'One attempt per year.') : no || note)}</p></div>`;
+  if(p.sect) return me.id !== p.id && (sectIn(me) || jailed(me)) ? '' : b('sectout', 'lime', p.id === me.id ? FL('Quitter la secte', 'Leave the cult') : FL(`Faire sortir ${p.first} de la secte`, `Get ${p.first} out of the cult`), FL(`${pc(sectHelp(p))} de chances. Chaque échec complique la suite.`, `${pc(sectHelp(p))} chance. Each failure makes it harder.`), sectWait(p.sect.tr, day));
+  if(S.sect.g !== me.id) return '';
+  if(p.id === me.id) return b('sectend', 'ghost', FL('Dissoudre la secte', 'Dissolve the cult'), FL('Tout le monde rentre chez soi, sans arrestation.', 'Everyone goes home, no arrest.'));
+  return sectCan(p, day) ? b('sectadd', 'pink', FL(`Convertir ${p.first}`, `Convert ${p.first}`), FL(`${pc(sectOdds(p, day))} de chances. Plus la secte est grande, plus l’arrestation approche.`, `${pc(sectOdds(p, day))} chance. The bigger the cult, the closer the arrest.`), sectOf().length >= guruCap() ? FL('La secte est au complet : un tiers de la famille au plus.', 'The cult is full: one third of the family at most.') : sectWait(S.sect.last || null, day)) : '';
+}
+const sectTile = p => { const x = (ti, tx) => `<div class="span2 sectf"><dt>🌀 ${ti}</dt><dd>${esc(tx)}</dd></div>`, g = p.guru;
+  if(g && g.on == null) return x(FL('Destin', 'Destiny'), FL('Un jour, il ou elle entendra une voix…'.replace('il ou elle', sgE(p, 'il', 'elle')), `One day, ${sgE(p, 'he', 'she')} will hear a voice…`));
+  if(g) return x(FL('Gourou', 'Guru'), `« ${sectN(g.n)} », ${yearOf(g.on)}${g.fate ? ' · ' + {prison: FL(sgE(p, 'arrêté', 'arrêtée'), 'arrested'), gone: FL('en fuite', 'on the run'), end: FL('secte dissoute', 'cult dissolved')}[g.fate] : p.death == null ? ` · ${FL('adeptes', 'followers')} : ${sectOf().length}` : ''}`);
+  return p.sect ? x(FL('Secte', 'Cult'), FL(`adepte de « ${p.sect.n[0]} » depuis ${yearOf(p.sect.at)}`, `follower of “${p.sect.n[1]}” since ${yearOf(p.sect.at)}`)) : ''; };
+const sectDo = {
+  sectout(d){ const p = P(+d.id), day = today(); if(!p || !p.sect || sectWait(p.sect.tr, day)) return;
+    if(Math.random() < sectHelp(p)){ const n = p.sect.n; sectQuit(p, day); sectLog('love', `${sgN(p)} quitte « ${n[0]} » et revient dans la famille.`, `${sgN(p)} leaves “${n[1]}” and comes back to the family.`, day, true); sfx.heart(); burst(['#ffffff', '#8cff1a', '#d9b3ff'], 36); }
+    else { p.sect.tr = day; p.sect.f = (p.sect.f || 0) + 1; sectLog('sad', `${sgN(p)} ne veut rien entendre et reste dans la secte.`, `${sgN(p)} won’t listen and stays in the cult.`, day, true); sfx.refuse(); } },
+  sectadd(d){ const p = P(+d.id), day = today(); if(!p || !S.sect || S.sect.g !== S.activeId || !sectCan(p, day) || sectWait(S.sect.last || null, day) || sectOf().length >= guruCap()) return;
+    S.sect.last = day; if(Math.random() < sectOdds(p, day)){ sectJoin(p, day, true); sfx.stars(); } else { sectLog('info', `${sgN(p)} n’y croit pas une seconde.`, `${sgN(p)} doesn’t buy it for a second.`, day, true); sfx.refuse(); } },
+  sectend(){ if(S.sect && S.sect.g === S.activeId){ sectFall(today(), 'end'); sfx.sparkle(); } }};
+
+/* ================= 0.3.12a : LES BLASONS DU MODE ROYAL =================
+   S.arms = {crest, orn} : le blason de la famille, composé par le joueur. Chaque autre maison en reçoit un, tiré de l'identité de son plus vieil ancêtre connu (toujours le même).
+   Le blason vient du père (de la mère en succession matrilinéaire) ; le mariage donne celui du mari (ou de la femme). Le fondateur ou la fondatrice garde et transmet toujours le sien. Rien n'est écrit sur les personnes : tout se déduit de l'arbre, à n'importe quelle date. */
+const cG = () => !S ? null : S.saga ? S.saga : !S.royal ? null : S.arms || (S.arms = {crest: sagaNew(0, familyName(P(S.founderId))).crest, orn: {}});
+const armSex = () => S.royal.rule === 'matri' ? 'F' : 'M';
+const armUp = p => { const a = (p.parents || []).map(P).filter(Boolean); return a.length ? a.find(q => q.id === S.founderId) || a.find(q => q.sex === armSex()) || a[0] : p.paraLink ? P(p.paraLink.to) : null; };
+const armBorn = p => { let q = p, u, n = 0; while((u = armUp(q)) && n++ < 400) q = u; return q; };   // le plus vieil ancêtre de la maison où il est né
+function armWed(p){                                         // la personne dont le mariage lui a donné le blason (gardé après un divorce, comme le nom)
+  if(p.id === S.founderId || p.sex === armSex()) return null; let b = null;
+  for(const u of S.unions) if(u.married && (u.a === p.id || u.b === p.id)){ const q = P(u.a === p.id ? u.b : u.a); if(q && q.sex !== p.sex && (!b || u.marriedAt >= b.at)) b = {at: u.marriedAt, q}; } return b && b.q;
+}
+const armTop = p => armBorn(armWed(p) || p), armName = q => q.maiden || q.last;
+const ARMS = new Map();
+function armCrest(q){                                       // q : l'ancêtre de la maison
+  if(q.id === armBorn(P(S.founderId)).id) return cG().crest; const k = `${S.founderId}|${q.id}|${armName(q)}|${bornD(q)}`; if(ARMS.has(k)) return ARMS.get(k);
+  let h = 2166136261; for(const c of k) h = Math.imul(h ^ c.charCodeAt(0), 16777619); const nx = n => { h = Math.imul(h ^ (h >>> 15), 2246822519) + 1 | 0; h ^= h >>> 13; return (h >>> 0) % n; }, at = a => a[nx(a.length)];
+  const T = Object.keys(CR_T), c1 = at(T), c2 = at(T.filter(x => x !== c1)), c3 = at(T.filter(x => x !== c1 && x !== c2)), c = {sh: at(Object.keys(CR_S)), pa: at(Object.keys(CR_P)), em: at(CR_E)[0], c1, c2, c3, mo: ''}; ARMS.set(k, c); return c;
+}
+const ARMH = new Map();                                     // le dessin de chaque blason, gardé : l'arbre se redessine souvent
+const armSVG = c => { const k = (VSH ? 'v' : '') + [c.sh, c.pa, c.em, c.c1, c.c2, c.c3].join(); if(!ARMH.has(k)) ARMH.set(k, crestSVG(c, null, true, `arm${VSH ? 'v' : ''}${c.sh}`)); return ARMH.get(k); };
+const armNode = p => S.royal && !p.lost ? `<i class="armc">${armSVG(armCrest(armTop(p)))}</i>` : '';
+function armTile(p){
+  if(!S.royal) return ''; const q = armTop(p), b = armBorn(p), w = q.id !== b.id;
+  return `<div class="span2 armt"><dt>🛡️ ${FL('Blason', 'Coat of arms')}</dt><dd><i>${crestSVG(armCrest(q), null, true, 'armt')}</i><span>${esc(FL(`Maison ${armName(q)}`, `House of ${armName(q)}`))}${w ? `<small>${esc(FL(`par mariage, ${sgE(p, 'né', 'née')} dans la maison ${armName(b)}`, `by marriage, born into the house of ${armName(b)}`))}</small>` : ''}</span></dd></div>`;
+}
+const crO = r => S.royal && !S.saga && r[0] === 'heart' ? [...r.slice(0, 4), 'des noces d’or, 50 ans de mariage', 'a golden wedding, 50 years'] : S.royal && !S.saga && r[0] === 'dove' ? [...r.slice(0, 4), 'un règne de 40 ans', 'a 40-year reign'] : r;   // les brouilles et les secrets n'existent qu'en Saga
+function openArms(re){
+  const G = cG(), keep = re ? $('#modal').scrollTop : 0, n = familyName(P(S.founderId));
+  openModal(`<div class="m-head"><div class="eyebrow">${esc(fmt(today()))}</div><h2>${esc(FL(`Le blason des ${n}`, `The ${n} coat of arms`))}</h2><p>${esc(FL(`Il est porté sur les bulles de ta maison. ${S.royal.rule === 'matri' ? 'La mère' : 'Le père'} le transmet aux enfants, et le mariage donne celui ${S.royal.rule === 'matri' ? 'de l’épouse' : 'du mari'}.`, `It is worn on your house’s bubbles. The ${S.royal.rule === 'matri' ? 'mother' : 'father'} passes it on to the children, and marriage gives that of the ${S.royal.rule === 'matri' ? 'wife' : 'husband'}.`))}</p></div>${crEd(G)}
+    <div class="m-actions"><button class="gel ghost" data-act="crrand"><span>🎲 ${FL('Blason au hasard', 'Random crest')}</span></button><button class="gel lime" data-act="close"><span>${FL('Fermer', 'Close')}</span></button></div>`, {sound: !re});
+  $('#modal').classList.add('wide', 'sgm'); if(re) $('#modal').scrollTop = keep;
+}
+
 const ACT = {
+  sectout(d){ sectDo.sectout(d); render(); openFiche(+d.id); save(); }, sectadd(d){ sectDo.sectadd(d); render(); openFiche(+d.id); save(); }, sectend(d){ sectDo.sectend(); render(); openFiche(+d.id); save(); },   // 0.3.12a
   pause(){ if(TN.on){ tnStop(); S.paused = true; renderControls(); return; } S.paused = !S.paused; if(S.creative && !S.paused){ ctStop(); if(S.cView != null){ S.cView = null; dirty = true; render(); } } renderControls(); },   // 0.2.6a : le temps repart du présent
   ctplay(){ if(S && S.creative) ctPlay(); },
   ctreset(){ if(!S || !S.creative) return; ctStop(); ctSet(0, true); },
@@ -20313,18 +20553,18 @@ const ACT = {
     const me = P(T.id); let r;
     if(d.v === 'visit'){
       const x = pastPeople(T, me).find(z => z.q.id === +d.id); if(!x) return;
-      const n = pastRew(x); cyn(n, me.id);
+      const n = pastRew(x); cyn(n, me.id); pastPaid();
       if(x.self) unlock('tt_self');
       else { x.q.ttVisits = (x.q.ttVisits || []).concat({by: me.id, y: T.y, from: yearOf(T.from)}); if(x.g >= 4) unlock('tt_ancestor'); }
       r = {k: x.self ? 'self' : 'visit', id: x.q.id, cyn: n, lab: pastLab(x), A: x.A};
     } else if(d.v === 'antique'){
-      const mus = Math.random() < .1, v = Math.min(3000, Math.max(5, Math.round(T.n * rnd(4, 8) * (mus ? 3 : 1) / 5) * 5));   // 3 000 Cyn maximum
-      cyn(v, me.id); if(v >= 1000) unlock('tt_antique');
+      const mus = Math.random() < .1, v = pastCut(Math.min(3000, T.n * rnd(4, 8) * (mus ? 3 : 1)));   // 3 000 Cyn maximum
+      cyn(v, me.id); pastPaid(); if(v >= 1000) unlock('tt_antique');
       r = {k:'antique', cyn: v, mus};
     } else if(d.v === 'witness'){
-      const i = +d.id; if(!WORLD[i]) return; cyn(60, me.id);
+      const i = +d.id; if(!WORLD[i]) return; const wv = pastCut(60); cyn(wv, me.id); pastPaid();
       S.ttSeen = [...new Set((S.ttSeen || []).concat(i))]; if(S.ttSeen.length >= 3) unlock('tt_witness');
-      r = {k:'witness', id: i, cyn: 60};
+      r = {k:'witness', id: i, cyn: wv};
     } else r = {k:'home', cyn: 0};
     T.done = r; sfx.cure(); save(); openPastDone();
   },
@@ -20360,8 +20600,8 @@ const ACT = {
   },
   records(){ openRecords(); }, saga(){ openSaga(); },   // 0.3.9a
   svopen(d){ if(!d.v) return; openDoc(d.v); sfx.click(); }, svfilter(d){ SVF = {f: d.v, n: 48}; sfx.click(); openStats('mem', true); $('#modal').scrollTop = 0; }, svmore(){ SVF.n += 96; openStats('mem', true); }, svback(){ openStats('mem'); }, svsave(){ svSave(); },   // 0.3.9b
-  crset(d){ if(!S || !S.saga || !['sh','pa','em','c1','c2','c3'].includes(d.k)) return; S.saga.crest[d.k] = d.v; sfx.click(); openSaga(true); sagaBtn(); save(); },
-  crrand(){ if(!S || !S.saga) return; const mo = S.saga.crest.mo; S.saga.crest = Object.assign(sagaNew(0, Math.random().toString(36)).crest, {mo}); sfx.sparkle(); openSaga(true); sagaBtn(); save(); },
+  crset(d){ if(!cG() || !['sh','pa','em','c1','c2','c3'].includes(d.k)) return; cG().crest[d.k] = d.v; dirty = true; sfx.click(); openSaga(true); sagaBtn(); save(); },
+  crrand(){ if(!cG()) return; const mo = cG().crest.mo; dirty = true; cG().crest = Object.assign(sagaNew(0, Math.random().toString(36)).crest, {mo}); sfx.sparkle(); openSaga(true); sagaBtn(); save(); },
   setleg(d){ SET.legal = +d.v; saveSet(); if(legNow()){ S.legal = SET.legal; custApply(); dirty = true; save(); } modeUI(); sfx.click(); openSettings(true); },   // 0.3.9b
   legpick(d){ SET.legal = +d.v; saveSet(); modeUI(); sfx.click(); },
   evdo(d){
@@ -20400,7 +20640,7 @@ const ACT = {
       sfx.pop(); setTimeout(wipeAll, 1000);
     }
   },
-  resetach(d, b){ if(!arm(b, t('confirm'))) return; ACH = {}; store.del(ACH_KEY); applySettings(); sfx.breakup(); openSettings(true); },
+  resetach(d, b){ if(!arm(b, t('confirm'))) return; for(const k in ACH) ACHP[k] = 1; store.set(ACHP_KEY, JSON.stringify(ACHP)); ACH = {}; store.del(ACH_KEY); applySettings(); sfx.breakup(); openSettings(true); },
   resetrec(d, b){ if(!arm(b, t('confirm'))) return; REC = {}; store.del(REC_KEY); sfx.breakup(); openSettings(true); },   // 0.3.10b
   search(){ if(S && !$('#game').hidden) openFind(); }, findgo(d){ findGo(+d.id); },   // 0.3.11a
   bubbles(){ openBub(); }, bubset(d){ const it = BUB[d.k] && BUB[d.k].find(x => x[0] === d.v); if(d.v && (!it || accLv() < it[3])) return; SET[d.k] = d.v; saveSet(); bubApply(); dirty = true; sfx.pop(); openBub(true); },
@@ -20663,7 +20903,7 @@ function applyStatic(){
   const fa = $('#fAtout'), av = fa.value; fa.innerHTML = ''; fa.add(new Option(t('atout_none'), ''));
   ATOUTS.forEach(r => fa.add(new Option(atoutName(r[0]), r[0]))); fa.value = av;
   const fd = $('#fDestiny'), dv = fd.value || 'none'; fd.innerHTML = '';
-  [['none','dest_none'],['crim','dest_crim'],['star','dest_star']].forEach(([v,k]) => fd.add(new Option(t(k), v))); fd.value = dv;
+  [['none','dest_none'],['crim','dest_crim'],['star','dest_star'],['guru','dest_guru']].forEach(([v,k]) => fd.add(new Option(t(k), v))); fd.value = dv;
   const fr2 = $('#fRule'), rv = fr2.value || 'patri'; fr2.innerHTML = '';
   [['patri','rule_patri'],['matri','rule_matri'],['both','rule_both']].forEach(([v,k]) => fr2.add(new Option(t(k), v))); fr2.value = rv;
   setupNote();
@@ -20856,9 +21096,10 @@ $('#setupForm').addEventListener('submit', e => {
   p.conds = rollConds([], S.startYear);
   p.atout = $('#fAtout').value || pick(ATOUTS)[0];                         // atout choisi (ou au hasard)
   const dest = VS_CFG ? 'none' : $('#fDestiny').value, adult = Math.max(day, p.birth + Math.round(18*365.25));
-  if(dest === 'crim') p.crim = {day: adult, declared:false, fate:null};   // commencer en criminel…
-  if(dest === 'star') p.star = {day: adult, famous:false};                // … ou en star
-  S.noAch = dest === 'crim' || dest === 'star' || !!S.inv;                          // succès coupés pour cette partie
+  if(dest === 'crim') p.crim = {day: adult, declared:false, fate:null, free:1};   // free (0.3.12b) : un destin choisi au départ ne rapporte pas de Cyn ; commencer en criminel…
+  if(dest === 'star') p.star = {day: adult, famous:false, free:1};                // … ou en star
+  if(dest === 'guru') p.guru = {day: adult, free:1};                              // 0.3.12a : … ou en gourou
+  S.noAch = dest !== 'none' || !!S.inv;                          // succès coupés pour cette partie
   if(p.lastAge >= R.legal) rollAddictions(p, day);
   planInterests(p, day);
   setupWork(p, day);
@@ -20929,7 +21170,7 @@ function enterGame(){
   if(innerWidth < 700) zoom = .8;                     // sur téléphone, l'arbre démarre un peu dézoomé
   seenLog = S.log.length; setMobileTab(mtab === 'map' && !SET.map ? 'tree' : mtab);
   renderControls(); setView(curView); render();
-  requestAnimationFrame(() => centerOn(S.activeId, false));
+  requestAnimationFrame(() => S && centerOn(S.activeId, false));
   if(S.over){ if(S.quit) openQuit(); else gameOver(active(), S.invEnd ? 'inv' : undefined); }
   else if(!S.creative && !S.fic) setTimeout(tutoCheck, 1500);
   else if(S.fic) setTimeout(tutoModeCheck, 1500);   // 0.3.6a
