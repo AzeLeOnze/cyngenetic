@@ -2,6 +2,17 @@
 
 Jouer : https://azeleonze.github.io/cyngenetic/
 
+## v0.3.11c — 25 décembre 2026
+
+- Nouveau « Mode Tenet », à activer dans les paramètres pendant une partie en mode Normal : un bouton ⏪ apparaît à gauche des vitesses et inverse le cours du temps. Morts, naissances, mariages, déménagements : tout se défait, et l’histoire peut prendre un autre chemin.
+- Mode Tenet : les morts de vieillesse sont inévitables, leur jour est écrit et rien ne le repousse. Une période déjà vécue ne rapporte ni Cyn ni XP, et les succès et records sont coupés pour toute la partie.
+- Mode Tenet : on peut aussi remonter le temps au moment de choisir un héritier, ou quand la lignée s’éteint. L’historique est gardé d’une session à l’autre.
+- La mort d’un animal peut plonger la personne qui s’en occupait dans la dépression (20 % de risque).
+- La raison d’une dépression est maintenant écrite sur la fiche : la mort d’un animal, d’un parent, un rêve abandonné…
+- Le signe astrologique est maintenant sur la fiche, juste après la date de naissance. Il n’encombre plus les bulles de l’arbre.
+- Correction : l’icône de grossesse passait derrière le cadre des bulles.
+- Correction : le métier dépassait des bulles arrondies (galet, goutte, écu…).
+
 ## v0.3.11b — 25 décembre 2026
 
 - Ascendants déjà présents : il y a maintenant toujours 4 générations, ni plus ni moins. À chaque génération, le hasard va de l’enfant unique à 10 naissances.

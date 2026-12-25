@@ -1042,7 +1042,7 @@ body.zmode .treebox{position:relative}
 .rib{position:absolute;top:-11px;padding:2px 8px;border-radius:99px;font:800 9.5px/1.4 var(--font-display);font-style:normal;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;z-index:6}
 .rib.you{left:8px;color:#fff;background:linear-gradient(180deg,#eaff9c,#78e400 50%,#3aa600 51%,#78e400);border:1px solid #2b8700;text-shadow:0 1px 1px rgba(20,70,0,.5)}
 .rib.st{right:8px;color:var(--gold-ink);background:linear-gradient(180deg,#fffbe0,#ffd84a 50%,#ffb300 51%,#ffe066);border:1px solid #d99a00}
-.badge{position:absolute;right:-6px;bottom:-6px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1px solid #fff;
+.badge{position:absolute;z-index:6;right:-6px;bottom:-6px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1px solid #fff;
   background:radial-gradient(circle at 35% 30%,#fff 0 12%,#ff7ac8 40%,#d0006f);box-shadow:0 2px 6px rgba(160,0,80,.4)}
 .badge svg{width:13px;height:13px;fill:#fff}
 .node.dead{filter:grayscale(1);opacity:.62}
@@ -3538,7 +3538,7 @@ html.txt2 :is(#modal>*,#toasts>*,#setupForm,#tpbar){zoom:1.27}
 .ribs{position:absolute;left:8px;right:8px;bottom:calc(100% - 9px);z-index:6;display:flex;flex-wrap:wrap-reverse;gap:2px 4px;pointer-events:none}.ribs .rib{position:static}.ribs .rib:not(.you){margin-left:auto}
 .zod{display:inline-grid;place-items:center;width:15px;height:15px;margin-left:4px;border-radius:50%;vertical-align:-3px;box-shadow:0 0 0 1px rgba(255,255,255,.75)}.zod svg{width:11px;height:11px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .zod.zf{background:#e0452b}.zod.zt{background:#4c842a}.zod.za{background:#8a5cd6}.zod.ze{background:#1f7fd0}
-.node.dead:has(.bday){opacity:1;filter:none}.bday .zod{margin:0 3px 0 0}.petg.mvg{grid-template-columns:repeat(3,1fr)}.petg.mvg button>span{font-size:22px}.mvp{cursor:default}
+.node.dead:has(.bday){opacity:1;filter:none}.who .zod{width:20px;height:20px;margin-left:6px;vertical-align:-5px;cursor:help}.who .zod svg{width:15px;height:15px}.petg.mvg{grid-template-columns:repeat(3,1fr)}.petg.mvg button>span{font-size:22px}.mvp{cursor:default}
 .bday{display:flex;flex-direction:column;align-items:center;position:absolute;left:50%;bottom:calc(100% + 13px);transform:translateX(-50%);z-index:9;padding:4px 11px;border-radius:99px;font:800 12px/1.3 var(--font-display);font-style:normal;letter-spacing:0;white-space:nowrap;color:#fff;background:rgba(8,24,52,.92);box-shadow:0 0 0 1px rgba(255,255,255,.5),0 4px 12px rgba(0,10,40,.35);pointer-events:none}.bday.hi{bottom:calc(100% + 34px)}
 .petg{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:10px 0}
 .petg button,.wlg button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:16px;border:2px solid transparent;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);font:inherit;cursor:pointer;text-align:center}
@@ -3582,6 +3582,7 @@ html.txt2 :is(#modal>*,#toasts>*,#setupForm,#tpbar){zoom:1.27}
 .bf-carre{--bfr:3px}.bf-doux{--bfr:36px}.bf-galet{--bfr:50%/42%}.bf-feuille{--bfr:58px 12px 58px 12px}.bf-goutte{--bfr:56px 56px 56px 6px}
 .bf-ecu{--bfr:12px 12px 50% 50%/12px 12px 40px 40px}.bf-arche{--bfr:50% 50% 12px 12px/44px 44px 12px 12px}.bf-vague{--bfr:60px 22px 48px 30px/34px 52px 28px 48px}
 .bf-galet .node{padding-left:16px;padding-right:16px}
+:is(.bf-galet,.bf-ecu,.bf-goutte,.bf-feuille) .node{gap:1px}.bf-galet .n-band{margin:auto 9px 6px}.bf-ecu .n-band{margin:auto 11px 6px}:is(.bf-goutte,.bf-feuille) .n-band{margin:auto 9px 6px}   /* 0.3.11c : le métier reste dans la forme */
 /* Cadres */
 html:root .bkon .node.pl::after{content:"";position:absolute;inset:-5px;left:-5px;top:-5px;width:auto;height:auto;margin:0;padding:5px;border-radius:inherit;pointer-events:none;background:var(--bk);filter:var(--bkg,none);clip-path:none;animation:none;
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
@@ -3605,6 +3606,15 @@ html:root .bkon .node.pl::after{content:"";position:absolute;inset:-5px;left:-5p
 
 :root[data-skin="night"] .xport :is(.xtitle,.xsub){color:#eaf3ff!important}
 #setupForm.invform .invhide{display:none!important}
+/* 0.3.11c : mode Tenet */
+#btnRew{display:grid;place-items:center}#btnRew[hidden]{display:none}#btnRew svg{width:20px;height:20px;fill:currentColor}
+#btnRew[aria-pressed="true"]{background:linear-gradient(180deg,#8fb8ff,#2f62e8 49%,#1c3fb8 51%,#4c86ff)}
+#btnRew.new{animation:rewNew 1.4s ease-in-out infinite}@keyframes rewNew{50%{box-shadow:0 0 0 4px rgba(70,130,255,.55);transform:scale(1.08)}}
+#rwFx{position:fixed;inset:0;z-index:45;pointer-events:none;box-shadow:inset 0 0 160px rgba(30,80,255,.6);background:repeating-linear-gradient(0deg,rgba(90,150,255,.09) 0 2px,transparent 2px 6px);overflow:hidden}#rwFx[hidden]{display:none}
+#rwFx::before{content:"";position:absolute;left:0;right:0;height:22vh;top:0;background:linear-gradient(0deg,transparent,rgba(150,195,255,.2),transparent);animation:rwScan 1.6s linear infinite}@keyframes rwScan{from{transform:translateY(100vh)}to{transform:translateY(-22vh)}}
+:root.noanim #rwFx::before,:root.noanim #btnRew.new{animation:none}@media (prefers-reduced-motion:reduce){#rwFx::before,#btnRew.new{animation:none}}
+.tnwarn .aw-ic{background:linear-gradient(180deg,#8fb8ff,#2f62e8 49%,#1c3fb8 51%,#4c86ff)}.tn-cup{font-size:30px;line-height:1}.tn-cup{flex:none}.tnwarn ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px;text-align:left;font-size:14px;line-height:1.4}.tnwarn li{display:flex;gap:10px}.tnwarn .aw-box b{color:inherit}
+.rewb{background:linear-gradient(180deg,#8fb8ff,#2f62e8 49%,#1c3fb8 51%,#4c86ff)!important;color:#fff!important}
 </style>
 
 <div class="zfx" aria-hidden="true"><i class="ztint"></i><i class="zvig"></i></div>
@@ -3755,6 +3765,7 @@ html:root .bkon .node.pl::after{content:"";position:absolute;inset:-5px;left:-5p
 
 <!-- ============ Jeu ============ -->
 <section id="game" class="game" hidden>
+  <div id="rwFx" aria-hidden="true" hidden></div>
   <header class="topbar glass">
     <div class="brand small"><span class="brand-slot"></span><div class="logo"><span>Cyn</span>genetic</div></div>
     <div class="clock">
@@ -3770,6 +3781,7 @@ html:root .bkon .node.pl::after{content:"";position:absolute;inset:-5px;left:-5p
       <button class="gel round shopb" data-act="shop" data-ta="shop" data-tt="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7V6a4 4 0 0 1 8 0v1h-2V6a2 2 0 0 0-4 0v1zM4.2 8h15.6l-1.1 12.2A2 2 0 0 1 16.7 22H7.3a2 2 0 0 1-2-1.8z"/></svg></button>
       <button class="gel round gold achb" data-act="achs" data-ta="ach_title" data-tt="ach_title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 7.4 12H7a4 4 0 0 1-4-4V5h4zM5 7v1a2 2 0 0 0 2 2V7zm12 0v3a2 2 0 0 0 2-2V7z"/></svg></button>
       <div class="pills" role="group" id="speeds">
+        <button id="btnRew" data-act="rew" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 5v14L2 12zM21.5 5v14L12 12z"/></svg></button>
         <button data-act="speed" data-v="0.25">×0,25</button>
         <button data-act="speed" data-v="0.5">×0,5</button>
         <button data-act="speed" data-v="1">×1</button>
@@ -3861,9 +3873,26 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const BAIN_COLS = ['#3af4ff','#ff4fe0','#ffe84a','#ffffff','#b48cff'];   // 0.2.3d : les couleurs du thème Bain d'étoile
 const isBain = () => document.documentElement.dataset.skin === 'bain';
 let CTRY = 'fr';                                        // pays de la partie : 'fr' ou 'uk' (voir « Pays de la lignée »)
-const APP_VERSION = '0.3.11b';
+const APP_VERSION = '0.3.11c';
 /* Notes de mise à jour (la plus récente en premier) */
 const PATCHNOTES = [
+  {v:'0.3.11c', date:{fr:'25 décembre 2026', en:'December 25, 2026', de:'25. Dezember 2026', es:'25 de diciembre de 2026'},
+   fr:['Nouveau « Mode Tenet », à activer dans les paramètres pendant une partie en mode Normal : un bouton ⏪ apparaît à gauche des vitesses et inverse le cours du temps. Morts, naissances, mariages, déménagements : tout se défait, et l’histoire peut prendre un autre chemin.',
+       'Mode Tenet : les morts de vieillesse sont inévitables, leur jour est écrit et rien ne le repousse. Une période déjà vécue ne rapporte ni Cyn ni XP, et les succès et records sont coupés pour toute la partie.',
+       'Mode Tenet : on peut aussi remonter le temps au moment de choisir un héritier, ou quand la lignée s’éteint. L’historique est gardé d’une session à l’autre.',
+       'La mort d’un animal peut plonger la personne qui s’en occupait dans la dépression (20 % de risque).',
+       'La raison d’une dépression est maintenant écrite sur la fiche : la mort d’un animal, d’un parent, un rêve abandonné…',
+       'Le signe astrologique est maintenant sur la fiche, juste après la date de naissance. Il n’encombre plus les bulles de l’arbre.',
+       'Correction : l’icône de grossesse passait derrière le cadre des bulles.',
+       'Correction : le métier dépassait des bulles arrondies (galet, goutte, écu…).'],
+   en:['New “Tenet mode”, to turn on in the settings during a game in Normal mode: a ⏪ button appears to the left of the speeds and reverses the flow of time. Deaths, births, weddings, moves: everything is undone, and the story can take another path.',
+       'Tenet mode: deaths of old age cannot be avoided: their day is written and nothing can delay it. Time already lived gives no Cyn and no XP, and achievements and records are off for the whole game.',
+       'Tenet mode: you can also rewind when choosing an heir, or when the line dies out. The history is kept from one session to the next.',
+       'The death of a pet can plunge the person who looked after it into depression (20% risk).',
+       'The reason for a depression is now written on the profile: the death of a pet, of a parent, a dream given up…',
+       'The star sign is now on the profile, right after the date of birth. It no longer clutters the tree’s bubbles.',
+       'Fix: the pregnancy icon was hidden behind the bubble frame.',
+       'Fix: the job stuck out of rounded bubbles (pebble, drop, shield…).']},
   {v:'0.3.11b', date:{fr:'25 décembre 2026', en:'December 25, 2026', de:'25. Dezember 2026', es:'25 de diciembre de 2026'},
    fr:['Ascendants déjà présents : il y a maintenant toujours 4 générations, ni plus ni moins. À chaque génération, le hasard va de l’enfant unique à 10 naissances.',
        'Nouveau métier légendaire : dresseur de dragon. Qui l’a exercé un jour peut adopter un dragon, un compagnon qui vit des siècles.',
@@ -4015,7 +4044,7 @@ const CYN_KEY = 'lignee.cyn.v1';
 let CYN = Math.max(0, +store.get(CYN_KEY) || 0), cynPend = 0;
 const cynFx = new Map();                              // gains à afficher au-dessus de la bulle concernée
 function cyn(n, pid){
-  if(S && (S.over || S.end2100 >= 1 || S.creative)) return;          // partie terminée (ou mode Créatif) : plus de Cyn
+  if(S && (S.over || S.end2100 >= 1 || S.creative || (n > 0 && reliving()))) return;          // partie terminée (ou mode Créatif) : plus de Cyn
   if(S && S.headless){ S.cynAI = (S.cynAI || 0) + Math.max(1, Math.round(n * VS_DIFF[S.aiDiff].gain)); return; }   // Versus : les Cyn de l'IA
   if(S && S.auto) n = Math.max(1, Math.round(n * .25)); // mode auto : 25 % des gains
   CYN += n; cynPend += n; store.set(CYN_KEY, String(CYN)); if(n > 0){ accEv('cyn', n); if(S && S.rc) S.rc.cyn += n; }
@@ -4886,11 +4915,11 @@ function royalYear(p, A, day){                        // chaque année, 40 % de 
 const mildName = id => MILD[id] ? (LANG === 'fr' ? MILD[id][1] : XL() && XD.mild[id] ? XD.mild[id] : MILD[id][2]) : id;
 const mildOn = (p, day = S.t) => (p.mild || []).filter(m => day >= m.start && day < m.end);
 const COVID_A = fromYMD(2019, 11, 1), COVID_B = fromYMD(2024, 11, 31);
-function catchMild(p, id, day){
+function catchMild(p, id, day, why){                      // why : la raison [fr, en], affichée sur la fiche (l'appelant écrit alors lui-même le journal)
   const r = MILD[id]; p.mild = (p.mild || []).filter(m => m.end > day);
   if(p.mild.some(m => m.dz === id)) return;
-  p.mild.push({dz:id, start:day, end: day + rnd(r[5], r[6])});
-  log('ill','mild',[p.id, id], day, false); dirty = true;
+  p.mild.push(Object.assign({dz:id, start:day, end: day + rnd(r[5], r[6])}, why && {why}));
+  if(!why) log('ill','mild',[p.id, id], day, false); dirty = true;
 }
 function mildYear(p, A, day){                         // une fois par an : peut-être une maladie bénigne (cumulable)
   if(!R.diseases || immune(p, day) || p.death != null) return;
@@ -8763,7 +8792,7 @@ function addPerson(o){
 }
 let lastSave = 0;
 let saveWarned = false;
-function save(){ if(S && !S.headless){ const ok = store.set(S.fic ? FIC_KEY : S.creative ? FREE_KEY : SAVE_KEY, JSON.stringify(S)); lastSave = performance.now();
+function save(){ if(S && !S.headless){ const ok = store.set(S.fic ? FIC_KEY : S.creative ? FREE_KEY : SAVE_KEY, JSON.stringify(S)); lastSave = performance.now(); if(S.tenet) tnSave();
   if(!ok && !saveWarned){ saveWarned = true; setTimeout(() => openModal(`<div class="m-head"><div class="eyebrow">⚠️ ${FL('Sauvegarde', 'Saving')}</div><h2>${FL('Sauvegarde impossible', 'Cannot save')}</h2><p>${esc(FL('La mémoire du navigateur est pleine : ta partie ne s’enregistre plus. Pour ne rien perdre, libère de la place (une autre partie, un autre mode, ou les données d’un autre jeu de ce site), puis continue.', 'Your browser storage is full: your game is no longer being saved. To lose nothing, free some space (another game, another mode, or another game’s data on this site), then carry on.'))}</p></div><div class="m-actions"><button class="gel lime" data-act="close"><span>${FL('Compris', 'Got it')}</span></button></div>`), 0); }
   if(ok) saveWarned = false; } }   // 0.3.7b : plus d'échec silencieux   // 0.2.6c : le mode libre a sa propre sauvegarde
 const saveSoon = () => { if(performance.now() - lastSave > 4000) save(); };
@@ -8783,7 +8812,7 @@ function log(kind, k, a, d, forceToast){
   if(kind === 'birth' && k !== 'multi' && !VSH && !S.headless) { const cid = k === 'ev_a_log' || k === 'it_clone' ? e.a[1] : e.a[0]; accBirth(cid); custBirth(cid); }   // 0.3.4a : XP de compte
   if(S.saga && !VSH && !S.headless && (kind === 'death' || kind === 'wed')) sagaOcc(kind, e.a, e.d);   // 0.3.9a : les brouillés se retrouvent
   if(S.saga && !VSH && !S.headless){ if(k === 'star') sagaFlash(e.d, 'star'); else if(k === 'crim_declared') sagaFlash(e.d, 'crim'); else if(k === 'death_murder') sagaFlash(e.d, 'murder'); }   // 0.3.9b
-  S.log.push(e); if(S.log.length > 500) S.log.splice(0, S.log.length-500);
+  S.log.push(e); const lm = S.tenet ? 3000 : 500; if(S.log.length > lm) S.log.splice(0, S.log.length - lm);
   if(!VSH && !S.ttFF && ((TOAST_KINDS.has(kind) && forceToast !== false) || forceToast === true)) toast(e);
   dirty = true;
 }
@@ -8929,7 +8958,7 @@ function scheduleYear(p, A, day){
   if(Math.random() < r){
     const when = day + rnd(1,360);
     if(war && Math.random() < .65 * Math.min(1, R.war / 100)){ p.deathAt = Math.min(when, war.b); p.warDeath = true; return; }   // surtout des morts de guerre
-    if(!S.inv && A > 80 && R.oldAge){ p.deathAt = when; return; }                   // au-delà de 80 ans : vieillesse
+    if(!S.inv && A > 80 && R.oldAge){ if(tnFate(p) == null) p.deathAt = when; return; }                   // au-delà de 80 ans : vieillesse
     if(R.diseases && !immune(p, day)){ p.onset = when; return; }                             // sinon : maladie ou accident
   }
   if(A >= R.legal && !immune(p, day)) for(const id of addictsOf(p)){                          // addictions : risque annuel en plus
@@ -8982,7 +9011,7 @@ function die(p, day, cause){
     if(wasHeir) unlock('r_heirkill');                   // succès : un héritier assassiné
     const k = P(cause.murder); k.kills = (k.kills || 0) + 1; cyn(50 * (hasAtout(k,'richesse') ? 2 : 1), p.id);
     S.nKills = (S.nKills || 0) + 1;                     // Versus : nombre de meurtres
-    if(!VSH){ UNL.kills = (UNL.kills || 0) + 1; store.set(UNL_KEY, JSON.stringify(UNL)); if(UNL.kills >= 50) unlockSkin('goth'); pendingFx.push(p.id); }   // thème Dark : 50 meurtres (0.1.9d)
+    if(!VSH && !reliving()){ UNL.kills = (UNL.kills || 0) + 1; store.set(UNL_KEY, JSON.stringify(UNL)); if(UNL.kills >= 50) unlockSkin('goth'); pendingFx.push(p.id); }   // thème Dark : 50 meurtres (0.1.9d)
     [[4,'kill2'],[8,'kill4'],[12,'kill6'],[16,'kill8']].forEach(([n, id]) => { if(k.kills >= n) unlock(id); }); dirty = true;
     if(k.kills === 1 && k.crim && !k.crim.fate && k.immortal) k.crim.endAt = day + rnd(365, 3650);   // 0.2.2c : immortel, ni prison, ni mort : le crime s'arrête un jour
     else if(k.kills === 1 && k.crim && !k.crim.fate && k.crim.jailAt == null && Math.random() < .4) k.crim.jailAt = day + rnd(30, 3600);   // premier crime : 40 % de prison dans les 10 ans
@@ -9001,6 +9030,7 @@ function die(p, day, cause){
     }
     if(u.end == null){ u.end = day; u.endReason = 'décès'; }
   }
+  if(cause.old && S.tenet && tnFate(p) == null) S.tenet.fate[p.id] = day;
   if(cause.old) log('death','death_old',[p.id, A], day);
   else if(cause.war) log('death','death_war',[p.id, cause.war, A, cause.wn], day);
   else if(cause.murder) log('death','death_murder',[p.id, cause.murder, A], day);
@@ -9432,7 +9462,7 @@ function evResolve(v, extra){                          // le choix du joueur (ou
       c.lastAge = ageAt(c, day); scheduleYear(c, c.lastAge, day);
       log('birth','ev_a_log',[p.id, c.id], day, true); sfx.birth(); burst(['#8cff1a','#ffffff','#3fd0ff','#ff6cc0'], 40);
       checkParentAch(p); RH = undefined;
-    } else { catchMild(p, 'deprbenigne', day); log('sad','ev_a_no_log',[p.id], day, false); }
+    } else { catchMild(p, 'deprbenigne', day, ['adoption abandonnée', 'gave up on adopting']); log('sad','ev_a_no_log',[p.id], day, false); }
   } else if(e.k === 'xtreme'){
     if(v === 'go'){
       if(Math.random() < .5){ die(p, day, {dz:'sportx'}); sfx.death(); }          // une mort inédite
@@ -9440,14 +9470,14 @@ function evResolve(v, extra){                          // le choix du joueur (ou
         if(!hasAtout(p, 'courage')) p.atout3 = 'courage';
         payCyn(-50); log('star','ev_x_win',[p.id], day, true);   // 50 Cyn pleins, même en mode auto sfx.fame(); burst(['#ff9a2e','#ffffff','#3fa9ff','#ffd000'], 50);
       }
-    } else { catchMild(p, 'deprbenigne', day); log('sad','ev_x_no_log',[p.id], day, false); }
+    } else { catchMild(p, 'deprbenigne', day, ['sports extrêmes abandonnés', 'gave up on extreme sports']); log('sad','ev_x_no_log',[p.id], day, false); }
   } else if(e.k === 'alpaca'){
     if(v === 'yes'){ p.alpaca = pick(ALPACAS); payCyn(-30); log('star','ev_al_yes_log',[p.id, p.alpaca], day, true); sfx.sparkle(); burst(['#fff4d6','#ffffff','#c9a27a','#8cff1a'], 36); }
     else log('info','ev_al_no_log',[p.id], day, false);
   } else if(e.k === 'trip'){
     const fam = tripFam(p, day);
     if(v === 'go'){ fam.forEach(q => { q.trip = {ctry: e.c, until: day + 730, lead: q.id === p.id}; }); log('move','trip_go',[p.id, e.c], day, true); sfx.sparkle(); burst(['#ffffff','#3fd0ff','#ffd000','#8cff1a'], 40); }
-    else { fam.forEach(q => { catchMild(q, 'deprbenigne', day); const m = (q.mild || []).find(x => x.dz === 'deprbenigne'); if(m) m.end = day + 730; }); log('sad','trip_no',[p.id], day, false); }
+    else { fam.forEach(q => { catchMild(q, 'deprbenigne', day, ['voyage de rêve annulé', 'dream trip cancelled']); const m = (q.mild || []).find(x => x.dz === 'deprbenigne'); if(m) m.end = day + 730; }); log('sad','trip_no',[p.id], day, false); }
     dirty = true;
   } else if(e.k === 'tripfind'){
     invAdd(e.item, 1); log('star','trip_find',[p.id, e.item], day, true); sfx.sparkle(); burst(['#ffd000','#ffffff','#c9a8ff'], 40);
@@ -9926,7 +9956,7 @@ function timeKill(me, k, T){
     if(u.marriedAt != null && u.marriedAt > T.to){ u.married = false; u.marriedAt = null; }
   }
   me.kills = (me.kills || 0) + 1; S.nKills = (S.nKills || 0) + 1;
-  if(!VSH){ UNL.kills = (UNL.kills || 0) + 1; store.set(UNL_KEY, JSON.stringify(UNL)); if(UNL.kills >= 50) unlockSkin('goth'); }
+  if(!VSH && !reliving()){ UNL.kills = (UNL.kills || 0) + 1; store.set(UNL_KEY, JSON.stringify(UNL)); if(UNL.kills >= 50) unlockSkin('goth'); }
   if(inFamily(me)){ unlock('tt_kill'); [[4,'kill2'],[8,'kill4'],[12,'kill6'],[16,'kill8']].forEach(([n, id]) => { if(me.kills >= n) unlock(id); }); }
   log('crime','tt_kill',[me.id, k.id, T.y, nb], day, false);
   const r = {k:'kill', id: k.id, n: nb, para: null};
@@ -11019,7 +11049,7 @@ function recapHTML(res){
   return `<div class="rc-ban" style="--rcc:${B[2]}">${S.saga ? crestSVG(S.saga.crest, S.saga.orn) : ''}<span>${B[0]}</span><b>${B[1]}</b><small>${esc(t('family', familyName(P(S.founderId))))} · ${esc(fmt(S.t))}</small></div>
     <div class="st-tiles">${tiles}</div>
     ${heroes.length ? `<div class="rc-heroes">${heroes.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>` : ''}
-    ${rNow ? `<div class="eyebrow sect">🏅 ${FL('Les records', 'Records')}</div>${recRows(recCat(), rNow)}` : ''}
+    ${S.tenet ? `<p class="hint">⏪ ${esc(FL('Mode Tenet : succès et records désactivés pour cette partie.', 'Tenet mode: achievements and records were off for this game.'))}</p>` : ''}${rNow ? `<div class="eyebrow sect">🏅 ${FL('Les records', 'Records')}</div>${recRows(recCat(), rNow)}` : ''}
     ${achs.length ? `<div class="rc-achs">${achs.slice(0, 12).map(id => `<span title="${esc(achDesc(id))}">${medal(id, 'mini')}${esc(achTitle(id))}</span>`).join('')}${achs.length > 12 ? `<span>+${achs.length - 12}</span>` : ''}</div>` : ''}
     ${stLine(D, 'pop', FL('Les vivants au fil du temps', 'The living over time'), '#257de0', v => cynFmt(Math.round(v)))}${stBars(D)}
     <div class="st-grid2">${stList(FL('Les causes de décès', 'Causes of death'), D.causes, '#f47230')}${stList(FL('Les prénoms de la lignée', 'Names of the line'), D.names, '#6a4ce2')}</div>
@@ -11039,7 +11069,7 @@ function gameQuit(){
 /* ================= 0.3.9a : LES RECORDS, communs à toutes les parties ================= */
 // Rangés par monde : un dragon de 3 000 ans ou une partie aux règles changées ne doit pas écraser un record humain.
 const REC_KEY = 'lignee.records.v1'; let REC = loadJSON(REC_KEY); if(REC.cust){ delete REC.cust; store.set(REC_KEY, JSON.stringify(REC)); }   // 0.3.10b : la partie personnalisée ne compte plus
-const recCat = () => !S || S.creative || S.headless || S.cust ? null : S.fic ? 'fic' : S.inv ? 'inv' : 'hum';
+const recCat = () => !S || S.creative || S.headless || S.cust || S.tenet ? null : S.fic ? 'fic' : S.inv ? 'inv' : 'hum';
 const REC_CATS = [['hum', '🌳', 'Toutes les parties', 'All games'], ['fic', '🐉', 'Mode Fictif', 'Fictional mode'], ['inv', '⏪', 'Mode Inversé', 'Reversed mode']];
 const REC_INV = ['back', 'play', 'long'];   // propres au mode Inversé
 const REC_ROWS = [                                         // [clé, emoji, fr, en, groupe, unité]
@@ -11180,8 +11210,8 @@ function sagaFinder(s, day){                                // qui découvre la 
 /* ---------- 0.3.10a : le deuil des enfants, et la police de la famille ---------- */
 function sagaGrief(p, day){                                 // un parent meurt : 80 % de dépression avant 18 ans, 40 % ensuite
   const sad = sgKids(p.id).filter(c => c.death == null && !c.lost && !c.zombie && !mildOn(c, day).some(m => m.dz === 'deprbenigne') && Math.random() < (ageAt(c, day) < 18 ? .8 : .4)); if(!sad.length) return;
-  sad.forEach(c => catchMild(c, 'deprbenigne', day));
-  const f = p.sex === 'F', n = sad.map(c => c.first).filter(Boolean), l = a => n.length > 1 ? n.slice(0, -1).join(', ') + a + n[n.length - 1] : n[0]; if(!n.length) return;
+  const f = p.sex === 'F'; sad.forEach(c => catchMild(c, 'deprbenigne', day, [`mort de ${f ? 'sa mère' : 'son père'}, ${sgN(p)}`, `death of ${c.sex === 'F' ? 'her' : 'his'} ${f ? 'mother' : 'father'}, ${sgN(p)}`]));
+  const n = sad.map(c => c.first).filter(Boolean), l = a => n.length > 1 ? n.slice(0, -1).join(', ') + a + n[n.length - 1] : n[0]; if(!n.length) return;
   log('sad', 'saga', [`🥀 ${l(' et ')} ${n.length > 1 ? 'sombrent' : 'sombre'} dans la dépression après la mort de ${n.length > 1 ? 'leur' : f ? 'sa' : 'son'} ${f ? 'mère' : 'père'}.`, `🥀 ${l(' and ')} ${n.length > 1 ? 'sink' : 'sinks'} into depression after ${n.length > 1 ? 'their' : sad[0].sex === 'F' ? 'her' : 'his'} ${f ? 'mother' : 'father'}’s death.`], day, inFamily(p) ? undefined : false);
 }
 const sgCop = p => !!(p && p.death == null && !p.lost && !p.zombie && p.work && p.work.s === 'job' && (p.work.job === 'policier' || p.work.job === 'detective'));
@@ -11229,7 +11259,7 @@ function sagaOcc(kind, a, day){                             // un mariage ou un 
     if(kind === 'death' && (x === A || x === B)){           // parti sans s'être réconcilié : la rancune passe parfois aux enfants
       const o = x === A ? B : A; f.end = day; f.how = 'dead';
       sagaLog('sad', `🕯️ ${sgN(x)} s’en va sans s’être ${sgE(x, 'réconcilié', 'réconciliée')} avec ${sgN(o)}.`, `🕯️ ${sgN(x)} passes away without making up with ${sgN(o)}.`, day, true);
-      if(sgOk(o)){ catchMild(o, 'deprbenigne', day); const h = sgKids(x.id).filter(c => sgOk(c) && c.id !== o.id && ageAt(c, day) >= R.legal).sort((p, q) => p.birth - q.birth)[0]; if(h && Math.random() < .35) sagaFeud(h, o, day, 8); }
+      if(sgOk(o)){ catchMild(o, 'deprbenigne', day, [`mort de ${sgN(x)}, sans réconciliation`, `death of ${sgN(x)}, never reconciled`]); const h = sgKids(x.id).filter(c => sgOk(c) && c.id !== o.id && ageAt(c, day) >= R.legal).sort((p, q) => p.birth - q.birth)[0]; if(h && Math.random() < .35) sagaFeud(h, o, day, 8); }
       continue;
     }
     if(!sgOk(A) || !sgOk(B) || (f.occ != null && day - f.occ < 2 * SG_Y) || !(sgNear(x, A) || sgNear(x, B)) || Math.random() > .85) continue;
@@ -11290,7 +11320,7 @@ function sagaResolve(e, p, v, day){
     else { sagaLog('sad', v === 'hand' ? `💢 ${q.first} refuse la main tendue de ${p.first}.` : `💢 ${p.first} et ${q.first} s’évitent toute la journée.`, v === 'hand' ? `💢 ${q.first} turns down ${p.first}’s hand.` : `💢 ${p.first} and ${q.first} avoid each other all day.`, day, true); sfx.sad(); } return; }
   const s = G.sec.find(x => x.sid === e.sid), q = s && P(s.id); if(!s || !q) return;
   if(v === 'hush'){                                         // 6 fois sur 10, il ressortira, et plus personne n'aura le choix
-    catchMild(p, 'deprbenigne', day); sagaLog('info', `🤐 ${p.first} emporte le secret avec ${sgE(p, 'lui', 'elle')}.`, `🤐 ${p.first} keeps the secret.`, day, true);
+    catchMild(p, 'deprbenigne', day, ['un secret trop lourd', 'a secret too heavy to bear']); sagaLog('info', `🤐 ${p.first} emporte le secret avec ${sgE(p, 'lui', 'elle')}.`, `🤐 ${p.first} keeps the secret.`, day, true);
     if(Math.random() < .6){ s.n = 1; s.due = day + Math.round(rnd(12, 30) * SG_Y); } else { G.sec = G.sec.filter(x => x !== s); G.hush++; } return; }
   G.sec = G.sec.filter(x => x !== s);
   if(s.k === 'loot'){
@@ -11484,7 +11514,10 @@ function petDay(day){                                      // une fois par mois 
   if(!petOn() || day % 30) return; const L = S.pets || [], ok = p => p && p.death == null && !p.lost && !p.zombie && inFamily(p) && ageAt(p, day) >= 6;
   for(const a of L.slice()){
     const r = PET[a.k], o = P(a.o);
-    if(a.d <= day){ if(!a.x){ a.x = 1; dirty = true; petBye(a); log('sad', 'saga', [`${r[1]} ${a.n} (${lc(r[2])}) s’éteint${S.inv ? ' de naissance' : ` à ${petAge(a)}`}.`, `${r[1]} ${a.n} (${lc(r[3])}) passes away${S.inv ? ' of birth' : `, aged ${petAge(a)}`}.`], day, a.o === S.activeId); } continue; }
+    if(a.d <= day){ if(!a.x){ a.x = 1; dirty = true; petBye(a); log('sad', 'saga', [`${r[1]} ${a.n} (${lc(r[2])}) s’éteint${S.inv ? ' de naissance' : ` à ${petAge(a)}`}.`, `${r[1]} ${a.n} (${lc(r[3])}) passes away${S.inv ? ' of birth' : `, aged ${petAge(a)}`}.`], day, a.o === S.activeId);
+      if(R.diseases && o && o.death == null && !o.lost && !o.zombie && !mildOn(o, day).some(m => m.dz === 'deprbenigne') && Math.random() < .2){   // 0.3.11c : 20 % de dépression
+        catchMild(o, 'deprbenigne', day, [`mort de ${a.n} (${lc(r[2])})`, `death of ${a.n} (${lc(r[3])})`]); log('sad', 'saga', [`🥀 ${o.first} sombre dans la dépression après la mort de ${a.n} (${lc(r[2])}).`, `🥀 ${o.first} sinks into depression after the death of ${a.n} (${lc(r[3])}).`], day, o.id === S.activeId); } }
+      continue; }
     if(o && o.death == null && !o.zombie && !o.lost) continue;
     const near = o ? S.unions.filter(u => u.a === o.id || u.b === o.id).map(u => P(u.a === o.id ? u.b : u.a)).concat(Object.values(S.people).filter(c => c.parents && c.parents.includes(o.id))) : [], room = p => ok(p) && petsOf(p.id).length < 3, q = near.find(room) || living().find(room);   // 3 animaux au plus
     if(!q){ L.splice(L.indexOf(a), 1); continue; }
@@ -11515,7 +11548,7 @@ document.addEventListener('pointerover', e => {            // 0.3.11b : la date 
   if(e.pointerType !== 'mouse' || !S || !e.target.closest) return;
   const n = e.target.closest('#treeCanvas .node'), old = document.querySelector('#treeCanvas .bday'); if(old){ if(n && old.parentElement === n) return; old.remove(); }
   const p = n && P(+n.dataset.id), b = p && !p.bShow && !p.ageBase, d = p && p.death != null && !p.zombie && !p.dShow; if(!b && !d) return;
-  const el = document.createElement('em'), rb = n.querySelector('.ribs'); el.className = 'bday' + (rb && rb.offsetHeight > 28 ? ' hi' : ''); el.innerHTML = (b ? `<span>${zodIc(p) || '★'} ${esc(fmt(bornD(p)))}</span>` : '') + (d ? `<span>${p.cause && p.cause.vanished ? '⌛' : '✝'} ${esc(fmt(p.death))}</span>` : ''); n.appendChild(el);
+  const el = document.createElement('em'), rb = n.querySelector('.ribs'); el.className = 'bday' + (rb && rb.offsetHeight > 28 ? ' hi' : ''); el.innerHTML = (b ? `<span>★ ${esc(fmt(bornD(p)))}</span>` : '') + (d ? `<span>${p.cause && p.cause.vanished ? '⌛' : '✝'} ${esc(fmt(p.death))}</span>` : ''); n.appendChild(el);
 });
 const petTile = p => { const l = petOn() ? (S.pets || []).filter(a => a.o === p.id && a.b <= S.t).sort((a, b) => b.d - a.d).slice(0, 6) : [];
   return l.length ? `<div class="span2"><dt>${FL('Animaux', 'Pets')}</dt><dd>${l.map(a => `${PET[a.k][1]} ${esc(a.n)} <small>${a.d > S.t ? esc(petAge(a)) : '🕊️'}</small>`).join(' · ')}</dd></div>` : ''; };
@@ -11931,6 +11964,7 @@ function processDay(day){
   }
   for(const p of living()){
     if(p.zombie) continue;                                   // un zombie ne vieillit plus, ne tombe plus malade, ne meurt plus
+    if(S.tenet && S.tenet.fate[p.id] <= day){ die(p, day, {old:true}); continue; }   // 0.3.11c : la vieillesse est inévitable
     if(S.inv && day >= invZero(p)){ die(p, day, {old:true}); continue; }   // 0.3.11a : zéro an
     if(p.onset != null && day >= p.onset) contract(p, day);
     if(p.ill && day >= p.ill.end){
@@ -11998,6 +12032,7 @@ function advance(dt){
     if(S.vs && !S.vs.done) vsDay(d);
     if(blocked() || S.royalEnd || S.zombieLost || vsAiOut()){ S.t = d + .001; break; }
   }
+  tnTick();
 }
 
 /* ================= Mode Versus : une IA joue sa propre famille, en même temps que le joueur ================= */
@@ -12243,6 +12278,133 @@ function aiFollowFocus(){                              // suit le personnage de 
 })();
 addEventListener('resize', () => { if(S && S.vs && !$('#game').hidden) renderAi(); });
 
+/* ================= 0.3.11c : LE MODE TENET, remonter le temps =================
+   S.tenet = {id, max: le jour le plus avancé déjà vécu, fate: {id: jour de sa mort de vieillesse}, off}
+   L'historique TN vit hors de la sauvegarde (mémoire + IndexedDB) : un instantané par mois environ, qui ne garde que ce qui a changé
+   (une personne, un couple ou un réglage = une clé et sa chaîne JSON). Remonter le temps, c'est défaire ces changements un par un. */
+const TN_WARN = 'lignee.tenetwarn.v1', TN_FLAG = 'lignee.tenetdb.v1', TN_KEEP = new Set(['t', 'tenet', 'people', 'unions', 'log', 'speed', 'paused', 'auto', 'noAch', 'rc', 'acc', 'gid']);
+const TN_DAY = 365.2425 * 2 / 4000;                        // on recule deux fois plus vite qu'on n'avance
+let TN = {on: false}, tnDbP = null;
+const tnOn = () => !!(S && S.tenet && !S.tenet.off), reliving = () => !!(S && S.tenet && S.t < S.tenet.max);   // une période déjà vécue ne rapporte plus rien
+const tnCan = () => !!(S && S.people && !$('#game').hidden && !S.over && !(S.fic || S.creative || S.cust || S.vs || S.saga || S.zombie || S.royal || S.money || S.inv));
+const tnFate = p => S.tenet ? S.tenet.fate[p.id] : undefined;
+const tnBtn = () => tnOn() ? `<button class="gel big rewb" data-act="rew"><span>⏪ ${FL('Remonter le temps', 'Rewind time')}</span></button>` : '';
+const tnFact = p => p.death == null && tnFate(p) != null ? `<div class="span2"><dt>${FL('Destin scellé', 'Sealed fate')}</dt><dd>⏳ ${esc(FL(`mort de vieillesse le ${fmt(tnFate(p))}`, `death of old age on ${fmt(tnFate(p))}`))}</dd></div>` : '';
+function tnRow(){
+  const ok = tnCan(), on = tnOn();
+  return `<div class="setrow"><span><b>⏪ ${FL('Mode Tenet', 'Tenet mode')}</b><small>${esc(ok ? on ? FL('Le bouton ⏪ est à côté des vitesses. Succès et records sont coupés pour cette partie.', 'The ⏪ button sits next to the speeds. Achievements and records are off for this game.')
+    : FL('Inverse le cours du temps pour défaire une mort, une naissance ou un mauvais choix.', 'Reverse the flow of time to undo a death, a birth or a bad choice.') : FL('Disponible seulement pendant une partie en mode Normal.', 'Only available during a game in Normal mode.'))}</small></span><button class="gel ${on ? 'lime' : 'ghost'}" data-act="tenet" aria-pressed="${on}" ${ok ? '' : 'disabled'}><span>${on ? FL('Activé', 'On') : FL('Activer', 'Turn on')}</span></button></div>`;
+}
+function openTnWarn(){
+  const li = (e, a, b) => `<li><span>${e}</span><span>${esc(FL(a, b))}</span></li>`;
+  openModal(`<div class="autowarn tnwarn">
+    <span class="aw-ic"><svg viewBox="0 0 24 24"><path d="M11.5 5v14L2 12zM21.5 5v14L12 12z"/></svg></span><h2>${FL('Activer le mode Tenet ?', 'Turn on Tenet mode?')}</h2>
+    <div class="aw-box"><span class="tn-cup">🏆</span><span><b>${FL('Succès et records désactivés', 'Achievements and records disabled')}</b><small>${esc(FL('Pour toute cette partie, même si tu coupes le mode ensuite.', 'For this whole game, even if you turn the mode off later.'))}</small></span></div>
+    <ul>${li('⏪', 'Le temps s’inverse : morts, naissances, mariages, déménagements, tout se défait. Tu peux remonter jusqu’à maintenant, pas avant.', 'Time reverses: deaths, births, weddings, moves, everything is undone. You can go back as far as right now, not before.')}
+      ${li('⏳', 'Une mort de vieillesse est inévitable : son jour est écrit, rien ne le repousse.', 'A death of old age cannot be avoided: its day is written, nothing can delay it.')}
+      ${li('🎲', 'Quand le temps repart, le hasard est relancé : l’histoire peut changer.', 'When time moves on again, chance is rerolled: the story may change.')}
+      ${li('🧬', 'Une période déjà vécue ne rapporte ni Cyn ni XP, et ce que tu as dépensé le reste.', 'Time you have already lived gives no Cyn and no XP, and what you spent stays spent.')}</ul>
+    <label class="aw-check"><input type="checkbox" id="tnNoMore"><span>${t('aw_nomore')}</span></label>
+    <div class="aw-actions"><button class="gel ghost" data-act="awcancel"><span>${t('aw_cancel')}</span></button><button class="gel lime" data-act="tnok"><span>${FL('Activer le mode Tenet', 'Turn on Tenet mode')}</span></button></div></div>`, {locked: true});
+}
+function tnActivate(){                                     // première activation dans cette partie
+  if(!tnCan() || S.tenet) return;
+  S.tenet = {id: Date.now().toString(36), max: 0, fate: {}}; S.noAch = true; store.set(TN_FLAG, '1');
+  tnReset(S.tenet.id); TN.ready = true; if(!blocked()) tnSnap();
+  if(modalOpen) closeModal(true); if(tutoI >= 0) endTuto(); renderControls(); save();
+  tutoWasPaused = S.paused; S.paused = true; renderControls(); tutoKey = 'lignee.tuto.tenet.v1';   // le bouton est montré du doigt
+  document.body.insertAdjacentHTML('beforeend', '<div id="tuto" role="dialog" aria-modal="true"><div class="tuto-hole center" id="tutoHole"></div><div class="tuto-card glass" id="tutoCard"></div></div>');
+  tutoList = [{t: FL('Le bouton ⏪ est ici', 'The ⏪ button is here'), x: FL('Touche-le pour inverser le temps, puis encore une fois pour le laisser repartir. Les vitesses marchent aussi à l’envers, et Pause arrête le temps là où tu es.', 'Tap it to reverse time, then once more to let it flow again. Speeds also work backwards, and Pause stops time right where you are.'), sel: ['#btnRew']}];
+  tutoShow(0);
+}
+/* ---------- l'historique ---------- */
+function tnReset(id){ TN = {on: false, id, ready: false, recs: [], head: new Map(), hist: new Map(), size: 0, saved: 0, cut: false, step: 30}; $('#rwFx').hidden = true; }
+function tnFlat(){                                         // la partie, une chaîne par personne, couple et réglage
+  const f = new Map(), put = (k, o) => { const v = JSON.stringify(o); if(v !== undefined) f.set(k, v); };
+  for(const i in S.people) put('p' + i, S.people[i]); for(const u of S.unions) put('u' + u.id, u); for(const k in S) if(!TN_KEEP.has(k)) put('k' + k, S[k]);
+  return f;
+}
+function tnAdd(r){ TN.recs.push(r); for(const k in r.d){ const v = r.d[k]; if(!TN.hist.has(k)) TN.hist.set(k, []); TN.hist.get(k).push(v); if(v == null) TN.head.delete(k); else { TN.head.set(k, v); TN.size += v.length; } } }
+function tnSnap(){
+  const a = performance.now(), f = tnFlat(), d = {}, L = TN.recs;
+  for(const [k, v] of f) if(TN.head.get(k) !== v) d[k] = v; for(const k of TN.head.keys()) if(!f.has(k)) d[k] = null;
+  tnAdd({s: L.length ? L[L.length - 1].s + 1 : 1, t: S.t, d});
+  if(TN.size > (matchMedia('(max-width:900px)').matches ? 24e6 : 60e6)) tnThin();
+  TN.step = Math.min(180, 30 * Math.max(1, Math.round((performance.now() - a) / 6)));   // très grande famille : des instantanés plus espacés
+}
+function tnThin(){                                         // trop lourd : la moitié la plus ancienne perd un instantané sur deux (le tout premier reste)
+  const L = TN.recs, h = L.length >> 1, out = [L[0]]; if(h < 3){ return; }
+  for(let i = 1; i < h; i += 2) out.push(i + 1 < h ? {s: L[i + 1].s, t: L[i + 1].t, d: Object.assign({}, L[i].d, L[i + 1].d)} : L[i]);
+  const R0 = out.concat(L.slice(h)); Object.assign(TN, {recs: [], head: new Map(), hist: new Map(), size: 0, saved: 0, cut: true}); R0.forEach(tnAdd);
+}
+function tnPut(ch){                                        // remet ces clés dans la partie
+  let U = null;
+  for(const [k, v] of ch){ const i = k.slice(1), o = v == null ? undefined : JSON.parse(v);
+    if(k[0] === 'p'){ if(o) S.people[i] = o; else delete S.people[i]; }
+    else if(k[0] === 'u'){ if(!U) U = Object.fromEntries(S.unions.map(u => [u.id, u])); if(o) U[i] = o; else delete U[i]; }
+    else if(o === undefined) delete S[i]; else S[i] = o; }
+  if(U) S.unions = Object.values(U);                       // les numéros croissent avec le temps : l'ordre d'origine
+  if(ch.size) dirty = true;
+}
+function tnTick(){ if(S.tenet && TN.ready && !blocked() && (!TN.recs.length || S.t >= TN.recs[TN.recs.length - 1].t + TN.step)) tnSnap(); }
+/* ---------- la garder d'une session à l'autre ---------- */
+function tnDb(fn){                                         // sans IndexedDB (navigation privée) : l'historique tient le temps de la session
+  if(!tnDbP) tnDbP = new Promise((ok, no) => { const r = indexedDB.open('cyngenetic-tenet', 1); r.onupgradeneeded = () => r.result.createObjectStore('h'); r.onsuccess = () => ok(r.result); r.onerror = r.onblocked = () => no(r.error); });
+  return tnDbP.then(db => new Promise((ok, no) => { const tx = db.transaction('h', 'readwrite'), q = fn(tx.objectStore('h')); tx.oncomplete = () => ok(q && q.result); tx.onerror = tx.onabort = () => no(tx.error); }));
+}
+function tnSave(){
+  if(!S || !S.tenet || !TN.ready || TN.nodb || TN.id !== S.tenet.id) return;
+  const T = TN, id = T.id, from = T.saved, cut = T.cut, L = T.recs.filter(r => r.s > from); if(!L.length && !cut) return;
+  if(L.length) T.saved = L[L.length - 1].s; T.cut = false;
+  tnDb(o => { if(cut) o.delete(IDBKeyRange.bound([id, from + 1], [id, Infinity])); L.forEach(r => o.put(r, [id, r.s])); }).catch(() => { T.nodb = true; });
+}
+function tnEnter(){                                        // une partie s'ouvre : retrouver son historique, oublier celui des autres
+  const id = S.tenet && S.tenet.id; tnReset(id); if(S.fic || S.creative) return;   // ces modes ont leur propre sauvegarde : l'historique de la partie normale attend
+  if(!id){ if(store.get(TN_FLAG)){ store.del(TN_FLAG); tnDb(o => o.clear()).catch(() => {}); } return; }
+  const T = TN, go = L => { if(TN !== T) return; const ok = L.length && L[0].s === 1 ? L.filter(r => r.t <= S.t) : []; ok.forEach(tnAdd); T.ready = true; T.saved = ok.length ? ok[ok.length - 1].s : 0; T.cut = ok.length < L.length; tnTick(); };
+  tnDb(o => { o.delete(IDBKeyRange.upperBound([id], true)); o.delete(IDBKeyRange.lowerBound([id, []], true)); return o.getAll(IDBKeyRange.bound([id, 0], [id, Infinity])); }).then(L => go(L || [])).catch(() => { T.nodb = true; go([]); });
+}
+/* ---------- à l'envers ---------- */
+function tnGo(){
+  if(!tnOn() || TN.on || REAP || S.ttFF || pastAnim || evAnim) return;
+  const L = TN.recs; if(!TN.ready || !L.length || S.t - L[0].t < 5){ sfx.refuse(); toastAcc(FL('⏪ Laisse d’abord passer un peu de temps.', '⏪ Let some time go by first.')); return; }
+  if(TPICK) tpEnd(); if(modalOpen) closeModal(true);
+  const all = Object.values(S.people); S.tenet.max = Math.max(S.tenet.max, S.t); S.tenet.used = 1;
+  S.over = false; S.paused = false; pendingFx.length = 0; pendingAst.length = 0; PBYE.clear(); cynFx.clear(); followActive = true;
+  Object.assign(TN, {on: true, sync: true, dead: all.filter(p => p.death != null).map(p => p.id), born: all.filter(p => p.blood).map(p => [p.id, p.birth])});
+  $('#rwFx').hidden = false; sfx.note(2200, 0, 1.1, {to: 130, glide: 1, vol: .06, type: 'triangle'}); sfx.note(1100, .05, 1, {to: 65, glide: .95, vol: .05}); renderControls();
+}
+function tnStep(dt){
+  const L = TN.recs, ch = new Map(); let T = S.t - dt * S.speed * TN_DAY;
+  if(TN.sync){ TN.sync = false; const f = tnFlat(); for(const [k, v] of TN.head) if(f.get(k) !== v) ch.set(k, v); for(const k of f.keys()) if(!TN.head.has(k)) ch.set(k, null); }   // ce qui a changé depuis le dernier instantané
+  while(L.length > 1 && L[L.length - 1].t > T){ const r = L.pop(); TN.cut = true;
+    for(const k in r.d){ const h = TN.hist.get(k), x = h.pop(); if(x != null) TN.size -= x.length; const v = h.length ? h[h.length - 1] : null; ch.set(k, v); if(v == null) TN.head.delete(k); else TN.head.set(k, v); } }
+  TN.saved = Math.min(TN.saved, L[L.length - 1].s);
+  const end = T <= L[0].t; if(end) T = L[0].t;
+  tnPut(ch); S.t = T; const n = S.log.length; if(n && S.log[n - 1].d > T) S.log = S.log.filter(e => e.d <= T);
+  if(end) tnStop(true);
+}
+function tnStop(end){                                      // le temps repart : ce qui n'était pas encore écrit est relancé, sauf la vieillesse
+  if(!TN.on) return; TN.on = false; $('#rwFx').hidden = true; const day = today(), F = S.tenet.fate, soon = n => rnd(0, n);
+  for(const i in F) if(!S.people[i]) delete F[i];           // pas encore né : son destin non plus
+  for(const p of living()){
+    p.onset = null; p.onsetAddict = false; if(p.murderAt != null){ p.murderAt = null; p.murderBy = null; }
+    if(p.deathAt != null && (p.warDeath || p.milDeath)){ p.deathAt = null; p.warDeath = false; p.milDeath = false; }
+    if(p.triDeath != null) p.triDeath += soon(3650); if(p.doomAt != null) p.doomAt += soon(3650);
+    const r = p.ill && !reaped(p) && DZ[p.ill.dz]; if(r) p.ill.cure = Math.random() < r[8];
+  }
+  for(const u of S.unions){ if(u.end != null) continue; if(u.preg && u.preg.miss != null) u.preg.miss = null;
+    if(u.plan) for(const k of ['next', 'leaveAt', 'marryAt', 'at']) if(u.plan[k] > day) u.plan[k] += soon(400); }
+  const back = TN.dead.filter(i => S.people[i] && S.people[i].death == null), gone = TN.born.filter(([i, b]) => b > S.t && !S.people[i]).length, old = back.filter(i => F[i] != null).map(i => P(i).first).filter(Boolean);
+  const pl = (n, a, b) => `${n} ${n > 1 ? b : a}`;
+  const b0 = [back.length && pl(back.length, 'mort', 'morts'), gone && pl(gone, 'naissance', 'naissances')].filter(Boolean), b1 = [back.length && pl(back.length, 'death', 'deaths'), gone && pl(gone, 'birth', 'births')].filter(Boolean), one = back.length + gone === 1;
+  const nm3 = old.slice(0, 3).join(', ') + (old.length > 3 ? '…' : '');
+  log('info', 'saga', [`⏪ Le temps est remonté jusqu’au ${fmt(S.t)}${b0.length ? ` : ${b0.join(' et ')} ${one ? 'effacée' : 'effacées'}` : ''}.${old.length ? ` Destin scellé (vieillesse) : ${nm3}.` : ''}${end ? ' Impossible d’aller plus loin : le mode Tenet a commencé ici.' : ''}`,
+    `⏪ Time went back to ${fmt(S.t)}${b1.length ? `: ${b1.join(' and ')} undone` : ''}.${old.length ? ` Sealed fate (old age): ${nm3}.` : ''}${end ? ' You cannot go any further: Tenet mode started here.' : ''}`], day, true);
+  if(end) S.paused = true; seenLog = Math.min(seenLog, S.log.length); lastDecade = null; dirty = true;
+  sfx.note(130, 0, .5, {to: 1200, glide: .45, vol: .06, type: 'triangle'}); renderControls(); save();
+}
+
 /* ================= Boucle ================= */
 let lastTick = performance.now(), pointerHeld = false, musicTick = 0, renderGap = 180;
 setInterval(() => {                                // musique du criminel tant qu'un criminel révélé est libre (en prison, il n'est plus un danger)
@@ -12259,6 +12421,11 @@ setInterval(() => {
   if(S.ttFF){                                         // 0.2.0a : voyage dans le temps en cours
     if(S.over){ S.familyAuto = S.ttFF.fam; S.ttFF = null; ttFx(true); }
     else { ttStep(); updateClock(); return; }
+  }
+  if(TN.on){                                           // 0.3.11c : le temps recule, rien d'autre n'arrive
+    if(modalOpen || TPICK) TN.sync = true; else if(tutoI < 0) tnStep(dt); updateClock();
+    if(dirty && !pointerHeld && now - lastRender > renderGap){ const a = performance.now(); render(); renderGap = Math.min(1500, Math.max(180, (performance.now() - a) * 6)); lastRender = now; }
+    return;
   }
   if(REAP){ reapTick(); updateClock(); return; }       // 0.3.10a : la Faucheuse est là, elle seule fait avancer le temps
   if(!S.paused && !modalOpen && !TPICK && !S.over && !blocked() && !ACCLV){ if(feastDue()){ reapStart(); return; } advance(dt); }
@@ -12986,7 +13153,7 @@ function updateClock(){
   lastYear = yb;
   renderDecade(y);
   const r = $('#rate'), paused = S.paused || modalOpen;
-  r.textContent = paused ? t('paused') : S.fic ? ficRate() : t('rate', 4/S.speed);
+  r.textContent = paused ? t('paused') : S.fic ? ficRate() : TN.on ? '⏪ ' + t('rate', 2/S.speed) : t('rate', 4/S.speed);
   r.classList.toggle('paused', paused);
   const f = document.getElementById('pregFill');
   if(f){ const u = currentUnion(S.activeId); if(u && u.preg) f.style.width = Math.min(100, (S.t-u.preg.start)/(u.preg.due-u.preg.start)*100).toFixed(1)+'%'; }
@@ -13097,7 +13264,7 @@ function nodeHTML(p, x, y){
     ${you && rib ? `<span class="ribs">${you}${rib}</span>` : you + rib}${p.id === S.activeId && !VSH ? accFxHTML() : ''}${sparkles}${!p.ill && p.death==null && mildOn(p).length ? `<em class="rib sick">${t('sick_rib', p)}</em>` : ''}${dazedOn(p) ? `<em class="rib dazed">${t('dazed_rib', p)}</em>` : ''}${p.race ? `<em class="rib race" title="${esc(p.race)}">🐾 ${esc(p.race)}</em>` : ''}
     ${FEUD_IDS.has(p.id) ? `<i class="feudb" title="${esc(FL('Brouille en cours', 'Ongoing feud'))}">${sgIcon(p.id)}</i>` : ''}${p.sgAt != null && S.t - p.sgAt < 730 ? `<i class="feudb new" title="${esc(FL('Nouvelle branche', 'New branch'))}">🌿</i>` : ''}${isKing || isHeir ? `<i class="crownfx ${isHeir ? 'small' : ''}">${CROWN_SVG}</i>` : ''}
     <span class="n-top"><span class="orbw">${gyroHTML(p)}${orb(p)}${nodeBadges(p)}</span><span class="nt"><b class="${rtt ? 'tt' : ''}"${CL >= 3 ? ` data-g="${esc(p.first||'…')}"` : ''}>${rtt ? `<small class="rtt">${esc(rtt.replace(' consort', ''))}</small>` : ''}${esc(p.first||'…')}</b><span${CL >= 3 ? ` data-g="${esc(p.last)}"` : ''}>${esc(p.last)}</span></span></span>
-    <span class="n-life"><span>${years}${years && zodIc(p)}</span><b>${ageL}</b></span>
+    <span class="n-life"><span>${years}</span><b>${ageL}</b></span>
     <span class="n-city">${icon('pin')}<span>${esc(cityLine(p))}</span></span>
     <span class="n-band${p.work && ((p.work.s === 'job' && LEGS.j.has(p.work.job)) || (p.work.s === 'retired' && p.work.leg)) ? ' lgband' : ''}" title="${esc(bandTxt(p))}">${esc(bandTxt(p))}${p.death == null && (p.trip || (p.work && p.work.s === 'travel')) && FLAGS[(p.trip || p.work).ctry] ? `<span class="bflag">${FLAGS[(p.trip || p.work).ctry]}</span>` : ''}</span>${jail ? '<i class="bars"></i>' : ''}
     ${cu && p.sex==='F' ? `<span class="badge">${ICON_BABY}</span>` : ''}${petChip(p)}</button>`;
@@ -13301,7 +13468,7 @@ function statusOf(p){
   if(ended && ended.endReason==='divorce') return t('st_divorced', p);
   return t('st_single');
 }
-const mildTile = p => { const on = p.death == null ? mildOn(p) : []; return on.length ? `<div class="span2 pinkf"><dt>${t('f_mild')}</dt><dd>${esc(on.map(m => `${mildName(m.dz)} (${t('until_y', yearOf(m.end))})`).join(' · '))}</dd></div>` : ''; };
+const mildTile = p => { const on = p.death == null ? mildOn(p) : []; return on.length ? `<div class="span2 pinkf"><dt>${t('f_mild')}</dt><dd>${esc(on.map(m => `${mildName(m.dz)} (${t('until_y', yearOf(m.end))})${m.why ? FL(' : ', ': ') + FL(...m.why) : ''}`).join(' · '))}</dd></div>` : ''; };
 function riskTile(p, short){
   if(S && S.creative && !p.ill && !p.zombie) return '';   // 0.2.6b : mode libre, personne ne meurt tout seul
   if(p.zombie) return `<div class="span2 zf"><dt>${t('f_status')}</dt><dd>☣ ${esc(t('zombie_since', p, yearOf(p.zombie.at)))}</dd></div>`;
@@ -13365,10 +13532,11 @@ function renderControls(){
   b.setAttribute('aria-label', t(S.paused ? 'play' : 'pause'));
   b.classList.toggle('lime', S.paused);
   if(S.vs && S.speed > 2) S.speed = 2;                // Versus : vitesse ×4 interdite
-  $$('#speeds button').forEach(x => { x.hidden = !!S.vs && +x.dataset.v > 2; x.setAttribute('aria-pressed', String(+x.dataset.v === S.speed)); });
+  { const rb = $('#btnRew'), l = TN.on ? FL('Laisser repartir le temps', 'Let time flow again') : FL('Remonter le temps', 'Rewind time'); rb.hidden = !tnOn(); rb.title = l; rb.setAttribute('aria-label', l); rb.setAttribute('aria-pressed', String(TN.on)); rb.classList.toggle('new', !!S.tenet && !S.tenet.used); }   // 0.3.11c
+  $$('#speeds [data-v]').forEach(x => { x.hidden = !!S.vs && +x.dataset.v > 2; x.setAttribute('aria-pressed', String(+x.dataset.v === S.speed)); });
   $('#speeds').setAttribute('aria-label', t('speed'));
-  $$('#speeds button')[0].textContent = LANG!=='en' ? '×0,25' : '×0.25';
-  $$('#speeds button')[1].textContent = LANG!=='en' ? '×0,5' : '×0.5';
+  $$('#speeds [data-v]')[0].textContent = LANG!=='en' ? '×0,25' : '×0.25';
+  $$('#speeds [data-v]')[1].textContent = LANG!=='en' ? '×0,5' : '×0.5';
   { const qb = $('.abandb'); if(qb) qb.hidden = !!(S.over || S.creative); }   // 0.3.8a
   const ab = $('#btnAuto');
   ab.innerHTML = `${icon('robot')}<span>${t('auto')}</span>`;
@@ -15153,8 +15321,8 @@ function openFiche0(id, extra){
   const p = P(id), me = active(), u = currentUnion(me.id), isPartner = u && u.b===p.id, isMe = p.id===me.id;
   const a = age(p);
   let sub = '';
-  if(p.death!=null) sub = `${esc(bornLine(p))}<br>${esc(p.dShow === 'unk' ? t('died_unk', p, causeText(p)) : t('died_on', p, fmt(p.death), causeText(p)))}`;
-  else sub = esc(t('city_alive', p, cityName(p.birthCity), cityName(p.city))) + ' · ' + esc(p.bShow === 'unk' ? t('bdate_unk') : p.ageBase ? t('year_around', bigN(yearOf(p.ageBase.at) - p.ageBase.a)) : fmt(bornD(p)));
+  if(p.death!=null) sub = `${esc(bornLine(p)).replace(esc(fmt(bornD(p))), m => m + zodIc(p))}<br>${esc(p.dShow === 'unk' ? t('died_unk', p, causeText(p)) : t('died_on', p, fmt(p.death), causeText(p)))}`;
+  else sub = esc(t('city_alive', p, cityName(p.birthCity), cityName(p.city))) + ' · ' + esc(p.bShow === 'unk' ? t('bdate_unk') : p.ageBase ? t('year_around', bigN(yearOf(p.ageBase.at) - p.ageBase.a)) : fmt(bornD(p))) + zodIc(p);
   if(p.lost) sub += `<br><span class="ttline">${esc(t('fiche_lost', p, yearOf(p.lost.at), yearOf(p.lost.back)))}</span>`;
   else if(p.tt){ const parts = []; if(p.tt.n) parts.push(t('fiche_tt', p.tt.n, p.tt.tot)); if(p.tt.past) parts.push(t('fiche_ttp', p.tt.past));
     if(parts.length) sub += `<br><span class="ttline">${esc(parts.join(' · '))}</span>`; }
@@ -15208,7 +15376,7 @@ function openFiche0(id, extra){
   openModal(`<div class="who">${orbEd(p)}<div><div class="eyebrow">${eyebrow}</div><h2${p.egg === 'ryp' ? ' class="ryptxt"' : ''}>${corLvl(p) ? `<span class="cname cor c${corLvl(p)}" data-g="${esc(nm(p))}" style="${corVars(p, corLvl(p)).slice(1)}">${esc(nm(p))}</span>` : esc(nm(p))}<button class="pen" data-act="rename" data-id="${p.id}" aria-label="${esc(t('rename', p.first))}" title="${esc(t('rename', p.first))}">${icon('pencil')}</button></h2>${p.maiden ? `<p class="maiden">${esc(t('maiden_line', p.maiden))}</p>` : ''}<p>${sub}</p></div></div>
     <dl class="facts">
       <div><dt>${t('f_age')}</dt><dd>${ageTx(p, a)}${leapTxt(p)}</dd></div>
-      ${p.death!=null ? `<div><dt>${t('f_status')}</dt><dd>${p.cause && p.cause.vanished ? t('vanished_short', p) : t('deceased', p)}</dd></div>` : riskTile(p, true) + mildTile(p)}
+      ${p.death!=null ? `<div><dt>${t('f_status')}</dt><dd>${p.cause && p.cause.vanished ? t('vanished_short', p) : t('deceased', p)}</dd></div>` : riskTile(p, true) + mildTile(p) + tnFact(p)}
       <div class="span2 ${p.star?'goldf':''}"><dt>${t('f_activity')}</dt><dd>${esc(activity(p, true))}</dd></div>
       ${petTile(p)}${vowTile(p)}${sagaTile(p)}${raceTile(p)}${eggTile(p)}${moneyTile(p)}${milTile(p)}${legTile(p)}${dazeTile(p)}${condTile(p)}${intTile(p)}${atoutTile(p)}${atoutTile2(p)}${atoutTile3(p)}${immTile(p)}${reignTile(p)}${S.zombie && !p.zombie && p.death == null && zProtected(p) ? `<div class="span2 imf"><dt>${t('f_vaccin')}</dt><dd>${icon('pill')}<span>${esc(zProtTxt(p))}</span></dd></div>` : ''}
       ${fame}${crime}${deadCity}
@@ -15245,7 +15413,7 @@ function openHeir(){
   openModal(`<div class="who">${orb(d,'xl')}<div><div class="eyebrow">${fmt(d.death)}</div><h2>${esc(t('left_us', d.first))}</h2>
       <p>${esc(S.fic ? ficDeathTxt(d) : t('death_sentence', d, age(d)))}</p>${d.reignStart != null ? `<p class="reignline">${esc(reignTxt(d))}</p>` : ''}</div></div>
     <p style="margin:0"><b>${t('who_next')}</b></p><p class="hint">${esc(t('heir_tree_hint', heirs.length))}</p>${d.wl && d.wl.done && P(d.wl.to) && P(d.wl.to).death == null ? `<p class="hint">📜 ${esc(FL(`Ton testament désigne ${nm(P(d.wl.to))}.`, `Your will names ${nm(P(d.wl.to))}.`))}</p>` : ''}
-    <div class="m-actions heirtree"><button class="gel lime big" data-act="heirtree"><span>${t('heir_pick')}</span></button></div>`, {locked:true, sound:false});
+    <div class="m-actions heirtree"><button class="gel lime big" data-act="heirtree"><span>${t('heir_pick')}</span></button>${tnBtn()}</div>`, {locked:true, sound:false});
 }
 function gameOver(d, royal){
   try{ accEv('end', Object.values(S.people).filter(p => p.blood).reduce((m, p) => Math.max(m, genOf(p)), 1)); }catch(e){}
@@ -15253,7 +15421,7 @@ function gameOver(d, royal){
   const f = P(S.founderId);
   endModal(`<div class="m-head"><div class="eyebrow">${fmt(S.t)}</div><h2>${esc(royal === 'inv' ? FL('L’an 1000 : terminus !', 'The year 1000: end of the line!') : royal === 'money' ? t('over_money_title') : royal === 'zombie' ? t('over_zombie_title') : royal ? t('over_royal_title', familyName(f)) : t('over_title', familyName(f)))}</h2>
       <p>${esc(royal === 'inv' ? FL(`La famille ${familyName(f)} a remonté ${Math.abs(yearOf(S.t) - S.startYear)} ans d’histoire. Impossible de reculer davantage : c’est la fin, pour de bon.`, `The ${familyName(f)} family has rewound ${Math.abs(yearOf(S.t) - S.startYear)} years of history. There is no going further back: this is the end, for good.`) : royal === 'money' ? t('over_money_txt', familyName(f), yearOf(S.t)) : royal === 'zombie' ? t('over_zombie_txt', familyName(f), yearOf(S.t)) : royal ? t('over_royal_txt', d) : t('over_txt', d, f, S.startYear))}</p>${vsLost ? `<p class="vsres lose">${t('vs_over_lose')}</p>` : ''}<p class="endnote">${t('end_note_over')}</p></div>${recapHTML(royal === 'inv' ? 'win' : 'lose')}
-    <div class="m-actions"><button class="gel lime big" data-act="newgame"><span>${t('new_line')}</span></button></div>`, {locked:true, sound:false});
+    <div class="m-actions"><button class="gel lime big" data-act="newgame"><span>${t('new_line')}</span></button>${tnBtn()}</div>`, {locked:true, sound:false});
 }
 function open2100(){
   if(S.vs && !S.vs.done){ openVsEnd('2100'); return; }      // Versus : le résultat du duel
@@ -16042,6 +16210,7 @@ function openSettings(re){
     ${sw('data-set','events',SET.events,t('set_events'),t('set_events_hint'))}
     ${sw('data-set','pets',SET.pets,FL('Les animaux', 'Pets'),esc(FL('Adoptions et animaux dans l’arbre, dans tous les modes sauf Fictif.', 'Adoptions and pets in the tree, in every mode except Fictional.')))}
     <div class="setrow"><span><b>${esc(t('r_legal'))}</b><small>${esc(FL('16, 18 ou 21 ans. Compte pour les prochaines parties, et pour celle en cours en mode Normal, Saga, Royal, Zombie ou Argent.', '16, 18 or 21. Applies to your next games, and to the current one in Normal, Saga, Royal, Zombie or Money mode.'))}</small></span><div class="pills" role="group">${[16, 18, 21].map(v => `<button data-act="setleg" data-v="${v}" aria-pressed="${(legNow() ? R.legal : legalSet()) === v}">${v}</button>`).join('')}</div></div>
+    ${tnRow()}
     ${sw('data-set','map',SET.map,t('set_map'),t('set_map_hint'))}
     ${sw('data-set','regnal',SET.regnal,t('set_regnal'),t('set_regnal_hint'))}
     <div class="setrow"><span><b>🛠️ ${FL('Métiers sur mesure', 'Custom jobs')}</b><small>${esc(cjMax() ? FL(`${cjLive().length} / ${cjMax()} métiers créés, utilisés dans toutes tes parties.`, `${cjLive().length} / ${cjMax()} jobs created, used in all your games.`) : FL(`Se débloque au niveau ${CJ_LV} du compte.`, `Unlocks at account level ${CJ_LV}.`))}</small></span><button class="gel ghost" data-act="cjopen" ${cjMax() ? '' : 'disabled'}><span>${FL('Gérer', 'Manage')}</span></button></div>
@@ -16162,6 +16331,7 @@ function desktopPresence(){
   else if(S.creative) state = L3('Mode libre', 'Free mode', 'Freier Modus', 'Modo libre') + ` · ${gens} ${gn(gens)}`;   // 0.2.6a
   else if(S.inv) state = L3('Mode Inversé', 'Reversed mode', 'Umgekehrter Modus', 'Modo Invertido') + ` · ${gens} ${gn(gens)}`;   // 0.3.11b
   else if(S.cust) state = L3('Partie personnalisée', 'Custom game', 'Eigenes Spiel', 'Partida personalizada') + ` · ${gens} ${gn(gens)}`;
+  else if(tnOn()) state = `⏪ ${L3('Mode Tenet', 'Tenet mode', 'Tenet-Modus', 'Modo Tenet')} · ${gens} ${gn(gens)}`;   // 0.3.11c
   else state = `${gens} ${gn(gens)} · ${fam.length} ${L3('en vie', 'alive', 'am Leben', 'con vida')}`;
   return {details, state};
 }
@@ -19543,7 +19713,7 @@ function accInit(){                                         // la première fois
   accSave();
   if(x > 0){ ACC.welcome = 1; accGain(x, true); }
 }
-const accOK = () => !VSH && !window.__wiping && !(S && (S.headless || S.creative));
+const accOK = () => !VSH && !window.__wiping && !(S && (S.headless || S.creative)) && !reliving();
 const accMode = () => !S ? '' : S.vs ? 'vs' : S.fic ? 'fic' : S.inv ? 'inv' : S.zombie ? 'zombie' : S.money ? 'money' : royalOn() ? 'royal' : 'normal';
 function accGameInit(){                                     // les compteurs de la partie en cours (gardés dans la sauvegarde)
   if(!ACC_READY || !S || S.acc || !S.people) return; let g = 1;
@@ -19563,6 +19733,7 @@ function accGain(x, silent){
   if(L1 > L0 || s1 > s0){ ACC_LQ.push({from: L0, to: L1, rws, stars: s1 > s0 ? s1 : 0, welcome: !!ACC.welcome}); delete ACC.welcome; accSave(); }
 }
 function accEv(type, v){                                    // un évènement du jeu : de l'XP et/ou la progression d'un défi
+  if(reliving()) return;                                    // 0.3.11c : mode Tenet, déjà vécu
   achEv(type, v);                                           // 0.3.6a : les succès des mondes
   if(!ACC_READY || !accOK()) return; accGameInit();
   const A = S && S.acc; let x = 0;
@@ -20042,7 +20213,7 @@ Object.assign(TX.en, {
 const ficDeathTxt = p => FL(`${nm(p)} est ${gx(p, 'mort', 'morte')} ${lc(p.cause && p.cause.custom || '')}, à ${tA(age(p))}.`, `${nm(p)} died ${lc(p.cause && p.cause.custom || '')}, aged ${age(p)}.`);
 
 const ACT = {
-  pause(){ S.paused = !S.paused; if(S.creative && !S.paused){ ctStop(); if(S.cView != null){ S.cView = null; dirty = true; render(); } } renderControls(); },   // 0.2.6a : le temps repart du présent
+  pause(){ if(TN.on){ tnStop(); S.paused = true; renderControls(); return; } S.paused = !S.paused; if(S.creative && !S.paused){ ctStop(); if(S.cView != null){ S.cView = null; dirty = true; render(); } } renderControls(); },   // 0.2.6a : le temps repart du présent
   ctplay(){ if(S && S.creative) ctPlay(); },
   ctreset(){ if(!S || !S.creative) return; ctStop(); ctSet(0, true); },
   cdate(){ if(S && S.creative) openCDate(); },
@@ -20391,6 +20562,9 @@ const ACT = {
   mapzoom(d){ const v = +d.v; if(v === 0){ mz = {z:1, x:0, y:0}; applyMapZoom(); } else setMapZoom(mz.z * (v > 0 ? 1.5 : 1/1.5)); },
   auto(){ if(!S.auto && !store.get(AUTOWARN_KEY)) return openAutoWarn(); toggleAuto(); },
   awcancel(){ closeModal(true); },
+  tenet(){ if(!tnCan()) return; if(S.tenet){ if(TN.on) tnStop(); S.tenet.off = !S.tenet.off; renderControls(); save(); openSettings(true); } else if(store.get(TN_WARN)) tnActivate(); else openTnWarn(); },   // 0.3.11c
+  tnok(){ if($('#tnNoMore') && $('#tnNoMore').checked) store.set(TN_WARN, '1'); closeModal(true); tnActivate(); },
+  rew(){ if(TN.on) tnStop(); else tnGo(); },
   autook(){ if($('#autoNoMore') && $('#autoNoMore').checked) store.set(AUTOWARN_KEY, '1'); closeModal(true); if(!S.auto) toggleAuto(); },
   reigns(){ openReigns(); },
   zoom(d){ const v = +d.v; if(v === 0) fitZoom(); else setZoom(zoom * (v > 0 ? 1.25 : 0.8)); },
@@ -20721,6 +20895,7 @@ function showSetup(){
 function enterGame(){
   applyCountry(S.country || 'fr');                        // chaque partie garde son pays
   custApply();                                              // 0.3.5a : les règles de la partie (ou celles par défaut)
+  tnEnter();                                                // 0.3.11c
   $('#setup').hidden = true; $('#game').hidden = false;
   S.nameQueue = S.nameQueue || []; S.cView = null; if(S.creative) S.end2100 = 2;
   if(!S.ttFF) ttFx(true);                                   // 0.2.0a : pas d'écran de voyage resté d'une autre partie
@@ -20799,7 +20974,7 @@ function tutoShow(i){
   if(!live && modalOpen) closeModal(true);            // fin de la partie « à toi de jouer » : on referme la fiche
   $('#tuto').classList.toggle('live', live);
   if(st.enter) st.enter();
-  $('#tutoCard').innerHTML = `<div class="eyebrow">${i + 1} / ${tutoList.length}${live ? ` · <b class="tuto-try">${t('tuto_try')}</b>` : ''}</div><h3>${esc(st.t)}</h3><p>${esc(st.x)}</p>
+  $('#tutoCard').innerHTML = `<div class="eyebrow">${tutoList.length > 1 ? `${i + 1} / ${tutoList.length}` : FL('Nouveau', 'New')}${live ? ` · <b class="tuto-try">${t('tuto_try')}</b>` : ''}</div><h3>${esc(st.t)}</h3><p>${esc(st.x)}</p>
     <div class="tuto-btns">${last ? '<span></span>' : `<button class="gel ghost" data-act="tskip"><span>${t('tuto_skip')}</span></button>`}
       <span>${i && !live ? `<button class="gel ghost" data-act="tprev"><span>${t('tuto_prev')}</span></button>` : ''}${live ? ''
         : `<button class="gel lime" data-act="tnext"><span>${t(last ? 'tuto_end' : 'tuto_next')}</span></button>`}</span></div>`;
