@@ -8,6 +8,7 @@ Jouer : https://azeleonze.github.io/cyngenetic/
 - Mode Tenet : les morts de vieillesse sont inévitables, leur jour est écrit et rien ne le repousse. Une période déjà vécue ne rapporte ni Cyn ni XP, et les succès et records sont coupés pour toute la partie.
 - Mode Tenet : on peut aussi remonter le temps au moment de choisir un héritier, ou quand la lignée s’éteint. L’historique est gardé d’une session à l’autre.
 - La mort d’un animal peut plonger la personne qui s’en occupait dans la dépression (20 % de risque).
+- Le deuil existe maintenant dans tous les modes, sauf Fictif et libre. Risque de dépression : 86 % à la mort d’un enfant, 80 % pour un parent (40 % une fois majeur), 35 % pour un frère ou une sœur, 26 % pour un grand-parent.
 - La raison d’une dépression est maintenant écrite sur la fiche : la mort d’un animal, d’un parent, un rêve abandonné…
 - Le signe astrologique est maintenant sur la fiche, juste après la date de naissance. Il n’encombre plus les bulles de l’arbre.
 - Correction : l’icône de grossesse passait derrière le cadre des bulles.

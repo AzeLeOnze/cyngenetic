@@ -3881,6 +3881,7 @@ const PATCHNOTES = [
        'Mode Tenet : les morts de vieillesse sont inévitables, leur jour est écrit et rien ne le repousse. Une période déjà vécue ne rapporte ni Cyn ni XP, et les succès et records sont coupés pour toute la partie.',
        'Mode Tenet : on peut aussi remonter le temps au moment de choisir un héritier, ou quand la lignée s’éteint. L’historique est gardé d’une session à l’autre.',
        'La mort d’un animal peut plonger la personne qui s’en occupait dans la dépression (20 % de risque).',
+       'Le deuil existe maintenant dans tous les modes, sauf Fictif et libre. Risque de dépression : 86 % à la mort d’un enfant, 80 % pour un parent (40 % une fois majeur), 35 % pour un frère ou une sœur, 26 % pour un grand-parent.',
        'La raison d’une dépression est maintenant écrite sur la fiche : la mort d’un animal, d’un parent, un rêve abandonné…',
        'Le signe astrologique est maintenant sur la fiche, juste après la date de naissance. Il n’encombre plus les bulles de l’arbre.',
        'Correction : l’icône de grossesse passait derrière le cadre des bulles.',
@@ -3889,6 +3890,7 @@ const PATCHNOTES = [
        'Tenet mode: deaths of old age cannot be avoided: their day is written and nothing can delay it. Time already lived gives no Cyn and no XP, and achievements and records are off for the whole game.',
        'Tenet mode: you can also rewind when choosing an heir, or when the line dies out. The history is kept from one session to the next.',
        'The death of a pet can plunge the person who looked after it into depression (20% risk).',
+       'Grief now exists in every mode except Fictional and free mode. Risk of depression: 86% at the death of a child, 80% for a parent (40% once of age), 35% for a brother or sister, 26% for a grandparent.',
        'The reason for a depression is now written on the profile: the death of a pet, of a parent, a dream given up…',
        'The star sign is now on the profile, right after the date of birth. It no longer clutters the tree’s bubbles.',
        'Fix: the pregnancy icon was hidden behind the bubble frame.',
@@ -9039,7 +9041,7 @@ function die(p, day, cause){
   else if(cause.legend) log('death','death_legend',[p.id], day);
   else log('death','death_dz',[p.id, cause.dz, A], day);
   sfx.death(); willRun(p, day);                          // 0.3.11a : le testament
-  if(S.saga && !VSH && !S.headless){ sagaGrief(p, day); if(cause.murder) sagaCops(P(cause.murder), day); }   // 0.3.10a
+  grief(p, day); if(S.saga && !VSH && !S.headless && cause.murder) sagaCops(P(cause.murder), day);   // 0.3.10a
 }
 
 /* ================= Mode auto ================= */
@@ -11207,13 +11209,21 @@ function sagaFinder(s, day){                                // qui découvre la 
   const near = sgKids(s.id).filter(ad), fam = living().filter(x => x.blood && x.id !== s.id && ad(x));
   return near.length ? pick(near) : fam.length ? pick(fam) : null;
 }
-/* ---------- 0.3.10a : le deuil des enfants, et la police de la famille ---------- */
-function sagaGrief(p, day){                                 // un parent meurt : 80 % de dépression avant 18 ans, 40 % ensuite
-  const sad = sgKids(p.id).filter(c => c.death == null && !c.lost && !c.zombie && !mildOn(c, day).some(m => m.dz === 'deprbenigne') && Math.random() < (ageAt(c, day) < 18 ? .8 : .4)); if(!sad.length) return;
-  const f = p.sex === 'F'; sad.forEach(c => catchMild(c, 'deprbenigne', day, [`mort de ${f ? 'sa mère' : 'son père'}, ${sgN(p)}`, `death of ${c.sex === 'F' ? 'her' : 'his'} ${f ? 'mother' : 'father'}, ${sgN(p)}`]));
-  const n = sad.map(c => c.first).filter(Boolean), l = a => n.length > 1 ? n.slice(0, -1).join(', ') + a + n[n.length - 1] : n[0]; if(!n.length) return;
-  log('sad', 'saga', [`🥀 ${l(' et ')} ${n.length > 1 ? 'sombrent' : 'sombre'} dans la dépression après la mort de ${n.length > 1 ? 'leur' : f ? 'sa' : 'son'} ${f ? 'mère' : 'père'}.`, `🥀 ${l(' and ')} ${n.length > 1 ? 'sink' : 'sinks'} into depression after ${n.length > 1 ? 'their' : sad[0].sex === 'F' ? 'her' : 'his'} ${f ? 'mother' : 'father'}’s death.`], day, inFamily(p) ? undefined : false);
+/* ---------- 0.3.11c : le deuil, dans tous les modes où l'on tombe malade ---------- */
+function grief(p, day){                                     // un enfant meurt : 86 % de dépression ; un parent : 80 % avant la majorité, 40 % ensuite ; un frère ou une sœur : 35 % ; un grand-parent : 26 %
+  if(!R.diseases || S.creative) return; const f = p.sex === 'F', sad = [];
+  for(const c of living()){ if(c.zombie || c.id === p.id) continue; const g = c.sex === 'F', up = c.parents || [];
+    const r = p.parents && p.parents.includes(c.id) ? [.86, f ? 'sa fille' : 'son fils', f ? 'daughter' : 'son']
+      : up.includes(p.id) ? [ageAt(c, day) < R.legal ? .8 : .4, f ? 'sa mère' : 'son père', f ? 'mother' : 'father']
+      : sgSib(c, p) ? [.35, f ? 'sa sœur' : 'son frère', f ? 'sister' : 'brother']
+      : up.some(i => { const q = i != null && P(i); return q && q.parents && q.parents.includes(p.id); }) ? [.26, f ? 'sa grand-mère' : 'son grand-père', f ? 'grandmother' : 'grandfather'] : null;
+    if(!r || Math.random() >= r[0] || mildOn(c, day).some(m => m.dz === 'deprbenigne')) continue;
+    catchMild(c, 'deprbenigne', day, [`mort de ${r[1]}, ${sgN(p)}`, `death of ${g ? 'her' : 'his'} ${r[2]}, ${sgN(p)}`]); sad.push(c); }
+  const n = sad.map(c => c.first).filter(Boolean); if(!n.length) return; const m = n.length > 5 ? n.length - 4 : 0, L = m ? n.slice(0, 4) : n;
+  const l = (a, o) => m ? `${L.join(', ')} ${a} ${m} ${o}` : L.length > 1 ? `${L.slice(0, -1).join(', ')} ${a} ${L[L.length - 1]}` : L[0];
+  log('sad', 'saga', [`🥀 ${l('et', 'autres')} ${n.length > 1 ? 'sombrent' : 'sombre'} dans la dépression après la mort de ${sgN(p)}.`, `🥀 ${l('and', 'others')} ${n.length > 1 ? 'sink' : 'sinks'} into depression after the death of ${sgN(p)}.`], day, sad.some(c => c.id === S.activeId));
 }
+/* ---------- 0.3.10a : la police de la famille ---------- */
 const sgCop = p => !!(p && p.death == null && !p.lost && !p.zombie && p.work && p.work.s === 'job' && (p.work.job === 'policier' || p.work.job === 'detective'));
 const gyroHTML = p => S && S.saga && !VSH && sgCop(p) ? '<i class="gyro" aria-hidden="true"><u></u><u></u></i>' : '';
 function sagaCops(k, day){                                  // un policier ou un détective parmi les parents, les frères et sœurs ou les enfants du meurtrier : l'arrestation est certaine
