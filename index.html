@@ -11147,7 +11147,7 @@ const REC_INV = ['back', 'play', 'long'];   // propres au mode Inversé
 const REC_ROWS = [                                         // [clé, emoji, fr, en, groupe, unité]
   ['kids', '🍼', 'Le plus d’enfants', 'Most children', 'p'], ['gkids', '🧸', 'Le plus de petits-enfants', 'Most grandchildren', 'p'], ['old', '🎂', 'L’âge le plus avancé', 'Oldest age', 'p', 'y'], ['mates', '💞', 'Le plus de conjoints', 'Most partners', 'p'], ['love', '💍', 'Le couple le plus long', 'Longest couple', 'p', 'y'],
   ['oldpar', '👴', 'Le parent le plus âgé à une naissance', 'Oldest parent at a birth', 'p', 'y'], ['jobs', '🧰', 'Le plus de métiers exercés', 'Most jobs held', 'p'], ['reign', '👑', 'Le plus long règne', 'Longest reign', 'p', 'y'],
-  ['gp', '👵', 'Le plus jeune grand-parent', 'Youngest grandparent', 'p', 'min'], ['ggp', '🧓', 'Le plus jeune arrière-grand-parent', 'Youngest great-grandparent', 'p', 'min'], ['gggp', '🦳', 'Le plus jeune arrière-arrière-grand-parent', 'Youngest great-great-grandparent', 'p', 'min'],   // 0.3.10a : un record par âge légal
+  ['gp', '👵', 'Le plus jeune grand-parent', 'Youngest grandparent', 'p', 'min'], ['ggp', '🧓', 'Le plus jeune arrière-grand-parent', 'Youngest great-grandparent', 'p', 'min'], ['gggp', '🦳', 'Le plus jeune arrière-arrière-grand-parent', 'Youngest great-great-grandparent', 'p', 'min'], ['ggggp', '🧙', 'Le plus jeune arrière-arrière-arrière-grand-parent', 'Youngest great-great-great-grandparent', 'p', 'min'],   // 0.3.10a : un record par âge légal
   ['gap', '↔️', 'Le plus grand écart d’âge entre frères et sœurs', 'Biggest age gap between siblings', 'f', 'dur'],
   ['alive', '🌳', 'Le plus de membres vivants en même temps', 'Most members alive at once', 'f'], ['total', '👪', 'Le plus de personnes dans l’arbre', 'Most people in the tree', 'f'], ['gens', '🧬', 'Le plus de générations', 'Most generations', 'f'], ['baby', '👶', 'Le plus de naissances en un an', 'Most births in one year', 'f'], ['multi', '👯', 'La plus grande naissance multiple', 'Biggest multiple birth', 'f'],
   ['cent', '🕯️', 'Le plus de centenaires', 'Most centenarians', 'f'], ['stars', '⭐', 'Le plus de stars', 'Most stars', 'f'], ['crims', '🔪', 'Le plus de criminels', 'Most criminals', 'f'], ['cyn', '💠', 'Le plus de Cyn gagnés en une partie', 'Most Cyn earned in one game', 'f'],
@@ -11172,7 +11172,7 @@ function recNow(){                                         // les valeurs de la 
   if(!S.fic) best('jobs', p => new Set((p.wh || []).map(h => h.w && h.w.job).filter(Boolean)).size, null, p => firsts(p.wh.filter(h => h.w && h.w.job).map(h => [h.w.job, h.at]))); if(S.royal) best('reign', p => p.reignStart == null ? 0 : Math.floor(((p.reignEnd ?? p.death ?? S.t) - p.reignStart) / 365.25), all, (p, v) => yr(p.reignStart) + v);
   if(!S.fic){                                              // 0.3.10a : la naissance du premier petit-enfant, arrière-petit-enfant, arrière-arrière-petit-enfant
     let lv = new Map(all.map(p => [p.id, p]));               // pour chacun, son premier descendant né à ce niveau
-    ['', 'gp', 'ggp', 'gggp'].forEach(k => {
+    ['', 'gp', 'ggp', 'gggp', 'ggggp'].forEach(k => {
       const nx = new Map(); let m = null, top = Infinity;
       for(const p of all){ let q = null; for(const c of kids.get(p.id) || []) if(!c.adopted && !c.paraLink && lv.has(c.id) && (!q || bornD(lv.get(c.id)) < bornD(q))) q = lv.get(c.id); if(!q) continue; nx.set(p.id, q);
         const b = bornD(q), v = b - bornD(p); if(k && v > 0 && v < top && inFamily(p) && (p.death == null || p.death >= b)){ top = v; m = p; } }
