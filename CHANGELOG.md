@@ -2,6 +2,19 @@
 
 Jouer : https://azeleonze.github.io/cyngenetic/
 
+## v0.3.11a — 25 décembre 2026
+
+- Nouveau mode Inversé : la partie commence en 2100 et le temps recule. On arrive au monde entre 80 et 121 ans, déjà à la retraite, puis on rajeunit : métier, études, école… jusqu’à mourir « de naissance », à zéro an. Fin en 1780, et tu peux continuer jusqu’à l’an 1000. Ce mode a ses propres records, surtout de temps.
+- Ascendants déjà présents : une case à cocher avant de créer une famille (décochée par défaut). Parents, grands-parents, oncles, tantes, grands-oncles… tirés au sort, vivants ou non, jusqu’à 4 générations. Ils font de la figuration : on ne peut pas les jouer.
+- Style des bulles (Paramètres > Vidéo, ou Thèmes) : 22 brillances (iridescente, opale, émeraude, paillettes, cristalline, nappe de pique-nique…), 8 formes et 10 cadres. Certains se débloquent avec le niveau du compte. Les stars, criminels, politiques et militaires gardent leur propre brillance.
+- Animaux : adopte un chien, un chat, une tortue, un perroquet… depuis ta fiche. Ils ont un nom, une vraie durée de vie, et passent à la famille quand leur maître s’en va. Tous les modes sauf Fictif ; se coupe dans les paramètres.
+- Testaments : depuis ta fiche, lègue ton atout, ta passion ou ton métier à la personne de ton choix, avec une dernière volonté. Si elle est tenue, tu gagnes des Cyn. En mode Saga, un testament peut faire des jaloux.
+- Une loupe au-dessus de l’arbre : cherche par prénom, nom, métier ou ville, et l’arbre se centre sur la personne.
+- Les saisons passent sur l’arbre : pétales, éclats de soleil, feuilles mortes, neige. Se coupe dans Paramètres > Vidéo.
+- Taille du texte au choix (normale, grande, très grande) dans Paramètres > Vidéo, pour les fiches, les menus et le panneau.
+- Export en image : le titre se lit enfin en thème Nuit, et les deux thèmes minimalistes gardent leur vrai style.
+- Les notes de mise à jour sont allégées : les dernières versions ici, tout l’historique en ligne.
+
 ## v0.3.10d — 24 décembre 2026
 
 - Fête de la Faucheuse : sur téléphone, la barre de temps tient maintenant sur la ligne des Cyn, et les boutons de l’arbre passent à côté du nom de famille. L’arbre a beaucoup plus de place.
